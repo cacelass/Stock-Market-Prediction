@@ -754,3 +754,19 @@ Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la prim
 ```
 
 </details>
+
+## MARKOV-001 — Cadenas de Markov + HMM: detección de regímenes y filtrado de señales
+
+- **Cerrada:** 2026-10-29
+- **Verificación:** ./init.sh en verde · 310 passed, 1 skipped, 168 warnings in 308.66s (0:05:08)
+- **Cambios:** inversion/market_regime.py, inversion/__init__.py, inversion/__main__.py, tests/test_market_regime.py, tests/test_onnx_utils.py
+- **Decisiones:** GaussianMixture+Markov; 5 estados; señal filtra bear/high_vol; mypy/ruff verdes; fix ONNX skip
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+310 passed, 1 skipped, 168 warnings in 330.24s
+```
+
+</details>

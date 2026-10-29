@@ -2,8 +2,12 @@ from __future__ import annotations
 from pathlib import Path
 import numpy as np
 import pandas as pd
+import pytest
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
+
+onnx = pytest.importorskip("onnx")
+onnxruntime = pytest.importorskip("onnxruntime")
 
 from inversion.utils.onnx import export_sklearn_to_onnx, load_onnx_session, predict_onnx
 

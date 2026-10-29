@@ -20,8 +20,9 @@ from lightgbm import LGBMClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, roc_auc_score
 
+from inversion.models.constants import SENTIMENT_COLS
 from inversion.models.train_lightgbm import LGB_PARAMS
-from inversion.models.train_model import SENTIMENT_COLS, available_feature_cols
+from inversion.models.train_model import available_feature_cols
 from inversion.utils import paths
 
 RF_PARAMS = {

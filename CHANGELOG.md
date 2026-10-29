@@ -104,3 +104,9 @@
 - HAR features in volatility model (+0.011 R2, 7/7 tickers) (EXP-007)
 >>>>>>> origin/desarrollo
 
+## [Unreleased] — 2026-10-29
+
+### Añadido
+
+- feat: Markov chains + HMM regime detection and signal filtering (MARKOV-001)
+

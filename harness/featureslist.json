@@ -718,6 +718,25 @@
       "started": "2026-10-13",
       "review_rounds": 0,
       "closed": "2026-10-13"
+    },
+    {
+      "id": "MARKOV-001",
+      "title": "Cadenas de Markov + HMM: detección de regímenes y filtrado de señales",
+      "description": "Cadenas de Markov + HMM: detección de regímenes y filtrado de señales",
+      "acceptance_criteria": [
+        "inversion/market_regime.py con HMM (sklearn GaussianHMM o hmmlearn) que detecte 3-5 estados de mercado (tendencia alcista, bajista, lateral, alta baja volatilidad)",
+        "entrenamiento walk-forward por ticker",
+        "exportar labels de régimen y transición matrix",
+        "CLI que imprima régimen actual por ticker",
+        "tests que verifiquen que los estados son coherentes (no salta entre opuestos sin pasar por neutral)",
+        "integration test: la señal híbrida usa régimen para filtrar señales RF (BUY solo si régimen != downtrend_agresivo)",
+        "init.sh verde"
+      ],
+      "status": "done",
+      "depends_on": [],
+      "started": "2026-10-29",
+      "review_rounds": 0,
+      "closed": "2026-10-29"
     }
   ]
 }

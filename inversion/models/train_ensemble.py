@@ -21,7 +21,8 @@ import pandas as pd
 from sklearn.metrics import accuracy_score, roc_auc_score
 
 from inversion.features.build_features import fit_and_save_scaler
-from inversion.models.train_model import SENTIMENT_COLS, available_feature_cols
+from inversion.models.constants import SENTIMENT_COLS
+from inversion.models.train_model import available_feature_cols
 from inversion.utils import paths
 
 

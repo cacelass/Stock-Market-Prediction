@@ -19,7 +19,8 @@ import pandas as pd
 from lightgbm import LGBMClassifier
 from sklearn.metrics import accuracy_score, classification_report, roc_auc_score
 
-from inversion.models.train_model import SENTIMENT_COLS, available_feature_cols
+from inversion.models.constants import SENTIMENT_COLS
+from inversion.models.train_model import available_feature_cols
 from inversion.utils import paths
 
 # Hiperparámetros óptimos (Optuna sobre walk-forward, seed=42)

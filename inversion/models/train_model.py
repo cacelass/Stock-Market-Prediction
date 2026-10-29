@@ -9,64 +9,13 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.metrics import accuracy_score, classification_report, roc_auc_score
 
-from inversion.ensemble.weighted_ensemble import train_weighted_ensemble
 from inversion.features.build_features import fit_and_save_scaler
 from inversion.utils import paths
 
 # Features usadas por el modelo — deben coincidir con predict_model.py
-FEATURE_COLS = [
-    # Técnicas base
-    "return",
-    "volatility",
-    "volatility_21",
-    "rsi",
-    "momentum_10",
-    "momentum_21",
-    "momentum_63",
-    "ma_50",
-    "ma_200",
-    "hl_range",
-    "oc_range",
-    "log_volume",
-    "vwap_ratio",
-    "lag_1",
-    "lag_5",
-    "lag_20",
-    "day_of_week",
-    "quarter",
-    # Bollinger
-    "bb_position",
-    "bb_width",
-    # ATR
-    "atr_ratio",
-    # OBV
-    "obv_change",
-    # Volume
-    "volume_ratio",
-    # RSI derivados
-    "rsi_change",
-    "rsi_ma",
-    # Volatilidad
-    "vol_ratio",
-    # Calendar
-    "week_of_year",
-    # Drawdown
-    "drawdown",
-    # Macroeconomic (ME-001)
-    "vix_level",
-    "vix_ma20",
-    "vix_change",
-    "sector_xlk",
-    "sector_xlf",
-    "sector_xle",
-    "treasury_yield",
-    "treasury_change",
-    "usd_index",
-    "usd_change",
-]
-
-# Features de sentimiento (SENT-003) — se usan solo si el dataset las trae
-SENTIMENT_COLS = ["sentiment_score", "sentiment_ma5", "sentiment_vol"]
+# Importadas desde constants.py para romper import circular
+# (ver inversion/models/constants.py)
+from inversion.models.constants import FEATURE_COLS, SENTIMENT_COLS
 
 
 def available_feature_cols(df: pd.DataFrame) -> list[str]:
