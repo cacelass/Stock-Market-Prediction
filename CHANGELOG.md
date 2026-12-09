@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.33] — 2026-12-09
+
+### Añadido
+
+- CAL-009: calibración condicional por régimen con pendientes de recalibración por segmento y bootstrap clusterizado (fecha/ticker). Veredicto: las probabilidades OOS están severamente sobreconfiadas (a≈0.16), pero condicionar por régimen/liquidez no mejora el Brier frente a Platt global (Δ +0.00115, IC [+0.00060, +0.00164]).
+
 ## [Unreleased] — 2026-08-01
 
 ### Añadido

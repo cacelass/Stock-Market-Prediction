@@ -14,6 +14,10 @@ Horizonte: el target del proyecto es único ("sube >2% en 5 días"), así que no
 hay eje de horizonte que segmentar. Se documenta en el informe y se usa el
 fold temporal como tercer eje.
 
+Nota: este checkout no puede importar ``inversion.models`` (import roto
+preexistente), así que la selección de features y los hiperparámetros se
+resuelven localmente desde el dataset y el JSON de Optuna. Ver el informe.
+
 Salidas (``reports/``): ``calibration_by_regime.csv``, ``oos_predictions.csv``
 y ``calibracion_condicional.md``.
 """
@@ -55,7 +59,8 @@ MAX_ABS_SLOPE = 20.0  # una réplica bootstrap con |a| mayor se trata como no fi
 
 def _logit(p: np.ndarray) -> np.ndarray:
     p = np.clip(np.asarray(p, dtype=float), 1e-6, 1 - 1e-6)
-    return np.log(p / (1 - p))
+    z = np.log(p / (1 - p))
+    return np.asarray(z, dtype=float)
 
 
 def fit_recalibration(p: np.ndarray, y: np.ndarray) -> tuple[float, float]:
@@ -512,15 +517,30 @@ def _md_table(df: pd.DataFrame) -> str:
 def _verdict(comparison: ComparisonResult) -> str:
     if comparison.delta_brier_hi < 0 and comparison.delta_ece < 0:
         return "**Sí:** la calibración por segmento mejora Brier y ECE frente a Platt global fuera de muestra."
-    if comparison.delta_brier_lo > 0 or comparison.delta_ece > 0:
-        return "**No:** la calibración por segmento no mejora (o empeora) frente a Platt global; el IC del ΔBrier no respalda la mejora."
-    return "**No concluyente:** la mejora de Brier cae dentro del ruido del bootstrap (el IC contiene 0)."
+    if comparison.delta_brier_lo > 0:
+        return "**No:** la calibración por segmento empeora el Brier de forma significativa (el IC del ΔBrier excluye 0 por arriba); el condicionamiento no aporta."
+    if comparison.delta_ece > 0 and comparison.delta_brier_hi >= 0:
+        return "**No:** la calibración por segmento no mejora frente a Platt global (ECE peor y Brier sin mejora fuera de muestra)."
+    return "**No concluyente:** la diferencia de Brier cae dentro del ruido del bootstrap (el IC contiene 0)."
+
+
+def per_ticker_summary(oos: pd.DataFrame) -> pd.DataFrame:
+    """AUC y medias por ticker: contexto de cuánta señal OOS tiene el modelo."""
+    from sklearn.metrics import roc_auc_score
+
+    rows = []
+    for ticker, grp in oos.groupby("ticker"):
+        y, p = grp["y"].to_numpy(), grp["p"].to_numpy()
+        auc = float(roc_auc_score(y, p)) if len(np.unique(y)) > 1 else float("nan")
+        rows.append({"ticker": str(ticker), "n": len(grp), "auc": auc, "mean_p": float(p.mean()), "mean_y": float(y.mean())})
+    return pd.DataFrame(rows)
 
 
 def _write_report(
     report_path: Path,
     table: pd.DataFrame,
     comparison: ComparisonResult,
+    per_ticker: pd.DataFrame,
     n_tickers: int,
     n_oos: int,
 ) -> str:
@@ -562,6 +582,14 @@ Generado por `inversion/calibration/regime_calibration.py` sobre {n_tickers} tic
   IC excluye 1.
 - **Comparación sin fuga**: para cada fold k≥1, Platt global y calibración por
   segmento se ajustan solo con folds anteriores y se evalúan en k.
+
+### Señal OOS por ticker
+
+{_md_table(per_ticker)}
+
+Si el AUC es ≈0.5 el modelo OOS apenas discrimina: la pendiente de
+recalibración baja hacia 0 no es un fallo del ajuste, sino que las
+probabilidades no ordenan los outcomes.
 
 ## Pendientes por segmento
 
@@ -612,6 +640,14 @@ Negativo = el segmento mejora.
 
 - La comparación sin fuga solo puede evaluar folds 1-4: el primer fold OOS no
   tiene pasado OOS con el que ajustar calibradores.
+- Los terciles de liquidez se fijan en el tramo de entrenamiento; como el
+  volumen en dólares crece con el tiempo, el tramo OOS cae mayoritariamente en
+  el bucket líquido y los otros dos son pequeños (SE anchos).
+- `inversion.models` no importa en este checkout (import roto preexistente en
+  `train_ensemble.py` → `fit_and_save_scaler`), así que las features se
+  seleccionan del propio dataset ml_ready (numéricas salvo OHLCV y target) en
+  vez de con `available_feature_cols`, y los mejores hiperparámetros se leen
+  del JSON de Optuna directamente.
 - El régimen es una etiqueta descriptiva del GMM, no una señal tradeable; el
   mapeo estado→nombre es el fijo del repo y no se reordena por datos.
 - La liquidez de Amihud se calcula desde `return`, `close` y `volume` porque la
@@ -634,14 +670,16 @@ def main() -> None:
     oos_out = oos[["ticker", "timestamp", "fold", "p", "y", "regime", "liq_bucket"]].copy()
     oos_out["p"] = oos_out["p"].round(6)
     oos_out.to_csv(reports / "oos_predictions.csv", index=False)
-    print(f"[CAL-009] OOS: {len(oos)} filas · {oos['ticker'].nunique()} tickers · folds {sorted(oos['fold'].unique())}")
+    folds = sorted(int(f) for f in oos["fold"].unique())
+    print(f"[CAL-009] OOS: {len(oos)} filas · {oos['ticker'].nunique()} tickers · folds {folds}")
 
     table = segment_slope_table(oos)
     table.to_csv(reports / "calibration_by_regime.csv", index=False)
 
     comparison = cross_fold_compare(oos)
+    per_ticker = per_ticker_summary(oos)
     report_path = reports / "calibracion_condicional.md"
-    _write_report(report_path, table, comparison, n_tickers=len(TICKERS), n_oos=len(oos))
+    _write_report(report_path, table, comparison, per_ticker, n_tickers=len(TICKERS), n_oos=len(oos))
 
     print("\n[CAL-009] Pendientes principales (a=1 ⇒ bien calibrado):")
     for axis in ("all", "regime", "liq_bucket", "fold"):

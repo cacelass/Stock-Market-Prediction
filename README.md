@@ -203,6 +203,12 @@ Decisiones metodológicas validadas con experimentos:
   probabilidades reales — para operar, usar las tasas empíricas por bucket.
 - **Enrutado híbrido**: los tickers sin señal propia predicen vía un modelo
   global entrenado sobre el pool de todos (NVDA hoy).
+- **Calibración condicional por régimen (CAL-009)**: sobre las probabilidades
+  OOS walk-forward de los 7 tickers, las pendientes de recalibración son
+  significativamente < 1 en casi todos los segmentos (probabilidades
+  sobreconfiadas), pero condicionar por régimen/liquidez **no** mejora el
+  Brier frente a Platt global (+0.00115, IC bootstrap [+0.00060, +0.00164]).
+  Detalle en [`reports/calibracion_condicional.md`](reports/calibracion_condicional.md).
 
 **Los rendimientos pasados no garantizan rendimientos futuros.**
 Este proyecto es un ejercicio académico, no una herramienta de inversión.
