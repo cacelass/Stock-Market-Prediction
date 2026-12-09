@@ -153,6 +153,13 @@ make backtest                      # o filtra: make backtest TICKERS=NVDA
   presupuesto por ticker y registra cada operación (fecha, ticker, señal,
   precio, cantidad, capital).
 
+`event_store.py` (AUDIT-001) ofrece eventos versionados append-only para
+Research, Backtest, Monte Carlo, Sandbox, Paper, Shadow y Live. Cada registro
+incluye secuencia, correlación/causación y una cadena SHA-256; el payload se
+redacta antes de persistir. La consulta `for_operation(operation_id)` devuelve
+la cronología de una operación y `causal_chain(event_id)` reconstruye su árbol
+causal.
+
 El retorno de la cartera en el informe es la media ponderada de los retornos
 por ticker (presupuestos iguales por defecto, long/out independiente). Es una
 simulación sin costes, slippage ni redondeo a acciones enteras.

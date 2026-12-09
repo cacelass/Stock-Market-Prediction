@@ -16,6 +16,7 @@ import pytest
 from agents import permissions
 from agents.core.base_agent import AgentResult
 from agents.gstack.stack import GStack, StackResult
+from agents.gstack import pipelines
 
 
 @pytest.fixture(autouse=True)
@@ -122,6 +123,37 @@ def test_to_mermaid_colorea_los_resultados(context):
 def test_to_mermaid_de_una_stack_vacia_no_revienta(context):
     diagrama = GStack(context=context).to_mermaid()
     assert "inicio --> fin" in diagrama
+
+
+@pytest.mark.parametrize(
+    ("pipeline", "kwargs"),
+    [
+        (pipelines.auto_analyze, {}),
+        (pipelines.auto_develop, {}),
+        (pipelines.auto_fix, {}),
+        (pipelines.auto_commit_cycle, {"phases": 1}),
+    ],
+)
+def test_pipelines_pasan_within_a_review_package(monkeypatch, pipeline, kwargs):
+    """El contrato de ReviewAgent nombra el argumento ``within``, no ``path``."""
+    pushed: list[tuple[str, str, dict]] = []
+
+    def fake_push(self, agent, action, **step_kwargs):
+        pushed.append((agent, action, step_kwargs))
+        return self
+
+    monkeypatch.setattr(GStack, "push", fake_push)
+    monkeypatch.setattr(
+        GStack,
+        "run",
+        lambda self: StackResult(success=True, steps=self._steps, results=[]),
+    )
+
+    pipeline(auto_commit=False, **kwargs)
+
+    review_steps = [step for step in pushed if step[:2] == ("review", "review_package")]
+    assert review_steps
+    assert all(step[2].get("within") == "." and "path" not in step[2] for step in review_steps)
 
 
 # -- lock de pipeline ----------------------------------------------------------

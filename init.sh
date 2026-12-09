@@ -55,11 +55,13 @@ section() { [ "$JSON" -eq 1 ] || printf '\n\033[1m%s\033[0m\n' "$1"; }
 # ─────────────────────────────────────────────────────────────────────────────
 section "Entorno"
 
-PY=""
 # El intérprete del .venv manda: el proyecto declara 3.12 y es el único con las
 # dependencias instaladas (pytest, etc.). El python del sistema puede ser otra
 # versión y sin dependencias; caer a él deja la puerta en rojo (QA-002).
-for candidate in ".venv/bin/python" "python3.12" python3 python; do
+DECLARED_PY="3.12"
+
+PY=""
+for candidate in ".venv/bin/python" "python${DECLARED_PY}" python3 python; do
   if [ -x "$candidate" ] && "$candidate" -c 'import sys' >/dev/null 2>&1; then PY="$candidate"; break; fi
 done
 
@@ -69,10 +71,10 @@ else
   PY_VERSION="$("$PY" -c 'import sys; print("%d.%d" % sys.version_info[:2])' 2>/dev/null)"
   if [ -z "$PY_VERSION" ]; then
     fail "python" "'$PY' existe pero no ejecuta código"
-  elif [ "$PY_VERSION" = "3.12" ]; then
+  elif [ "$PY_VERSION" = "$DECLARED_PY" ]; then
     ok "python" "$PY $PY_VERSION"
   else
-    warn "python" "$PY es $PY_VERSION, el proyecto declara 3.12 — usa el intérprete de .venv"
+    warn "python" "$PY es $PY_VERSION, el proyecto declara $DECLARED_PY — usa el intérprete de .venv"
   fi
 fi
 
@@ -136,7 +138,7 @@ if [ -n "$PY" ] && [ -f "harness/featureslist.json" ]; then
 import json
 import sys
 
-VALID_STATUS = ("pending", "in_progress", "done", "blocked")
+VALID_STATUS = ("pending", "spec_ready", "in_progress", "done", "blocked")
 REQUIRED = ("id", "title", "description", "acceptance_criteria", "status")
 
 try:
@@ -181,6 +183,10 @@ for feat in features:
         if dep not in seen:
             problems.append("%s: depends_on '%s' no existe en el backlog" % (feat.get("id"), dep))
 
+    touched = feat.get("touched_files")
+    if touched is not None and (not isinstance(touched, list) or not all(isinstance(f, str) and f for f in touched)):
+        problems.append("%s: touched_files debe ser una lista de rutas" % fid)
+
 for problem in problems:
     print("fail\t%s" % problem)
 
@@ -195,10 +201,19 @@ running = [f["id"] for f in features if f["status"] == "in_progress"]
 if len(running) > 1:
     print("warn\t%d features en in_progress a la vez: %s" % (len(running), ", ".join(running)))
 
+reclamados = {}
+for feat in features:
+    for f in feat.get("touched_files", []):
+        reclamados.setdefault(f, []).append(feat["id"])
+for f, ids in reclamados.items():
+    if len(ids) > 1:
+        print("warn\t%s reclamado por varias features: %s" % (f, ", ".join(ids)))
+
 print("ok\t%d features · %d pending · %d in_progress · %d done · %d blocked" % (
     len(features), counts["pending"], counts["in_progress"], counts["done"], counts["blocked"]))
 
 nxt = next((f for f in features if f["status"] == "in_progress"), None)
+nxt = nxt or next((f for f in features if f["status"] == "spec_ready"), None)
 nxt = nxt or next((f for f in features if f["status"] == "pending"), None)
 if nxt is None:
     print("ok\tsin trabajo pendiente — backlog vacío")

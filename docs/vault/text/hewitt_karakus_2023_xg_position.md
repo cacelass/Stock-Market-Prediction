@@ -1,0 +1,485 @@
+A Machine Learning Approach for Player and Position Adjusted Expected Goals
+in Football (Soccer)
+JamesH.Hewitta,OktayKarakus¸a
+aCardiffUniversity,SchoolofComputerScienceandInformatics,Abacws,SenghennyddRoad,Cardiff,CF244AG,UK.
+Abstract
+Footballisaveryresult-drivenindustry,withgoalsbeingrarerthaninmostsports,sohavingfurtherparametersto
+judgetheperformanceofteamsandindividualsiskey. ExpectedGoals(xG)allowfurtherinsightthanjustascoreline.
+Totackletheneedforfurtheranalysisinfootball,thispaperusesmachinelearningapplicationsthataredevelopedand
+appliedtoFootballEventdata. Fromtheconcept,aBinaryClassificationproblemiscreatedwherebyaprobabilistic
+valuationisoutputtedusingLogisticRegressionandGradientBoostingbasedapproaches. Themodelsuccessfully
+predictsxGsprobabilityvaluesforfootballplayersbasedon15,575shots. TheproposedsolutionutilisesStatsBombas
+thedataproviderandanindustrybenchmarktotunethemodelsintherightdirection. TheproposedMLsolutionfor
+xGisfurtherusedtotackletheage-oldclicheof: ’theballhasfallentothewrongguythere’. Thedevelopmentofthe
+modelisusedtoadjustandgainmorerealisticvaluesofexpectedgoalsthanthegeneralmodelsshow. Toachieve
+this,thispapertacklesPositionalAdjustedxG,splittingthetrainingdataintoForward,Midfield,andDefencewiththe
+aimofprovidinginsightintoplayerqualitiesbasedontheirpositionalsub-group. PositionalAdjustedxGsuccessfully
+predictsandprovesthatmoreattackingplayersarebetterataccumulatingxG.ThehighestvaluebelongedtoForwards
+followedbyMidfieldersandDefenders. Finally,thisstudyhasfurtherdevelopmentsintoPlayerAdjustedxGwiththe
+aimofprovingthatMessiisstatisticallyatahigherefficiencylevelthantheaveragefootballer. Thisisachievedby
+usingMessisubsetsamplestoquantifyhisqualitiesincomparisontotheaveragexGmodelsfindingthatMessixG
+performs347xGhigherthanthegeneralmodeloutcome.
+Keywords: Expectedgoals,xG,Football,Soccer,Machinelearning,Playeradjusting,Positionadjusting.
+1. Introduction
+Footballisoneofthelowest-scoringgames,duetoitssingle-scoringsystemwhereeverygoalisworthonepoint
+comparedtoforexampleRugbywheretheminimumisolatedeventisworththreepoints(apenaltykick). Thismeans
+thateverychanceishighlyvaluable. Thisemphasisestheimportanceofbeingabletoconvertgoalsfromscoring
+opportunities. Havingpredictionsandprobabilitiesofeachchancehasbeenproventohaveasignificantcompetitive
+advantage. Ifplayers’impactisonlyjudgedonconvertedgoalswhentheyaresorare,then,itisverypossibletomiss
+theiractualimpact.
+ThemainfocusofthispaperistocreateandapplyanExpectedGoals(xG)model‘fromscratch’andpredictxG
+valueswithnewandhighlyinformativefeatures. xGcanbeseenasaprobability,rangingbetween0and1,statingthe
+chancethateachshootingopportunityisconvertedintoagoal. Withthevaluealwaysbeingwithinthe0-1rangebut
+never0or1,thismeasuresuggeststhatacertainGoal(xG=1.0)orcertainNoGoal(xG=0.0)isnotfeasible. The
+modeldetailsincludesucheventsasthemethodinwhichtheplayerreceivestheball,thetechniquetheyusetoshoot
+PreprintsubmittedtoElsevier May3,2023
+3202
+yaM
+2
+]GL.sc[
+2v25031.1032:viXra
+
+andthenpaintingfreezeframepicturesofallpossiblefactorsinfluencingtheshotoutputquality. Shownbelowisa
+freezeframeexampleofashot:
+Figure1:Afreezeframeexample:shotlocation(distanceandangle)
+Figure1detailsfactorstobeconsideredlateron: shotlocation(distanceandangle),oppositionplayerssurrounding
+theshooter,andoppositionbetweentheshotandgoal.Fromthisbaselevel,thispaperwilldocumentthedevelopmentin
+theanalysisofexpectedgoals(xG).FinalisingwithnovelPositionandPlayeradjustedxG,withtheaimofproviding
+industrycompetitiveadvantagesandimprovementinacademicknowledgethroughthispublication.
+2. AcademicLooktothexGMetric
+Theexpectedgoalsmetricisquitenewwithalargegapinpublishedpapers. Thisisduetothefootballindustry
+keepingtechnologicaldevelopmentsin-housetogainacompetitiveadvantageagainstopponents. Up-to-datedatais
+alsoprivatisedandrequireslargefundingtoacquireandtestwhichisincreasingthebarrierstoproducingacademic
+paperswithinthexGsubjectarea.
+Oneoftheseminalpiecesthatstartedacertaindatarevolutionis“TheExpectedGoalsPhilosophy”byJames
+Tippett[1]. ItdiscussesthedevelopmentofthexGovertimeandhighlightstheevidencesupportingxG’sapplicationto
+footballwithinperformanceandrecruitment(scouting). Tippett[1]beginsdiscussingthe“dialect”andanalysisof
+footballas“deeplyflawed”andstatesthatothersportssuchasBaseball,Basketball,CricketandHockeyhavealready
+embracedstrongmathematicalapproachestoperformanceanalysis.
+Players’xGvaluesarecoveredandanalysedtoshowthexGtotalsforindividualplayersagainsttheirtotalgoals. A
+playerwithahighxGscoresuggeststhattheyareofteningoal-scoringpositions,withthiscomparedtototalgoalsto
+judgehowefficienttheyarewithchances. Thisallowsthereadertoseeiftheyareclinical,whichwouldshowaplayer
+over-performingtheirxG,iftheyarewasteful,oriftheywereunderperformingtheirxG.ExamplesshowSadioMane
+(FormerLiverpool,nowBayernMunich)overperformingbyan“incredible”5.24xGinthe2018/19PremierLeague
+2
+
+season. TheapplicationofthexGvalueshelpedclubssuchasBrentfordandBrightonrecruit“undervaluedplayers”
+andsellonforaprofit. Forexample,NeilMaupaywastransferredfromStEtiennetoBrentfordpriortothe2017/18
+seasonforafeeofAC2Million. BrentfordthensignedoffonafurthertransferforMaupayonlytwoyearslaterjust
+beforethe2019/20seasonwhichsawMaupaymovetoBrightonforafeeofAC15.56million(TransferMarkt). This
+transferfeeof678%inflatedfromtheoriginalvalueBrentfordpaid,alongwithMaupaybeingpivotalandscoring41
+goalsin95appearances(TransferMarkt)forBrentfordduringtheirstayintheEnglishChampionship. TheMaupay
+fundswereinvestedintoIvanToneyinSeptember2020,whoincidentallyledthesidetoback-to-backplayofffinals.
+FromatransferfeeofAC5.6million, hehelpedpromotethesideandnowissittingonaAC45millionmarketvalue
+(TransferMarkt)aftertwosuccessfulseasonsinthepremierleague.
+At the time of writing, Tippett suggested improvements worth considering in xG models, saying that the then
+OptaSport model did not incorporate defender positioning into the xG output. Also, xG models do not include
+threateningattacksthatdonotresultinashot.
+Heroldet. al. publishedasummarypaperthatprovidesinterestinginsightintomachinelearningapplicationsof
+football[2]. TheauthorsdiscussthelackofcontexttoxGmodelsbuiltatthattime. “Theyeitherdidnotacknowledge
+orcaptureopponentpositioningandthus,failedtoprovidecontextthatcoachesandanalystscanapplytothematch.”
+Luceyet. al. [3]statethatshotsandshotsontargetvaluesdonotprovidethetruevalueofshotattemptsusing
+Spatio-temporalpatternstoanalysethe10-secondbuild-uptoshotattempts. Thispaperassignsdefenderproximity-to-
+shootertodevelopvalidityandtoevaluatetheshotqualityandthereforedeterminewhetherateamwas“dominant”
+or“lucky”withtheoutcomeofthegame. Furtherquestioningwhetherthecontextofthescenarioisimportantand
+proposinghowprobabilitieschangedependingontheplayerattackingwithregardstotheopponenttheyarecompeting
+againstwithinacontextualperiodofxGcreation.
+BrechotandFlepp[4]dealwithrandomnessinmatchoutcomeswithalargesamplesizeof7304matchesacross
+fourseasonsinthetop5leagues. Variablesutilisedincludedistance,angle,rulesettingandbodypart. Theempirical
+modelusedisalogisticregressionforabinaryresponsevariable,findingthatxGistheoptimalsourceofateam’s
+actualperformancebasedonxGscorelinesincomparisontothenumberofpointscollectedinthosegames. Allowing
+objectiveassessmentofperformanceandunderperformance, BrechotandFlepp[4]statethatshort-runeventsare
+oftenbaseduponrandomnessandthereforeunsustainable. Allowingclubsbeabletojudgetheirplayersproperly
+basedonstatisticalperformanceratherthanresultoutcome,thereforeavoidingadjustmentswhichmayinhibitlong-run
+performanceandthereforeresults. Thepapersuggestsacceptingandworkingwithrandomnessinfootballandusing
+expectedgoalstonavigatearounditsimpacts,toallowsturdydecision-makingprocesses.
+InauniversitythesisfromUniversitatPolite`cnicadeCatalunya(UPC)inaccordancewithFCBarcelonabyMadrero
+[5],theauthorsutiliselocation-based,contextualdatasuchaspreviouspassmethodanddetailingtheareaofthepass
+whetherinsideoroutsidethebox,andplayerrelatedinformationbasedontheshotbodypartalongwithsomefurther
+player-relatedinformationscrapedfromFIFAgames. Theyproposeusingthreemodels: LogisticRegression,XGBoost
+andNeuralNetworks. Distancetogoalprovestobethemostinfluentialfeature,regardlessofplayerquality,butbetter
+‘rated’playershavealargershotratingthattheycanaccumulatehigherxGvaluesandgoals. FromtheLaLigasample,
+MessiisshownasthehighestscorerandthehighestintermsofcumulativexG.Inthesamesample, thereisalso
+team-basedxG,wherethenumberofgoalsandaccumulatedxGcorrelatepositivelywiththeteams’positioninthe
+table.
+InFairchildet. al. [6],basedonasampleof1115non-penaltyshotsfrom99gamesintheMajorLeagueSoccer
+(MLS-USAFootballLeague),alogisticregressionmodelisutilisedwithextractedfeaturesofshotlocationcoordinates,
+3
+
+distancefromthegoalline,theanglefromverticalposts,shottype(categoricalvariable-cat.),assisttype(cat.) and
+play type (cat.). This paper concludes that spatio-temporal movements of players are essential along with fractal
+dimensionsofballtrajectory. InCavusandBiecek[7],basedonalargesampleof315,430shotsoversevenseasonsfor
+EuropeanTop5leagues,theauthorsusean‘explainable’artificialintelligenceapproachtocreate‘explainableexpected
+goals’withtheaimofproducingaccurateexpectedgoalsfortheteamandplayerperformanceanalysis. Thefeatures
+usedaregameminute,homeorawayfixture,playtype(situatione.g. OpenPlay,SetPlay),shottype(limb),lastaction
+(e.g. cross),distancefromgoalandanglefromgoal. Theyusetree-basedclassification: XGBoost,RandomForest,
+LightGBMandCatBoost,andalsoproposeutilisingAggregatedProfiles(AP)todemonstratethedifferenceinmodel
+predictionsdependingonachangeinthevalueofafeature.
+Umamiet. al. [8]usefactorssuchasdistanceandangleofshotongoal. UtilisingDistanceandAngleasone
+combinedvariable,thispaperdemonstratesthatithadagreaterimpactoncalculatingthexG.Theyalsostatethatthe
+processcouldbeappliedtofurtherresearchtoallowunderstandingofdistanceandanglesinfluenceongainingand
+givingupxGandinturngoals. Anotherinterestingdevelopmenttheysuggestisanimplementationofmoredifficult
+quantifiedvariablessuchassurfacetypeandcondition,roleplay,andconfidence.
+Tureen and Olthof [9], with a sample of 580 Premier League and 326 Women’s Super League fixtures, use
+Statsbombdataprovidedforthe2022conferenceandaimtoquantifyindividualplayers’nesteddatainahierarchal
+structuretoreducebiasedinterferences. BycreatingtheEstimatedPlayerImpact(EPI)measureusingtheGeneralized
+LinearMixedModels(GLMM),theyestimateindividualplayers’impactoneachxGvaluationandareabletoquantify
+theshotimpactonshotconversion. TheEPImetricquantifiesaplayer’simpactonxGestimations. Similarly,tothis
+paper,theEPIismeasuredonpositionalsubgroups: Forward,MidfielderandDefenders(splitintocentralandwing
+backs). TheirfindingsclaimthatHeungMinSonofTottenhamHotspurswhoplaysasaforwardhasthelargestpositive
+impactonEPIperxG.
+3. XGinFootballIndustry
+The analytics revolution and widespread usage of xG are something relatively new. Statistics were somewhat
+shunnedbyclassicalold-fashionedpunditsintheoriginalstages. Possessionstatsarebeingheavilyusedtoindicate
+‘runningofagame’despitesometeamsbeingsetuptocounterattackandthereforechoosingtohavelesspossession
+oftheball. Thispossession-orientatedschoolofthoughtwasquicklydismissed. However,in2017thethenArsenal
+ManagerArseneWenger,followingadefeattoManchesterCitystated: “Ifyoulookattheexpectedgoals,itwas0.7
+forthemand0.6forus,itwasaverytightgame,theycreatedverylittle,hadaverylittlenumberofshotsontarget,0.1
+morethanus,that’sall.”[10]. ThiswasnotgreetedwellasArsenalhadlostthatgame3-1. Butwhatwasgoingto
+happenfromtherewasxGwouldonlybuildtraction.
+Atthistime,itwasabsolutelycorrectforviewersandfanstobescepticalaboutthevalidityofxGinfootball. At
+thispointintime,SkySportsranareportdetailingearlystagexGandspecificallyhow“Expectedgoalsalsostruggles
+toaccountforwherethedefendersareonthepitch-somethingthatcandramaticallyimpacttherelativechancesoftwo
+shotstakenfrompreciselythesamespot”[11]. Overthenextfewyears,xGbecamemoreprominentwithcompanies
+suchasStatsBombandOptaheavilyutilisingthemetricintheirdatapackages.
+UnderlyingadvancedmetricsandanalyticssuchasxGprovideutilityforPerformanceAnalysisteamswithinthe
+professionalgame,RecruitmentDepartmentswithinthoseteamsandalsoBettors/BettingCompanies. Performance
+analysts refer to objective information used by athletes, coaches and analyst departments. Performance analysis
+includesVideoanalysisofthegametape,includingcoachinganalysisoftactics. Then,data-drivendecisionsarebased
+4
+
+onin-gameperformancesuchaspasscompletionrates,andsportsscience-relatedcriteriasuchasheartratemonitor
+statistics. AnalystsgainfromxGbyapplyingittotheirownteamandoppositionanalysisinpreparationorgames
+usingeventandtrackdatatobuildanumber-drivenapproachtothegame. xGallowstheperformancedepartment
+objectiveevaluationonplayerperformance,movingawayfrom‘heshould’vescoredthat’to‘statisticallythat’sahuge
+chance’. Anotherapplicationisgainingacompetitiveadvantagebybuildingvisualisationsthatgraphicallyshowthe
+areasinwhichxGisgivenupbyopposingdefences. Thisallowsthepotentialimplementationandexploitationof
+weaknessesintheopposition’sdefence. Goalsmayseemquiterandomtoacasualview,however,xGcangraphically
+provideabasistoutiliseangles,distancesanddensitiesofashootingzoneandhowthatinfluencesapotentialgoal.
+TheideaofimplementationofxGallowsadifferentperspectiveforperformanceanalysts,priortothedatarevolution
+ofthe2010s,waslimitedtogametapeanalysisandbiasedviewsonthedifficultyofchances.
+Effectiverecruitmentanalysisprovidespossiblythelargestcompetitiveadvantageinallsports. Aplayer’sabilityto
+beintherightzonesandshootingpositionsismoreindicativeofpotentialsuccess. ThisiswherexGcomesin. Finding
+highcumulativexGfootballersatayoungageallowscheapersigningandroomfordevelopment. Brentford’sriseis
+heavilylinkedtoxGandthisapproachisdetailedin[1]. Beingabletoidentifyundervaluedplayerscreatesroomfor
+profitsandimprovedteamqualityonalowbudget. Forattackersandattackingmidfielders,xGasanunderlyingmetric
+ofqualitycanprovideinsightintowhichplayersmaybeworthsigningpriortoagoal-scoringrun.
+BettingcompaniesalsoneedtheusageofxG,ifateamisnotconcedingalotbutreceivingalotofxGagainstthen
+itsmodelswillpickuponthetrend. Itwouldbefairtopresumethatalargeelementofluckbehindtheirlackofgoals
+wasconcededconsideringalotofxGagainstthem. Likewise,ifateamisnotconcedinggoalsandnotconcedingxG
+thenitissafetopresumethattheteamiseffectivelydefending. TheseunderlyingstatisticsallowaBettingCompanyto
+hedgeitsprofitmarginsagainstvaluesthatinthepastwerenotavailabletoindividualconsumers.
+Asdiscussedin[1],SmartOddsandMatthewBenhamusedxGtomakeastamponthefootballindustry. They
+first used expected goals, prior to its mainstream implementation, to ‘win millions’ each year by placing bets on
+footballfixtures. Withthissamemoney,BenhampurchasedsharesinBrentfordandthenusedxGasarecruitment
+parameterandsigned,asdiscussedbefore,NeilMaupaywhofundedapositivechainofeventsfortheWestLondon
+side. SmartOddsandBenhamarelivingproofofthesuccessoftheapplicationofxG.
+4. TheProposedxGModelDetailsandResults
+BasedontheacademicandfootballindustrybackgroundofxGdiscussedabove,thispaperaimsto
+1. tocreateareliableandrobustxGmodelonopenplaygoals.
+2. toevaluatemodelsbasedontheirabilitiestopredictgoalsclosetoactualgoals. Thismeansthatthedirectionof
+theprojectisnottobuildthebestmodelaccordingtoclassifierperformance. Butcompareclassifieroutputswith
+real-lifeevents.
+3. todevelopamodeltheoutputofwhichisusefulinshowingthequalityofplayers’finishingtoahighdegree.
+4. toachieveasignificantpositivecorrelationwithindustryxGproviders.
+5. tosuccessfullyapplyadjustedxGmetricstospecificmatches.
+Forthepurposeofreachingtheaforementionedobjectives,inthissection,wesharetheproposedxGmodelalong
+with the developed data set. We then share our results under four experimental scenarios of (1) a general model
+comparisonofthebaselineandproposedmodel,(2)position-adjustedxGanalysis,(3)player-correctedxGanalysisand
+(4)anindustrybenchmarktestingbasedonthe2018ChampionsLeagueFinalgameofLiverpoolversusRealMadrid.
+5
+
+4.1. Data
+The whole data set in this paper has been web-scraped by using statsbombpy Python module that Statsbomb
+provides. PleasevisittheStatsbombGitHubpageviahttps://github.com/statsbombfordetails. Thedataframe
+isfilteredtoincludejustopen-playshots,withpenaltiesremovedastheyskewthemodel. Leavingasampleof15,575
+datapointsofeventdata. Theshotbreakdownis2873EuropeanChampionshipandWorldCupsamples,12,688La
+Ligasampleswith2,301beingMessishotsandthenaGameSampleof28shotsfromtheChampionsLeague. A
+separate xG model can be run to calculate penalty xG, however, this is not a point of interest in this project. The
+industrystandardof0.766xGperpenaltyisanacceptablevalue.
+Fromtheeventdatasamplediscussed,thereare95originalfeatureswhereby8wereselectedtobeusedinthe
+modelalongwithalltheopen-playshots. Thefeatureswerereducedbyremovingallvariablesthathadover99%
+NaNorNullvalues. Fromthere,featureswereassessedandselectediftheywereviewedtodirectlyimpactashot.
+Forthesupervisedlearningofabinaryclassificationproblem,somestepsaretakentopreparethedataforlearning.
+Anymissingvaluesarereplacedwith0,numericfeaturesarescaled,categoricalfeaturesarelabelencoded,Boolean
+featuresareonehotencodedandcoordinatesareseparatedintoXandY.Intotal,afterpre-processing,thereare26
+variablesinthisinitialmodelwith1targetvariableofGoals(1=Goal,0=NoGoal).
+Basedonthesevariablesselected,anxGmodelisbuilttoprovideabaselinefordevelopmentwithinthepaperwith
+theideaofsurpassingtheBaselinemodelbyincludingadditionalvariablesandfurthermodeltuning.
+4.2. xGModel
+AlogisticregressionapproachwastakentoestablishabaselinexGmodel. Theaimistocreateamodelthatshows
+theminimumacceptablelevelandthenimprovetheresultsfromthere. Logisticregressionisatraditionalapproachas
+itiseasytorun,interpretandtrain. Withthesampleof15,575open-playshots,thebaselinemodelistestedversusthe
+industrybenchmarkofStatsBombxG.Then,AccumulatedGoalsareusedasametrictocomparetoAccumulatedxG
+withtheaimthatthecorrelationwouldbehigh,tojudgewhetherthemodelcreatedisclosetotheindustrylevelof
+expectedgoals,andthataccumulatedGoalsandxGareclose.
+Figure2-(a)representstheoutputofthebaselinelogisticregressionxGmodelcomparedtothexGofStatsBomb.
+Thefittedlineisy=0.01+0.85x,andthecorrelationis0.659. Graphically,thereisevidencethatthemodelisnot
+workingatmaximumefficiencyasthereisalargeareawithoutanyconsiderablexGvalues,with15,575shotsitwould
+beexpectedtoseeamoreevendistributionofshotxGvaluesandnotsoskewedtothetwotails. Inconclusion,the
+distributionofxGvaluessuggeststhatitislimitedinpredictingacertainlevelofexpectedgoals. Thegraphsuggests
+thatthexGModelisunder-predictingxGvalues,hencethelargeclusterontheleft-handsidebetween0.0xGand0.2
+xG.
+Thelowerperformanceoftheexistingbaselineisnotcausedbythemodelcapabilitybutbythelimitedamount
+ofinformationprovidedtothemodelwiththeexistingfeatures. Fromtheeventdatasamplediscussed,therewere
+originally95featureswhereby8wereselectedtobeusedinthemodelalongwithalltheopen-playshots. Thefeatures
+werereducedbyremovingallvariablesthathadover99%NaNorNullvalueswhichresultedinatotalof26features.
+SomeofthoseareLocation,Shot-technique,Pass-typeandDirection. ItisclearfromtheanalysisinFigure2-(a)that
+existingfeaturesarenotenoughtoprovidearobustxGmodel.
+Parallelwiththesuggestionsfromtheexpertssuchas[1],wedevelopedvariousnewfeaturestobetterinform
+theproposedxGmodel. SomeexamplesofadditionalfeaturesutilisedareGoalkeeperpositioning,PlayerPressure
+RadiusesandOppositionBetweentheshotandthegoal.Figure2-(b)presentsthesamebaselinemodellingperformance
+6
+
+butthistimewiththenewfeaturesalongwiththeexistingones(40featuresintotal). PleaseseeTable1forthe8
+Statsbombdatavariablesand“some”oftheproposedengineeredvariablesforthepurposesofthispaper. Following
+thecreationandimplementationoffurthervariables,thelogisticregressionresultsareextremelypromisingandrun
+WiththebenchmarkbeingStatsBombxG,thelineoutcomeisy=0.00+0.90xwithacorrelation
+extremelyquickly.
+of0.887. Visually,thedistributionisalsopleasingandtheoutputisacceptable. ThepredictedtotalxGisat1866
+comparedtotheactualgoalsof1887.
+Table1:Predictorsandtheirdatatypes.
+| StatsBombVariables |        | EngineeredVariables |     |                |
+| ------------------ | ------ | ------------------- | --- | -------------- |
+| Aerialshot         | Binary | StrongFooted        |     | Categorical    |
+| 1sttime            | Binary | WithinPenaltyArea   |     | Binary         |
+| OpenGoal           | Binary | DistancefromGoal    |     | ScaledDistance |
+| Pressure           | Binary | Angletocentreofgoal |     | ScaledAngle    |
+ShotBodyPart Categorical GKdistancefromcentreofgoal ScaledDistance
+ShotTechnique Categorical Opp. playersbetweenshotandgoal Value
+| PassType | Categorical    |     |     |     |
+| -------- | -------------- | --- | --- | --- |
+| Location | Coordinates    |     |     |     |
+| Goal     | Binary(Target) |     |     |     |
+Thepurposeofthispaperistoextendandimprovethebaselineapproachwithadecisiontrees-baseddeeplearning
+approach. Decision trees are a non-parametric supervised learning method used for classification and regression.
+DecisiontreealgorithmsareprominentincurrentKagglecompetitionsandvariousregression-basedpredictionstudies.
+Withthegoalofcreatingamodelthatpredictsthevalueofatargetvariablebylearningsimpledecisionrulesinferred
+fromthedatafeatures,thesupervisedlearninggradientboostingfamilymodelsarepromoted.
+Gradientboostingaimstocombineweakermodels(performingonlyslightlybetterthanrandomchoice),building
+upon Leslie Valiant’s probably approximately correct (PAC) learning [12], which investigated the complexity of
+machinelearningproblems. Gradienttreeboostingisthestatisticalframework,wheretheaimistominimisethetotal
+lossofthemodels. Thisisachievedbycombiningweakerlearningmodelsusinggradientdescent. Ithasthreemain
+areasoffocus(1)Lossfunction,(2)Weaklearnerand(3)Additivemodel.
+Figure2-(c)depictstheregressionanalysisplotforthedecision-treesbasedproposedxGmodel. ExaminingFigure
+2-(c),wecanconcludethattheproposedxGmodelisslightlybetterthanthelogisticregression. Thevisualisation
+showsextremelypromisingresultswiththefittedlineofy=0.00+0.92xandacorrelationof0.902withtheStatsBomb
+xG.PredictinganaccumulatedxGof1870outofthe1887actualgoalsasshowninTable2.
+Table2:Modelcomparisonbasedonthenumberofgoalspredictions.
+|       | Baseline | Proposed | Statsbomb | ExactGoals |
+| ----- | -------- | -------- | --------- | ---------- |
+| Goals | 1866     | 1870     | 1751      | 1887       |
+4.3. Results
+TheproposedxGmodelwastestedonthreedifferentperspectives:
+1. Wefirstpresentedposition-adjustedxGanalysis.
+7
+
+Figure2:(a)Baselinemodelresultswithexisting26features.(b)Baselinemodelperformanceafteraddingextrafeatures.(c)ProposedxGmodel
+performance.
+2. Subsequently,asimilaranalysisto(1)butthistimeplayer-adjustedxGanalysiswasimplementedusingLionel
+Messiasthetargetplayer.
+3. Finally,weperformedanindustrybenchmarkonaspecificfixtureofR.Madridvs. Liverpoolinthe2018UEFA
+ChampionsLeagueFinal.
+4.3.1. PositionAdjustedxG
+Forthepurposesofthisexperimentalstep,westartbyanalysingthedatasetbyseparatingtheplayersintermsof
+theirstrongerpositions,suchasGoalkeeper,Defender,Midfielder,andForward. Thepositionalanalysisresultsare
+presentedinTable3.
+Table3:Positionalanalysisofthedataset.
+Shot/Goal
+Position TotalShots TotalGoals BaselinexG StatsbombxG ProposedxG
+| Forward    | 8646 | 1276 | 6.77  | 1265.767 | 1154.624 | 1252.802 |
+| ---------- | ---- | ---- | ----- | -------- | -------- | -------- |
+| Midfield   | 4590 | 398  | 11.53 | 399.3236 | 391.2747 | 411.0013 |
+| Defender   | 2336 | 213  | 10.97 | 200.9173 | 205.6996 | 206.8463 |
+| Goalkeeper | 2    | 0    | 0     | 0.096735 | 0.107875 | 0.105983 |
+8
+
+Theresultsshowsomeinterestingoutcomes. Forwardsareknownasthemostclinicalfinishersinfootball,hence
+whytheyareentrustedwiththepositionclosesttotheoppositiongoalwiththemostchancestoscore. Theirconversion
+ratesupportsthis,at6.77shotspergoal. Asexpectedgoalsrepresenttheaverageprobabilityoftheshotturningtoa
+goal,youshouldpredictthattheforwardsarefinishingataratehigherthantheaverage. Forwardsscored1276Goals
+inthisdata,withallreferencexGpredictionsbeinglowerthantheactualgoals,suggestinganover-performance.
+MidfieldersshowsomethingquitedifferentcomparedtoForwards. Inallthemodels,theyareunderperforming
+by1andupto13belowtheirxGs. Thissuggeststhatmidfieldersarewastefulwiththeirchances. Fromtheoptimal
+selectedmodel,midfieldersareperformingat411xGandscoring398goals. Defenders’resultsaresurprisingeven
+basedontheaveragexGincludingsomehigh-valueattemptsbytalentedforwards. AllxGpredictionsfordefendersare
+belowtheexactnumberofgoals,whichsuggestsahighlevelofclinicalnatureandanoverperformanceofxG.
+Figure3depictsthedensityofshotsforeachpositionexceptGKs. FromFigure3-(a),asexpected,thedensityof
+shotsbyforwardsispredominantlywithintheboxwhichsuggestshigherxGopportunitiesandthereforepotentially
+moregoals. Figure3-(b)showsaverydifferentstorycomparedtotheforwardswithalotoflowdensitybeinginand
+aroundthesix-yardbox,whichiswhereforwardsshowedthehighestdensity. Theshotsfromoutsidetheboxareat
+ahighdensityandsuggestthatshootingfromtherangeismoreprominentwithmidfielderscomparedtoanyother
+subgroup. LongshotsdonothavehighxGchancesandmaysuggestwhytheirconversionratesfromxGtoactualgoals
+arelowerthanForwards. FromFigure3-(c),thedensityoftheshotsisasexpectedthatthedefenders’mainchances
+comefromsetpiecesandcornerswiththehighestlevelofdensityfallingbetweenthepenaltyspotandthesix-yard
+box. Consideringthis,thehigherconversionrateandgoalssurpassingxGareveryinterestingtoseeincomparisonto
+Midfielders,whofootballfanswouldconsidermoreskilledinconvertinggoals.
+As discussed in this section up to now, the results gathered suggest a deviation in xG performance between
+positionalsubgroups. Tomoreaccuratelyquantifytheperformanceofeach,thesameclassificationproblemiscarried
+out. However,inthisinstance,thetrainingdatasetischangedonthreedifferentoccasions. Themodelisnowtrainedon
+eachpositionalsub-group,creatingForwardAdjustedxG,MidfieldAdjustedxGandDefenderAdjustedxG.Theaim
+istoprovideempiricalevidencethateachpositionhasdifferentlevelsofefficiencyoverawholescaleofdata.
+Table4:PositionalAdjustedxGValues
+Model xG ForwardxG MidfieldxG DefenderxG Goals
+Goals/xG 1870 1956 1728 1397 1887
+AdjustmentValue 0 +86 -142 -473 0
+Table4shows,ascanbeeasilyexpectedbyanaveragefootballfan,ForwardAdjustedxGpredictsthehighestvalue,
+followedbyMidfieldandthenDefenders. ForwardsxGvaluationincreasesbyanabsoluteadjustmentvalueof86,this
+largeincreasesuggeststhatifallthechancesarechangedtobeingtakenbyaforward-skilledplayerthenxGincreases
+by86. ForMidfielders,whentheirsampleskillsetisappliedacrossthewholedatasettheyfindareductionfromthe
+averagexGof142. Thisresultisanexpectedoutcome,asmostclinicalplayers(presumedtobeforwards)areremoved
+fromtheirtrainingset. Defenders,followasimilaryetmoredrasticreductioninxGevenincomparisontoMidfielders.
+TheirxGreducesby473andthereforeshowsthatthemodelpredictsalowerclinicalabilityandconversionratesto
+9
+
+Figure3:ShotDensityof(a)Forwards,(b)Midfielders,(c)Defenders.
+otherpositionalgroups. Thisiswhatwasexpectedbythetesting,andprovesthatthemodelisworkingeffectively.
+4.3.2. PlayerAdjustedxGValues
+Along with the aforementioned positional adjusted xG, this paper also aimed to test player-specific xG. The
+motivationofplayer-adjustedxGistoassesshowmuchbetterelite-levelforwardsareatfinishingincomparisonto
+normalplayersandaveragexG.
+TheutiliseddatasetinthispapershowsthatmostelitefinishersproduceGoalsgreaterthantheirxGvalue. Lionel
+Messi’ssampleof415Goalsfrom342xG(%21.34higher)isalargeoverperformancewhilstLuisSuarezhas125
+goalswith107xG(%16.82higher). Messi’soverperformanceistoadegreelargerthananyotherplayerinthesample
+at0.82xGperGoal(PleaseseeFigure4formoredetails).
+ConsideringthedatasetinthispaperincludesalargesampleofLionelMessifixturesinLaLigaandthereforealot
+ofMessishotsandthereforegoals,wedecidedtouseLionelMessiastheplayeradjustmenttestcase. Thus,weuse
+Messi’s2300shotsand415goalstotrainallxGmodels. AnotherreasonwhyMessiisselectedasheiswidelyknown
+asoneoftheall-timegreatsandhassignificantlyoverperformedxGinallxGmodels. Heisagreatsampletocompare
+the“average”playeragainstandallowsustoshowhowsignificanthisskillsetis.
+TheprocesswassimilartothepositionallyadjustedxGinthatasubsetofthedataistakenwithitbeingmadeupof
+onlyMessishots,thisalsoleavestheothersubsetasasampleincludingNo-Messishots. Fromthesetwosubsets,Messi
+dataisusedtotrainanindividualxGmodel,andNo-Messidataistestedtoevaluatetheplayer-adjustedxGvalues.
+10
+
+Figure4:PlayerspecificxGandGoalsanalysis.ThesizeofthemarkersshowsGoalsperxGmetricwhilstthetextnexttoeachmarkeristheexact
+numberofgoalsscoredbytheplayer.
+TheinitialresultsofthisanalysisshowsignificantlyinflatedlevelsofxGbasedontheMessiAdjustedxG.The
+resultspresentedinTable5showthattheMessi-trainedmodelproducessignificantlymoreaccumulatedxG,at1874
+xGpredictedwhichisanadjustmentof347xGoverthewholesample. Thisisasexpectedandconfirmsthehypothesis
+thatMessiisaneliteshooter.
+Table5:MessiAdjustedxGValues
+Model Goals ProposedxG MessiadjustedxG
+Score 1472 1527 1874
+AdjustmentValue 0 0 +347
+Table6offersfurtherinsightintoMessi’sinfluenceonthemodels. Specificplayer-adjustedvaluesshowadramatic
+improvementinallplayers’xG.Thisalsomeanse.g. ifMessishottheshootsLuisSuarezhad,hecouldaccumulate
+126.21 xG with a nearly 20 xG increase compared to the proposed model’s initial result of total of 107.45 xGs.
+Significantly, based on the original model, every player in the sample, except Neymar, over-performed their xG
+suggestingthattheyareclinicalandfinishchancesgreaterthantheaverage. WithMessiadjustedxG,noweveryplayer
+fallsshortoftheirxGvalues,suggestingthattheyareunderperforming.
+Figure5depictsshotlocationheatmapsandxGlocationmapsforthreeimportantfinishersnamelyLionelMessi,
+ThierryHenryandAlexisSanchez. Inaddition,HenryandSanchezaretheonlytwostrikerswhoover-performedin
+Messi-adjustedxGvalues. AllsubfiguresshowhoweachplayerhassomedifferentshootingpatternswhilsttheirxG
+mapsarelogicalandalignedwiththeexpectedoutcomes: Theclosertothegoal,ThehigherthexG.Theleft-handside
+shotheatmapsubfigureshighlighthowclinicalLionelMessiiswithhiscapabilitytoscoreoverandoutsideofthebox
+whilstHenry’strademarkfinesseshottothefarpostcanbeseenwithahighprobabilityofshotsfromtheleft. Itlooks
+likeAlexisSanchezmostlytriesshotsfrominsidetheboxwhichgiveshimanover-performanceonMessi-adjustedxG
+11
+
+Table6:Player-specificresultsforMessiAdjustedxG
+Player Goals ProposedxG StatsbombxG MessiadjustedxG Over-performance?
+| Suarez     | 125 | 107.4513 | 108.2466 | 126.2198 |     | No  |
+| ---------- | --- | -------- | -------- | -------- | --- | --- |
+| Eto’o      | 62  | 57.1248  | 52.71371 | 63.02088 |     | No  |
+| Neymar     | 52  | 58.12527 | 56.02049 | 66.74318 |     | No  |
+| Pedro      | 48  | 46.75322 | 43.47725 | 53.60634 |     | No  |
+| Xavi       | 36  | 29.35869 | 28.75191 | 41.78057 |     | No  |
+| Henry      | 33  | 28.5776  | 28.18925 | 32.03867 |     | Yes |
+| DavidVilla | 32  | 28.3766  | 29.0367  | 32.61256 |     | No  |
+Yes
+| Alexis  | 29  | 21.9309  | 21.33671 | 25.03286 |     |     |
+| ------- | --- | -------- | -------- | -------- | --- | --- |
+| Rakitic | 26  | 18.57919 | 18.45674 | 26.59705 |     | No  |
+values.
+Thistrialemphasisesthevalueoneoftheall-timegreatest-LionelMessi-addstotheaccumulatedprobabilities
+andconfirmstheexpectationthatheisanEliteLevelfinisherandfarabovetheaverageplayerinthesample,despite
+otherhigh-qualityfinishersbeinginthesamplesuchasThierryHenry.
+4.3.3. Industrybenchmarktestingandapplication
+ThisexperimentalanalysisdetailstheproposedxGmodelbeingappliedtotheRealMadridvsLiverpool,Champions
+Leaguefinalfromthe2017/18seasonwiththeaimofprovingtheabilitytoapplythexGmodeltoaspecificfixture.
+Table7:Gamestatisticsforthe2018RealMadridvsLiverpool,ChampionsLeaguefinal
+| Team      | Goals | Shots | Statsbomb | FBRef | infogol | Proposed |
+| --------- | ----- | ----- | --------- | ----- | ------- | -------- |
+| Liverpool | 1     | 14    | 1.31442   | 1.9   | 1.88    | 1.61353  |
+| R.Madrid  | 3     | 14    | 1.367858  | 1.5   | 1.71    | 1.816377 |
+Thisgamewasfinalisedwithin90minuteswithshotsdrawnat14apiece,R.MadridbeatLiverpool3goalsto1.
+InTable7,therearexGfiguresfromStatsBomb(usetheirowndata),FBRef(useOptadata)andinfogol.comalong
+withtheproposedxGmodel. Comparingandcontrastingthesefiguresallowsthevalidityoftheproposedmodelto
+beshown. AccumulatedxGfromStatsBombisat2.7,FBReffallsat3.4,infogolisat3.59andtheproposedmodel
+isat3.4. Thisalsoshowsthedifferentfactorswithinthemodelsandfeaturetuningbetweencompanies. Theresults
+fromtheproposedmodelarestillsatisfactoryastheyarewithinthesameregionasallthecompanies,despiteresource
+constraintdifferences.
+Figure 6-(a) shows an industry-standard recreation of the play-by-play xG events, known as an xG timeline,
+somethingcommonlyusedtoshowabetterunderstandingofwhichperiodsofthegameweremoreproductiveforeach
+side. Figure6-(b)visualiseseachshotwithinthisfixtureusingindustry-standardrecreationashotmapwiththelarger
+iconindicatesahigherxG.
+Table8detailseachgoalwithinthegameshowingthexGvaluationdifferencesbetweentheproposedandthe
+StatsBombxGmodels. The2ndgoalofthegamebySadioManeandthe4thGoalofthegamebyGarethBaleshow
+similarvaluations. However,KarimBenzema’sgoalfromtheKariusmistakeisslightlylowerfromtheproposedmodel
+whichissurprisingastheaccumulatedxGshowedthattheproposedxGmodelquantifiedhigherthanStatsBomb. That
+12
+
+Figure5:(LEFT)Shotlocationheatmapand(RIGHT)xGlocationmapvisualisationsforLionelMessi,ThierryHenryandAlexisSanchezfromtop
+tobottom,respectively.
+trendhoweverisshownintheGarethBaleOverheadKick,theproposedxGshowsa0.131valuewhereasStatsBombis
+at0.022. Inthisscenario,theresultisconcerningasitlikelysuggestsanover-predictionofthexGvalueofoverhead
+kicks,whichareknowntobeaverytoughskill.
+13
+
+Figure6:2018RealMadridvsLiverpool,ChampionsLeaguefinal(TOP)xGtimeline,(BOTTOM)xGlocationmap.
+5. Conclusions
+Inconclusion,theprojectachievesvariousimportantinsightsintermsofpositionandplayeradjustingofxGs
+with a machinelearning model created from scratchalong with various important new features. The results from
+PositionAdjustedxGandMessiAdjustedxGalignscompletelywiththeexpectationsandthereforeareinferredto
+havepredictedxGaccurately.
+ThemaincontributionstocurrentliteraturearedevelopmentinxGmodellingandmorefeaturesthanareused
+14
+
+Table8:2018RealMadridvsLiverpool,ChampionsLeaguefinalgamegoals.
+Team Player ShotTechnique Minute ProposedxG StatsbombxG
+R.Madrid KarimBenzema Volley 50 0.351569 0.517137
+Liverpool SadioMane Volley 54 0.599426 0.548516
+R.Madrid GarethBale OverheadKick 63 0.131235 0.022605
+R.Madrid GarethBale Normal 82 0.020848 0.013965
+inconventionalmodels. SomeoftheadditionalfeatureswhichareutilisedinthispaperareGoalkeeperpositioning,
+PlayerPressureRadiusesandOppositionBetweentheshotandthegoal. Thesefeaturesdirectlydevelopwhatmany
+writersincluding[1]havespecificallycalledfor,todevelopxG.Thesuccessfulimplementationandapplicationof
+theseallowfurtherstudysuchascreatingavariablethatcanindicatethesurfaceareathataplayerhasavailableto
+shootatwhichmayrequireproductssuchasStatsBomb360data.
+ThekeyfindingsarethatForwardsarethemostclinicalandmosteffectiveshootersfromthepositionalsubgroups,
+regardlessofadjustmentornot. FurtherdevelopmentsfindthattheshootingqualityorderisForwards,Midfielders,and
+DefendersintermsoftheirabilitytosuccessfullygainxG.ThePlayerAdjustedxGfindsthatMessiperformsbetter
+thaneventheForwardsubset. ThislevelofanalysisonplayerandpositionaladjustedxGcannotbefoundincurrent
+literature,andwebelieveitsuccessfullyfillsalargegap.
+FurtherresearchcouldincludeadjustingxGforLeaguesandEuropeancompetitionsusingthesamesubsetprocess
+thatthisprojectfollows. Questionscanbeaskedsuchas: ‘HowmuchbetterarePremierLeagueplayersincomparison
+tothetop5leagues?’ and‘HowmuchmoreefficientareplayersperformingintheChampionsLeaguesubgroupsto
+theirDomesticLeagues?’.
+Asfurthertheopeningparagraph,footballissituationbasedandhasroomtoadjustmetricstoincreasethevalidity
+ofstatisticswithintheprofessionalgameandimproveperformanceanalysis.
+References
+[1] J.Tippett,TheExpectedGoalsPhilosophy:AGame-ChangingWayofAnalysingFootball,publisher,2019.
+[2] M.Herold,F.Goes,S.Nopp,P.Bauer,C.Thompson,T.Meyer,Machinelearninginmen’sprofessionalfootball:Currentapplicationsand
+futuredirectionsforimprovingattackingplay,InternationalJournalofSportsScience&Coaching14(6)(2019)798–817.
+[3] P.Lucey,A.Bialkowski,M.Monfort,P.Carr,I.Matthews,qualityvsquantity:Improvedshotpredictioninsoccerusingstrategicfeaturesfrom
+spatiotemporaldata(2015).
+[4] M.Brechot,R.Flepp,Dealingwithrandomnessinmatchoutcomes:howtorethinkperformanceevaluationineuropeanclubfootballusing
+expectedgoals,JournalofSportsEconomics21(4)(2020)335–362.
+[5] P.MadreroPardo,Creatingamodelforexpectedgoalsinfootballusingqualitativeplayerinformation,Master’sthesis,UniversitatPolite`cnica
+deCatalunya(2020).
+[6] A.Fairchild,K.Pelechrinis,M.Kokkodis,Spatialanalysisofshotsinmls:amodelforexpectedgoalsandfractaldimensionality,Journalof
+SportsAnalytics4(3)(2018)165–174.
+[7] M.Cavus,P.Biecek,Explainableexpectedgoalmodelsforperformanceanalysisinfootballanalytics,arXivpreprintarXiv:2206.07212(2022).
+[8] I.Umami,D.H.Gautama,H.R.Hatta,implementingtheexpectedgoal(xg)modeltopredictscoresinsoccermatches,InternationalJournalof
+InformaticsandInformationSystems4(1)(2021)38–54.
+[9] T.Tureen,S.Olthof,“EstimatedPlayerImpact”(EPI):Quantifyingtheeffectsofindividualplayersonfootball(soccer)actionsusinghierarchical
+statisticalmodels,in:StatsBombConferenceProceedings,StatsBomb,2022.
+[10] S.Winterburn,Wenger:Mancityonlybeatusby0.1expectedgoals(Nov2017).
+URLhttps://www.football365.com/news/wenger-man-city-only-beat-us-by-0-1-expected-goals
+[11] A.Bate,R.Campbell,Expectedgoalsexplained:Theanalysisthatischangingthegame(Jun2017).
+URLhttps://www.skysports.com/football/news/11661/10907419/expected-goals-explained-the-analysis-that-is-changing-the-game
+15
+
+[12] L.G.Valiant,Atheoryofthelearnable,CommunicationsoftheACM27(11)(1984)1134–1142.
+16

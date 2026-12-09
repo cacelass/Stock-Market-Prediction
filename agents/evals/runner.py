@@ -8,6 +8,7 @@ Uso:
     uv run python -m agents.evals.runner --contracts   # solo contracts
     uv run python -m agents.evals.runner --harness     # solo piezas del arnés
     uv run python -m agents.evals.runner --rag         # solo recuperación del RAG
+    uv run python -m agents.evals.runner --skills       # solo prompts/skills
     uv run python -m agents.evals.runner --json        # reporte JSON
 """
 
@@ -174,6 +175,40 @@ def _contracts() -> list[dict]:
     ] + ([{"warning": p} for p in problems] if problems else [])
 
 
+def _skills() -> list[dict]:
+    """Comprueba que cada acción registrada esté descrita en su prompt fuente."""
+    root = get_context().root
+    agent_registry.discover()
+    orchestrator = Orchestrator(context=get_context())
+    results = []
+    for name in sorted(agent_registry.all()):
+        prompt_path = root / "agents" / "prompts" / f"{name}_agent.md"
+        if not prompt_path.is_file():
+            results.append(
+                {
+                    "agent": name,
+                    "success": False,
+                    "message": f"FALTA agents/prompts/{name}_agent.md",
+                }
+            )
+            continue
+        text = prompt_path.read_text(encoding="utf-8", errors="replace")
+        try:
+            actions = list(orchestrator._get_instance(name).actions())
+        except Exception as exc:  # noqa: BLE001
+            results.append({"agent": name, "success": False, "message": f"instancia: {exc}"})
+            continue
+        missing = [action for action in actions if action not in text]
+        results.append(
+            {
+                "agent": name,
+                "success": not missing,
+                "message": ("todas las acciones documentadas" if not missing else "faltan en el prompt: " + ", ".join(missing)),
+            }
+        )
+    return results
+
+
 HARNESS_AGENTS = ("lider", "implementer", "reviewer", "explorer")
 HARNESS_STATUS = ("pending", "spec_ready", "in_progress", "done", "blocked")
 HARNESS_REQUIRED = ("id", "title", "description", "acceptance_criteria", "status")
@@ -324,7 +359,9 @@ def _summarize(results: list[dict], label: str) -> dict:
     }
 
 
-def run_evals(smoke: bool = True, routing: bool = True, contracts: bool = True, harness: bool = True, rag: bool = True, json_output: bool = False) -> EvalReport:
+def run_evals(
+    smoke: bool = True, routing: bool = True, contracts: bool = True, harness: bool = True, rag: bool = True, skills: bool = True, json_output: bool = False
+) -> EvalReport:
     orchestrator = Orchestrator(context=get_context())
     agent_registry.discover()
 
@@ -348,6 +385,8 @@ def run_evals(smoke: bool = True, routing: bool = True, contracts: bool = True, 
             "warnings": len(warnings),
             "results": contract_results,
         }
+    if skills:
+        suites["skills"] = _summarize(_skills(), "skills")
 
     overall_pass = all(s.get("failed", 0) == 0 and s.get("warnings", 0) == 0 for s in suites.values())
 
@@ -390,10 +429,11 @@ def main() -> int:
     parser.add_argument("--contracts", action="store_true", help="Solo contracts")
     parser.add_argument("--harness", action="store_true", help="Solo harness (piezas del arnés)")
     parser.add_argument("--rag", action="store_true", help="Solo recuperación del RAG")
+    parser.add_argument("--skills", action="store_true", help="Solo prompts/skills")
     parser.add_argument("--json", "-j", action="store_true", help="Salida JSON")
     args = parser.parse_args()
 
-    selected = args.smoke or args.routing or args.contracts or args.harness or args.rag
+    selected = args.smoke or args.routing or args.contracts or args.harness or args.rag or args.skills
 
     report = run_evals(
         smoke=args.smoke or not selected,
@@ -401,6 +441,7 @@ def main() -> int:
         contracts=args.contracts or not selected,
         harness=args.harness or not selected,
         rag=args.rag or not selected,
+        skills=args.skills or not selected,
         json_output=args.json,
     )
     return 0 if report["success"] else 1

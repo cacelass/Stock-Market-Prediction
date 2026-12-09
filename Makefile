@@ -1,7 +1,7 @@
 .PHONY: setup install-deps \
         data features train predict pipeline \
         backtest paper-trading viabilidad \
-        test smoke lint format typecheck security audit check lock \
+        test smoke lint format typecheck security audit guardrail check lock \
         lab notebook tb \
         docs \
         profile \
@@ -55,7 +55,7 @@ help:
 	@echo "    make viabilidad     evaluación honesta out-of-sample → reports/backtest/VIABILIDAD.md"
 	@echo ""
 	@echo "  Calidad"
-	@echo "    make check          lint + typecheck + test (batería completa)"
+	@echo "    make check          lint + typecheck + test + guardrail (batería completa)"
 	@echo "    make test           pytest -v - cov≥80% (todos los tests)"
 	@echo "    make smoke          test de humo — verifica que el pipeline arranca"
 	@echo "    make lint           ruff check (solo lectura, sin modificar)"
@@ -107,7 +107,7 @@ help:
 	@echo "    make agents-run      ejecutar un agente"
 	@echo "    make agents-doctor   diagnóstico completo con agentes"
 	@echo "    make agents-memory   estado de la memoria de agentes"
-	@echo "    make agents-eval     harness + rag + smoke + routing + contracts"
+	@echo "    make agents-eval     harness + rag + smoke + routing + contracts + skills"
 	@echo "    make eval-rag        mide la recuperacion del RAG (hit_rate/recall/MRR)"
 	@echo "    make prompts-sync    regenera los prompts desde el codigo y contracts.py"
 	@echo "    make prompts-check   falla si un prompt se ha desincronizado"
@@ -256,9 +256,9 @@ smoke:
 	@echo "▶  Test de humo — pipeline con datos sintéticos"
 	$(PY) -m pytest tests/ -v -m smoke --tb=short
 
-check: lint typecheck test harness-check
+check: lint typecheck test harness-check guardrail
 	@echo ""
-	@echo "  ✅ check pasado: lint + typecheck + test + arnés OK"
+	@echo "  ✅ check pasado: lint + typecheck + test + arnés + guardrails OK"
 
 lint:
 	$(PY) -m ruff check $(MODULE)/ tests/
@@ -323,6 +323,10 @@ harness-check:
 	@chmod +x init.sh 2>/dev/null || true
 	@./init.sh --quick
 
+guardrail:
+	@echo "▶  Guardrails (patrones prohibidos)"
+	@$(PY) tools/guardrail.py
+
 backlog:
 	@uv run $(PYTHON) -c "import json; d=json.load(open('harness/featureslist.json')); \
 	print(); print('  Backlog de Stock Market Prediction'); print(); \
@@ -346,7 +350,7 @@ agents-memory:
 	uv run python -m agents run memory status
 
 agents-eval:
-	@echo "▶  Evaluación del sistema de agentes (harness + rag + smoke + routing + contracts)"
+	@echo "▶  Evaluación del sistema de agentes (harness + rag + smoke + routing + contracts + skills)"
 	uv run python -m agents.evals.runner
 
 prompts-sync assistants-sync:

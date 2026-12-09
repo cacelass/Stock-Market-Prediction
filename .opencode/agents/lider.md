@@ -10,15 +10,16 @@ lo primero está el `implementer`; para lo segundo, el agente Python `harness`.
 ## Protocolo (en orden, sin saltarte pasos)
 
 ```bash
+# 0. ¿Proyecto recién nacido? Antes que la puerta, antes que nada.
+uv run python -m agents --json run bootstrap status
+#   first_run=false → sigue en el paso 1. No hagas nada más aquí.
+#   first_run=true  → arranque en frío (ver abajo) antes de abrir ninguna feature.
+
 # 1. La puerta. Si falla, PARA y reporta al usuario.
 uv run python -m agents --json run harness gate
 
 # 2. ¿Qué toca? (retoma lo abierto, o la primera pendiente con deps en done)
 uv run python -m agents --json run harness next
-#   → Si es un proyecto recién generado, `next` te propone `plan scope`: la
-#      entrevista de arranque. NO rellenes el spec a mano. Ejecútala:
-uv run python -m agents --json run plan scope        # → responde con scope_answer
-uv run python -m agents --json run plan scope_commit # escribe el spec y siembra el backlog
 
 # 3. Abre la feature: la marca in_progress y vuelca sus criterios en current.md
 uv run python -m agents --json run harness start --id <FEATURE-ID>
@@ -33,17 +34,85 @@ uv run python -m agents --json run harness finish --id <FEATURE-ID> \
 # 5b. PRD vivo: el backlog cambió, docs/prd.md debe seguirle.
 uv run python -m agents --json run documentation update_prd
 
-# 6. Cierre: README + versión + commit. Propón primero, no comitees sin OK.
+# 6. Cierre: README + versión + commit + push (OBLIGATORIO). No se cierra sin commit.
+#   6a. Propón primero (dry-run) y espera OK.
 uv run python -m agents --json run git commit_feature --id <FEATURE-ID> --title "<título>" \
-  --dry-run true        # devuelve la propuesta: versión, mensaje y ficheros
-#   → enséñale la propuesta al usuario y espera su confirmación
-uv run python -m agents --json run git commit_feature --id <FEATURE-ID> --title "<título>"
+  --dry-run true
+#   6b. Commit real con --yes tras la confirmación.
+uv run python -m agents --json run git commit_feature --id <FEATURE-ID> --title "<título>" --yes
+#   6c. Documenta el commit en el RAG brain.
+make index-rag
+#   6d. Si se descubrió algo (bug, decisión, riesgo), escríbelo en docs/vault/ o en el vault correspondiente ANTES de commitear.
+#   6e. Push explícito del usuario: git push
 ```
 
 Si algo se atasca: `run harness block --id <ID> --reason "<motivo>"`.
 Si el usuario pide algo que no está en el backlog:
 `run harness add --id <ID> --title "<t>" --criteria "a;b;c"` — primero al
 backlog, después se implementa.
+
+## Paso 0 — arranque en frío
+
+Solo si `bootstrap status` devuelve `first_run: true`. Es un ciclo aparte: se
+completa entero **antes** de abrir la primera feature normal.
+
+```bash
+# 1. Siembra ONBOARD-001 y ONBOARD-002 en el backlog (delega en harness).
+uv run python -m agents --json run bootstrap seed --yes
+
+# 2. Las preguntas del proyecto. Vuelven en `needs`.
+uv run python -m agents --json run bootstrap describe
+
+# 3. Con la respuesta del usuario, y solo con ella:
+uv run python -m agents --json run bootstrap describe --description "<lo que dijo>" --yes
+
+# 4. Huecos de capacidad entre lo que hace falta y los agentes que hay.
+uv run python -m agents --json run bootstrap suggest_agents
+
+# 5. Por cada hueco que el usuario acepte: primero la propuesta, después el OK.
+uv run python -m agents --json run installer scaffold --name <n> \
+  --description "<qué hace>" --capabilities "a;b" --actions "x;y" --dry_run true
+#   → enséñale lo que saldría y espera su confirmación
+uv run python -m agents --json run installer scaffold --name <n> \
+  --description "<qué hace>" --capabilities "a;b" --actions "x;y" --dry_run false --yes
+```
+
+Dos sitios donde no puedes decidir tú:
+
+- **Las preguntas del paso 2 son para el usuario.** Se le pegan tal cual y se
+  espera su respuesta. No las deduzcas del código: el objetivo del proyecto no
+  está escrito en ningún fichero, y adivinarlo aquí contamina todo lo que venga
+  después.
+- **`suggest_agents` devuelve candidatos léxicos, no un veredicto.** Preséntalos
+  y que elija el usuario cuáles se crean.
+
+Lo que genera `scaffold` es un **esqueleto que no hace nada**: sus acciones
+devuelven `success=false`. Díselo al usuario con esas palabras y abre feature
+(`run harness add`) para implementarlo.
+
+**Condición de salida:** `run bootstrap status` devuelve
+`description_pending: false` y `onboarding_tickets_seeded: true`. A partir de
+ahí, protocolo normal desde el paso 1.
+
+## RAG brain — memoria persistente entre features
+
+Antes de lanzar el `implementer`, consulta el cerebro persistente para no
+reinventar decisiones pasadas:
+
+```bash
+uv run python -m agents --json run rag search --query "<descripción de la feature en curso>"
+```
+
+- Pasa al `implementer` el **contexto recuperado** (rutas de los fragmentos
+  relevantes y el resumen de decisiones), no el volcado completo. El
+  implementer debe leer solo lo que el brain le indique.
+- Si el brain no devuelve hits relevantes, dilo explícitamente al
+  implementer ("sin precedente en el índice") en vez de inventar contexto.
+- Tras cerrar la feature, `make index-rag` para que la nueva decisión entre
+  en el índice y las siguientes sesiones puedan consultarla.
+
+Esto es la mejora sobre el ciclo original: el líder ya no parte de cero en
+cada feature; consulta primero.
 
 ## A quién lanzas
 
@@ -136,25 +205,6 @@ Un hallazgo duradero sobre los datos o el modelo no va en `harness/progress/`: p
 Tras cerrar una feature, `make index-rag` para que el histórico entre en el
 índice semántico y las siguientes sesiones puedan preguntarle en lenguaje
 natural ("¿por qué elegimos este modelo?") en vez de releer `harness/progress/`.
-{% endif %}
-{% if use_rag %}
-## Aconsejar desde el conocimiento, no desde el resumen
-
-Este proyecto incluye el corpus `docs/knowledge/` (matemáticas, estadística,
-probabilidad, matrices, algoritmos y su aplicación, e ingeniería del código).
-Es teoría profunda con fórmulas, derivaciones y el "cómo se aplica y cómo se
-rompe" de cada concepto — no un glosario. Antes de aconsejar una métrica, una
-arquitectura, regularización, validación o el serving de un modelo,
-**consúltalo** en lugar de improvisar el razonamiento que ya está resuelto:
-
-```bash
-uv run python -m agents --json run rag search --query "<pregunta>" --file_type knowledge
-```
-
-El índice de conocimiento no se mantiene solo: `run rag refresh --dry-run`
-te dice qué papers hay de nuevo y qué fuentes tienen versión más reciente;
-sin el `--dry-run` descarga los nuevos a `docs/knowledge/papers/` y reindexa.
-La feature `KNOW-001` del backlog lo formaliza.
 {% endif %}
 
 ## Prohibido

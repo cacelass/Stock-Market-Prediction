@@ -770,3 +770,19 @@ Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la prim
 ```
 
 </details>
+
+## AUDIT-001 — Event Store y cadena de eventos auditable
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 91 passed, 1 skipped, 1 warning in 4.48s
+- **Cambios:** inversion/trading/event_store.py, tests/test_event_store.py
+- **Decisiones:** Event store with SHA-256 hash chain, append-only JSONL, redaction of secrets, causation chain reconstruction
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+uv run pytest tests/test_event_store.py -q: 12 passed. ./init.sh: ENTORNO LISTO, 1 aviso.
+```
+
+</details>

@@ -34,6 +34,8 @@ qué se hace ni cierras la feature: eso es del líder y del reviewer.
 | Datos crudos / procesados | `data/raw/`, `data/processed/` |
 | Modelos entrenados | `models/` |
 | Figuras e informes | `reports/`, `reports/figures/` |
+| Decisiones y conocimiento estable | `docs/vault/` (vía el agente `knowledge`) |
+| Lo que genera un agente | `agents/workspace/<agente>/` |
 
 
 ## Antes de devolver el control

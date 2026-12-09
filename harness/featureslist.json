@@ -737,6 +737,237 @@
       "started": "2026-10-29",
       "review_rounds": 0,
       "closed": "2026-10-29"
+    },
+    {
+      "id": "AUDIT-001",
+      "title": "Event Store y cadena de eventos auditable",
+      "description": "P0. Implementar el registro cronológico append-only para Research, Backtest, Monte Carlo, Sandbox, Paper, Shadow y Live futuro. Definir los tipos de evento del addendum y el esquema común con IDs, timestamp UTC, secuencia, correlación/causación, entorno, estrategia, activo, versiones, snapshot, config hash, payload y hash previo/actual. Permitir reconstruir el ciclo de una operación.",
+      "acceptance_criteria": [
+        "Los eventos mínimos del addendum se tipan y validan con un esquema común versionado",
+        "cada evento persiste con event_id único, timestamp UTC, sequence_number monotónico, correlation_id, causation_id, environment y referencias opcionales a estrategia, activo, modelo, snapshot y configuración",
+        "el store es append-only y permite consultar cronológicamente por operación y reconstruir la cadena de causación",
+        "cada evento incluye previous_event_hash y event_hash calculado con SHA-256 sobre una representación canónica",
+        "rechazar eventos inválidos, secuencias inconsistentes y escrituras que pretendan sobrescribir o borrar historial",
+        "credenciales y secretos se redactan antes de persistir payloads"
+      ],
+      "status": "done",
+      "depends_on": [],
+      "started": "2026-12-09",
+      "review_rounds": 0,
+      "closed": "2026-12-09"
+    },
+    {
+      "id": "AUDIT-002",
+      "title": "Data lineage y artifacts reproducibles",
+      "description": "P0. Registrar snapshots de datos y features y versionar artifacts para reproducir decisiones sin consultar datos futuros. Evaluar MLflow, DVC, DuckDB, Parquet/Arrow, PostgreSQL y Rust y documentar una selección compatible con el proyecto.",
+      "acceptance_criteria": [
+        "Cada snapshot y artifact tiene ID, hash SHA-256, manifiesto, esquema, timestamp y referencias a fuente y versión de features",
+        "guardar para cada ejecución el commit Git, modelo, configuración, dependencias, motor matemático, semillas y parámetros de simulación",
+        "una reproducción histórica consume exclusivamente datos y features disponibles en el instante registrado y verifica sus hashes",
+        "documentar garantías y límites de reproducibilidad bit a bit frente a reproducibilidad estadística",
+        "documentar evaluación y decisión de tecnologías propuestas sin añadir dependencias injustificadas"
+      ],
+      "status": "pending",
+      "depends_on": [
+        "AUDIT-001"
+      ]
+    },
+    {
+      "id": "AUDIT-007",
+      "title": "Integridad, control de acceso y recuperación de auditoría",
+      "description": "P0. Proteger los registros append-only de manipulación retrospectiva y asegurar retención y recuperación independientes de los logs de aplicación.",
+      "acceptance_criteria": [
+        "La verificación de hash chain detecta eventos alterados, eliminados, duplicados y reordenados",
+        "snapshots y manifiestos de datasets tienen hashes verificables y los artifacts admiten firma cuando corresponda",
+        "definir separación de almacenamiento de auditoría y aplicación, RBAC, auditoría de accesos administrativos y retención configurable",
+        "definir y probar backups automáticos y restauración tras reinicio",
+        "documentar evaluación de checkpoints firmados y almacenamiento WORM",
+        "ninguna credencial, API key, token de broker o secreto queda en registros persistidos"
+      ],
+      "status": "pending",
+      "depends_on": [
+        "AUDIT-001"
+      ]
+    },
+    {
+      "id": "AUDIT-003",
+      "title": "Decision Ledger con reason codes y evidencia",
+      "description": "P0. Registrar de forma inmutable cada decisión financiera, incluidas las decisiones de no operar, con la información disponible al decidir y sus versiones.",
+      "acceptance_criteria": [
+        "Cada decisión persiste un Decision ID único y referencias a activo, mercado, timestamp, snapshot de datos/features, predicción, distribución e intervalos, incertidumbres disponibles, régimen, retorno esperado, costes, riesgo, capital solicitado/autorizado, restricciones, resultados de guardrails, estrategia y versiones",
+        "cada decisión tiene reason_code estructurado y motivo de aprobación o rechazo, incluyendo códigos del addendum",
+        "puede consultarse por qué no se operó y reconstruirse la decisión desde sus referencias persistidas",
+        "ninguna decisión se guarda sin snapshot válido ni versión identificable del modelo",
+        "una corrección genera un nuevo registro trazable sin alterar decisiones históricas"
+      ],
+      "status": "pending",
+      "depends_on": [
+        "AUDIT-002"
+      ]
+    },
+    {
+      "id": "AUDIT-004",
+      "title": "Experiment Registry inmutable y comparación de baselines",
+      "description": "P0. Registrar todos los experimentos, incluidos fallidos y desfavorables, y controlar selección múltiple de estrategias e hiperparámetros.",
+      "acceptance_criteria": [
+        "Cada experimento almacena los campos obligatorios del addendum incluidos hypothesis_id, hashes, universo, split temporal, features, modelo, hiperparámetros, semilla, commit, entorno, timestamp, métricas, baselines, costes, limitaciones y estado",
+        "resultados previos son inmutables y experimentos fallidos no se eliminan ni sobrescriben",
+        "comparar candidato contra Buy and Hold, benchmark, estrategia de referencia, estrategia sin señal y cash/risk-free cuando aplique",
+        "registrar el número de estrategias e hiperparámetros evaluados",
+        "poder recuperar y reproducir un experimento usando sus artifacts versionados"
+      ],
+      "status": "pending",
+      "depends_on": [
+        "AUDIT-002"
+      ]
+    },
+    {
+      "id": "AUDIT-005",
+      "title": "Financial Ledger de doble entrada",
+      "description": "P0. Implementar contabilidad financiera independiente de los resúmenes de backtest para cash, posiciones, operaciones, costes, corporate actions y PnL.",
+      "acceptance_criteria": [
+        "Registrar en doble entrada movimientos de cash y posiciones, compras, ventas, comisiones, spreads, slippage, impuestos modelados, dividendos, splits, corporate actions y financiación aplicable",
+        "distinguir PnL bruto/neto, realizado/no realizado, costes, retorno ponderado por tiempo y por dinero",
+        "cada asiento referencia eventos y ejecuciones y no se modifica retrospectivamente",
+        "saldos de efectivo y posiciones se derivan de los asientos y no exclusivamente del resumen de backtest",
+        "los cálculos se prueban con casos deterministas de apertura, actualización, cierre y costes"
+      ],
+      "status": "pending",
+      "depends_on": [
+        "AUDIT-003"
+      ]
+    },
+    {
+      "id": "AUDIT-006",
+      "title": "AI Agent Audit de acciones y evidencias",
+      "description": "P0. Auditar entradas, documentos, herramientas, parámetros, salidas, propuestas y validaciones de los agentes sin persistir razonamiento privado.",
+      "acceptance_criteria": [
+        "Cada actuación registra Agent ID, modelo LLM/versión conocida, versión de prompt, inputs y documentos consultados, herramientas y parámetros, outputs, hipótesis, decisiones propuestas, validación posterior y aprobación humana cuando aplique",
+        "no se guardan cadenas de razonamiento privadas",
+        "agentes no tienen escritura directa sobre ledgers ni eventos históricos y solo pueden actuar mediante APIs controladas que emiten eventos",
+        "las entradas persistidas pasan por redacción de secretos",
+        "se puede seguir una actuación desde su evidencia hasta la decisión financiera relacionada"
+      ],
+      "status": "pending",
+      "depends_on": [
+        "AUDIT-007"
+      ]
+    },
+    {
+      "id": "AUDIT-008",
+      "title": "Separación de entornos y gates de promoción",
+      "description": "P0. Separar Research, Backtest, Monte Carlo, Sandbox, Paper, Shadow y Live, manteniendo Live estructuralmente deshabilitado en la primera versión.",
+      "acceptance_criteria": [
+        "Los siete entornos tienen identidad explícita propagada a cada evento y operación",
+        "Live no puede habilitarse ni enviar órdenes en la primera versión",
+        "Sandbox no recibe ni expone credenciales de brokers reales",
+        "artifacts de Research no se promocionan directamente a ejecución sin gates de validación explícitos",
+        "cada promoción registra origen, destino, artifact, criterios, resultado y responsable como evento auditable",
+        "tests rechazan intentos de operar desde Research y de enviar órdenes reales desde Sandbox"
+      ],
+      "status": "pending",
+      "depends_on": [
+        "AUDIT-007"
+      ]
+    },
+    {
+      "id": "AUDIT-009",
+      "title": "Historical Replay y reconstrucción de decisiones",
+      "description": "P0. Reproducir sesiones históricas desde eventos, snapshots, versiones y artifacts persistidos para explicar cada decisión y resultado.",
+      "acceptance_criteria": [
+        "Se puede reproducir una sesión histórica con datos originales, snapshot exacto de features, código/commit, modelo, configuración, dependencias, semillas y parámetros registrados",
+        "la reproducción no consulta datos futuros ni depende de logs de aplicación",
+        "el replay compara eventos y resultados originales con reproducidos y reporta divergencias",
+        "un test reconstruye exactamente una decisión y otro reproduce una sesión tras reinicio del proceso",
+        "documentar cuándo la equivalencia es estadística y no bit a bit"
+      ],
+      "status": "pending",
+      "depends_on": [
+        "AUDIT-004"
+      ]
+    },
+    {
+      "id": "AUDIT-010",
+      "title": "Reconciliation de posiciones, efectivo y PnL",
+      "description": "P0. Conciliar Financial Ledger, eventos, ejecuciones, cash, posiciones y resultados económicos y generar alertas ante divergencias.",
+      "acceptance_criteria": [
+        "Las posiciones y el efectivo reconstruidos desde ledger se concilian con eventos y ejecuciones",
+        "comparar PnL calculado con PnL reconciliado y separar costes",
+        "cualquier diferencia produce un resultado explícito y una alerta auditable",
+        "las correcciones contables se registran como asientos compensatorios trazables y nunca editan el historial",
+        "tests cubren fill parcial, rechazo, cancelación, duplicación de orden, fallo/reconexión y divergencia de saldos sin dejar estados inconsistentes"
+      ],
+      "status": "pending",
+      "depends_on": [
+        "AUDIT-009"
+      ]
+    },
+    {
+      "id": "AUDIT-011",
+      "title": "Observabilidad operativa y dashboards de Quant Engine",
+      "description": "P0. Separar logs, métricas y trazas y añadir instrumentación OpenTelemetry y dashboards de salud, estrategia, riesgo, modelo y ejecución.",
+      "acceptance_criteria": [
+        "Los límites entre logs estructurados, metrics y traces están definidos y correlacionados con correlation_id",
+        "evaluar e instrumentar OpenTelemetry y documentar integración con Prometheus, Grafana, Loki y Tempo",
+        "dashboard System Health incluye servicios, latencia, errores, CPU/RAM, colas, ingesta y conexiones",
+        "dashboard Strategy Performance incluye retornos, Sharpe, Sortino, Calmar, drawdown, turnover, hit rate, profit factor, costes, exposure y régimen",
+        "dashboard Portfolio Risk incluye exposición, concentración, correlación, volatilidad, VaR, Expected Shortfall, liquidez y stress",
+        "dashboard Model Intelligence incluye calibración, error, cobertura, incertidumbre y drift",
+        "dashboard Execution Quality incluye slippage, spread, fill ratio, rechazos, latencia e implementation shortfall"
+      ],
+      "status": "pending",
+      "depends_on": [
+        "AUDIT-005"
+      ]
+    },
+    {
+      "id": "AUDIT-012",
+      "title": "Auditoría económica y attribution de estrategias",
+      "description": "P0. Medir fuentes de rentabilidad y riesgo de la cartera, aportación marginal de cada estrategia y sensibilidad a costes y condiciones de mercado.",
+      "acceptance_criteria": [
+        "Calcular attribution por estrategia, activo, factor, régimen y señal además de costes, contribución al riesgo y contribución incremental al portfolio",
+        "calcular contribución marginal comparando portfolio con y sin cada estrategia",
+        "detectar exposiciones/fuentes de riesgo compartidas aunque cambien las operaciones",
+        "medir correlation breakdown, alpha decay, capacity decay, degradación de performance, dependencia de régimen y sensibilidad a costes",
+        "reportar que diversificación por número de operaciones no implica diversificación de alpha",
+        "métricas concilian con el Financial Ledger e incluyen costes"
+      ],
+      "status": "pending",
+      "depends_on": [
+        "AUDIT-009"
+      ]
+    },
+    {
+      "id": "AUDIT-013",
+      "title": "Audit CLI y documentación operativa",
+      "description": "P0. Exponer consultas y verificaciones de auditoría en una CLI y documentar retención, seguridad, recuperación, uso y limitaciones.",
+      "acceptance_criteria": [
+        "La CLI permite consultar decisiones y reason codes, recuperar experimentos, reconstruir operaciones, verificar hash chain y artifacts, ejecutar replay y reconciliación",
+        "errores de integridad o reconciliación devuelven fallo explícito y estado no exitoso",
+        "la documentación explica arquitectura, formatos, permisos, retención, redacción, backup/restauración, reproducibilidad y operación de dashboards",
+        "ejemplos de uso no incluyen secretos ni credenciales"
+      ],
+      "status": "pending",
+      "depends_on": [
+        "AUDIT-012"
+      ]
+    },
+    {
+      "id": "AUDIT-014",
+      "title": "Suite de integración, replay y fault injection de auditoría",
+      "description": "P0. Validar end-to-end los invariantes de trazabilidad y consistencia financiera con pruebas unitarias, integración, property-based, replay y fault injection.",
+      "acceptance_criteria": [
+        "La suite incluye tests unitarios, integración, property-based, replay y fault injection para los casos mínimos del addendum",
+        "verifica reconstrucción de decisiones, detección de alteración/eliminación, eventos tardíos/fuera de orden, duplicados, caídas, fills parciales, rechazos, cancelaciones, divergencias, cambios de config/modelo y semillas distintas",
+        "verifica acceso no autorizado y prohibiciones por entorno",
+        "demuestra que el 100 por ciento de órdenes referencia Decision ID y el 100 por ciento de decisiones referencia snapshot y versión de modelo",
+        "demuestra reconstrucción de posiciones, reconciliación de cash, costes separados, alertas de integridad y restauración de backup",
+        "los fallos de pruebas no dejan estados financieros inconsistentes"
+      ],
+      "status": "pending",
+      "depends_on": [
+        "AUDIT-013"
+      ]
     }
   ]
 }

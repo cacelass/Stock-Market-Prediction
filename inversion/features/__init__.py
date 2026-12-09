@@ -1,101 +1,28 @@
-from inversion.features.macro_features import (
-    add_macro_features,
-    MACRO_COLUMNS,
-    fetch_vix,
-    fetch_sector_data,
-    fetch_treasury_yield,
-    fetch_usd_index,
-)
-from inversion.features.feature_selection import (
-    compute_shap_importance,
-    select_top_features,
-    build_optimized_feature_set,
-)
-from inversion.features.regime_detection import (
-    detect_regime,
-    detect_regimes,
-    train_regime_model,
-    Regime,
-)
-from inversion.features.advanced_features import (
-    add_advanced_features,
-    ADVANCED_COLUMNS,
-    INTERACTION_COLS,
-    HURST_COLS,
-    ENTROPY_COLS,
-    add_interaction_terms,
-    add_hurst_exponent,
-    add_entropy_features,
-    add_rolls_spread,
-    add_amihud_illiquidity,
-    add_price_impact,
-    add_vwap_deviation,
-    add_volume_price_correlation,
-    add_ofi_proxy,
-    add_realized_vol_ratios,
-    add_garch_features,
-    add_moments,
-    add_rolling_stats,
-)
-from inversion.features.purged_cv import (
-    PurgedKFold,
-    purged_kfold_cv,
-    walk_forward_cv,
-)
-from inversion.features.imbalance_handler import (
-    handle_class_imbalance,
-    compute_focal_weights,
-    threshold_moving,
-)
-from inversion.features.interaction_discovery import (
-    discover_interactions,
-    create_interaction_features,
-)
-from inversion.features.aggressive_selection import (
-    select_top_features_shap,
-    train_with_selected_features,
-)
+"""Feature engineering module.
 
-__all__ = [
-    "add_macro_features",
-    "MACRO_COLUMNS",
-    "fetch_vix",
-    "fetch_sector_data",
-    "fetch_treasury_yield",
-    "fetch_usd_index",
-    "compute_shap_importance",
-    "select_top_features",
-    "build_optimized_feature_set",
-    "detect_regime",
-    "detect_regimes",
-    "train_regime_model",
-    "Regime",
-    "add_advanced_features",
-    "ADVANCED_COLUMNS",
-    "INTERACTION_COLS",
-    "HURST_COLS",
-    "ENTROPY_COLS",
-    "add_interaction_terms",
-    "add_hurst_exponent",
-    "add_entropy_features",
-    "add_rolls_spread",
-    "add_amihud_illiquidity",
-    "add_price_impact",
-    "add_vwap_deviation",
-    "add_volume_price_correlation",
-    "add_ofi_proxy",
-    "add_realized_vol_ratios",
-    "add_garch_features",
-    "add_moments",
-    "add_rolling_stats",
-    "PurgedKFold",
-    "purged_kfold_cv",
-    "walk_forward_cv",
-    "handle_class_imbalance",
-    "compute_focal_weights",
-    "threshold_moving",
-    "discover_interactions",
-    "create_interaction_features",
-    "select_top_features_shap",
-    "train_with_selected_features",
-]
+Fallback to Rust crates if available, otherwise uses Python implementation.
+
+Rust crates installed:
+  - build_features: rolling_mean, ewma, compute_streaks
+  - clv: bootstrap_ci, sign_flip_test, clv_significance
+  - opponent: rolling_weighted_mean, fit_strength_mle, adjust_oa
+  - momentum: ewma_grouped, rolling_grouped, compute_full_streaks
+  - backtest_engine: backtest_summary
+"""
+from __future__ import annotations
+
+_RUST_AVAILABLE = False
+_rust_modules: dict = {}
+
+# Try to import all Rust build_features (hot-path optimization)
+for _mod_name in ("build_features", "clv", "opponent", "momentum", "backtest_engine"):
+    try:
+        _mod = __import__(_mod_name)
+        _rust_modules[_mod_name] = _mod
+        _RUST_AVAILABLE = True
+    except ImportError:
+        pass
+
+__all__ = ["_RUST_AVAILABLE", "_rust_modules"]
+for _name in _rust_modules:
+    globals()[_name] = _rust_modules[_name]

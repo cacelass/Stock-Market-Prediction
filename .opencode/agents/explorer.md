@@ -21,8 +21,9 @@ Para preguntas sobre el proyecto, los agentes ya tienen la respuesta hecha:
 
 ```bash
 uv run python -m agents --json run doc search --query "<pregunta>"
-uv run python -m agents --json run data eda_report --filename <dataset>
+uv run python -m agents --json run review review_package
 uv run python -m agents --json doctor
+uv run python -m agents --json run rag search --query "<pregunta>"
 ```
 
 ## Cómo respondes

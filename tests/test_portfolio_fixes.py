@@ -52,7 +52,7 @@ class TestOptimalPortfolioFixes:
         mu = np.array([-0.05, -0.10])
         cov = np.array([[0.01, 0.0], [0.0, 0.01]])
         res = optimal_portfolio(mu, cov)
-        assert abs(res["weights"].sum() - 1.0) < 1e-4
+        assert abs(res["weights"].sum() - min(1.0, 0.30)) < 1e-4
         assert res["converged"] is True
 
     def test_max_concentration_enforced(self):

@@ -54,8 +54,9 @@ def optimal_portfolio(
         }
     if expected_returns.max() <= 0:
         w = np.zeros(n)
+        # No normalizar: respetar max_concentration incluso cuando todos los
+        # retornos son <=0 (evitar concentración del 100% en un solo activo).
         w[np.argmax(expected_returns)] = min(1.0, max_concentration)
-        w /= w.sum()
         ret, vol, sharpe = _portfolio_stats(w, expected_returns, cov_matrix)
         return {"weights": w, "expected_return": ret, "volatility": vol, "sharpe_ratio": sharpe, "converged": True, "n_assets": n}
     mc = max(max_concentration, 1.0 / n + 0.01)
@@ -149,7 +150,11 @@ def portfolio_from_signals(
     n = len(signals)
     names = [s.get("name", f"bet_{i}") for i, s in enumerate(signals)]
     edges = np.array([max(s.get("edge", 0.0), 0.001) for s in signals], dtype=float)
-    stds = edges / std_scale
+    # Volatilidad por apuesta a partir de p y cuota (no proporcional al edge,
+    # para no invertir la preferencia: edges altos deben pesar más).
+    p_arr = np.array([float(s.get("p_modelo", 0.5) or 0.5) for s in signals], dtype=float)
+    o_arr = np.array([float(s.get("cuota", 2.0) or 2.0) for s in signals], dtype=float)
+    stds = np.sqrt(np.maximum(p_arr * (o_arr - 1.0) ** 2 + (1.0 - p_arr), 1e-6)) * std_scale
     mu = edges
     cov = np.diag(stds ** 2)
     for i in range(n):

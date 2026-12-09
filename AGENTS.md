@@ -12,6 +12,7 @@ Este fichero es el punto de entrada. Todo agente que trabaje en este proyecto
 sigue estos pasos **en orden**, antes de escribir una sola línea de código.
 
 ```
+0. run bootstrap status         ¿primera ejecución?      si sí → arranque en frío
 1. ./init.sh                    ¿el entorno está sano?   si no → PARA
 2. harness/progress/current.md          ¿hay trabajo a medias?   si sí → retómalo
 3. harness/featureslist.json            primera feature pendiente con deps en done
@@ -19,8 +20,36 @@ sigue estos pasos **en orden**, antes de escribir una sola línea de código.
 5. delegar                      explorer → implementer → reviewer
 6. verificar                    ./init.sh en verde + criterios uno a uno
 7. done                         harness/featureslist.json + resumen en history.md
-8. commit_feature               README + versión al día, propón commit, confirma
+8. commit_feature (OBLIGATORIO) README + versión al día + commit + push; documenta el commit en RAG (make index-rag) y cualquier descubrimiento en vault/progress. No se cierra el ciclo sin commit.
 ```
+
+## Arranque en frío
+
+Un proyecto recién clonado no tiene contra qué decidir nada, así que el paso 0
+es preguntar: `run bootstrap status`. Si `first_run` es `false` —ya hay trabajo
+cerrado— se sigue por el paso 1 y esto no aplica. Si es `true`:
+
+```bash
+uv run python -m agents --json run bootstrap status
+uv run python -m agents --json run bootstrap seed --yes    # siembra ONBOARD-001 y ONBOARD-002
+uv run python -m agents --json run bootstrap describe      # las preguntas vuelven en `needs`
+uv run python -m agents --json run bootstrap describe --description "<lo que dijo el usuario>" --yes
+uv run python -m agents --json run bootstrap suggest_agents
+```
+
+Dos tickets por defecto: **`ONBOARD-001`** (qué se quiere resolver) y
+**`ONBOARD-002`** (qué se sabe ya y qué agentes faltan). Se cierran como
+cualquier otra feature, con la puerta en verde.
+
+**El objetivo del proyecto lo escribe el usuario, no el agente.** `describe`
+sin `--description` devuelve las preguntas en `needs`: se le pegan al usuario y
+se espera su respuesta. Deducirlo del código es exactamente el error que este
+paso existe para evitar. Lo mismo con `suggest_agents`: son candidatos léxicos,
+decide el usuario.
+
+Se sale del ciclo cuando `bootstrap status` devuelve `description_pending:
+false` y `onboarding_tickets_seeded: true`. El detalle está en
+`.opencode/agents/lider.md`.
 
 ## El rumbo va primero
 
@@ -66,26 +95,34 @@ cuenta.
 uv run python -m agents --json run harness gate    # lo mismo, vía agente
 ```
 
-## Cierre de una feature: versión + commit
+## Cierre de una feature: versión + commit + push (OBLIGATORIO)
 
 Al marcar una feature `done`, el líder cierra el ciclo con `git commit_feature`:
-sube el **patch** de la versión (`0.1.0` → `0.1.1`) en `pyproject.toml` y el
-badge del README, añade la feature al CHANGELOG y commitea todo con un mensaje
-Conventional. **Primero en `--dry-run` para proponer y pedir tu OK; el commit
-real solo se ejecuta tras tu confirmación.** El push sigue siendo decisión
-tuya, siempre explícita.
+sube el **patch** de la versión en `pyproject.toml` y el badge del README,
+añade la feature al CHANGELOG y commitea todo con un mensaje Conventional.
+El commit es **obligatorio** por feature: no se cierra el ciclo sin él.
+
+Flujo obligatorio:
+1. `--dry-run true` para proponer (versión, mensaje, ficheros) y pedir OK.
+2. Commit real con `--yes` tras la confirmación.
+3. `make index-rag` para que el commit y la decisión entren en el RAG brain.
+4. Si se descubrió algo (bug, decisión, riesgo), escribirlo en
+   `vault/06_OBSERVACIONES/` o en el vault correspondiente antes de commitear.
+5. Push explícito del usuario (`git push`).
+
+El push sigue siendo decisión del usuario, siempre explícita.
+
+```bash
+uv run python -m agents --json run git commit_feature --id <ID> --title "<t>" --dry-run true
+# revisa la propuesta (versión, mensaje, ficheros) y confirma
+uv run python -m agents --json run git commit_feature --id <ID> --title "<t>" --yes
+```
 
 El **PRD** (`docs/prd.md`) es un documento *derivado*, no una fuente de
 verdad: el `lider` lo regenera con `documentation update_prd` al cerrar una
 feature, así nace del mismo JSON del backlog que guía el arnés y nunca se
 desfasa. Si dice algo que no coincide con `harness/featureslist.json`, el
 problema es que está desactualizado — se regenera, no se edita a mano.
-
-```bash
-uv run python -m agents --json run git commit_feature --id <ID> --title "<t>" --dry-run true
-# revisa la propuesta (versión, mensaje, ficheros) y confirma
-uv run python -m agents --json run git commit_feature --id <ID> --title "<t>"
-```
 
 ## Piezas del arnés
 
@@ -153,7 +190,6 @@ equipo (supervisor, research, audit, installer) solo existen en `completo` y
 `manual`. La documentación de `orquestador.md` y `agents_reference.md` ya
 refleja qué skills son aplicables a este perfil.
 
-
 ## Memoria externa: por qué existe `harness/progress/`
 
 La ventana de contexto se degrada mucho antes de llenarse. Por eso el estado
@@ -204,6 +240,26 @@ del backlog lo formaliza.
 
 Detalles del formato en `harness/progress/README.md`.
 
+## RAG brain — memoria persistente entre features
+
+Antes de lanzar el `implementer`, consulta el cerebro persistente para no
+reinventar decisiones pasadas:
+
+```bash
+uv run python -m agents --json run rag search --query "<descripción de la feature en curso>"
+```
+
+- Pasa al `implementer` el **contexto recuperado** (rutas de los fragmentos
+  relevantes y el resumen de decisiones), no el volcado completo. El
+  implementer debe leer solo lo que el brain le indique.
+- Si el brain no devuelve hits relevantes, dilo explícitamente al
+  implementer ("sin precedente en el índice") en vez de inventar contexto.
+- Tras cerrar la feature, `make index-rag` para que la nueva decisión entre
+  en el índice y las siguientes sesiones puedan consultarla.
+
+Esto es la mejora sobre el ciclo original: el líder ya no parte de cero en
+cada feature; consulta primero.
+
 ## La puerta de permisos: el modelo propone, el código decide
 
 El LLM decide **qué quiere hacer**. Quién decide **qué se puede hacer de
@@ -234,13 +290,11 @@ orquestador, GStack y `delegate_to`, es decir, el de los automatismos—. Llamar
 al método directo desde Python no pasa por ella, porque ahí hay una persona
 escribiendo código a propósito.
 
-### La otra frontera: las herramientas del asistente
+### La otra frontera: las herramientas del asistente — **desconectada por defecto**
 
 La puerta anterior protege a los agentes Python. Pero el asistente también usa
-sus propias herramientas (`Bash`, `Read`, `Write`, `Edit`, MCP), y ahí no
-llega ningún contrato de este repositorio. Para eso está
-`agents/policy_guard.py`, que el asistente ejecuta como hook **antes** de cada
-llamada a herramienta:
+sus propias herramientas (`Bash`, `Read`, `Write`, `Edit`, MCP), y ahí no llega
+ningún contrato de este repositorio. Para eso existe `agents/policy_guard.py`:
 
 ```
 modelo → propone la acción → policy_guard → herramienta → resultado
@@ -249,8 +303,34 @@ modelo → propone la acción → policy_guard → herramienta → resultado
 Bloquea el borrado recursivo fuera del proyecto, `sudo`, `git push`,
 `git reset --hard`, descargar-y-ejecutar en un paso, la lectura de `.env`,
 claves y `~/.ssh/`, y cualquier escritura fuera de la raíz. Está en `agents/`
-y no en `.claude/` para que la política sea una sola: la puede invocar
-cualquier asistente que sepa ejecutar un comando.
+y no en `.claude/` para que la política sea una sola: la puede invocar cualquier
+asistente que sepa ejecutar un comando.
+
+**Este proyecto no lo cablea a nada.** No hay `.claude/settings.json`: es una
+decisión, no un olvido. Un hook `PreToolUse` corre antes de **todas** las
+herramientas, así que si el comando del hook falla —un `pyproject.toml` a
+medio escribir basta— el asistente se queda sin poder leer ni escribir hasta
+que alguien lo arregle a mano. Si quieres esa protección, la conectas tú:
+
+```jsonc
+// .claude/settings.json
+{
+  "hooks": {
+    "PreToolUse": [{
+      "matcher": "Bash|Read|Write|Edit|mcp__.*",
+      "hooks": [{ "type": "command", "command": "python3 -m agents.policy_guard" }]
+    }]
+  }
+}
+```
+
+`python3 -m` y no `uv run python -m`: sin el bootstrap del proyecto, un
+entorno roto no puede dejarte fuera. Funciona porque `agents/` es stdlib pura.
+Compruébalo antes de fiarte:
+
+```bash
+echo '{"tool_name":"Bash","tool_input":{"command":"rm -rf /"}}' | python3 -m agents.policy_guard
+```
 
 **No es un sandbox.** Un comando suficientemente creativo se salta cualquier
 lista de patrones. Es la capa que convierte los accidentes y las inyecciones

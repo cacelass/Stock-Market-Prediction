@@ -110,3 +110,9 @@
 
 - feat: Markov chains + HMM regime detection and signal filtering (MARKOV-001)
 
+## [Unreleased] — 2026-12-09
+
+### Añadido
+
+- Event Store y cadena de eventos auditable (AUDIT-001)
+

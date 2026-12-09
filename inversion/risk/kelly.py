@@ -255,7 +255,7 @@ def kelly_risk_constrained(
     cvar_alpha: float = 0.10,
     n_bootstrap: int = 500,
     initial_bankroll: float = 1000.0,
-    f_bounds: tuple[float, float] = (0.005, 0.15),
+    f_bounds: tuple[float, float] = (0.0, 0.15),
     seed: int = 42,
 ) -> RiskConstrainedResult:
     """

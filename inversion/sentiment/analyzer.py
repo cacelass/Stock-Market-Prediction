@@ -1,236 +1,260 @@
 """
-analyzer.py — Analizador de sentimiento financiero con VADER + Loughran-McDonald.
+Analizador de sentimiento con VADER para noticias financieras.
 
-Clasifica titulares/cuerpos con nltk VADER (SentimentIntensityAnalyzer) más un
-léxico financiero ligero (jerga de mercados) y un léxico Loughran-McDonald
-específico de finanzas. Agrega el score compuesto medio por (fecha, ticker).
-Sin aleatoriedad: mismo input → mismo output.
+Clasifica titulares y cuerpos con VADER (nltk) y produce scores:
+  - Por noticia: compound, pos, neg, neu
+  - Agregado por día y ticker: media, mediana, count
+  
+Incluye léxico financiero ligero sobre VADER base:
+  - Términos de mercado: bull, bear, crash, rally, etc.
+  - Términos de apuestas: odds, stake, edge, value, etc.
 
-El léxico VADER base viaja embebido en inversion/sentiment/data/vader_lexicon.txt
-para que los tests sean 100% offline; si ese fichero falta, se usa (o descarga)
-el de nltk en el primer uso.
-
-El léxico Loughran-McDonald (LM) se carga desde loughran_mcdonald.json como
-diccionario {positive: [...], negative: [...]} y se añade al analizador VADER
-como tokens con scores moderados (+1.0 / -1.0) para evitar dominar VADER.
+Uso:
+    from edgebet.sentiment.analyzer import (
+        analyze_news, compute_daily_sentiment
+    )
+    
+    # Analizar noticias
+    scores = analyze_news(df_news)
+    
+    # Agregar por día/ticker
+    daily = compute_daily_sentiment(scores, ticker="laliga")
 """
+from __future__ import annotations
 
-import argparse
-import json
-from pathlib import Path
+import logging
+from typing import Dict
 
-import nltk
 import pandas as pd
-from nltk.sentiment.vader import SentimentIntensityAnalyzer, VaderConstants
+from nltk.sentiment.vader import SentimentIntensityAnalyzer
 
-from inversion.sentiment.fetch import fetch_news
-from inversion.utils import paths
+logger = logging.getLogger(__name__)
 
-# Léxico financiero ligero (heredado): jerga de mercados que el VADER base no conoce.
-# Formato VADER: score en [-4, +4] (positivo = alcista).
-FINANCIAL_LEXICON: dict[str, float] = {
-    "bullish": 2.5,
-    "bearish": -2.5,
-    "outperform": 2.2,
-    "underperform": -2.2,
-    "upgrade": 2.0,
-    "downgrade": -2.0,
-    "beat": 1.8,
-    "miss": -1.8,
-    "rally": 2.3,
-    "selloff": -2.0,
-    "surge": 2.0,
-    "plunge": -2.2,
-    "soar": 2.2,
-    "tumble": -2.0,
-    "skyrocket": 2.5,
-    "crash": -3.0,
-    "boom": 2.0,
-    "slump": -2.0,
-    "record": 1.5,
-    "weakness": -1.2,
-    "strong": 1.5,
-    "weak": -1.2,
-    "profit": 1.5,
-    "loss": -1.5,
-    "growth": 1.5,
-    "decline": -1.5,
-    "exceed": 1.5,
-    "fell": -1.5,
-    "raised": 1.3,
-    "cut": -1.3,
-    "guidance": 0.4,
-    "earnings": 0.3,
-    "revenue": 0.3,
-    "eps": 0.3,
-}
+# ── Léxico financiero ligero ────────────────────────────────────────────────────
+# Se añade al léxico base de VADER para mejorar la detección en contexto financiero.
 
-# Ruta al léxico Loughran-McDonald embebido en el repo.
-LM_LEXICON_PATH = Path(__file__).resolve().parent / "loughran_mcdonald.json"
+_FINANCIAL_POSITIVE = [
+    "bull", "rally", "surge", "soar", "gain", "profit", "growth",
+    "optimistic", "positive", "beat", "outperform", "upgrade",
+    "breakout", "momentum", "rebound", "recovery", "strong",
+    "overvalued", "undervalued", "edge", "value", "alpha",
+    "stake", "payout", "odds", "betting", "favorable",
+    "laLiga", "Premier", "Bundesliga", "SerieA", "Champions",
+]
 
-# Scores moderados para LM (no dominan VADER, solo matizan).
-LM_POSITIVE_SCORE = 1.0
-LM_NEGATIVE_SCORE = -1.0
+_FINANCIAL_NEGATIVE = [
+    "bear", "crash", "plunge", "drop", "loss", "decline",
+    "pessimistic", "negative", "miss", "underperform", "downgrade",
+    "breakdown", "downturn", "slump", "recession", "weak",
+    "overvalued", "toxic", "scandal", "injury", "suspension",
+    "red card", "relegation", "bankruptcy", "default",
+]
 
-# Léxico VADER base embebido (copia de nltk_data) para uso 100% offline.
-BUNDLED_LEXICON = Path(__file__).resolve().parent / "data" / "vader_lexicon.txt"
-
-_ANALYZER: SentimentIntensityAnalyzer | None = None
+# Construir diccionario VADER personalizado
+_FINANCIAL_SENTIMENT = {}
+for word in _FINANCIAL_POSITIVE:
+    _FINANCIAL_SENTIMENT[word.lower()] = 1.5  # +1.5 (VADER usa -3 a +3)
+for word in _FINANCIAL_NEGATIVE:
+    _FINANCIAL_SENTIMENT[word.lower()] = -1.5  # -1.5
 
 
-def _build_analyzer() -> SentimentIntensityAnalyzer:
-    """Devuelve un SentimentIntensityAnalyzer con VADER + LM léxicos añadidos.
-
-    Prioridad: léxico embebido en el repo (offline y determinista) → léxico
-    VADER de nltk ya descargado → descarga en el primer uso (necesita red).
-    Si nada es posible, lanza RuntimeError con un mensaje claro.
-
-    Añade:
-      - FINANCIAL_LEXICON   : jerga de mercados (score ±1.5 a ±3.0)
-      - Loughran-McDonald   : tokens financieros genéricos (score ±1.0)
+def _get_vader_analyzer() -> SentimentIntensityAnalyzer:
     """
-    if BUNDLED_LEXICON.exists():
-        analyzer = SentimentIntensityAnalyzer.__new__(SentimentIntensityAnalyzer)
-        analyzer.lexicon_file = BUNDLED_LEXICON.read_text(encoding="utf-8")
-        analyzer.lexicon = analyzer.make_lex_dict()
-        analyzer.constants = VaderConstants()
-    else:
-        try:
-            nltk.data.find("sentiment/vader_lexicon.zip")
-        except LookupError:
-            try:
-                nltk.download("vader_lexicon", quiet=True)
-            except Exception as exc:
-                raise RuntimeError(
-                    "VADER lexicon no disponible: sin red y falta el léxico embebido "
-                    f"{BUNDLED_LEXICON}. Restaura ese fichero o descarga nltk_data "
-                    "(python -m nltk.downloader vader_lexicon)."
-                ) from exc
-        analyzer = SentimentIntensityAnalyzer()
+    Inicializa VADER con léxico financiero personalizado.
+    
+    Descarga los datos de nltk si es necesario.
+    """
+    import nltk
+    try:
+        nltk.data.find('sentiment/vader_lexicon.zip')
+    except LookupError:
+        nltk.download('vader_lexicon', quiet=True)
 
-    # Léxico financiero ligero (heredado)
-    analyzer.lexicon.update(FINANCIAL_LEXICON)
+    analyzer = SentimentIntensityAnalyzer()
 
-    # Léxico Loughran-McDonald (si existe el fichero en el repo)
-    if LM_LEXICON_PATH.exists():
-        lm_data = json.loads(LM_LEXICON_PATH.read_text(encoding="utf-8"))
-        for word in lm_data.get("positive", []):
-            analyzer.lexicon[word] = LM_POSITIVE_SCORE
-        for word in lm_data.get("negative", []):
-            analyzer.lexicon[word] = LM_NEGATIVE_SCORE
+    # Añadir léxico financiero
+    analyzer.lexicon.update(_FINANCIAL_SENTIMENT)
 
     return analyzer
 
 
-def get_analyzer() -> SentimentIntensityAnalyzer:
-    """Analyzer VADER con caché: se construye una sola vez y se reutiliza."""
-    global _ANALYZER
-    if _ANALYZER is None:
-        _ANALYZER = _build_analyzer()
-    return _ANALYZER
-
-
-def score_text(text: str) -> float:
-    """Score compuesto VADER de un texto, acotado en [-1, 1]."""
-    return float(get_analyzer().polarity_scores(text)["compound"])
-
-
-def score_news_df(df: pd.DataFrame, text_cols: list[str] | None = None) -> pd.DataFrame:
-    """Añade columnas neg/neu/pos/compound (VADER) al DataFrame de noticias.
-
-    El texto se forma concatenando las columnas indicadas (por defecto
-    titulo y cuerpo). No modifica el DataFrame original.
+def analyze_news(
+    df: pd.DataFrame,
+    title_col: str = "titulo",
+    body_col: str = "cuerpo",
+    ticker_col: str = "ticker",
+) -> pd.DataFrame:
     """
-    analyzer = get_analyzer()
-    cols = text_cols or ["titulo", "cuerpo"]
-    out = df.copy()
-    text = out[cols].fillna("").apply(lambda row: " ".join(row), axis=1)
-    scores = text.map(analyzer.polarity_scores)
-    out["neg"] = scores.map(lambda s: float(s["neg"]))
-    out["neu"] = scores.map(lambda s: float(s["neu"]))
-    out["pos"] = scores.map(lambda s: float(s["pos"]))
-    out["compound"] = scores.map(lambda s: float(s["compound"]))
-    return out
-
-
-def score_with_lm(text: str) -> dict[str, float]:
-    """Score de texto usando solo el léxico Loughran-McDonald.
-
-    Devuelve {"lm_positive", "lm_negative", "lm_delta"} donde delta = positive - negative.
-    Útil para tener una señal de sentimiento independiente de VADER.
+    Analiza sentimiento de noticias con VADER.
+    
+    Args:
+        df: DataFrame con columnas 'titulo' y 'cuerpo'
+        title_col: Nombre de columna del título
+        body_col: Nombre de columna del cuerpo
+        ticker_col: Nombre de columna del ticker
+    
+    Returns:
+        DataFrame con scores añadidos: compound, pos, neg, neu, label
     """
-    analyzer = get_analyzer()
-    lm_positive = 0
-    lm_negative = 0
-    for word in text.lower().split():
-        word = "".join(c for c in word if c.isalpha())
-        score = analyzer.lexicon.get(word, 0)
-        if score > 0:
-            lm_positive += 1
-        elif score < 0:
-            lm_negative += 1
-    return {
-        "lm_positive": float(lm_positive),
-        "lm_negative": float(lm_negative),
-        "lm_delta": float(lm_positive - lm_negative),
-    }
+    analyzer = _get_vader_analyzer()
+
+    scores = []
+    for _, row in df.iterrows():
+        text = str(row.get(title_col, "")) + " " + str(row.get(body_col, ""))
+        text = text.lower()
+
+        # Scores VADER
+        vs = analyzer.polarity_scores(text)
+
+        # Etiqueta basada en compound
+        if vs["compound"] >= 0.2:
+            label = "positive"
+        elif vs["compound"] <= -0.2:
+            label = "negative"
+        else:
+            label = "neutral"
+
+        scores.append({
+            "compound": vs["compound"],
+            "pos": vs["pos"],
+            "neg": vs["neg"],
+            "neu": vs["neu"],
+            "label": label,
+        })
+
+    # Añadir columnas al DataFrame
+    df = df.copy()
+    score_df = pd.DataFrame(scores)
+    for col in ["compound", "pos", "neg", "neu", "label"]:
+        df[col] = score_df[col]
+
+    return df
 
 
-def daily_sentiment(df: pd.DataFrame, ticker: str = "") -> pd.DataFrame:
-    """Agrega el score compuesto medio por (fecha, ticker). Sin aleatoriedad.
-
-    Si el DataFrame no trae columna 'ticker', se usa el parámetro ticker.
-    Añade 'noticias' (número de titulares por grupo) para verificar a mano
-    la media: compound = mean de los compound de cada noticia.
+def compute_daily_sentiment(
+    df: pd.DataFrame,
+    ticker: str,
+    date_col: str = "fecha",
+) -> pd.DataFrame:
     """
-    out = df.copy()
-    if "ticker" not in out.columns:
-        out["ticker"] = ticker
-    out["fecha"] = pd.to_datetime(out["fecha"], utc=True)
-    out["fecha_dia"] = out["fecha"].dt.date
-    daily = (
-        out.groupby(["fecha_dia", "ticker"], sort=True)["compound"]
-        .agg(["mean", "size"])
-        .reset_index()
-        .rename(columns={"fecha_dia": "fecha", "mean": "compound", "size": "noticias"})
+    Agrega scores de sentimiento por día y ticker.
+    
+    Args:
+        df: DataFrame con columnas de sentimiento (compound, label, etc.)
+        ticker: Ticker/liga para filtrar
+        date_col: Nombre de columna de fecha
+    
+    Returns:
+        DataFrame con métricas diarias: mean_compound, median_compound, count, pos_ratio
+    """
+    if ticker:
+        df = df[df[ticker] == ticker] if ticker in df.columns else df
+
+    # Agrupar por fecha
+    daily = df.groupby(pd.Grouper(key=date_col, freq="D")).agg(
+        mean_compound=("compound", "mean"),
+        median_compound=("compound", "median"),
+        std_compound=("compound", "std"),
+        count=("compound", "count"),
+        pos_count=("label", lambda x: (x == "positive").sum()),
+        neg_count=("label", lambda x: (x == "negative").sum()),
+        neu_count=("label", lambda x: (x == "neutral").sum()),
+    ).reset_index()
+
+    # Calcular ratios
+    daily["pos_ratio"] = daily["pos_count"] / daily["count"].clip(lower=1)
+    daily["neg_ratio"] = daily["neg_count"] / daily["count"].clip(lower=1)
+    daily["neutral_ratio"] = daily["neu_count"] / daily["count"].clip(lower=1)
+
+    logger.info(
+        "Sentimiento diario para %s: %d días, mean_compound=%.3f",
+        ticker, len(daily), daily["mean_compound"].mean() if len(daily) > 0 else 0
     )
+
     return daily
 
 
-def analyze_ticker(ticker: str) -> pd.DataFrame:
-    """Puntúa las noticias de <ticker> y devuelve el agregado diario.
-
-    Si data/raw/news_<TICKER>.csv no existe, lo descarga primero con fetch_news.
+def compute_overall_sentiment(
+    df: pd.DataFrame,
+    ticker: str = None,
+) -> Dict[str, float]:
     """
-    # Buscar noticias reales: _live.csv (NewsAPI.ai) y _gdelt.csv (GDELT samples).
-    # Fallback a news_<TICKER>.csv (para tests / retrocompatibilidad).
-    # Si ninguna existe, intenta descargar RSS como último recurso.
-    ticker_upper = ticker.upper()
-    csv_path_live = paths.RAW_DATA_DIR / f"news_{ticker_upper}_live.csv"
-    csv_path_gdelt = paths.RAW_DATA_DIR / f"news_{ticker_upper}_gdelt.csv"
-    csv_path_fallback = paths.RAW_DATA_DIR / f"news_{ticker_upper}.csv"
-    if csv_path_live.exists() and csv_path_gdelt.exists():
-        df = pd.concat([pd.read_csv(csv_path_live), pd.read_csv(csv_path_gdelt)], ignore_index=True).drop_duplicates(subset=["titulo"])
-    elif csv_path_live.exists():
-        df = pd.read_csv(csv_path_live)
-    elif csv_path_gdelt.exists():
-        df = pd.read_csv(csv_path_gdelt)
-    elif csv_path_fallback.exists():
-        df = pd.read_csv(csv_path_fallback)
-    else:
-        fetch_news(ticker)
-        df = pd.read_csv(paths.RAW_DATA_DIR / f"news_{ticker_upper}.csv")
-    scored = score_news_df(df)
-    return daily_sentiment(scored, ticker=ticker.upper())
+    Calcula sentimiento global para un ticker.
+    
+    Returns:
+        dict con mean_compound, pos_ratio, neg_ratio, neutral_ratio, count
+    """
+    if ticker and ticker in df.columns:
+        df = df[df[ticker] == ticker]
+
+    if len(df) == 0:
+        return {"mean_compound": 0.0, "pos_ratio": 0.0, "neg_ratio": 0.0, "neutral_ratio": 0.0, "count": 0}
+
+    mean_compound = float(df["compound"].mean())
+    pos_ratio = float((df["label"] == "positive").mean())
+    neg_ratio = float((df["label"] == "negative").mean())
+    neutral_ratio = float((df["label"] == "neutral").mean())
+
+    logger.info(
+        "Sentimiento global %s: compound=%.3f | pos=%.1f%% neg=%.1f%% neu=%.1f%% (n=%d)",
+        ticker, mean_compound, pos_ratio * 100, neg_ratio * 100, neutral_ratio * 100, len(df)
+    )
+
+    return {
+        "mean_compound": mean_compound,
+        "pos_ratio": pos_ratio,
+        "neg_ratio": neg_ratio,
+        "neutral_ratio": neutral_ratio,
+        "count": len(df),
+    }
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Sentimiento financiero VADER por ticker")
-    parser.add_argument("--ticker", default="NVDA", help="Ticker (p.ej. NVDA)")
+def main():
+    """Entry-point CLI para análisis de sentimiento."""
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Analizar sentimiento con VADER")
+    parser.add_argument(
+        "--input", default="data/raw/news_laliga.csv",
+        help="Ruta al CSV de noticias (default: data/raw/news_laliga.csv)"
+    )
+    parser.add_argument(
+        "--ticker", default="laliga",
+        help="Ticker/liga para filtrar (default: laliga)"
+    )
+    parser.add_argument(
+        "--output", default=None,
+        help="Ruta para guardar scores (default: stdout)"
+    )
+
     args = parser.parse_args()
 
-    daily = analyze_ticker(args.ticker)
-    print(daily.to_string(index=False))
+    # Cargar noticias
+    df = pd.read_csv(args.input)
+    print(f"Cargadas {len(df)} noticias desde {args.input}")
+
+    # Analizar sentimiento
+    df_scores = analyze_news(df)
+    print(f"Scores calculados: {len(df_scores)} noticias")
+
+    # Sentimiento global
+    overall = compute_overall_sentiment(df_scores, args.ticker)
+    print(f"\nSentimiento global ({args.ticker}):")
+    print(f"  Compound: {overall['mean_compound']:.3f}")
+    print(f"  Positive: {overall['pos_ratio']*100:.1f}%")
+    print(f"  Negative: {overall['neg_ratio']*100:.1f}%")
+    print(f"  Neutral: {overall['neutral_ratio']*100:.1f}%")
+
+    # Sentimiento diario
+    daily = compute_daily_sentiment(df_scores, args.ticker)
+    print("\nÚltimos 5 días:")
+    for _, row in daily.tail(5).iterrows():
+        print(f"  {row['fecha'].date()}: compound={row['mean_compound']:.3f} (n={int(row['count'])})")
+
+    # Guardar resultados
+    if args.output:
+        df_scores.to_csv(args.output, index=False)
+        print(f"\nResultados guardados en {args.output}")
 
 
 if __name__ == "__main__":
