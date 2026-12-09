@@ -42,7 +42,7 @@ import numpy as np
 from scipy.optimize import least_squares, minimize
 from scipy.stats import norm
 
-from edgebet.risk.kelly import (
+from inversion.risk.kelly import (
     KELLY_FRACTION,
     MAX_STAKE_PCT,
     MIN_STAKE_PCT,

@@ -19,12 +19,12 @@ import json
 import numpy as np
 import pandas as pd
 
-from edgebet.utils.paths import DATA_PROCESSED, REPORTS_DIR
-from edgebet.calibration.ah_calibration import (
+from inversion.utils.paths import DATA_PROCESSED, REPORTS_DIR
+from inversion.calibration.ah_calibration import (
     ANTI_INFLATION_TOL,
     load_models_from_disk,
 )
-from edgebet.backtest.eval_ah_calibration import build_ah_signals
+from inversion.backtest.eval_ah_calibration import build_ah_signals
 
 DEFAULT_LEAGUES = ["laliga", "laliga2", "bundesliga", "bundesliga2",
                    "premier", "seriea", "ligue1", "championship"]

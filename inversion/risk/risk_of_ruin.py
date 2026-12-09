@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import norm
 
-from edgebet.monitoring.kill_switches import KillSwitches
+from inversion.monitoring.kill_switches import KillSwitches
 
 logger = logging.getLogger(__name__)
 

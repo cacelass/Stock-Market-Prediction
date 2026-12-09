@@ -8,9 +8,9 @@ from typing import Any, Mapping
 
 import numpy as np
 
-from edgebet.optimization.adaptive_controller import AdaptiveController
-from edgebet.optimization.budget_estimator import BudgetPlan
-from edgebet.optimization.stability_analyzer import analyze_stability
+from inversion.optimization.adaptive_controller import AdaptiveController
+from inversion.optimization.budget_estimator import BudgetPlan
+from inversion.optimization.stability_analyzer import analyze_stability
 
 
 def _diagnostic(

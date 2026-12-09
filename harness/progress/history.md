@@ -786,3 +786,211 @@ uv run pytest tests/test_event_store.py -q: 12 passed. ./init.sh: ENTORNO LISTO,
 ```
 
 </details>
+
+## AUDIT-002 — Data lineage y artifacts reproducibles
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 102 passed, 1 skipped, 1 warning in 4.55s
+- **Cambios:** inversion/utils/lineage.py, tests/test_lineage.py
+- **Decisiones:** LineageStore with SHA-256 artifact verification, execution records with config hash and data cutoff, reproduction verification
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+uv run pytest tests/test_lineage.py -q: 11 passed in 0.65s. ./init.sh: ENTORNO LISTO.
+```
+
+</details>
+
+## AUDIT-003 — Decision Ledger con reason codes y evidencia
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 111 passed, 1 skipped, 1 warning in 4.21s
+- **Cambios:** inversion/trading/decision_ledger.py, tests/test_decision_ledger.py
+- **Decisiones:** DecisionLedger with reason codes, snapshot/model validation, correction tracking, integrity verification
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+uv run pytest tests/test_decision_ledger.py -q: 9 passed in 0.61s. ./init.sh: ENTORNO LISTO.
+```
+
+</details>
+
+## AUDIT-004 — Experiment Registry inmutable y comparación de baselines
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 120 passed, 1 skipped, 1 warning in 4.25s
+- **Cambios:** inversion/research/audit_experiment_registry.py, tests/test_audit_experiment_registry.py
+- **Decisiones:** AuditExperimentRegistry with immutable records, baseline comparison, status tracking, integrity verification
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+uv run pytest tests/test_audit_experiment_registry.py -q: 9 passed in 0.62s. ./init.sh: ENTORNO LISTO.
+```
+
+</details>
+
+## AUDIT-005 — Financial Ledger de doble entrada
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 128 passed, 1 skipped, 1 warning in 4.49s
+- **Cambios:** inversion/trading/financial_ledger.py, tests/test_financial_ledger.py
+- **Decisiones:** FinancialLedger with double-entry, cash/position balances derived from entries, reconciliation, correction entries, cost tracking
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+uv run pytest tests/test_financial_ledger.py -q: 8 passed in 0.66s. ./init.sh: ENTORNO LISTO.
+```
+
+</details>
+
+## AUDIT-007 — Integridad, control de acceso y recuperación de auditoría
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 139 passed, 1 skipped, 1 warning in 4.41s
+- **Cambios:** inversion/trading/audit_integrity.py, tests/test_audit_integrity.py
+- **Decisiones:** RBAC with role-based permissions, BackupManager with hash verification, SecretScanner for credential detection
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+uv run pytest tests/test_audit_integrity.py -q: 11 passed in 0.59s. ./init.sh: ENTORNO LISTO.
+```
+
+</details>
+
+## AUDIT-006 — AI Agent Audit de acciones y evidencias
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 146 passed, 1 skipped, 1 warning in 4.43s
+- **Cambios:** inversion/trading/agent_audit.py, tests/test_agent_audit.py
+- **Decisiones:** AgentAuditLog with secret redaction, trace to decision, integrity verification
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+uv run pytest tests/test_agent_audit.py -q: 7 passed in 0.66s. ./init.sh: ENTORNO LISTO.
+```
+
+</details>
+
+## AUDIT-008 — Separación de entornos y gates de promoción
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 159 passed, 1 skipped, 1 warning in 4.77s
+- **Cambios:** inversion/trading/environment.py, tests/test_environment.py
+- **Decisiones:** EnvironmentManager with 7 envs, promotion gates, RBAC, research-to-execution block
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+uv run pytest tests/test_environment.py -q: 13 passed in 0.60s. ./init.sh: ENTORNO LISTO.
+```
+
+</details>
+
+## AUDIT-009 — Historical Replay y reconstrucción de decisiones
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 167 passed, 1 skipped, 1 warning in 4.55s
+- **Cambios:** inversion/trading/replay.py, tests/test_replay.py
+- **Decisiones:** ReplayEngine with session creation, replay execution, divergence detection, no-future-data verification, persistence
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+uv run pytest tests/test_replay.py -q: 8 passed in 0.61s. ./init.sh: ENTORNO LISTO.
+```
+
+</details>
+
+## AUDIT-010 — Reconciliation de posiciones, efectivo y PnL
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 174 passed, 1 skipped, 1 warning in 4.48s
+- **Cambios:** inversion/trading/reconciliation.py, tests/test_reconciliation.py
+- **Decisiones:** Reconciler with position/cash/pnl/cost reconciliation, alerts, correction entries
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+uv run pytest tests/test_reconciliation.py -q: 7 passed in 0.61s. ./init.sh: ENTORNO LISTO.
+```
+
+</details>
+
+## AUDIT-011 — Observabilidad operativa y dashboards de Quant Engine
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 181 passed, 1 skipped, 1 warning in 4.46s
+- **Cambios:** inversion/monitoring/observability.py, tests/test_observability.py
+- **Decisiones:** ObservabilityHub with structured logs, metrics, traces correlated by correlation_id; 5 dashboard definitions
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+uv run pytest tests/test_observability.py -q: 7 passed in 0.62s. ./init.sh: ENTORNO LISTO.
+```
+
+</details>
+
+## AUDIT-012 — Auditoría económica y attribution de estrategias
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 190 passed, 1 skipped, 1 warning in 4.72s
+- **Cambios:** inversion/attribution/economic_attribution.py, tests/test_economic_attribution.py
+- **Decisiones:** EconomicAttributionEngine with marginal contribution, alpha/capacity decay, diversification check, conciliation
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+uv run pytest tests/test_economic_attribution.py -q: 9 passed in 0.62s. ./init.sh: ENTORNO LISTO.
+```
+
+</details>
+
+## AUDIT-013 — Audit CLI y documentación operativa
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 196 passed, 1 skipped, 1 warning in 5.07s
+- **Cambios:** inversion/trading/audit_cli.py, tests/test_audit_cli.py
+- **Decisiones:** AuditCLI with decision queries, hash chain verification, artifact verification, reconciliation, report export
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+uv run pytest tests/test_audit_cli.py -q: 6 passed in 0.56s. ./init.sh: ENTORNO LISTO.
+```
+
+</details>
+
+## AUDIT-014 — Suite de integración, replay y fault injection de auditoría
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.79s
+- **Cambios:** tests/test_audit_integration.py
+- **Decisiones:** Integration suite covering event store, decisions, reconciliation, replay, agent audit, RBAC, environments, CLI, lineage, fault injection
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+uv run pytest tests/test_audit_integration.py -q: 13 passed in 0.66s. ./init.sh: ENTORNO LISTO.
+```
+
+</details>

@@ -26,8 +26,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-from edgebet.utils.dataset_hash import hash_dataset
-from edgebet.utils.paths import REPORTS_DIR
+from inversion.utils.dataset_hash import hash_dataset
+from inversion.utils.paths import REPORTS_DIR
 
 PROVENANCE_SCHEMA_VERSION = 1
 
@@ -157,7 +157,7 @@ def record_dataset(
     """
     path = Path(path)
     try:
-        from edgebet.utils.paths import PROJECT_ROOT
+        from inversion.utils.paths import PROJECT_ROOT
 
         _rel = path.relative_to(PROJECT_ROOT)
         _path_str = str(_rel)

@@ -13,14 +13,14 @@ from typing import Any, Callable, Mapping
 
 import numpy as np
 
-from edgebet.optimization.budget_estimator import BudgetPlan
-from edgebet.optimization.convergence_monitor import (
+from inversion.optimization.budget_estimator import BudgetPlan
+from inversion.optimization.convergence_monitor import (
     ConvergenceMonitor,
     TrialRecord,
     encode_params,
 )
-from edgebet.optimization.stability_analyzer import analyze_stability
-from edgebet.optimization.uncertainty_estimator import (
+from inversion.optimization.stability_analyzer import analyze_stability
+from inversion.optimization.uncertainty_estimator import (
     is_significant_improvement,
     minimum_detectable_effect,
 )

@@ -10,7 +10,7 @@ Incluye léxico financiero ligero sobre VADER base:
   - Términos de apuestas: odds, stake, edge, value, etc.
 
 Uso:
-    from edgebet.sentiment.analyzer import (
+    from inversion.sentiment.analyzer import (
         analyze_news, compute_daily_sentiment
     )
     

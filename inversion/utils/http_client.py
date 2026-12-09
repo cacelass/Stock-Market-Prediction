@@ -44,8 +44,8 @@ from urllib.parse import urlparse
 
 import requests
 
-from edgebet.utils import paths
-from edgebet.utils.persistent_cache import PersistentCache
+from inversion.utils import paths
+from inversion.utils.persistent_cache import PersistentCache
 
 logger = logging.getLogger(__name__)
 

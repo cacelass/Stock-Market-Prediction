@@ -767,10 +767,13 @@
         "documentar garantías y límites de reproducibilidad bit a bit frente a reproducibilidad estadística",
         "documentar evaluación y decisión de tecnologías propuestas sin añadir dependencias injustificadas"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [
         "AUDIT-001"
-      ]
+      ],
+      "started": "2026-12-09",
+      "review_rounds": 0,
+      "closed": "2026-12-09"
     },
     {
       "id": "AUDIT-007",
@@ -784,10 +787,13 @@
         "documentar evaluación de checkpoints firmados y almacenamiento WORM",
         "ninguna credencial, API key, token de broker o secreto queda en registros persistidos"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [
         "AUDIT-001"
-      ]
+      ],
+      "started": "2026-12-09",
+      "review_rounds": 0,
+      "closed": "2026-12-09"
     },
     {
       "id": "AUDIT-003",
@@ -800,10 +806,13 @@
         "ninguna decisión se guarda sin snapshot válido ni versión identificable del modelo",
         "una corrección genera un nuevo registro trazable sin alterar decisiones históricas"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [
         "AUDIT-002"
-      ]
+      ],
+      "started": "2026-12-09",
+      "review_rounds": 0,
+      "closed": "2026-12-09"
     },
     {
       "id": "AUDIT-004",
@@ -816,10 +825,13 @@
         "registrar el número de estrategias e hiperparámetros evaluados",
         "poder recuperar y reproducir un experimento usando sus artifacts versionados"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [
         "AUDIT-002"
-      ]
+      ],
+      "started": "2026-12-09",
+      "review_rounds": 0,
+      "closed": "2026-12-09"
     },
     {
       "id": "AUDIT-005",
@@ -832,10 +844,13 @@
         "saldos de efectivo y posiciones se derivan de los asientos y no exclusivamente del resumen de backtest",
         "los cálculos se prueban con casos deterministas de apertura, actualización, cierre y costes"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [
         "AUDIT-003"
-      ]
+      ],
+      "started": "2026-12-09",
+      "review_rounds": 0,
+      "closed": "2026-12-09"
     },
     {
       "id": "AUDIT-006",
@@ -848,10 +863,13 @@
         "las entradas persistidas pasan por redacción de secretos",
         "se puede seguir una actuación desde su evidencia hasta la decisión financiera relacionada"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [
         "AUDIT-007"
-      ]
+      ],
+      "started": "2026-12-09",
+      "review_rounds": 0,
+      "closed": "2026-12-09"
     },
     {
       "id": "AUDIT-008",
@@ -865,10 +883,13 @@
         "cada promoción registra origen, destino, artifact, criterios, resultado y responsable como evento auditable",
         "tests rechazan intentos de operar desde Research y de enviar órdenes reales desde Sandbox"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [
         "AUDIT-007"
-      ]
+      ],
+      "started": "2026-12-09",
+      "review_rounds": 0,
+      "closed": "2026-12-09"
     },
     {
       "id": "AUDIT-009",
@@ -881,10 +902,13 @@
         "un test reconstruye exactamente una decisión y otro reproduce una sesión tras reinicio del proceso",
         "documentar cuándo la equivalencia es estadística y no bit a bit"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [
         "AUDIT-004"
-      ]
+      ],
+      "started": "2026-12-09",
+      "review_rounds": 0,
+      "closed": "2026-12-09"
     },
     {
       "id": "AUDIT-010",
@@ -897,10 +921,13 @@
         "las correcciones contables se registran como asientos compensatorios trazables y nunca editan el historial",
         "tests cubren fill parcial, rechazo, cancelación, duplicación de orden, fallo/reconexión y divergencia de saldos sin dejar estados inconsistentes"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [
         "AUDIT-009"
-      ]
+      ],
+      "started": "2026-12-09",
+      "review_rounds": 0,
+      "closed": "2026-12-09"
     },
     {
       "id": "AUDIT-011",
@@ -915,10 +942,13 @@
         "dashboard Model Intelligence incluye calibración, error, cobertura, incertidumbre y drift",
         "dashboard Execution Quality incluye slippage, spread, fill ratio, rechazos, latencia e implementation shortfall"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [
         "AUDIT-005"
-      ]
+      ],
+      "started": "2026-12-09",
+      "review_rounds": 0,
+      "closed": "2026-12-09"
     },
     {
       "id": "AUDIT-012",
@@ -932,10 +962,13 @@
         "reportar que diversificación por número de operaciones no implica diversificación de alpha",
         "métricas concilian con el Financial Ledger e incluyen costes"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [
         "AUDIT-009"
-      ]
+      ],
+      "started": "2026-12-09",
+      "review_rounds": 0,
+      "closed": "2026-12-09"
     },
     {
       "id": "AUDIT-013",
@@ -947,10 +980,13 @@
         "la documentación explica arquitectura, formatos, permisos, retención, redacción, backup/restauración, reproducibilidad y operación de dashboards",
         "ejemplos de uso no incluyen secretos ni credenciales"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [
         "AUDIT-012"
-      ]
+      ],
+      "started": "2026-12-09",
+      "review_rounds": 0,
+      "closed": "2026-12-09"
     },
     {
       "id": "AUDIT-014",
@@ -964,10 +1000,13 @@
         "demuestra reconstrucción de posiciones, reconciliación de cash, costes separados, alertas de integridad y restauración de backup",
         "los fallos de pruebas no dejan estados financieros inconsistentes"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [
         "AUDIT-013"
-      ]
+      ],
+      "started": "2026-12-09",
+      "review_rounds": 0,
+      "closed": "2026-12-09"
     }
   ]
 }

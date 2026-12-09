@@ -9,12 +9,12 @@ from typing import Iterable, Sequence
 import numpy as np
 import pandas as pd
 
-from edgebet.betting.ev_calculator import (
+from inversion.betting.ev_calculator import (
     KELLY_EV_FRACTION,
     MAX_STAKE_PCT,
     kelly_pct_conservative,
 )
-from edgebet.models.audit_metrics import bootstrap_delta_ic
+from inversion.models.audit_metrics import bootstrap_delta_ic
 
 
 __all__ = [

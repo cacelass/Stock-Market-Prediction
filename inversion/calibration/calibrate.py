@@ -13,7 +13,7 @@ cargando (pickle resuelve por módulo+nombre).
 
 from __future__ import annotations
 
-from edgebet.calibration.calibrators import (
+from inversion.calibration.calibrators import (
     DRIFT_BRIER_THRESHOLD,
     ODD_SEGMENTS,
     CalibrationMethod,
@@ -36,7 +36,7 @@ from edgebet.calibration.calibrators import (
     resolve_tail_calibrator,
     zone_flip_rate,
 )
-from edgebet.calibration.meta_models import (
+from inversion.calibration.meta_models import (
     ConformalCalibrator,
     StackingDrawModel,
     StackingEnsembleV2,

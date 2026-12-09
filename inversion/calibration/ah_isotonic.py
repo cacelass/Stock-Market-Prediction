@@ -8,7 +8,7 @@ Este módulo entrena un calibrador isotónico sobre las probabilidades AH
 vs outcomes reales de AH (win/loss para cada línea).
 
 Uso:
-    from edgebet.calibration.ah_isotonic import AHIsotonicCalibrator
+    from inversion.calibration.ah_isotonic import AHIsotonicCalibrator
 
     cal = AHIsotonicCalibrator()
     cal.fit(ah_probs_train, ah_outcomes_train)

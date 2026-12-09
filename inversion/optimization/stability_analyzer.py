@@ -6,7 +6,7 @@ from typing import Any, Mapping, Sequence
 
 import numpy as np
 
-from edgebet.optimization.convergence_monitor import TrialRecord, encode_params
+from inversion.optimization.convergence_monitor import TrialRecord, encode_params
 
 
 def _spearman(x: np.ndarray, y: np.ndarray) -> float:

@@ -13,7 +13,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from edgebet.cli.base import (
+from inversion.cli.base import (
     SCAN_LOG_PATH,
     _model_name_for_leagues,
     _normalize_team,
@@ -98,7 +98,7 @@ class FeatureEvolver:
     def implement(self, strategy: str) -> dict:
         import json
         import subprocess
-        from edgebet.utils.paths import REPORTS_DIR
+        from inversion.utils.paths import REPORTS_DIR
 
         if strategy == "drop_constant_features":
             report_path = REPORTS_DIR / "feature_agent" / f"feature_agent_report_{self.league}.json"
@@ -149,7 +149,7 @@ def task_auto_improve(
 ) -> None:
     import json as _json_ai
     from datetime import datetime, timezone
-    from edgebet.utils.paths import REPORTS_DIR, MODELS_DIR
+    from inversion.utils.paths import REPORTS_DIR, MODELS_DIR
 
     _evolving_path = REPORTS_DIR / "evolving_kb.json"
     _log_path  = REPORTS_DIR / "auto_improve_log.json"
@@ -241,7 +241,7 @@ def task_auto_improve(
         logger.info("  %s", r)
 
     try:
-        from edgebet.notifications.telegram import send_message
+        from inversion.notifications.telegram import send_message
         _msg = "🔄 <b>Auto-improve evolutivo</b>\n" + "\n".join(results)
         send_message(_msg)
     except Exception:
@@ -254,7 +254,7 @@ def task_auto_fix(
     dry_run: bool = False,
 ) -> None:
     import json as _json_af
-    from edgebet.utils.paths import MODELS_DIR, REPORTS_DIR
+    from inversion.utils.paths import MODELS_DIR, REPORTS_DIR
 
     league_list = [item.strip() for item in leagues.split(",") if item.strip()]
     logger.info("═══ AUTO-FIX %s ═══", "DRY-RUN" if dry_run else "EXECUTING")

@@ -34,12 +34,12 @@ warnings.filterwarnings("ignore")
 import numpy as np
 import pandas as pd
 
-from edgebet.models.pinnacle_beater import (
+from inversion.models.pinnacle_beater import (
     build_features, StackedModel, LABEL_MAP,
     _brier, _devig, _devig_close, assign_zones)
-from edgebet.calibration.calibrate import expected_calibration_error
-from edgebet.backtest.uncertainty import variance_score
-from edgebet.utils.paths import REPORTS_DIR as _REPORTS
+from inversion.calibration.calibrate import expected_calibration_error
+from inversion.backtest.uncertainty import variance_score
+from inversion.utils.paths import REPORTS_DIR as _REPORTS
 
 START_BK = 1000.0
 
@@ -323,7 +323,7 @@ def _build_season_result(test_season, league, te, probs, m, bets, zone_results, 
         close_ok, y_onehot,
     ) = m
     bets_df, nb, clvs, yields, bk, bk_hist, clv, yld, kroi, bet_returns = bets
-    from edgebet.betting.clv import bootstrap_ci as _bootstrap_ci
+    from inversion.betting.clv import bootstrap_ci as _bootstrap_ci
 
     brier_errors = ((probs - y_onehot) ** 2).sum(axis=1)
     boot_brier = _bootstrap_ci(brier_errors, metric="mean", n_boot=10_000,
@@ -876,7 +876,7 @@ def tune_draw_alpha(league: str = "laliga", n_trials: int = 50,
         briers = [_brier(draw_transfer(c["probs"], alpha), c["y"]) for c in cache]
         return float(np.mean(briers))
 
-    from edgebet.models.tune_canonical import make_sampler  # sampler canónico (seed=42)
+    from inversion.models.tune_canonical import make_sampler  # sampler canónico (seed=42)
     study = optuna.create_study(
         direction="minimize",
         sampler=make_sampler(seed=seed, n_trials=n_trials),

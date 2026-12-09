@@ -22,7 +22,7 @@ DECISIÓN DE FUENTE DE ODDS:
     ``mkt_close`` (Pinnacle cierre).
 
 USO:
-    from edgebet.monitoring.flb import monitor_flb
+    from inversion.monitoring.flb import monitor_flb
     report = monitor_flb(df, odds_source="mkt_bk_b365")
 """
 

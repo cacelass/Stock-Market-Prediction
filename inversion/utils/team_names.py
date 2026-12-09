@@ -99,7 +99,7 @@ def normalize_canonical(name: str) -> str:
     fallback normalizado (acentos, sufijos, puntuación) para nombres foráneos.
     """
     # Import diferido para evitar ciclo con edgebet.cli.base.
-    from edgebet.cli.base import _TEAM_NAME_MAP, _TEAM_CANON_BY_NORM
+    from inversion.cli.base import _TEAM_NAME_MAP, _TEAM_CANON_BY_NORM
 
     normalized = _TEAM_NAME_MAP.get(name)
     if normalized is not None:

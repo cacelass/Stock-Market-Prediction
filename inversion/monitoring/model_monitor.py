@@ -21,7 +21,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from edgebet.monitoring.adaptive import adaptive_delta, brier_std, logloss_std
+from inversion.monitoring.adaptive import adaptive_delta, brier_std, logloss_std
 
 logger = logging.getLogger(__name__)
 

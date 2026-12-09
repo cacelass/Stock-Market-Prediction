@@ -16,7 +16,7 @@ import logging
 import numpy as np
 from sklearn.metrics import brier_score_loss
 
-from edgebet.calibration.calibrators import _single_threaded_blas, brier_score
+from inversion.calibration.calibrators import _single_threaded_blas, brier_score
 
 logger = logging.getLogger(__name__)
 

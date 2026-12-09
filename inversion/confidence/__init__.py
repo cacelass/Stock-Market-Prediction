@@ -7,7 +7,7 @@ uncertainty : ``UncertaintyQuantifier``, ``UncertaintyResult``, ``compute_stake_
 
 from __future__ import annotations
 
-from edgebet.confidence.uncertainty import (
+from inversion.confidence.uncertainty import (
     UncertaintyQuantifier,
     UncertaintyResult,
     compute_stake_from_confidence,

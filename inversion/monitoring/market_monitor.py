@@ -38,10 +38,10 @@ from typing import Iterable
 import numpy as np
 import pandas as pd
 
-from edgebet.backtest.eval_ah_calibration import align_oof_matches
-from edgebet.betting.ev_calculator import implied_prob_shin
-from edgebet.calibration.calibrate import expected_calibration_error
-from edgebet.utils.paths import DATA_PROCESSED, REPORTS_DIR
+from inversion.backtest.eval_ah_calibration import align_oof_matches
+from inversion.betting.ev_calculator import implied_prob_shin
+from inversion.calibration.calibrate import expected_calibration_error
+from inversion.utils.paths import DATA_PROCESSED, REPORTS_DIR
 
 DEVIG_METHODS = ("multiplicative", "additive", "power", "shin")
 DEFAULT_LEAGUES = ("premier", "laliga", "seriea")

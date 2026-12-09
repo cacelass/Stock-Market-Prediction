@@ -67,7 +67,7 @@ from typing import Optional
 import numpy as np
 from numpy.typing import ArrayLike
 
-from edgebet.utils.paths import REPORTS_DIR, MODELS_DIR
+from inversion.utils.paths import REPORTS_DIR, MODELS_DIR
 
 logger = logging.getLogger(__name__)
 
@@ -325,7 +325,7 @@ def fit_ah_calibration_models(
     """
     reports_dir = reports_dir or REPORTS_DIR
     models_dir = models_dir or MODELS_DIR
-    from edgebet.backtest.eval_ah_calibration import build_ah_signals
+    from inversion.backtest.eval_ah_calibration import build_ah_signals
     leagues = list(leagues or [])
     summary: dict = {}
     for lg in leagues:

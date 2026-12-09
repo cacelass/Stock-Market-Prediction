@@ -18,11 +18,11 @@ gana en ≥70 % de los folds.
 
 API:
 
-    >>> from edgebet.calibration.hierarchical import nested_walk_forward
+    >>> from inversion.calibration.hierarchical import nested_walk_forward
     >>> result = nested_walk_forward(df)
     >>> print(result.calibrator, result.hierarchy)
 
-    >>> from edgebet.calibration.hierarchical import evaluate_calibration
+    >>> from inversion.calibration.hierarchical import evaluate_calibration
     >>> eval_result = evaluate_calibration(df, calibrator="platt", hierarchy="league")
 """
 
@@ -35,13 +35,13 @@ from typing import Callable, Optional
 import numpy as np
 import pandas as pd
 
-from edgebet.calibration.calibrate import (
+from inversion.calibration.calibrate import (
     PlattCalibrator,
     SegmentedIsotonicCalibrator,
     brier_score,
     expected_calibration_error,
 )
-from edgebet.models.benchmark_metrics import (
+from inversion.models.benchmark_metrics import (
     classwise_ece_1x2,
     logloss_1x2,
 )
@@ -285,7 +285,7 @@ def nested_walk_forward(
     Returns:
         ``HierarchySelection`` con el calibrador/jerarquía ganador.
     """
-    from edgebet.models.compare_goal_models import season_folds, outcome_index
+    from inversion.models.compare_goal_models import season_folds, outcome_index
 
     folds = season_folds(df, min_train_seasons=min_train_seasons)
     if len(folds) == 0:
@@ -465,7 +465,7 @@ def evaluate_calibration(
         Dict con ``brier``, ``logloss``, ``ece``, ``n_folds`` y ``folds``
         (lista de dicts con métricas por fold).
     """
-    from edgebet.models.compare_goal_models import season_folds, outcome_index
+    from inversion.models.compare_goal_models import season_folds, outcome_index
 
     if calibrator not in CALIBRATORS:
         raise ValueError(

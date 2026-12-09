@@ -13,7 +13,7 @@ from typing import Any, Mapping
 
 import numpy as np
 
-from edgebet.optimization.uncertainty_estimator import (
+from inversion.optimization.uncertainty_estimator import (
     is_significant_improvement,
     minimum_detectable_effect,
     standard_error,

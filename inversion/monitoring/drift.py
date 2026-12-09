@@ -28,7 +28,7 @@ INTEGRACIÓN:
   - Exit code 2 si hay drift crítico (permite `make audit && make train`)
 
 USO:
-  from edgebet.monitoring.drift import DriftMonitor
+  from inversion.monitoring.drift import DriftMonitor
 
   monitor = DriftMonitor()
   report  = monitor.check(brier_new=0.218, brier_baseline=0.201, bets_df=bets_df)
@@ -49,10 +49,10 @@ from typing import Optional
 
 import pandas as pd
 
-from edgebet.betting.oos_zones import OOS_ZONES, format_oos_zones, in_oos_zone
-from edgebet.monitoring.adaptive import adaptive_delta
-from edgebet.utils.paths import REPORTS_DIR as _REPORTS
-from edgebet.utils.report_integrity import (
+from inversion.betting.oos_zones import OOS_ZONES, format_oos_zones, in_oos_zone
+from inversion.monitoring.adaptive import adaptive_delta
+from inversion.utils.paths import REPORTS_DIR as _REPORTS
+from inversion.utils.report_integrity import (
     append_jsonl,
     read_json_history,
     seal_entry,
@@ -952,7 +952,7 @@ def run_drift_check(
     y opcionalmente hace sys.exit(2) si hay drift crítico.
 
     Uso en tasks.py:
-        from edgebet.monitoring.drift import run_drift_check
+        from inversion.monitoring.drift import run_drift_check
         report = run_drift_check(brier_new=0.218, bets_df=bets_df)
         print(report.summary())
     """

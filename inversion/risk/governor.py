@@ -27,8 +27,8 @@ from typing import Any
 
 import numpy as np
 
-from edgebet.monitoring.change_point import cusum_change_points
-from edgebet.risk.circuit_breakers import BreakerState, CircuitBreakerEngine
+from inversion.monitoring.change_point import cusum_change_points
+from inversion.risk.circuit_breakers import BreakerState, CircuitBreakerEngine
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_STATE_PATH = ROOT / "reports/risk_governor_state.json"
