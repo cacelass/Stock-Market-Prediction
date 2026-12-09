@@ -95,10 +95,10 @@ def normalize_accents(name: str) -> str:
 def normalize_canonical(name: str) -> str:
     """Mapa canónico de nombres de equipos (CLI matching).
 
-    Usa ``_TEAM_NAME_MAP`` (en ``edgebet.cli.base``) para el lookup exacto y un
+    Usa ``_TEAM_NAME_MAP`` (en ``inversion.cli.base``) para el lookup exacto y un
     fallback normalizado (acentos, sufijos, puntuación) para nombres foráneos.
     """
-    # Import diferido para evitar ciclo con edgebet.cli.base.
+    # Import diferido para evitar ciclo con inversion.cli.base.
     from inversion.cli.base import _TEAM_NAME_MAP, _TEAM_CANON_BY_NORM
 
     normalized = _TEAM_NAME_MAP.get(name)

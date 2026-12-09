@@ -20,7 +20,7 @@ import logging
 from pathlib import Path
 from typing import Any
 
-from edgebet.data.scrape_availability_fpl import load_injuries, get_team_injury_count
+from inversion.data.scrape_availability_fpl import load_injuries, get_team_injury_count
 
 logger = logging.getLogger(__name__)
 
@@ -87,7 +87,7 @@ def add_fpl_features(df: Any, fpl_data: dict | None = None) -> Any:
         DataFrame con columnas FPL añadidas.
     """
     if fpl_data is None:
-        from edgebet.data.scrape_fpl_all import load_fpl_data
+        from inversion.data.scrape_fpl_all import load_fpl_data
         fpl_data = load_fpl_data()
     if fpl_data is None:
         logger.warning("No hay datos FPL. Features a 0.")

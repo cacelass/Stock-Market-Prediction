@@ -539,7 +539,7 @@ class ConformalCalibrator:
     única clase. Pensado como GATE de apuesta (reemplaza heurísticos como
     reliability_score/zone_confidence_multiplier), no como generador de
     edge: no puede fabricar información que las probabilidades de entrada
-    no tengan. Si el modelo no tiene edge real (ver TRACKING: 0/8 leagues,
+    no tengan. Si el modelo no tiene edge real (ver TRACKING: 0/8 sectors,
     CLV negativo 8/8), lo esperable es que el gate reduzca mucho el volumen
     de apuestas, no que "arregle" el CLV.
 
@@ -559,7 +559,7 @@ class ConformalCalibrator:
     reportada es optimista in-sample.
 
     Uso:
-        conf = ConformalCalibrator().fit(probs_oof, y_true, alpha=0.10, groups=leagues)
+        conf = ConformalCalibrator().fit(probs_oof, y_true, alpha=0.10, groups=sectors)
         mask = conf.predict_set(probs_partido, group="laliga")   # bool (n_clases,)
         ok   = conf.is_singleton_match(probs_partido, chosen_class=0, group="laliga")
     """

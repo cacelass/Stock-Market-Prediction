@@ -47,7 +47,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from edgebet.utils.paths import REPORTS_DIR
+from inversion.utils.paths import REPORTS_DIR
 
 logger = logging.getLogger(__name__)
 
@@ -255,7 +255,7 @@ def compute_odds_microstructure(hist: pd.DataFrame) -> pd.DataFrame:
         return pd.DataFrame(columns=out_cols)
 
     # Import local para evitar ciclo de importación edgebet.features <-> edgebet.cli.
-    from edgebet.utils.cli_bridge import _normalize_team
+    from inversion.utils.cli_bridge import _normalize_team
 
     df = hist.copy()
     df["commence_time"] = pd.to_datetime(df["commence_time"], utc=True, errors="coerce")
@@ -321,7 +321,7 @@ def add_odds_microstructure_features(
     if feats.empty:
         return _all_nan()
 
-    from edgebet.utils.cli_bridge import _normalize_team
+    from inversion.utils.cli_bridge import _normalize_team
 
     keys = pd.DataFrame({
         "date": pd.to_datetime(out["date"], errors="coerce").dt.strftime("%Y-%m-%d"),

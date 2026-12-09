@@ -11,7 +11,7 @@ Metodo:
   4. Comparacion: baseline (todas las features) vs seleccionadas
 
 Uso:
-    from edgebet.features.elasticnet_selector import (
+    from inversion.features.elasticnet_selector import (
         ElasticNetSelector, run_elasticnet_audit
     )
 
@@ -66,7 +66,7 @@ def load_features_for_selection(
         y: Series de target (0=Draw, 1=Home, 2=Away)
         feature_cols: lista de columnas de features
     """
-    from edgebet.utils.paths import DATA_PROCESSED
+    from inversion.utils.paths import DATA_PROCESSED
 
     pq = DATA_PROCESSED / f"matches_{league}_features.parquet"
 
@@ -75,7 +75,7 @@ def load_features_for_selection(
         df = pd.read_parquet(pq)
     else:
         # Fallback: combinar CSVs raw
-        from edgebet.features.build_features import build_features
+        from inversion.features.build_features import build_features
         raw_files = sorted(Path("data/raw").glob(f"{league}_*_fdco.csv"))
         if not raw_files:
             raise FileNotFoundError(f"No se encontraron datos para {league}")
@@ -101,7 +101,7 @@ def load_features_for_selection(
     y = y.loc[valid]
 
     # Imputar NaN con mediana (LightGBM lo hace nativamente)
-    from edgebet.features.feature_selector import impute_features
+    from inversion.features.feature_selector import impute_features
 
     # Primero eliminar columnas 100% NaN
     null_rates = X.isnull().mean()

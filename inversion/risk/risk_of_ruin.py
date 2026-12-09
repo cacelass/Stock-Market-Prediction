@@ -33,7 +33,7 @@ def simulate_bankroll_trajectories(
     avg_odds: float = 2.0,
     kelly_fraction: float = 0.1,
     max_stake_pct: float = 0.03,
-    n_bets: int = 500,
+    n_positions: int = 500,
     n_simulations: int = 10_000,
     seed: int = 42,
 ) -> dict:
@@ -45,7 +45,7 @@ def simulate_bankroll_trajectories(
         avg_odds: Cuota media (formato decimal).
         kelly_fraction: Fracción de Kelly a usar (0.1 = 10%).
         max_stake_pct: Fracción máxima del bankroll por apuesta.
-        n_bets: Número de apuestas a simular por trayectoria.
+        n_positions: Número de apuestas a simular por trayectoria.
         n_simulations: Número de trayectorias independientes.
         seed: Semilla para reproducibilidad.
 
@@ -56,7 +56,7 @@ def simulate_bankroll_trajectories(
     rng = np.random.default_rng(seed)
 
     if avg_odds <= 1.0 or win_rate <= 0.0 or initial_bankroll <= 0:
-        trajectories = np.zeros((n_simulations, n_bets), dtype=np.float64)
+        trajectories = np.zeros((n_simulations, n_positions), dtype=np.float64)
         trajectories[:, 0] = initial_bankroll
         final_bankrolls = np.zeros(n_simulations, dtype=np.float64)
         max_drawdowns = np.ones(n_simulations, dtype=np.float64)
@@ -86,11 +86,11 @@ def simulate_bankroll_trajectories(
     kelly_pct_raw = win_rate - (1.0 - win_rate) / b
     stake_pct = max(0.0, min(kelly_pct_raw * kelly_fraction, max_stake_pct))
 
-    outcomes = rng.random((n_simulations, n_bets)) < win_rate
-    trajectories = np.full((n_simulations, n_bets), initial_bankroll, dtype=np.float64)
+    outcomes = rng.random((n_simulations, n_positions)) < win_rate
+    trajectories = np.full((n_simulations, n_positions), initial_bankroll, dtype=np.float64)
     bankroll = np.full(n_simulations, initial_bankroll, dtype=np.float64)
 
-    for bet_i in range(n_bets):
+    for bet_i in range(n_positions):
         won = outcomes[:, bet_i]
         stake = bankroll * stake_pct
         bankroll[won] += stake[won] * b
@@ -143,7 +143,7 @@ def simulate_bankroll_fixed_stake(
     win_rate: float = 0.55,
     avg_odds: float = 2.0,
     stake_pct: float = 0.01,
-    n_bets: int = 500,
+    n_positions: int = 500,
     n_simulations: int = 10_000,
     seed: int = 42,
 ) -> dict:
@@ -160,10 +160,10 @@ def simulate_bankroll_fixed_stake(
             "mean_final": 0.0, "percentile_5": 0.0, "percentile_95": 0.0,
         }
     b = avg_odds - 1.0
-    outcomes = rng.random((n_simulations, n_bets)) < win_rate
+    outcomes = rng.random((n_simulations, n_positions)) < win_rate
     bankroll = np.full(n_simulations, initial_bankroll, dtype=np.float64)
-    trajectories = np.full((n_simulations, n_bets), initial_bankroll, dtype=np.float64)
-    for i in range(n_bets):
+    trajectories = np.full((n_simulations, n_positions), initial_bankroll, dtype=np.float64)
+    for i in range(n_positions):
         stake = bankroll * stake_pct
         bankroll[outcomes[:, i]] += stake[outcomes[:, i]] * b
         bankroll[~outcomes[:, i]] -= stake[~outcomes[:, i]]

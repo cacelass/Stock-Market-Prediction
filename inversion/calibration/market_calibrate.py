@@ -160,7 +160,7 @@ class ConditionalCalibrator:
     ) -> "ConditionalCalibrator":
         """Ajusta calibradores por grupo.
 
-        group_by: "quota_segment" | "season" | "league" | "all"
+        group_by: "quota_segment" | "season" | "sector" | "all"
         odds_col: columna con cuota del local para segmentar por cuota.
         """
         if group_by == "all":
@@ -311,7 +311,7 @@ def calibrate_conditional(
         df: DataFrame con columnas prob, outcome y la columna de agrupación.
         prob_col: nombre de la columna con probabilidades crudas.
         outcome_col: nombre de la columna con el resultado (0/1).
-        group_by: "quota_segment", "season", "league", "all".
+        group_by: "quota_segment", "season", "sector", "all".
         odds_col: columna con cuota del local para segmentación por cuota.
 
     Returns:

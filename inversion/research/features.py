@@ -169,8 +169,8 @@ def task_auto_improve(
                         _days_since, min_days_between_runs)
             return
 
-    import edgebet.cli.audit as _audit_mod
-    import edgebet.cli.train as _train_mod
+    import inversion.cli.audit as _audit_mod
+    import inversion.cli.train as _train_mod
 
     logger.info("═══ AUTO-IMPROVE (Evolving) ═══")
     logger.info(kb.summary())

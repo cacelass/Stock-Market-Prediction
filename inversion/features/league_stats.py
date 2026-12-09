@@ -5,7 +5,7 @@ En lugar de priors hardcodeados que se desactualizan, este módulo calcula
 las medias de cada liga directamente del dataset en cada pipeline de features.
 
 Uso:
-    from edgebet.features.league_stats import compute_league_priors, LeaguePriors
+    from inversion.features.league_stats import compute_league_priors, LeaguePriors
 
     priors = compute_league_priors(df)
     goals_prior = priors.goals_per_team("bundesliga")   # ~1.55 calculado, no hardcodeado

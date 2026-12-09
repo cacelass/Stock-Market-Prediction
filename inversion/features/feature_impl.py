@@ -5,7 +5,7 @@ contexto) y ``feature_impl_market`` (regresión, temporada, mercado, SoT, xG).
 Conserva la API pública histórica.
 """
 
-from edgebet.features.feature_impl_rolling import (  # noqa: F401
+from inversion.features.feature_impl_rolling import (  # noqa: F401
     DECAY_HALF_LIFE,
     ELO_BASE,
     ELO_DECAY,
@@ -29,7 +29,7 @@ from edgebet.features.feature_impl_rolling import (  # noqa: F401
     logger,
 )
 
-from edgebet.features.feature_impl_market import (  # noqa: F401
+from inversion.features.feature_impl_market import (  # noqa: F401
     DECAY_HALF_LIFE,
     ELO_BASE,
     ELO_DECAY,

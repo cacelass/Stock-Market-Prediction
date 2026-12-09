@@ -994,3 +994,11203 @@ uv run pytest tests/test_audit_integration.py -q: 13 passed in 0.66s. ./init.sh:
 ```
 
 </details>
+
+## PAPER-0001 — Evaluate paper: World stock market: more sizeable trend reversal likely in February/March 2010
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.67s
+- **Cambios:** docs/knowledge/papers/0909.0418v3.md
+- **Decisiones:** Discard: econophysics crash prediction not applicable to ML stock prediction pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 0909.0418v3 - World stock market log-periodic crash prediction. Decision: discard. Not applicable to ML pipeline.
+```
+
+</details>
+
+## PAPER-0002 — Evaluate paper: Cross-response in correlated financial markets: individual stocks
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.56s
+- **Cambios:** docs/knowledge/papers/0709.0253v2.md
+- **Decisiones:** Discard: cosmology, no relevance to stock prediction
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: cosmology, neutrino mass. Decision: discard.
+```
+
+</details>
+
+## PAPER-0003 — Evaluate paper: Understanding stock market instability via graph auto-encoders
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.54s
+- **Cambios:** docs/knowledge/papers/2212.04974v1.md
+- **Decisiones:** adapt: Potentially relevant: 11 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Understanding stock market instability via graph a. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0004 — Evaluate paper: Tales of Emotion and Stock in China: Volatility, Causality and Prediction
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.54s
+- **Cambios:** docs/knowledge/papers/1705.00294v1.md
+- **Decisiones:** adapt: Potentially relevant: 9 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Tales of Emotion and Stock in China: Volatility, C. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0005 — Evaluate paper: Trading Devil Final: Backdoor attack via Stock market and Bayesian Optimization
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.54s
+- **Cambios:** docs/knowledge/papers/2407.14573v7.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Trading Devil Final: Backdoor attack via Stock mar. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0006 — Evaluate paper: Construct sparse portfolio with mutual fund's favourite stocks in China A share market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.36s
+- **Cambios:** docs/knowledge/papers/2305.01642v1.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Construct sparse portfolio with mutual fund's favo. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0007 — Evaluate paper: The Homogenous Properties of Automated Market Makers
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.74s
+- **Cambios:** docs/knowledge/papers/2105.02782v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The Homogenous Properties of Automated Market Make. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0008 — Evaluate paper: Fitting the Power-law Distribution to the Mexican Stock Market index data
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.39s
+- **Cambios:** docs/knowledge/papers/cond-mat_0303568v1.md
+- **Decisiones:** discard: Low relevance: irrelevant keywords (1) outweigh relevant (2)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Fitting the Power-law Distribution to the Mexican . Decision: discard.
+```
+
+</details>
+
+## PAPER-0009 — Evaluate paper: Indian Stock Market Prediction using Augmented Financial Intelligence ML
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.65s
+- **Cambios:** docs/knowledge/papers/2407.02236v1.md
+- **Decisiones:** adapt: Potentially relevant: 9 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Indian Stock Market Prediction using Augmented Fin. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0010 — Evaluate paper: Limited profit in predictable stock markets
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.42s
+- **Cambios:** docs/knowledge/papers/cond-mat_0403621v2.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Limited profit in predictable stock markets. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0011 — Evaluate paper: Contextual Quantum Neural Networks for Stock Price Prediction
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.71s
+- **Cambios:** docs/knowledge/papers/2503.01884v2.md
+- **Decisiones:** adapt: Potentially relevant: 11 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Contextual Quantum Neural Networks for Stock Price. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0012 — Evaluate paper: Slow decay of impact in equity markets
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.51s
+- **Cambios:** docs/knowledge/papers/1407.3390v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Slow decay of impact in equity markets. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0013 — Evaluate paper: Stock Market Prediction via Deep Learning Techniques: A Survey
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.45s
+- **Cambios:** docs/knowledge/papers/2212.12717v2.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Stock Market Prediction via Deep Learning Techniqu. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0014 — Evaluate paper: GRUvader: Sentiment-Informed Stock Market Prediction
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.71s
+- **Cambios:** docs/knowledge/papers/2412.06836v1.md
+- **Decisiones:** adapt: Potentially relevant: 10 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: GRUvader: Sentiment-Informed Stock Market Predicti. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0015 — Evaluate paper: Statistical Facts of Artificial Stock Market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.27s
+- **Cambios:** docs/knowledge/papers/cond-mat_0408358v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Statistical Facts of Artificial Stock Market. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0016 — Evaluate paper: Predicting the Effects of News Sentiments on the Stock Market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.65s
+- **Cambios:** docs/knowledge/papers/1812.04199v1.md
+- **Decisiones:** adapt: Potentially relevant: 9 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Predicting the Effects of News Sentiments on the S. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0017 — Evaluate paper: Cooperative Multi-Agent Reinforcement Learning for Market Making on Prediction-Market Order Books
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.79s
+- **Cambios:** docs/knowledge/papers/2610.26789v1.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Cooperative Multi-Agent Reinforcement Learning for. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0018 — Evaluate paper: Heterogeneous Beliefs Model of Stock Market Predictability
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.52s
+- **Cambios:** docs/knowledge/papers/2406.08448v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Heterogeneous Beliefs Model of Stock Market Predic. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0019 — Evaluate paper: Stock Market Prediction using Natural Language Processing -- A Survey
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.44s
+- **Cambios:** docs/knowledge/papers/2407.02236v1.md
+- **Decisiones:** adapt: Potentially relevant: 8 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Stock Market Prediction using Natural Language Pro. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0020 — Evaluate paper: A Study on the Efficiency of the Indian Stock Market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.59s
+- **Cambios:** docs/knowledge/papers/2012.01160v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A Study on the Efficiency of the Indian Stock Mark. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0021 — Evaluate paper: The Power (Law) of Indian Markets: Analysing NSE and BSE trading statistics
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.54s
+- **Cambios:** docs/knowledge/papers/physics_0605247v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The Power (Law) of Indian Markets: Analysing NSE a. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0022 — Evaluate paper: A Machine Learning Model for Stock Market Prediction
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.62s
+- **Cambios:** docs/knowledge/papers/1402.7351v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A Machine Learning Model for Stock Market Predicti. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0023 — Evaluate paper: The Predictability of Stock Price: Empirical Study onTick Data in Chinese Stock Market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.43s
+- **Cambios:** docs/knowledge/papers/2307.02099v2.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The Predictability of Stock Price: Empirical Study. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0024 — Evaluate paper: Effectiveness of Artificial Intelligence in Stock Market Prediction based on Machine Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.52s
+- **Cambios:** docs/knowledge/papers/2107.01031v1.md
+- **Decisiones:** adapt: Potentially relevant: 13 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Effectiveness of Artificial Intelligence in Stock . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0025 — Evaluate paper: Predictive Performance of LSTM Networks on Sectoral Stocks in an Emerging Market: A Case Study of...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.34s
+- **Cambios:** docs/knowledge/papers/2509.14401v1.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Predictive Performance of LSTM Networks on Sectora. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0026 — Evaluate paper: BERTopic-Driven Stock Market Predictions: Unraveling Sentiment Insights
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.52s
+- **Cambios:** docs/knowledge/papers/2404.02053v2.md
+- **Decisiones:** adapt: Potentially relevant: 10 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: BERTopic-Driven Stock Market Predictions: Unraveli. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0027 — Evaluate paper: A Novel Distributed Representation of News (DRNews) for Stock Market Predictions
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.41s
+- **Cambios:** docs/knowledge/papers/2005.11706v2.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A Novel Distributed Representation of News (DRNews. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0028 — Evaluate paper: Empirical comparison of three models for determining market clearing prices in Turkish day-ahead ...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.58s
+- **Cambios:** docs/knowledge/papers/1712.00235v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Empirical comparison of three models for determini. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0029 — Evaluate paper: Deep learning for Stock Market Prediction
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.56s
+- **Cambios:** docs/knowledge/papers/2004.01497v1.md
+- **Decisiones:** adapt: Potentially relevant: 8 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Deep learning for Stock Market Prediction. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0030 — Evaluate paper: Do Weibo platform experts perform better at predicting stock market?
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.48s
+- **Cambios:** docs/knowledge/papers/2403.00772v1.md
+- **Decisiones:** adapt: Potentially relevant: 8 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Do Weibo platform experts perform better at predic. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0031 — Evaluate paper: An agent-based computational model for China's stock market and stock index futures market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.74s
+- **Cambios:** docs/knowledge/papers/1404.1052v1.md
+- **Decisiones:** adapt: Potentially relevant: 11 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: An agent-based computational model for China's sto. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0032 — Evaluate paper: Time-varying return predictability in the Chinese stock market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.68s
+- **Cambios:** docs/knowledge/papers/1611.04090v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Time-varying return predictability in the Chinese . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0033 — Evaluate paper: Global Stock Market Prediction Based on Stock Chart Images Using Deep Q-Network
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.49s
+- **Cambios:** docs/knowledge/papers/1902.10948v1.md
+- **Decisiones:** adapt: Potentially relevant: 9 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Global Stock Market Prediction Based on Stock Char. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0035 — Evaluate paper: An Optimal Execution Problem with Market Impact
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.57s
+- **Cambios:** docs/knowledge/papers/0907.3282v8.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: An Optimal Execution Problem with Market Impact. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0036 — Evaluate paper: Wealth dynamics in a sentiment-driven market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.34s
+- **Cambios:** docs/knowledge/papers/1705.07092v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Wealth dynamics in a sentiment-driven market. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0037 — Evaluate paper: The Random Forest Model for Analyzing and Forecasting the US Stock Market in the Context of Smart...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.40s
+- **Cambios:** docs/knowledge/papers/2402.17194v1.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The Random Forest Model for Analyzing and Forecast. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0038 — Evaluate paper: MIGA: Mixture-of-Experts with Group Aggregation for Stock Market Prediction
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.55s
+- **Cambios:** docs/knowledge/papers/2410.02241v1.md
+- **Decisiones:** adapt: Potentially relevant: 9 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: MIGA: Mixture-of-Experts with Group Aggregation fo. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0039 — Evaluate paper: Stock Market Price Prediction using Neural Prophet with Deep Neural Network
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.53s
+- **Cambios:** docs/knowledge/papers/2601.05202v3.md
+- **Decisiones:** adapt: Potentially relevant: 9 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Stock Market Price Prediction using Neural Prophet. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0040 — Evaluate paper: Mathew Effect in Artificial Stock Market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.53s
+- **Cambios:** docs/knowledge/papers/cond-mat_0406365v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Mathew Effect in Artificial Stock Market. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0041 — Evaluate paper: Waiting Times in Simulated Stock Markets
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.49s
+- **Cambios:** docs/knowledge/papers/0802.3291v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Waiting Times in Simulated Stock Markets. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0042 — Evaluate paper: Using Deep Learning Neural Networks and Candlestick Chart Representation to Predict Stock Market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.51s
+- **Cambios:** docs/knowledge/papers/1903.12258v1.md
+- **Decisiones:** adapt: Potentially relevant: 9 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Using Deep Learning Neural Networks and Candlestic. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0043 — Evaluate paper: Hidden Markov Models for Stock Market Prediction
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.50s
+- **Cambios:** docs/knowledge/papers/2310.03775v2.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Hidden Markov Models for Stock Market Prediction. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0044 — Evaluate paper: Facebook drives behavior of passive households in stock markets
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.61s
+- **Cambios:** docs/knowledge/papers/1709.07300v5.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Facebook drives behavior of passive households in . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0045 — Evaluate paper: Emergence of stylized facts during the opening of stock markets
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.82s
+- **Cambios:** docs/knowledge/papers/1812.07369v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Emergence of stylized facts during the opening of . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0046 — Evaluate paper: Predicting the direction of stock market prices using random forest
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.40s
+- **Cambios:** docs/knowledge/papers/1605.00003v1.md
+- **Decisiones:** adapt: Potentially relevant: 13 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Predicting the direction of stock market prices us. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0047 — Evaluate paper: Deep Reinforcement Learning Approach for Trading Automation in The Stock Market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.58s
+- **Cambios:** docs/knowledge/papers/2208.07165v1.md
+- **Decisiones:** adapt: Potentially relevant: 11 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Deep Reinforcement Learning Approach for Trading A. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0048 — Evaluate paper: An Adaptive Tabu Search Algorithm for Market Clearing Problem in Turkish Day-Ahead Market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.46s
+- **Cambios:** docs/knowledge/papers/1809.10554v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: An Adaptive Tabu Search Algorithm for Market Clear. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0049 — Evaluate paper: Market impact and trading profile of large trading orders in stock markets
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.40s
+- **Cambios:** docs/knowledge/papers/0908.0202v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Market impact and trading profile of large trading. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0050 — Evaluate paper: Antibubble and Prediction of China's stock market and Real-Estate
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.34s
+- **Cambios:** docs/knowledge/papers/cond-mat_0312149v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Antibubble and Prediction of China's stock market . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0051 — Evaluate paper: The Stock Market as a Game: An Agent Based Approach to Trading in Stocks
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.50s
+- **Cambios:** docs/knowledge/papers/0809.0448v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The Stock Market as a Game: An Agent Based Approac. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0052 — Evaluate paper: Exploiting Investors Social Network for Stock Prediction in China's Market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.63s
+- **Cambios:** docs/knowledge/papers/1801.00597v1.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Exploiting Investors Social Network for Stock Pred. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0053 — Evaluate paper: Average cross-responses in correlated financial market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.40s
+- **Cambios:** docs/knowledge/papers/1603.01586v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Average cross-responses in correlated financial ma. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0054 — Evaluate paper: Machine learning in sentiment reconstruction of the simulated stock market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.60s
+- **Cambios:** docs/knowledge/papers/1708.01897v1.md
+- **Decisiones:** adapt: Potentially relevant: 8 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Machine learning in sentiment reconstruction of th. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0055 — Evaluate paper: Improving Stock Market Prediction via Heterogeneous Information Fusion
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.45s
+- **Cambios:** docs/knowledge/papers/1801.00588v1.md
+- **Decisiones:** adapt: Potentially relevant: 12 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Improving Stock Market Prediction via Heterogeneou. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0056 — Evaluate paper: ANN Model to Predict Stock Prices at Stock Exchange Markets
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.45s
+- **Cambios:** docs/knowledge/papers/1502.06434v1.md
+- **Decisiones:** adapt: Potentially relevant: 10 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: ANN Model to Predict Stock Prices at Stock Exchang. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0057 — Evaluate paper: Transformer-Based Deep Learning Model for Stock Price Prediction: A Case Study on Bangladesh Stoc...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.33s
+- **Cambios:** docs/knowledge/papers/2208.08300v1.md
+- **Decisiones:** adapt: Potentially relevant: 12 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Transformer-Based Deep Learning Model for Stock Pr. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0058 — Evaluate paper: Equity Premium Prediction: Taking into Account the Role of Long, even Asymmetric, Swings in Stock...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.53s
+- **Cambios:** docs/knowledge/papers/2509.10483v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Equity Premium Prediction: Taking into Account the. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0059 — Evaluate paper: Why Regression? Binary Encoding Classification Brings Confidence to Stock Market Index Price Pred...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.68s
+- **Cambios:** docs/knowledge/papers/2506.03153v1.md
+- **Decisiones:** adapt: Potentially relevant: 11 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Why Regression? Binary Encoding Classification Bri. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0060 — Evaluate paper: A comparative study of Different Machine Learning Regressors For Stock Market Prediction
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.44s
+- **Cambios:** docs/knowledge/papers/2104.07469v1.md
+- **Decisiones:** adapt: Potentially relevant: 8 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A comparative study of Different Machine Learning . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0061 — Evaluate paper: SARF: Enhancing Stock Market Prediction with Sentiment-Augmented Random Forest
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.46s
+- **Cambios:** docs/knowledge/papers/2410.07143v1.md
+- **Decisiones:** adapt: Potentially relevant: 10 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: SARF: Enhancing Stock Market Prediction with Senti. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0062 — Evaluate paper: VolTS: A Volatility-based Trading System to forecast Stock Markets Trend using Statistics and Mac...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.38s
+- **Cambios:** docs/knowledge/papers/2307.13422v2.md
+- **Decisiones:** adapt: Potentially relevant: 9 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: VolTS: A Volatility-based Trading System to foreca. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0063 — Evaluate paper: Quantifying macroeconomic expectations in stock markets using Google Trends
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.90s
+- **Cambios:** docs/knowledge/papers/1805.00268v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Quantifying macroeconomic expectations in stock ma. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0064 — Evaluate paper: Visual Attention Model for Cross-sectional Stock Return Prediction and End-to-End Multimodal Mark...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.59s
+- **Cambios:** docs/knowledge/papers/1809.03684v2.md
+- **Decisiones:** adapt: Potentially relevant: 10 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Visual Attention Model for Cross-sectional Stock R. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0065 — Evaluate paper: Distribution Network Congestion Management via Strategic Aggregator Intervention in Local Energy ...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.55s
+- **Cambios:** docs/knowledge/papers/2606.26724v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Distribution Network Congestion Management via Str. Decision: discard.
+```
+
+</details>
+
+## PAPER-0066 — Evaluate paper: Market Impact in a Latent Order Book
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.49s
+- **Cambios:** docs/knowledge/papers/1802.06101v4.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Market Impact in a Latent Order Book. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0067 — Evaluate paper: Innovative Sentiment Analysis and Prediction of Stock Price Using FinBERT, GPT-4 and Logistic Reg...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.35s
+- **Cambios:** docs/knowledge/papers/2412.06837v1.md
+- **Decisiones:** adapt: Potentially relevant: 9 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Innovative Sentiment Analysis and Prediction of St. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0068 — Evaluate paper: An Evaluation of Deep Learning Models for Stock Market Trend Prediction
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.63s
+- **Cambios:** docs/knowledge/papers/2408.12408v1.md
+- **Decisiones:** adapt: Potentially relevant: 13 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: An Evaluation of Deep Learning Models for Stock Ma. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0069 — Evaluate paper: Towards Understanding the Predictability of Stock Markets from the Perspective of Computational C...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.62s
+- **Cambios:** docs/knowledge/papers/cs_0010021v2.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Towards Understanding the Predictability of Stock . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0070 — Evaluate paper: Autonomous Market Intelligence: Agentic AI Nowcasting Predicts Stock Returns
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.76s
+- **Cambios:** docs/knowledge/papers/2601.11958v1.md
+- **Decisiones:** adapt: Potentially relevant: 8 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Autonomous Market Intelligence: Agentic AI Nowcast. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0071 — Evaluate paper: Large Language Models for Financial Aid in Financial Time-series Forecasting
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.54s
+- **Cambios:** docs/knowledge/papers/2410.19025v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Large Language Models for Financial Aid in Financi. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0072 — Evaluate paper: Clustering Multivariate Time Series using Energy Distance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.59s
+- **Cambios:** docs/knowledge/papers/2303.14295v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Clustering Multivariate Time Series using Energy D. Decision: discard.
+```
+
+</details>
+
+## PAPER-0073 — Evaluate paper: Risk-dependent centrality in economic and financial networks
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.87s
+- **Cambios:** docs/knowledge/papers/1907.07908v4.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Risk-dependent centrality in economic and financia. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0074 — Evaluate paper: FinTSBridge: A New Evaluation Suite for Real-world Financial Prediction with Advanced Time Series...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.49s
+- **Cambios:** docs/knowledge/papers/2503.06928v2.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: FinTSBridge: A New Evaluation Suite for Real-world. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0075 — Evaluate paper: Space-time distributions
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.68s
+- **Cambios:** docs/knowledge/papers/gr-qc_9810059v1.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Space-time distributions. Decision: discard.
+```
+
+</details>
+
+## PAPER-0076 — Evaluate paper: StockEmotions: Discover Investor Emotions for Financial Sentiment Analysis and Multivariate Time ...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.54s
+- **Cambios:** docs/knowledge/papers/2301.09279v2.md
+- **Decisiones:** adapt: Potentially relevant: 11 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: StockEmotions: Discover Investor Emotions for Fina. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0077 — Evaluate paper: DICoE@FinSim-3: Financial Hypernym Detection using Augmented Terms and Distance-based Features
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.50s
+- **Cambios:** docs/knowledge/papers/2109.14906v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: DICoE@FinSim-3: Financial Hypernym Detection using. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0078 — Evaluate paper: Financial Time Series Forecasting using CNN and Transformer
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.27s
+- **Cambios:** docs/knowledge/papers/2410.19025v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Financial Time Series Forecasting using CNN and Tr. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0079 — Evaluate paper: Benchmarking Deep Sequential Models on Volatility Predictions for Financial Time Series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.35s
+- **Cambios:** docs/knowledge/papers/1811.03711v1.md
+- **Decisiones:** adapt: Potentially relevant: 12 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Benchmarking Deep Sequential Models on Volatility . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0080 — Evaluate paper: DMS, AE, DAA: methods and applications of adaptive time series model selection, ensemble, and fin...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.45s
+- **Cambios:** docs/knowledge/papers/2110.11156v3.md
+- **Decisiones:** adapt: Potentially relevant: 9 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: DMS, AE, DAA: methods and applications of adaptive. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0081 — Evaluate paper: Financial Bubbles, Real Estate bubbles, Derivative Bubbles, and the Financial and Economic Crisis
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.15s
+- **Cambios:** docs/knowledge/papers/0905.0220v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Financial Bubbles, Real Estate bubbles, Derivative. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0082 — Evaluate paper: Financially Guided Deep Portfolio Optimization
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.53s
+- **Cambios:** docs/knowledge/papers/2605.28853v2.md
+- **Decisiones:** adapt: Potentially relevant: 10 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Financially Guided Deep Portfolio Optimization. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0083 — Evaluate paper: Expressing Multivariate Time Series as Graphs with Time Series Attention Transformer
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.82s
+- **Cambios:** docs/knowledge/papers/2208.09300v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Expressing Multivariate Time Series as Graphs with. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0084 — Evaluate paper: GluonTS: Probabilistic Time Series Models in Python
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.66s
+- **Cambios:** docs/knowledge/papers/1906.05264v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: GluonTS: Probabilistic Time Series Models in Pytho. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0085 — Evaluate paper: Network structure of multivariate time series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.54s
+- **Cambios:** docs/knowledge/papers/1408.0925v2.md
+- **Decisiones:** discard: Low relevance: irrelevant keywords (2) outweigh relevant (2)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Network structure of multivariate time series. Decision: discard.
+```
+
+</details>
+
+## PAPER-0086 — Evaluate paper: A pointwise ergodic theorem for Fuchsian groups
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.84s
+- **Cambios:** docs/knowledge/papers/1010.3362v1.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A pointwise ergodic theorem for Fuchsian groups. Decision: discard.
+```
+
+</details>
+
+## PAPER-0087 — Evaluate paper: LLM-Mixer: Multiscale Mixing in LLMs for Time Series Forecasting
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.70s
+- **Cambios:** docs/knowledge/papers/2410.11674v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: LLM-Mixer: Multiscale Mixing in LLMs for Time Seri. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0088 — Evaluate paper: TimeSeriesExam: A time series understanding exam
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.60s
+- **Cambios:** docs/knowledge/papers/2410.14752v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: TimeSeriesExam: A time series understanding exam. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0089 — Evaluate paper: Multiple Time Series Ising Model for Financial Market Simulations
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.57s
+- **Cambios:** docs/knowledge/papers/1611.08088v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Multiple Time Series Ising Model for Financial Mar. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0090 — Evaluate paper: Hawkes processes for credit indices time series analysis: How random are trades arrival times?
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.64s
+- **Cambios:** docs/knowledge/papers/1902.03714v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Hawkes processes for credit indices time series an. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0091 — Evaluate paper: Modeling stylized facts for financial time series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.63s
+- **Cambios:** docs/knowledge/papers/cond-mat_0401009v2.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Modeling stylized facts for financial time series. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0092 — Evaluate paper: Dominant Shuffle: A Simple Yet Powerful Data Augmentation for Time-series Prediction
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.90s
+- **Cambios:** docs/knowledge/papers/2405.16456v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Dominant Shuffle: A Simple Yet Powerful Data Augme. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0093 — Evaluate paper: Transformers in Time Series: A Survey
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.64s
+- **Cambios:** docs/knowledge/papers/2202.07125v5.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Transformers in Time Series: A Survey. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0094 — Evaluate paper: Monte Carlo EM for Deep Time Series Anomaly Detection
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.50s
+- **Cambios:** docs/knowledge/papers/2112.14436v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Monte Carlo EM for Deep Time Series Anomaly Detect. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0095 — Evaluate paper: Probabilistic Time Series Forecasting with Implicit Quantile Networks
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.77s
+- **Cambios:** docs/knowledge/papers/2107.03743v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Probabilistic Time Series Forecasting with Implici. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0096 — Evaluate paper: The diagonal slice of Schottky space
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.54s
+- **Cambios:** docs/knowledge/papers/1409.6863v1.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The diagonal slice of Schottky space. Decision: discard.
+```
+
+</details>
+
+## PAPER-0097 — Evaluate paper: Large Language Models for Time Series: A Survey
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.30s
+- **Cambios:** docs/knowledge/papers/2402.01801v3.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Large Language Models for Time Series: A Survey. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0098 — Evaluate paper: An Efficient ADMM Algorithm for Structural Break Detection in Multivariate Time Series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.72s
+- **Cambios:** docs/knowledge/papers/1711.08392v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: An Efficient ADMM Algorithm for Structural Break D. Decision: discard.
+```
+
+</details>
+
+## PAPER-0099 — Evaluate paper: Towards Time Series Reasoning with LLMs
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.44s
+- **Cambios:** docs/knowledge/papers/2409.11376v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Towards Time Series Reasoning with LLMs. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0100 — Evaluate paper: Time series aggregation for optimization: One-size-fits-all?
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.76s
+- **Cambios:** docs/knowledge/papers/2206.03186v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Time series aggregation for optimization: One-size. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0101 — Evaluate paper: Principal component analysis for second-order stationary vector time series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.71s
+- **Cambios:** docs/knowledge/papers/1410.2323v4.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Principal component analysis for second-order stat. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0102 — Evaluate paper: Data Augmentation for Multivariate Time Series Classification: An Experimental Study
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.30s
+- **Cambios:** docs/knowledge/papers/2406.06518v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Data Augmentation for Multivariate Time Series Cla. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0103 — Evaluate paper: Interventional Time Series Priors for Causal Foundation Models
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.40s
+- **Cambios:** docs/knowledge/papers/2603.11090v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Interventional Time Series Priors for Causal Found. Decision: discard.
+```
+
+</details>
+
+## PAPER-0104 — Evaluate paper: Time Series Analysis: yesterday, today, tomorrow
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.51s
+- **Cambios:** docs/knowledge/papers/2406.06453v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Time Series Analysis: yesterday, today, tomorrow. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0105 — Evaluate paper: Hyperbolic decay time series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.24s
+- **Cambios:** docs/knowledge/papers/1611.00826v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Hyperbolic decay time series. Decision: discard.
+```
+
+</details>
+
+## PAPER-0106 — Evaluate paper: The Federal Reserve's Response to the Global Financial Crisis and Its Long-Term Impact: An Interr...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.42s
+- **Cambios:** docs/knowledge/papers/2305.12318v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The Federal Reserve's Response to the Global Finan. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0107 — Evaluate paper: Dynamic Linear Coregionalization for Realistic Synthetic Multivariate Time Series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.48s
+- **Cambios:** docs/knowledge/papers/2604.05064v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Dynamic Linear Coregionalization for Realistic Syn. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0108 — Evaluate paper: Latent Gaussian Count Time Series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.47s
+- **Cambios:** docs/knowledge/papers/1811.00203v3.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Latent Gaussian Count Time Series. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0109 — Evaluate paper: Self-Interpretable Time Series Prediction with Counterfactual Explanations
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.39s
+- **Cambios:** docs/knowledge/papers/2306.06024v3.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Self-Interpretable Time Series Prediction with Cou. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0110 — Evaluate paper: What Constitutes Good Contrastive Learning in Time-Series Forecasting?
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.71s
+- **Cambios:** docs/knowledge/papers/2306.12086v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: What Constitutes Good Contrastive Learning in Time. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0111 — Evaluate paper: On the optimal prediction of extreme events in heavy-tailed time series with applications to sola...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.45s
+- **Cambios:** docs/knowledge/papers/2407.11887v2.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: On the optimal prediction of extreme events in hea. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0112 — Evaluate paper: Co-occurrence matrices of time series applied to literary works
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.64s
+- **Cambios:** docs/knowledge/papers/1406.7168v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Co-occurrence matrices of time series applied to l. Decision: discard.
+```
+
+</details>
+
+## PAPER-0113 — Evaluate paper: Multiple Change Point Detection and Validation in Autoregressive Time Series Data
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.51s
+- **Cambios:** docs/knowledge/papers/1912.07775v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Multiple Change Point Detection and Validation in . Decision: discard.
+```
+
+</details>
+
+## PAPER-0114 — Evaluate paper: MLAT: Metric Learning for kNN in Streaming Time Series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.59s
+- **Cambios:** docs/knowledge/papers/1910.10368v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: MLAT: Metric Learning for kNN in Streaming Time Se. Decision: discard.
+```
+
+</details>
+
+## PAPER-0115 — Evaluate paper: Combining domain knowledge and statistical models in time series analysis
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.97s
+- **Cambios:** docs/knowledge/papers/math_0702814v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Combining domain knowledge and statistical models . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0116 — Evaluate paper: Deep Generative Models for Synthetic Financial Data: Applications to Portfolio and Risk Modeling
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.70s
+- **Cambios:** docs/knowledge/papers/2512.21798v2.md
+- **Decisiones:** adapt: Potentially relevant: 9 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Deep Generative Models for Synthetic Financial Dat. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0117 — Evaluate paper: Approximate Probabilistic Inference for Time-Series Data A Robust Latent Gaussian Model With Temp...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.47s
+- **Cambios:** docs/knowledge/papers/2411.09312v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Approximate Probabilistic Inference for Time-Serie. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0118 — Evaluate paper: Shapelets-Enriched Selective Forecasting using Time Series Foundation Models
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.54s
+- **Cambios:** docs/knowledge/papers/2601.11821v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Shapelets-Enriched Selective Forecasting using Tim. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0119 — Evaluate paper: FinPT: Financial Risk Prediction with Profile Tuning on Pretrained Foundation Models
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.52s
+- **Cambios:** docs/knowledge/papers/2308.00065v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: FinPT: Financial Risk Prediction with Profile Tuni. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0120 — Evaluate paper: Towards Self-Supervised Foundation Models for Critical Care Time Series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.63s
+- **Cambios:** docs/knowledge/papers/2509.19885v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Towards Self-Supervised Foundation Models for Crit. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0121 — Evaluate paper: Using Causality for Enhanced Prediction of Web Traffic Time Series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.62s
+- **Cambios:** docs/knowledge/papers/2502.00612v2.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Using Causality for Enhanced Prediction of Web Tra. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0122 — Evaluate paper: The continuous-time limit of quasi score-driven volatility models
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.62s
+- **Cambios:** docs/knowledge/papers/2409.14734v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The continuous-time limit of quasi score-driven vo. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0123 — Evaluate paper: Predict, Refine, Synthesize: Self-Guiding Diffusion Models for Probabilistic Time Series Forecasting
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.54s
+- **Cambios:** docs/knowledge/papers/2307.11494v3.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Predict, Refine, Synthesize: Self-Guiding Diffusio. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0124 — Evaluate paper: A Note on Local Linear Regression for Time Series in Banach Spaces
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.79s
+- **Cambios:** docs/knowledge/papers/2503.15039v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A Note on Local Linear Regression for Time Series . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0125 — Evaluate paper: Intelligent Trading System: Multidimensional financial time series clustering
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.67s
+- **Cambios:** docs/knowledge/papers/2206.08855v3.md
+- **Decisiones:** adapt: Potentially relevant: 9 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Intelligent Trading System: Multidimensional finan. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0126 — Evaluate paper: On Multivariate Financial Time Series Classification
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.64s
+- **Cambios:** docs/knowledge/papers/2504.17664v2.md
+- **Decisiones:** adapt: Potentially relevant: 8 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: On Multivariate Financial Time Series Classificati. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0127 — Evaluate paper: Bitcoin Forecasting with Classical Time Series Models on Prices and Volatility
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.73s
+- **Cambios:** docs/knowledge/papers/2511.06224v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Bitcoin Forecasting with Classical Time Series Mod. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0128 — Evaluate paper: Structured Black Box Variational Inference for Latent Time Series Models
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.70s
+- **Cambios:** docs/knowledge/papers/1707.01069v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Structured Black Box Variational Inference for Lat. Decision: discard.
+```
+
+</details>
+
+## PAPER-0129 — Evaluate paper: WaveMoE: A Wavelet-Enhanced Mixture-of-Experts Foundation Model for Time Series Forecasting
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.53s
+- **Cambios:** docs/knowledge/papers/2604.10544v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: WaveMoE: A Wavelet-Enhanced Mixture-of-Experts Fou. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0130 — Evaluate paper: JANET: Joint Adaptive predictioN-region Estimation for Time-series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.74s
+- **Cambios:** docs/knowledge/papers/2407.06390v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: JANET: Joint Adaptive predictioN-region Estimation. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0131 — Evaluate paper: Asset returns and volatility clustering in financial time series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.37s
+- **Cambios:** docs/knowledge/papers/1002.0284v2.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Asset returns and volatility clustering in financi. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0132 — Evaluate paper: Time Series and Related Topics. In Memory of Ching-Zong Wei
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.59s
+- **Cambios:** docs/knowledge/papers/math_0703053v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Time Series and Related Topics. In Memory of Ching. Decision: discard.
+```
+
+</details>
+
+## PAPER-0133 — Evaluate paper: Introducing the Attribution Stability Indicator: a Measure for Time Series XAI Attributions
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.75s
+- **Cambios:** docs/knowledge/papers/2310.04178v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Introducing the Attribution Stability Indicator: a. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0134 — Evaluate paper: Lead-lag detection and network clustering for multivariate time series with an application to the...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.73s
+- **Cambios:** docs/knowledge/papers/2201.08283v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Lead-lag detection and network clustering for mult. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0135 — Evaluate paper: MQRetNN: Multi-Horizon Time Series Forecasting with Retrieval Augmentation
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.52s
+- **Cambios:** docs/knowledge/papers/2207.10517v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: MQRetNN: Multi-Horizon Time Series Forecasting wit. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0136 — Evaluate paper: Estimating the predictability of economic and financial time series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.58s
+- **Cambios:** docs/knowledge/papers/1212.2758v1.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Estimating the predictability of economic and fina. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0137 — Evaluate paper: Fast, Interpretable, and Deterministic Time Series Classification With a Bag-of-Receptive-Fields
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.65s
+- **Cambios:** docs/knowledge/papers/2311.18029v2.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Fast, Interpretable, and Deterministic Time Series. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0138 — Evaluate paper: RAxSS: Retrieval-Augmented Sparse Sampling for Explainable Variable-Length Medical Time Series Cl...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.56s
+- **Cambios:** docs/knowledge/papers/2510.02936v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: RAxSS: Retrieval-Augmented Sparse Sampling for Exp. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0139 — Evaluate paper: TSKANMixer: Kolmogorov-Arnold Networks with MLP-Mixer Model for Time Series Forecasting
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.51s
+- **Cambios:** docs/knowledge/papers/2502.18410v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: TSKANMixer: Kolmogorov-Arnold Networks with MLP-Mi. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0140 — Evaluate paper: Introduction to Dynamic Linear Models for Time Series Analysis
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.54s
+- **Cambios:** docs/knowledge/papers/1903.11309v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Introduction to Dynamic Linear Models for Time Ser. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0141 — Evaluate paper: Changing Data Sources in the Age of Machine Learning for Official Statistics
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.75s
+- **Cambios:** docs/knowledge/papers/2306.04338v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Changing Data Sources in the Age of Machine Learni. Decision: discard.
+```
+
+</details>
+
+## PAPER-0142 — Evaluate paper: DOME: Recommendations for supervised machine learning validation in biology
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.61s
+- **Cambios:** docs/knowledge/papers/2006.16189v4.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: DOME: Recommendations for supervised machine learn. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0143 — Evaluate paper: Learning Curves for Decision Making in Supervised Machine Learning: A Survey
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.49s
+- **Cambios:** docs/knowledge/papers/2201.12150v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Learning Curves for Decision Making in Supervised . Decision: discard.
+```
+
+</details>
+
+## PAPER-0144 — Evaluate paper: Active learning for data streams: a survey
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.43s
+- **Cambios:** docs/knowledge/papers/2302.08893v4.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Active learning for data streams: a survey. Decision: discard.
+```
+
+</details>
+
+## PAPER-0145 — Evaluate paper: Physics-Inspired Interpretability Of Machine Learning Models
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.41s
+- **Cambios:** docs/knowledge/papers/2304.02381v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Physics-Inspired Interpretability Of Machine Learn. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0146 — Evaluate paper: FinRL: Deep Reinforcement Learning Framework to Automate Trading in Quantitative Finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.64s
+- **Cambios:** docs/knowledge/papers/2111.09395v1.md
+- **Decisiones:** adapt: Potentially relevant: 9 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: FinRL: Deep Reinforcement Learning Framework to Au. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0147 — Evaluate paper: Privacy-preserving machine learning for healthcare: open challenges and future perspectives
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.52s
+- **Cambios:** docs/knowledge/papers/2303.15563v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Privacy-preserving machine learning for healthcare. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0148 — Evaluate paper: A Benchmark Study of Machine Learning Models for Online Fake News Detection
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.57s
+- **Cambios:** docs/knowledge/papers/1905.04749v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A Benchmark Study of Machine Learning Models for O. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0149 — Evaluate paper: MerLin: A Discovery Engine for Photonic and Hybrid Quantum Machine Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.44s
+- **Cambios:** docs/knowledge/papers/2602.11092v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: MerLin: A Discovery Engine for Photonic and Hybrid. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0150 — Evaluate paper: Emotion in Reinforcement Learning Agents and Robots: A Survey
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.53s
+- **Cambios:** docs/knowledge/papers/1705.05172v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Emotion in Reinforcement Learning Agents and Robot. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0151 — Evaluate paper: Fourier Learning Machines: Nonharmonic Fourier-Based Neural Networks for Scientific Machine Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.64s
+- **Cambios:** docs/knowledge/papers/2509.08759v3.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Fourier Learning Machines: Nonharmonic Fourier-Bas. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0152 — Evaluate paper: MEMe: An Accurate Maximum Entropy Method for Efficient Approximations in Large-Scale Machine Lear...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.59s
+- **Cambios:** docs/knowledge/papers/1906.01101v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: MEMe: An Accurate Maximum Entropy Method for Effic. Decision: discard.
+```
+
+</details>
+
+## PAPER-0153 — Evaluate paper: Generalizing Machine Learning Evaluation through the Integration of Shannon Entropy and Rough Set...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.59s
+- **Cambios:** docs/knowledge/papers/2404.12511v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Generalizing Machine Learning Evaluation through t. Decision: discard.
+```
+
+</details>
+
+## PAPER-0154 — Evaluate paper: ALERT-Transformer: Bridging Asynchronous and Synchronous Machine Learning for Real-Time Event-bas...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.80s
+- **Cambios:** docs/knowledge/papers/2402.01393v3.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: ALERT-Transformer: Bridging Asynchronous and Synch. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0155 — Evaluate paper: Learning Representations from Dendrograms
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.60s
+- **Cambios:** docs/knowledge/papers/1812.09225v4.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Learning Representations from Dendrograms. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0156 — Evaluate paper: Public Policymaking for International Agricultural Trade using Association Rules and Ensemble Mac...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.55s
+- **Cambios:** docs/knowledge/papers/2111.07508v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Public Policymaking for International Agricultural. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0157 — Evaluate paper: Unsupervised Representation Learning with Minimax Distance Measures
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.68s
+- **Cambios:** docs/knowledge/papers/1812.09225v4.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Unsupervised Representation Learning with Minimax . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0158 — Evaluate paper: Beyond Volume: The Impact of Complex Healthcare Data on the Machine Learning Pipeline
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.66s
+- **Cambios:** docs/knowledge/papers/1706.01513v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Beyond Volume: The Impact of Complex Healthcare Da. Decision: discard.
+```
+
+</details>
+
+## PAPER-0159 — Evaluate paper: Automatic Machine Learning by Pipeline Synthesis using Model-Based Reinforcement Learning and a G...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.48s
+- **Cambios:** docs/knowledge/papers/1905.10345v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Automatic Machine Learning by Pipeline Synthesis u. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0160 — Evaluate paper: Explanatory machine learning for sequential human teaching
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.75s
+- **Cambios:** docs/knowledge/papers/2205.10250v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Explanatory machine learning for sequential human . Decision: discard.
+```
+
+</details>
+
+## PAPER-0161 — Evaluate paper: Reproducibility in Machine Learning for Health
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.67s
+- **Cambios:** docs/knowledge/papers/1907.01463v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Reproducibility in Machine Learning for Health. Decision: discard.
+```
+
+</details>
+
+## PAPER-0162 — Evaluate paper: ML-Schema: Exposing the Semantics of Machine Learning with Schemas and Ontologies
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.95s
+- **Cambios:** docs/knowledge/papers/1807.05351v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: ML-Schema: Exposing the Semantics of Machine Learn. Decision: discard.
+```
+
+</details>
+
+## PAPER-0163 — Evaluate paper: A Framework for Implementing Machine Learning on Omics Data
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.43s
+- **Cambios:** docs/knowledge/papers/1811.10455v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A Framework for Implementing Machine Learning on O. Decision: discard.
+```
+
+</details>
+
+## PAPER-0164 — Evaluate paper: Stop Explaining Black Box Machine Learning Models for High Stakes Decisions and Use Interpretable...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.45s
+- **Cambios:** docs/knowledge/papers/1811.10154v3.md
+- **Decisiones:** discard: Low relevance: irrelevant keywords (1) outweigh relevant (2)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Stop Explaining Black Box Machine Learning Models . Decision: discard.
+```
+
+</details>
+
+## PAPER-0165 — Evaluate paper: Teaching Uncertainty Quantification in Machine Learning through Use Cases
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.66s
+- **Cambios:** docs/knowledge/papers/2108.08712v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Teaching Uncertainty Quantification in Machine Lea. Decision: discard.
+```
+
+</details>
+
+## PAPER-0166 — Evaluate paper: The Scientific Method in the Science of Machine Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.27s
+- **Cambios:** docs/knowledge/papers/1904.10922v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The Scientific Method in the Science of Machine Le. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0167 — Evaluate paper: Multimodal Machine Learning for Automated ICD Coding
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.57s
+- **Cambios:** docs/knowledge/papers/1810.13348v4.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Multimodal Machine Learning for Automated ICD Codi. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0168 — Evaluate paper: On-Device Machine Learning: An Algorithms and Learning Theory Perspective
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.53s
+- **Cambios:** docs/knowledge/papers/1911.00623v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: On-Device Machine Learning: An Algorithms and Lear. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0169 — Evaluate paper: Machine Learning for Health (ML4H) Workshop at NeurIPS 2018
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.64s
+- **Cambios:** docs/knowledge/papers/1811.07216v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Machine Learning for Health (ML4H) Workshop at Neu. Decision: discard.
+```
+
+</details>
+
+## PAPER-0170 — Evaluate paper: Bayesian Differential Privacy for Machine Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.46s
+- **Cambios:** docs/knowledge/papers/1901.09697v5.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Bayesian Differential Privacy for Machine Learning. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0171 — Evaluate paper: Towards Quantification of Bias in Machine Learning for Healthcare: A Case Study of Renal Failure ...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.36s
+- **Cambios:** docs/knowledge/papers/1911.07679v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Towards Quantification of Bias in Machine Learning. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0172 — Evaluate paper: TapNet: Neural Network Augmented with Task-Adaptive Projection for Few-Shot Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.32s
+- **Cambios:** docs/knowledge/papers/1905.06549v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: TapNet: Neural Network Augmented with Task-Adaptiv. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0173 — Evaluate paper: Isoelastic Agents and Wealth Updates in Machine Learning Markets
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.63s
+- **Cambios:** docs/knowledge/papers/1206.6443v2.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Isoelastic Agents and Wealth Updates in Machine Le. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0174 — Evaluate paper: Machine Learning in Python: Main developments and technology trends in data science, machine lear...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.57s
+- **Cambios:** docs/knowledge/papers/2002.04803v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Machine Learning in Python: Main developments and . Decision: discard.
+```
+
+</details>
+
+## PAPER-0175 — Evaluate paper: Quantum Game Theory in Finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.46s
+- **Cambios:** docs/knowledge/papers/quant-ph_0406129v1.md
+- **Decisiones:** discard: Low relevance: irrelevant keywords (1) outweigh relevant (1)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Quantum Game Theory in Finance. Decision: discard.
+```
+
+</details>
+
+## PAPER-0176 — Evaluate paper: Law and Adversarial Machine Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.38s
+- **Cambios:** docs/knowledge/papers/1810.10731v3.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Law and Adversarial Machine Learning. Decision: discard.
+```
+
+</details>
+
+## PAPER-0177 — Evaluate paper: RESIST: Resilient Decentralized Learning Using Consensus Gradient Descent
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.56s
+- **Cambios:** docs/knowledge/papers/2502.07977v3.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: RESIST: Resilient Decentralized Learning Using Con. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0178 — Evaluate paper: A Machine Learning Approach for Recruitment Prediction in Clinical Trial Design
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.60s
+- **Cambios:** docs/knowledge/papers/2111.07407v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A Machine Learning Approach for Recruitment Predic. Decision: discard.
+```
+
+</details>
+
+## PAPER-0179 — Evaluate paper: SmartChoices: Hybridizing Programming and Machine Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.33s
+- **Cambios:** docs/knowledge/papers/1810.00619v3.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: SmartChoices: Hybridizing Programming and Machine . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0180 — Evaluate paper: Towards CRISP-ML(Q): A Machine Learning Process Model with Quality Assurance Methodology
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.42s
+- **Cambios:** docs/knowledge/papers/2003.05155v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Towards CRISP-ML(Q): A Machine Learning Process Mo. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0181 — Evaluate paper: Automatic Layout Generation with Applications in Machine Learning Engine Evaluation
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.39s
+- **Cambios:** docs/knowledge/papers/1912.05796v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Automatic Layout Generation with Applications in M. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0182 — Evaluate paper: Unfairness towards subjective opinions in Machine Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.64s
+- **Cambios:** docs/knowledge/papers/1911.02455v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Unfairness towards subjective opinions in Machine . Decision: discard.
+```
+
+</details>
+
+## PAPER-0183 — Evaluate paper: Evaluating Machine Learning Models for Supernova Gravitational Wave Signal Classification
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.42s
+- **Cambios:** docs/knowledge/papers/2409.14508v2.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Evaluating Machine Learning Models for Supernova G. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0184 — Evaluate paper: An Inertial Newton Algorithm for Deep Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.56s
+- **Cambios:** docs/knowledge/papers/1905.12278v6.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: An Inertial Newton Algorithm for Deep Learning. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0185 — Evaluate paper: U-Fair: Uncertainty-based Multimodal Multitask Learning for Fairer Depression Detection
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.65s
+- **Cambios:** docs/knowledge/papers/2501.09687v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: U-Fair: Uncertainty-based Multimodal Multitask Lea. Decision: discard.
+```
+
+</details>
+
+## PAPER-0186 — Evaluate paper: Alpha MAML: Adaptive Model-Agnostic Meta-Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.49s
+- **Cambios:** docs/knowledge/papers/1905.07435v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Alpha MAML: Adaptive Model-Agnostic Meta-Learning. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0187 — Evaluate paper: Asymptotics of Network Embeddings Learned via Subsampling
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.59s
+- **Cambios:** docs/knowledge/papers/2107.02363v4.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Asymptotics of Network Embeddings Learned via Subs. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0188 — Evaluate paper: Model-Agnostic Interpretability of Machine Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.37s
+- **Cambios:** docs/knowledge/papers/1606.05386v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Model-Agnostic Interpretability of Machine Learnin. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0189 — Evaluate paper: InfoGram and Admissible Machine Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.36s
+- **Cambios:** docs/knowledge/papers/2108.07380v2.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: InfoGram and Admissible Machine Learning. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0190 — Evaluate paper: ReSet: Learning Recurrent Dynamic Routing in ResNet-like Neural Networks
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.52s
+- **Cambios:** docs/knowledge/papers/1811.04380v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: ReSet: Learning Recurrent Dynamic Routing in ResNe. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0191 — Evaluate paper: On Hyperparameter Optimization of Machine Learning Algorithms: Theory and Practice
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.38s
+- **Cambios:** docs/knowledge/papers/2007.15745v3.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: On Hyperparameter Optimization of Machine Learning. Decision: discard.
+```
+
+</details>
+
+## PAPER-0192 — Evaluate paper: AutoML-Zero: Evolving Machine Learning Algorithms From Scratch
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.25s
+- **Cambios:** docs/knowledge/papers/2003.03384v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: AutoML-Zero: Evolving Machine Learning Algorithms . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0193 — Evaluate paper: FinRL-Podracer: High Performance and Scalable Deep Reinforcement Learning for Quantitative Finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.44s
+- **Cambios:** docs/knowledge/papers/2111.05188v1.md
+- **Decisiones:** adapt: Potentially relevant: 12 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: FinRL-Podracer: High Performance and Scalable Deep. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0194 — Evaluate paper: Learning Generative Models across Incomparable Spaces
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.68s
+- **Cambios:** docs/knowledge/papers/1905.05461v2.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Learning Generative Models across Incomparable Spa. Decision: discard.
+```
+
+</details>
+
+## PAPER-0195 — Evaluate paper: Transfer Learning with Pre-trained Conditional Generative Models
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.43s
+- **Cambios:** docs/knowledge/papers/2204.12833v3.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Transfer Learning with Pre-trained Conditional Gen. Decision: discard.
+```
+
+</details>
+
+## PAPER-0196 — Evaluate paper: Is machine learning good or bad for the natural sciences?
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.29s
+- **Cambios:** docs/knowledge/papers/2405.18095v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Is machine learning good or bad for the natural sc. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0197 — Evaluate paper: DriveML: An R Package for Driverless Machine Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.77s
+- **Cambios:** docs/knowledge/papers/2005.00478v3.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: DriveML: An R Package for Driverless Machine Learn. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0198 — Evaluate paper: The No Free Lunch Theorem, Kolmogorov Complexity, and the Role of Inductive Biases in Machine Lea...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.24s
+- **Cambios:** docs/knowledge/papers/2304.05366v3.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The No Free Lunch Theorem, Kolmogorov Complexity, . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0199 — Evaluate paper: Migration through Machine Learning Lens -- Predicting Sexual and Reproductive Health Vulnerabilit...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.54s
+- **Cambios:** docs/knowledge/papers/1910.02390v4.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Migration through Machine Learning Lens -- Predict. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0200 — Evaluate paper: Stochastic Trust Region Inexact Newton Method for Large-scale Machine Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.30s
+- **Cambios:** docs/knowledge/papers/1812.10426v3.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Stochastic Trust Region Inexact Newton Method for . Decision: discard.
+```
+
+</details>
+
+## PAPER-0201 — Evaluate paper: Federated Learning with Superquantile Aggregation for Heterogeneous Data
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.35s
+- **Cambios:** docs/knowledge/papers/2112.09429v2.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Federated Learning with Superquantile Aggregation . Decision: discard.
+```
+
+</details>
+
+## PAPER-0202 — Evaluate paper: Kernel Normalized Convolutional Networks for Privacy-Preserving Machine Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.47s
+- **Cambios:** docs/knowledge/papers/2210.00053v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Kernel Normalized Convolutional Networks for Priva. Decision: discard.
+```
+
+</details>
+
+## PAPER-0203 — Evaluate paper: Why Interpretability in Machine Learning? An Answer Using Distributed Detection and Data Fusion T...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.55s
+- **Cambios:** docs/knowledge/papers/1806.09710v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Why Interpretability in Machine Learning? An Answe. Decision: discard.
+```
+
+</details>
+
+## PAPER-0204 — Evaluate paper: Proceedings of the 29th International Conference on Machine Learning (ICML-12)
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.43s
+- **Cambios:** docs/knowledge/papers/1207.4676v2.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Proceedings of the 29th International Conference o. Decision: discard.
+```
+
+</details>
+
+## PAPER-0205 — Evaluate paper: Automated Machine Learning for Unsupervised Tabular Tasks
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.41s
+- **Cambios:** docs/knowledge/papers/2510.07569v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Automated Machine Learning for Unsupervised Tabula. Decision: discard.
+```
+
+</details>
+
+## PAPER-0206 — Evaluate paper: Learning Flat Latent Manifolds with VAEs
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.39s
+- **Cambios:** docs/knowledge/papers/2002.04881v3.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Learning Flat Latent Manifolds with VAEs. Decision: discard.
+```
+
+</details>
+
+## PAPER-0207 — Evaluate paper: ChainerRL: A Deep Reinforcement Learning Library
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.27s
+- **Cambios:** docs/knowledge/papers/1912.03905v2.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: ChainerRL: A Deep Reinforcement Learning Library. Decision: discard.
+```
+
+</details>
+
+## PAPER-0208 — Evaluate paper: Estimation of Corporate Greenhouse Gas Emissions via Machine Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.42s
+- **Cambios:** docs/knowledge/papers/2109.04318v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Estimation of Corporate Greenhouse Gas Emissions v. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0209 — Evaluate paper: Hidden Stratification Causes Clinically Meaningful Failures in Machine Learning for Medical Imaging
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.49s
+- **Cambios:** docs/knowledge/papers/1909.12475v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Hidden Stratification Causes Clinically Meaningful. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0210 — Evaluate paper: Deep Reinforcement Learning for Asset Allocation in US Equities
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.57s
+- **Cambios:** docs/knowledge/papers/2111.05188v1.md
+- **Decisiones:** adapt: Potentially relevant: 13 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Deep Reinforcement Learning for Asset Allocation i. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0211 — Evaluate paper: Optimal Portfolio with Power Utility of Absolute and Relative Wealth
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.28s
+- **Cambios:** docs/knowledge/papers/2105.08139v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Optimal Portfolio with Power Utility of Absolute a. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0212 — Evaluate paper: Portfolio Optimization
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.92s
+- **Cambios:** docs/knowledge/papers/2605.28853v2.md
+- **Decisiones:** adapt: Potentially relevant: 10 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Portfolio Optimization. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0213 — Evaluate paper: Cross-validated covariance estimators for high-dimensional minimum-variance portfolios
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.40s
+- **Cambios:** docs/knowledge/papers/1910.13960v5.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Cross-validated covariance estimators for high-dim. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0214 — Evaluate paper: Optimal Tracking Portfolio with A Ratcheting Capital Benchmark
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.43s
+- **Cambios:** docs/knowledge/papers/2006.13661v5.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Optimal Tracking Portfolio with A Ratcheting Capit. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0215 — Evaluate paper: Optimal portfolio under ratio-type periodic evaluation in stochastic factor models under convex t...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.43s
+- **Cambios:** docs/knowledge/papers/2411.13579v2.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Optimal portfolio under ratio-type periodic evalua. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0216 — Evaluate paper: Portfolio optimization with two coherent risk measures
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.36s
+- **Cambios:** docs/knowledge/papers/1903.10454v3.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Portfolio optimization with two coherent risk meas. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0217 — Evaluate paper: Portfolio Selection with Mandatory Bequest
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.37s
+- **Cambios:** docs/knowledge/papers/1409.3969v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Portfolio Selection with Mandatory Bequest. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0218 — Evaluate paper: Sparsity and Stability for Minimum-Variance Portfolios
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.26s
+- **Cambios:** docs/knowledge/papers/1910.11840v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Sparsity and Stability for Minimum-Variance Portfo. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0219 — Evaluate paper: P vs NP Problem in Portfolio Optimization: Integrating the Markowitz-CAPM Framework with Cardinal...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.44s
+- **Cambios:** docs/knowledge/papers/2603.15652v1.md
+- **Decisiones:** adapt: Potentially relevant: 10 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: P vs NP Problem in Portfolio Optimization: Integra. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0220 — Evaluate paper: On the solution existence and stability of polynomial optimization problems
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.38s
+- **Cambios:** docs/knowledge/papers/1808.06100v6.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: On the solution existence and stability of polynom. Decision: discard.
+```
+
+</details>
+
+## PAPER-0221 — Evaluate paper: On optimal tracking portfolio in incomplete markets: The reinforcement learning approach
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.64s
+- **Cambios:** docs/knowledge/papers/2311.14318v2.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: On optimal tracking portfolio in incomplete market. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0222 — Evaluate paper: Tukey's transformational ladder for portfolio management
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.55s
+- **Cambios:** docs/knowledge/papers/1603.06050v5.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Tukey's transformational ladder for portfolio mana. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0223 — Evaluate paper: Convergence Analyses of Davis-Yin Splitting via Scaled Relative Graphs II: Convex Optimization Pr...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.46s
+- **Cambios:** docs/knowledge/papers/2211.15604v2.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Convergence Analyses of Davis-Yin Splitting via Sc. Decision: discard.
+```
+
+</details>
+
+## PAPER-0224 — Evaluate paper: Risk Sensitive Portfolio Optimization with Default Contagion and Regime-Switching
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.43s
+- **Cambios:** docs/knowledge/papers/1712.05676v4.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Risk Sensitive Portfolio Optimization with Default. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0225 — Evaluate paper: Optimal design of frame structures with mixed categorical and continuous design variables using t...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.38s
+- **Cambios:** docs/knowledge/papers/2501.00258v1.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Optimal design of frame structures with mixed cate. Decision: discard.
+```
+
+</details>
+
+## PAPER-0226 — Evaluate paper: Two-Scale Optimization of Graded Lattice Structures respecting Buckling on Micro- and Macroscale
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.39s
+- **Cambios:** docs/knowledge/papers/2303.08710v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Two-Scale Optimization of Graded Lattice Structure. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0227 — Evaluate paper: Optimizing Transition Strategies for Small to Medium Sized Portfolios
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.31s
+- **Cambios:** docs/knowledge/papers/2401.13126v2.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Optimizing Transition Strategies for Small to Medi. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0228 — Evaluate paper: Portfolio Optimization under Shortfall Risk Constraint
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.69s
+- **Cambios:** docs/knowledge/papers/1501.07480v4.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Portfolio Optimization under Shortfall Risk Constr. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0229 — Evaluate paper: Wasserstein-Kelly Portfolios: A Robust Data-Driven Solution to Optimize Portfolio Growth
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.48s
+- **Cambios:** docs/knowledge/papers/2302.13979v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Wasserstein-Kelly Portfolios: A Robust Data-Driven. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0230 — Evaluate paper: Functional portfolio optimization in stochastic portfolio theory
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.41s
+- **Cambios:** docs/knowledge/papers/2103.10925v3.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Functional portfolio optimization in stochastic po. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0231 — Evaluate paper: Generalizing Markowitz Portfolio Optimization by a Quadratic Risk Measure
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.68s
+- **Cambios:** docs/knowledge/papers/2608.24449v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Generalizing Markowitz Portfolio Optimization by a. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0232 — Evaluate paper: An efficient and easy-to-extend Matlab code of the Moving Morphable Component (MMC) method for th...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.38s
+- **Cambios:** docs/knowledge/papers/2201.02491v3.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: An efficient and easy-to-extend Matlab code of the. Decision: discard.
+```
+
+</details>
+
+## PAPER-0233 — Evaluate paper: Optimizing Sparse Mean-Reverting Portfolio
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.52s
+- **Cambios:** docs/knowledge/papers/2406.17155v1.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Optimizing Sparse Mean-Reverting Portfolio. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0234 — Evaluate paper: Portfolio Optimization with Entropic Value-at-Risk
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.44s
+- **Cambios:** docs/knowledge/papers/1708.05713v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Portfolio Optimization with Entropic Value-at-Risk. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0235 — Evaluate paper: Stochastic (Approximate) Proximal Point Methods: Convergence, Optimality, and Adaptivity
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.37s
+- **Cambios:** docs/knowledge/papers/1810.05633v2.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Stochastic (Approximate) Proximal Point Methods: C. Decision: discard.
+```
+
+</details>
+
+## PAPER-0236 — Evaluate paper: A Risk-Sensitive Portfolio Optimization Problem with Fixed Incomes Securities
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.57s
+- **Cambios:** docs/knowledge/papers/0711.2718v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A Risk-Sensitive Portfolio Optimization Problem wi. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0237 — Evaluate paper: Conic-Optimization Based Algorithms for Nonnegative Matrix Factorization
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.60s
+- **Cambios:** docs/knowledge/papers/2105.13646v3.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Conic-Optimization Based Algorithms for Nonnegativ. Decision: discard.
+```
+
+</details>
+
+## PAPER-0238 — Evaluate paper: LoCoV: low dimension covariance voting algorithm for portfolio optimization
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.57s
+- **Cambios:** docs/knowledge/papers/2204.00204v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: LoCoV: low dimension covariance voting algorithm f. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0239 — Evaluate paper: Survey Descent: A Multipoint Generalization of Gradient Descent for Nonsmooth Optimization
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.57s
+- **Cambios:** docs/knowledge/papers/2111.15645v5.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Survey Descent: A Multipoint Generalization of Gra. Decision: discard.
+```
+
+</details>
+
+## PAPER-0240 — Evaluate paper: Portfolio optimization with two quasiconvex risk measures
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.59s
+- **Cambios:** docs/knowledge/papers/1903.10454v3.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Portfolio optimization with two quasiconvex risk m. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0241 — Evaluate paper: Look-Ahead Benchmark Bias in Portfolio Performance Evaluation
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.56s
+- **Cambios:** docs/knowledge/papers/0810.1922v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Look-Ahead Benchmark Bias in Portfolio Performance. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0242 — Evaluate paper: Optimal Bond Portfolios
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.56s
+- **Cambios:** docs/knowledge/papers/math_0510333v2.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Optimal Bond Portfolios. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0243 — Evaluate paper: Belief Propagation Algorithm for Portfolio Optimization Problems
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.41s
+- **Cambios:** docs/knowledge/papers/1008.3746v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Belief Propagation Algorithm for Portfolio Optimiz. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0244 — Evaluate paper: Portfolio Optimization under Correlation Constraint
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.57s
+- **Cambios:** docs/knowledge/papers/1912.12521v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Portfolio Optimization under Correlation Constrain. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0245 — Evaluate paper: Convergence Results for Optimal Control Problems Governed by Elliptic Quasivariational Inequalities
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.29s
+- **Cambios:** docs/knowledge/papers/2005.11788v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Convergence Results for Optimal Control Problems G. Decision: discard.
+```
+
+</details>
+
+## PAPER-0246 — Evaluate paper: Portfolio Optimisation with Causal Networks
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.73s
+- **Cambios:** docs/knowledge/papers/2611.39911v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Portfolio Optimisation with Causal Networks. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0247 — Evaluate paper: Portfolio Optimization of Indonesian Banking Stocks Using Robust Optimization
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.61s
+- **Cambios:** docs/knowledge/papers/2510.15288v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Portfolio Optimization of Indonesian Banking Stock. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0248 — Evaluate paper: L1 penalization of volumetric dose objectives in optimal control of PDEs
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.50s
+- **Cambios:** docs/knowledge/papers/1607.01655v3.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: L1 penalization of volumetric dose objectives in o. Decision: discard.
+```
+
+</details>
+
+## PAPER-0249 — Evaluate paper: Multistage Portfolio Optimization: A Duality Result in Conic Market Models
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.22s
+- **Cambios:** docs/knowledge/papers/1601.00712v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Multistage Portfolio Optimization: A Duality Resul. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0250 — Evaluate paper: Risk management in multi-objective portfolio optimization under uncertainty
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.51s
+- **Cambios:** docs/knowledge/papers/2407.19936v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Risk management in multi-objective portfolio optim. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0251 — Evaluate paper: A Smooth Primal-Dual Optimization Framework for Nonsmooth Composite Convex Minimization
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.27s
+- **Cambios:** docs/knowledge/papers/1507.06243v7.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A Smooth Primal-Dual Optimization Framework for No. Decision: discard.
+```
+
+</details>
+
+## PAPER-0252 — Evaluate paper: Deep Stock Trading: A Hierarchical Reinforcement Learning Framework for Portfolio Optimization an...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.37s
+- **Cambios:** docs/knowledge/papers/2012.12620v2.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Deep Stock Trading: A Hierarchical Reinforcement L. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0253 — Evaluate paper: Examples of inconsistency in optimization by expected improvement
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.75s
+- **Cambios:** docs/knowledge/papers/1109.1320v2.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Examples of inconsistency in optimization by expec. Decision: discard.
+```
+
+</details>
+
+## PAPER-0254 — Evaluate paper: On Data-Driven Log-Optimal Portfolio: A Sliding Window Approach
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.41s
+- **Cambios:** docs/knowledge/papers/2206.12148v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: On Data-Driven Log-Optimal Portfolio: A Sliding Wi. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0255 — Evaluate paper: On Frequency-Based Optimal Portfolio with Transaction Costs
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.42s
+- **Cambios:** docs/knowledge/papers/2301.02754v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: On Frequency-Based Optimal Portfolio with Transact. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0256 — Evaluate paper: Relative Robust Portfolio Optimization
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.49s
+- **Cambios:** docs/knowledge/papers/1305.0144v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Relative Robust Portfolio Optimization. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0257 — Evaluate paper: On Accelerating Large-Scale Robust Portfolio Optimization
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.53s
+- **Cambios:** docs/knowledge/papers/2408.07879v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: On Accelerating Large-Scale Robust Portfolio Optim. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0258 — Evaluate paper: Robustifying Conditional Portfolio Decisions via Optimal Transport
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.60s
+- **Cambios:** docs/knowledge/papers/2103.16451v3.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Robustifying Conditional Portfolio Decisions via O. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0259 — Evaluate paper: Integrating multiple sources of ordinal information in portfolio optimization
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.40s
+- **Cambios:** docs/knowledge/papers/2211.00420v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Integrating multiple sources of ordinal informatio. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0260 — Evaluate paper: Risk Sensitive Portfolio Optimization in a Jump Diffusion Model with Regimes
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.47s
+- **Cambios:** docs/knowledge/papers/1712.05676v4.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Risk Sensitive Portfolio Optimization in a Jump Di. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0261 — Evaluate paper: Efficient and Near-Optimal Online Portfolio Selection
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.36s
+- **Cambios:** docs/knowledge/papers/2209.13932v2.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Efficient and Near-Optimal Online Portfolio Select. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0262 — Evaluate paper: Self-Supervised Learning of Iterative Solvers for Constrained Optimization
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.54s
+- **Cambios:** docs/knowledge/papers/2409.08066v3.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Self-Supervised Learning of Iterative Solvers for . Decision: discard.
+```
+
+</details>
+
+## PAPER-0263 — Evaluate paper: Portfolio Optimization under Convex Incentive Schemes
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.46s
+- **Cambios:** docs/knowledge/papers/1912.12521v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Portfolio Optimization under Convex Incentive Sche. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0264 — Evaluate paper: Deep Reinforcement Learning for Investor-Specific Portfolio Optimization: A Volatility-Guided Ass...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.48s
+- **Cambios:** docs/knowledge/papers/2111.05188v1.md
+- **Decisiones:** adapt: Potentially relevant: 14 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Deep Reinforcement Learning for Investor-Specific . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0265 — Evaluate paper: Efficient Solution of Portfolio Optimization Problems via Dimension Reduction and Sparsification
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.31s
+- **Cambios:** docs/knowledge/papers/2306.12639v1.md
+- **Decisiones:** adapt: Potentially relevant: 9 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Efficient Solution of Portfolio Optimization Probl. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0266 — Evaluate paper: Accelerated Particle Swarm Optimization and Support Vector Machine for Business Optimization and ...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.56s
+- **Cambios:** docs/knowledge/papers/1203.6577v1.md
+- **Decisiones:** discard: Low relevance: irrelevant keywords (1) outweigh relevant (1)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Accelerated Particle Swarm Optimization and Suppor. Decision: discard.
+```
+
+</details>
+
+## PAPER-0267 — Evaluate paper: Dynamic optimization of a portfolio
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.41s
+- **Cambios:** docs/knowledge/papers/1712.00585v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Dynamic optimization of a portfolio. Decision: discard.
+```
+
+</details>
+
+## PAPER-0268 — Evaluate paper: Optimal Sharing Rule for a Household with a Portfolio Management Problem
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.50s
+- **Cambios:** docs/knowledge/papers/1402.1052v3.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Optimal Sharing Rule for a Household with a Portfo. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0269 — Evaluate paper: Necessary and Sufficient Conditions for Frequency-Based Kelly Optimal Portfolio
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.38s
+- **Cambios:** docs/knowledge/papers/2004.12099v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Necessary and Sufficient Conditions for Frequency-. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0270 — Evaluate paper: Deep Reinforcement Learning for Stock Portfolio Optimization
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.23s
+- **Cambios:** docs/knowledge/papers/2111.05188v1.md
+- **Decisiones:** adapt: Potentially relevant: 13 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Deep Reinforcement Learning for Stock Portfolio Op. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0271 — Evaluate paper: On Cost-Sensitive Distributionally Robust Log-Optimal Portfolio
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.44s
+- **Cambios:** docs/knowledge/papers/2410.23536v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: On Cost-Sensitive Distributionally Robust Log-Opti. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0272 — Evaluate paper: Optimal Portfolio with Ratio Type Periodic Evaluation under Short-Selling Prohibition
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.72s
+- **Cambios:** docs/knowledge/papers/2311.12517v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Optimal Portfolio with Ratio Type Periodic Evaluat. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0273 — Evaluate paper: Non-linear shrinkage of the price return covariance matrix is far from optimal for portfolio opti...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.50s
+- **Cambios:** docs/knowledge/papers/2112.07521v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Non-linear shrinkage of the price return covarianc. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0274 — Evaluate paper: Bayesian Optimization for CVaR-based portfolio optimization
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.57s
+- **Cambios:** docs/knowledge/papers/2503.17737v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Bayesian Optimization for CVaR-based portfolio opt. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0275 — Evaluate paper: Optimal two-parameter portfolio management strategy with transaction costs
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.54s
+- **Cambios:** docs/knowledge/papers/2411.07949v2.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Optimal two-parameter portfolio management strateg. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0276 — Evaluate paper: Piecewise SOS-Convex Moment Optimization and Applications via Exact Semi-Definite Programs
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.51s
+- **Cambios:** docs/knowledge/papers/2402.07064v6.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Piecewise SOS-Convex Moment Optimization and Appli. Decision: discard.
+```
+
+</details>
+
+## PAPER-0277 — Evaluate paper: Random matrix approach for primal-dual portfolio optimization problems
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.62s
+- **Cambios:** docs/knowledge/papers/1709.04620v2.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Random matrix approach for primal-dual portfolio o. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0278 — Evaluate paper: Portfolio Optimization with Robust Covariance and Conditional Value-at-Risk Constraints
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.67s
+- **Cambios:** docs/knowledge/papers/2406.00610v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Portfolio Optimization with Robust Covariance and . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0279 — Evaluate paper: Portfolio Construction as Linearly Constrained Separable Optimization
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.69s
+- **Cambios:** docs/knowledge/papers/2103.05455v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Portfolio Construction as Linearly Constrained Sep. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0280 — Evaluate paper: Decomposition Pipeline for Large-Scale Portfolio Optimization with Applications to Near-Term Quan...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.60s
+- **Cambios:** docs/knowledge/papers/2409.10301v2.md
+- **Decisiones:** discard: Low relevance: irrelevant keywords (1) outweigh relevant (2)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Decomposition Pipeline for Large-Scale Portfolio O. Decision: discard.
+```
+
+</details>
+
+## PAPER-0281 — Evaluate paper: A Stochastic Processes Toolkit for Risk Management
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.65s
+- **Cambios:** docs/knowledge/papers/0812.4210v1.md
+- **Decisiones:** adapt: Potentially relevant: 8 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A Stochastic Processes Toolkit for Risk Management. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0282 — Evaluate paper: Robust blue-green urban flood risk management optimised with a genetic algorithm for multiple rai...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.61s
+- **Cambios:** docs/knowledge/papers/2502.12174v2.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Robust blue-green urban flood risk management opti. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0283 — Evaluate paper: Modelo de maturidade em gerenciamento de riscos em projetos (Project Risk Management Model Maturity)
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.31s
+- **Cambios:** docs/knowledge/papers/1801.06595v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Modelo de maturidade em gerenciamento de riscos em. Decision: discard.
+```
+
+</details>
+
+## PAPER-0284 — Evaluate paper: Sequential Design and Spatial Modeling for Portfolio Tail Risk Measurement
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.61s
+- **Cambios:** docs/knowledge/papers/1710.05204v2.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Sequential Design and Spatial Modeling for Portfol. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0285 — Evaluate paper: Understanding and managing blockchain protocol risks
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.51s
+- **Cambios:** docs/knowledge/papers/2310.10797v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Understanding and managing blockchain protocol ris. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0286 — Evaluate paper: Contraction or steady state? An analysis of credit risk management in Italy in the period 2008-2012
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.38s
+- **Cambios:** docs/knowledge/papers/1307.2465v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Contraction or steady state? An analysis of credit. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0287 — Evaluate paper: The role of the Model Validation function to manage and mitigate model risk
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.48s
+- **Cambios:** docs/knowledge/papers/1211.0225v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The role of the Model Validation function to manag. Decision: discard.
+```
+
+</details>
+
+## PAPER-0288 — Evaluate paper: Next Generation Models for Portfolio Risk Management: An Approach Using Financial Big Data
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.62s
+- **Cambios:** docs/knowledge/papers/2102.12783v3.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Next Generation Models for Portfolio Risk Manageme. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0289 — Evaluate paper: A generic nonparametric value-at-risk estimator for high dimensions
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.70s
+- **Cambios:** docs/knowledge/papers/2608.17481v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A generic nonparametric value-at-risk estimator fo. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0290 — Evaluate paper: On the Selection of Loss Severity Distributions to Model Operational Risk
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.56s
+- **Cambios:** docs/knowledge/papers/2107.03979v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: On the Selection of Loss Severity Distributions to. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0291 — Evaluate paper: Statistical Emulators for Pricing and Hedging Longevity Risk Products
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.68s
+- **Cambios:** docs/knowledge/papers/1508.00310v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Statistical Emulators for Pricing and Hedging Long. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0292 — Evaluate paper: Multi-curve HJM modelling for risk management
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.50s
+- **Cambios:** docs/knowledge/papers/1411.3977v3.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Multi-curve HJM modelling for risk management. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0293 — Evaluate paper: Evaluating Range Value at Risk Forecasts
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.17s
+- **Cambios:** docs/knowledge/papers/1902.04489v3.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Evaluating Range Value at Risk Forecasts. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0294 — Evaluate paper: Physical Climate Risk in Asset Management
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.52s
+- **Cambios:** docs/knowledge/papers/2504.19307v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Physical Climate Risk in Asset Management. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0295 — Evaluate paper: On the role of Föllmer-Schweizer minimal martingale measure in Risk Sensitive control Asset Manag...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.45s
+- **Cambios:** docs/knowledge/papers/1407.6649v2.md
+- **Decisiones:** adapt: Potentially relevant: 8 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: On the role of Föllmer-Schweizer minimal martingal. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0296 — Evaluate paper: Liquidity Stress Testing in Asset Management -- Part 3. Managing the Asset-Liability Liquidity Risk
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.45s
+- **Cambios:** docs/knowledge/papers/2110.01302v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Liquidity Stress Testing in Asset Management -- Pa. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0297 — Evaluate paper: Innovative Application of Artificial Intelligence Technology in Bank Credit Risk Management
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.57s
+- **Cambios:** docs/knowledge/papers/2404.18183v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Innovative Application of Artificial Intelligence . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0298 — Evaluate paper: Enhancing Efficiency of Pension Schemes through Effective Risk Governance: A Kenyan Perspective
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.45s
+- **Cambios:** docs/knowledge/papers/2511.11416v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Enhancing Efficiency of Pension Schemes through Ef. Decision: discard.
+```
+
+</details>
+
+## PAPER-0299 — Evaluate paper: Marking Systemic Portfolio Risk with Application to the Correlation Skew of Equity Baskets
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.62s
+- **Cambios:** docs/knowledge/papers/1012.4674v4.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Marking Systemic Portfolio Risk with Application t. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0300 — Evaluate paper: Introducing Variety in Risk Management
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.61s
+- **Cambios:** docs/knowledge/papers/cond-mat_0107208v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Introducing Variety in Risk Management. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0301 — Evaluate paper: Governance, Risk, and Regulation: A Framework for Improving Efficiency in Kenyan Pension Funds
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.62s
+- **Cambios:** docs/knowledge/papers/2511.10999v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Governance, Risk, and Regulation: A Framework for . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0302 — Evaluate paper: Implementing portfolio risk management and hedging in practice
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.88s
+- **Cambios:** docs/knowledge/papers/2309.15767v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Implementing portfolio risk management and hedging. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0303 — Evaluate paper: Liquidity Stress Testing in Asset Management -- Part 2. Modeling the Asset Liquidity Risk
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.73s
+- **Cambios:** docs/knowledge/papers/2110.01302v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Liquidity Stress Testing in Asset Management -- Pa. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0304 — Evaluate paper: Risk Concentration and Diversification: Second-Order Properties
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.71s
+- **Cambios:** docs/knowledge/papers/0910.2367v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Risk Concentration and Diversification: Second-Ord. Decision: discard.
+```
+
+</details>
+
+## PAPER-0305 — Evaluate paper: Measuring and Managing Carbon Risk in Investment Portfolios
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.85s
+- **Cambios:** docs/knowledge/papers/2008.13198v1.md
+- **Decisiones:** adapt: Potentially relevant: 9 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Measuring and Managing Carbon Risk in Investment P. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0306 — Evaluate paper: Cyber Risk Assessment for Capital Management
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.95s
+- **Cambios:** docs/knowledge/papers/2205.08435v4.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Cyber Risk Assessment for Capital Management. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0307 — Evaluate paper: Building a Dynamic System of Advanced Risk Management and Risk Assessment of the Company
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.84s
+- **Cambios:** docs/knowledge/papers/2202.00556v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Building a Dynamic System of Advanced Risk Managem. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0308 — Evaluate paper: Conditional value-at-risk under reward-penalty mechanism with applications to robust portfolio ma...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.85s
+- **Cambios:** docs/knowledge/papers/2610.09246v1.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Conditional value-at-risk under reward-penalty mec. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0309 — Evaluate paper: On Fairness of Systemic Risk Measures
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.93s
+- **Cambios:** docs/knowledge/papers/1803.09898v4.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: On Fairness of Systemic Risk Measures. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0310 — Evaluate paper: Portfolio Optimization and Tail-Risk Analytics of Actively Managed ETFs
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.88s
+- **Cambios:** docs/knowledge/papers/2607.03082v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Portfolio Optimization and Tail-Risk Analytics of . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0311 — Evaluate paper: Combining Reinforcement Learning and Barrier Functions for Adaptive Risk Management in Portfolio ...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.79s
+- **Cambios:** docs/knowledge/papers/2306.07013v1.md
+- **Decisiones:** adapt: Potentially relevant: 8 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Combining Reinforcement Learning and Barrier Funct. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0312 — Evaluate paper: Risk Measures for the Climate Transition Age: Why Symmetric Risk Budgets are unlikely to mitigate...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.04s
+- **Cambios:** docs/knowledge/papers/2610.18387v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Risk Measures for the Climate Transition Age: Why . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0313 — Evaluate paper: Optimal risk sharing, equilibria, and welfare with empirically realistic risk attitudes
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.82s
+- **Cambios:** docs/knowledge/papers/2401.03328v6.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Optimal risk sharing, equilibria, and welfare with. Decision: discard.
+```
+
+</details>
+
+## PAPER-0314 — Evaluate paper: Beyond probability-impact matrices in project risk management: A quantitative methodology for ris...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.91s
+- **Cambios:** docs/knowledge/papers/2405.20679v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Beyond probability-impact matrices in project risk. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0315 — Evaluate paper: Tail models and the statistical limit of accuracy in risk assessment
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.81s
+- **Cambios:** docs/knowledge/papers/1904.12113v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Tail models and the statistical limit of accuracy . Decision: discard.
+```
+
+</details>
+
+## PAPER-0316 — Evaluate paper: Risk Management with Tail Quasi-Linear Means
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.07s
+- **Cambios:** docs/knowledge/papers/1902.06941v3.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Risk Management with Tail Quasi-Linear Means. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0317 — Evaluate paper: Project Risk Management from the bottom-up: Activity Risk Index
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.71s
+- **Cambios:** docs/knowledge/papers/2406.00078v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Project Risk Management from the bottom-up: Activi. Decision: discard.
+```
+
+</details>
+
+## PAPER-0318 — Evaluate paper: What is the best risk measure in practice? A comparison of standard measures
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.86s
+- **Cambios:** docs/knowledge/papers/1312.1645v4.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: What is the best risk measure in practice? A compa. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0319 — Evaluate paper: Climate Risk Stress Testing in California: A Geospatial Framework for Banking and Climate-Exposed...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.06s
+- **Cambios:** docs/knowledge/papers/2604.16716v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Climate Risk Stress Testing in California: A Geosp. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0320 — Evaluate paper: A General Duality Relation with Applications in Quantitative Risk Management
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.87s
+- **Cambios:** docs/knowledge/papers/1410.0852v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A General Duality Relation with Applications in Qu. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0321 — Evaluate paper: Determining Insolvency Regions in Banks: A Stochastic Dynamic Approach Integrating Liquidity and ...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.76s
+- **Cambios:** docs/knowledge/papers/2607.17381v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Determining Insolvency Regions in Banks: A Stochas. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0322 — Evaluate paper: A new approach for scenario generation in Risk management
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.96s
+- **Cambios:** docs/knowledge/papers/0904.0624v2.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A new approach for scenario generation in Risk man. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0323 — Evaluate paper: The Epistemic Risk of Risk: A Modal Framework for Quantitative Risk Management
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.93s
+- **Cambios:** docs/knowledge/papers/2605.11200v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The Epistemic Risk of Risk: A Modal Framework for . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0324 — Evaluate paper: A risk management approach to capital allocation
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.86s
+- **Cambios:** docs/knowledge/papers/1506.04125v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A risk management approach to capital allocation. Decision: discard.
+```
+
+</details>
+
+## PAPER-0325 — Evaluate paper: Decision-Making Frameworks for Network Resilience -- Managing and Mitigating Systemic (Cyber) Risk
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.80s
+- **Cambios:** docs/knowledge/papers/2312.13884v3.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Decision-Making Frameworks for Network Resilience . Decision: discard.
+```
+
+</details>
+
+## PAPER-0326 — Evaluate paper: Game-theoretic approach to risk-sensitive benchmarked asset management
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.83s
+- **Cambios:** docs/knowledge/papers/1503.01802v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Game-theoretic approach to risk-sensitive benchmar. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0327 — Evaluate paper: Adaptive Bernstein Copulas and Risk Management
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.80s
+- **Cambios:** docs/knowledge/papers/2011.00909v4.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Adaptive Bernstein Copulas and Risk Management. Decision: discard.
+```
+
+</details>
+
+## PAPER-0328 — Evaluate paper: Value-at-Risk time scaling for long-term risk estimation
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.87s
+- **Cambios:** docs/knowledge/papers/1408.2462v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Value-at-Risk time scaling for long-term risk esti. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0329 — Evaluate paper: Congressional Districting: "Rocks-Pebbles-Sand"
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.78s
+- **Cambios:** docs/knowledge/papers/2311.11834v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Congressional Districting: "Rocks-Pebbles-Sand". Decision: adapt.
+```
+
+</details>
+
+## PAPER-0330 — Evaluate paper: An initial approach to Risk Management of Funding Costs
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.04s
+- **Cambios:** docs/knowledge/papers/1410.2034v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: An initial approach to Risk Management of Funding . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0331 — Evaluate paper: Risk management in the Artificial Intelligence Act
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.90s
+- **Cambios:** docs/knowledge/papers/2212.03109v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Risk management in the Artificial Intelligence Act. Decision: discard.
+```
+
+</details>
+
+## PAPER-0332 — Evaluate paper: Generative AI Enhanced Financial Risk Management Information Retrieval
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.92s
+- **Cambios:** docs/knowledge/papers/2504.06293v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Generative AI Enhanced Financial Risk Management I. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0333 — Evaluate paper: IoT-Driven Smart Management in Broiler Farming: Simulation of Remote Sensing and Control Systems
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.95s
+- **Cambios:** docs/knowledge/papers/2510.23356v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: IoT-Driven Smart Management in Broiler Farming: Si. Decision: discard.
+```
+
+</details>
+
+## PAPER-0334 — Evaluate paper: Value-at-Risk- and Expectile-based Systemic Risk Measures and Second-order Asymptotics: With Appl...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.93s
+- **Cambios:** docs/knowledge/papers/2404.18029v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Value-at-Risk- and Expectile-based Systemic Risk M. Decision: discard.
+```
+
+</details>
+
+## PAPER-0335 — Evaluate paper: Impacts of National Cultures on Managerial Decisions of Engaging in Core Earnings Management
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.92s
+- **Cambios:** docs/knowledge/papers/2407.16854v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Impacts of National Cultures on Managerial Decisio. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0336 — Evaluate paper: Optimizing S-shaped utility and implications for risk management
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.05s
+- **Cambios:** docs/knowledge/papers/1711.00443v3.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Optimizing S-shaped utility and implications for r. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0337 — Evaluate paper: Distributed Kaplan-Meier Analysis via the Influence Function with Application to COVID-19 and COV...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.93s
+- **Cambios:** docs/knowledge/papers/2507.14351v1.md
+- **Decisiones:** discard: Low relevance: irrelevant keywords (1) outweigh relevant (1)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Distributed Kaplan-Meier Analysis via the Influenc. Decision: discard.
+```
+
+</details>
+
+## PAPER-0338 — Evaluate paper: Real-time Risk Metrics for Programmatic Stablecoin Crypto Asset-Liability Management (CALM)
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.63s
+- **Cambios:** docs/knowledge/papers/2401.13399v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Real-time Risk Metrics for Programmatic Stablecoin. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0339 — Evaluate paper: Wrong-Way Bounds in Counterparty Credit Risk Management
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.89s
+- **Cambios:** docs/knowledge/papers/1505.02292v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Wrong-Way Bounds in Counterparty Credit Risk Manag. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0340 — Evaluate paper: Theoretical Sensitivity Analysis for Quantitative Operational Risk Management
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.82s
+- **Cambios:** docs/knowledge/papers/1104.0359v5.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Theoretical Sensitivity Analysis for Quantitative . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0341 — Evaluate paper: Expected Shortfall as a Tool for Financial Risk Management
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.79s
+- **Cambios:** docs/knowledge/papers/cond-mat_0102304v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Expected Shortfall as a Tool for Financial Risk Ma. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0342 — Evaluate paper: Quantitative Risk Management in Volatile Markets with an Expectile-Based Framework for the FTSE I...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.99s
+- **Cambios:** docs/knowledge/papers/2507.13391v1.md
+- **Decisiones:** adapt: Potentially relevant: 11 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Quantitative Risk Management in Volatile Markets w. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0343 — Evaluate paper: A Personal data Value at Risk Approach
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.75s
+- **Cambios:** docs/knowledge/papers/2411.03217v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A Personal data Value at Risk Approach. Decision: discard.
+```
+
+</details>
+
+## PAPER-0344 — Evaluate paper: Extremal Analysis of Flooding Risk and Management
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.73s
+- **Cambios:** docs/knowledge/papers/2112.00562v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Extremal Analysis of Flooding Risk and Management. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0345 — Evaluate paper: Psychological model of the investor and manager behavior in risk
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.97s
+- **Cambios:** docs/knowledge/papers/1901.08772v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Psychological model of the investor and manager be. Decision: discard.
+```
+
+</details>
+
+## PAPER-0346 — Evaluate paper: Shortfall Deviation Risk: An alternative to risk measurement
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.81s
+- **Cambios:** docs/knowledge/papers/1501.02007v4.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Shortfall Deviation Risk: An alternative to risk m. Decision: discard.
+```
+
+</details>
+
+## PAPER-0347 — Evaluate paper: Model Risk Management for Generative AI In Financial Institutions
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.96s
+- **Cambios:** docs/knowledge/papers/2503.15668v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Model Risk Management for Generative AI In Financi. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0348 — Evaluate paper: Methods for Uncertainty Representation in Risk Management: A Comparative Review and Decision-Orie...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.73s
+- **Cambios:** docs/knowledge/papers/2606.27804v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Methods for Uncertainty Representation in Risk Man. Decision: discard.
+```
+
+</details>
+
+## PAPER-0349 — Evaluate paper: A unified approach to pricing and risk management of equity and credit risk
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.82s
+- **Cambios:** docs/knowledge/papers/1212.5395v2.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A unified approach to pricing and risk management . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0350 — Evaluate paper: Risk Analysis in the Selection of Project Managers Based on ANP and FMEA
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.87s
+- **Cambios:** docs/knowledge/papers/2311.03224v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Risk Analysis in the Selection of Project Managers. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0351 — Evaluate paper: Econophysics: Empirical facts and agent-based models
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.77s
+- **Cambios:** docs/knowledge/papers/0909.1974v2.md
+- **Decisiones:** adapt: Potentially relevant: 8 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Econophysics: Empirical facts and agent-based mode. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0352 — Evaluate paper: Explaining Risks: Axiomatic Risk Attributions for Financial Models
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.81s
+- **Cambios:** docs/knowledge/papers/2506.06653v1.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Explaining Risks: Axiomatic Risk Attributions for . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0353 — Evaluate paper: Sig-SDEs model for quantitative finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.67s
+- **Cambios:** docs/knowledge/papers/2006.00218v2.md
+- **Decisiones:** adapt: Potentially relevant: 11 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Sig-SDEs model for quantitative finance. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0354 — Evaluate paper: Quantitative Methods in Finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.72s
+- **Cambios:** docs/knowledge/papers/2601.12896v4.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Quantitative Methods in Finance. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0355 — Evaluate paper: The US 2000-2003 Market Descent: Clarifications
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.84s
+- **Cambios:** docs/knowledge/papers/cond-mat_0305004v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The US 2000-2003 Market Descent: Clarifications. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0356 — Evaluate paper: Research Streams in Biodiversity Finance: A Bibliometric Analysis and Research Agenda
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.89s
+- **Cambios:** docs/knowledge/papers/2604.21569v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Research Streams in Biodiversity Finance: A Biblio. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0357 — Evaluate paper: A model-free approach to continuous-time finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.82s
+- **Cambios:** docs/knowledge/papers/2211.15531v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A model-free approach to continuous-time finance. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0358 — Evaluate paper: Regime Detection in Latent Factor Models -- A Bayesian Decision-Theoretic Approach
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.93s
+- **Cambios:** docs/knowledge/papers/2610.20366v2.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Regime Detection in Latent Factor Models -- A Baye. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0359 — Evaluate paper: Large Language Models in Finance: A Survey
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.76s
+- **Cambios:** docs/knowledge/papers/2311.10723v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Large Language Models in Finance: A Survey. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0360 — Evaluate paper: How Decentralized is the Governance of Blockchain-based Finance: Empirical Evidence from four Gov...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.87s
+- **Cambios:** docs/knowledge/papers/2102.10096v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: How Decentralized is the Governance of Blockchain-. Decision: discard.
+```
+
+</details>
+
+## PAPER-0361 — Evaluate paper: Uncovering the mesoscale structure of the credit default swap market to improve portfolio risk mo...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.80s
+- **Cambios:** docs/knowledge/papers/2006.03014v2.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Uncovering the mesoscale structure of the credit d. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0362 — Evaluate paper: The Inverted Parabola World of Classical Quantitative Finance: Non-Equilibrium and Non-Perturbati...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.89s
+- **Cambios:** docs/knowledge/papers/2008.03623v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The Inverted Parabola World of Classical Quantitat. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0363 — Evaluate paper: Self-Financing Trading and the Ito-Doeblin Lemma
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.83s
+- **Cambios:** docs/knowledge/papers/1501.02750v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Self-Financing Trading and the Ito-Doeblin Lemma. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0364 — Evaluate paper: The Quantitative Finance Aspects of Automated Market Markers in DeFi
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.59s
+- **Cambios:** docs/knowledge/papers/2212.10974v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The Quantitative Finance Aspects of Automated Mark. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0365 — Evaluate paper: Interpretable Hypothesis-Driven Trading:A Rigorous Walk-Forward Validation Framework for Market M...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.72s
+- **Cambios:** docs/knowledge/papers/2512.12924v1.md
+- **Decisiones:** adapt: Potentially relevant: 8 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Interpretable Hypothesis-Driven Trading:A Rigorous. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0366 — Evaluate paper: Impact of the Global Crisis on SME Internal vs. External Financing in China
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.77s
+- **Cambios:** docs/knowledge/papers/1707.06635v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Impact of the Global Crisis on SME Internal vs. Ex. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0367 — Evaluate paper: Risk Measures in Quantitative Finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.82s
+- **Cambios:** docs/knowledge/papers/0904.0870v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Risk Measures in Quantitative Finance. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0368 — Evaluate paper: FX Options in Target Zone
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.93s
+- **Cambios:** docs/knowledge/papers/1512.01527v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: FX Options in Target Zone. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0369 — Evaluate paper: Multilayer heat equations: application to finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.85s
+- **Cambios:** docs/knowledge/papers/2102.08338v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Multilayer heat equations: application to finance. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0370 — Evaluate paper: Behavioral Finance -- Asset Prices Predictability, Equity Premium Puzzle, Volatility Puzzle: The ...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.80s
+- **Cambios:** docs/knowledge/papers/1710.03211v2.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Behavioral Finance -- Asset Prices Predictability,. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0371 — Evaluate paper: Polynomial Diffusions and Applications in Finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.96s
+- **Cambios:** docs/knowledge/papers/1404.0989v6.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Polynomial Diffusions and Applications in Finance. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0372 — Evaluate paper: Neural Network-based Automatic Factor Construction
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.05s
+- **Cambios:** docs/knowledge/papers/2008.06225v3.md
+- **Decisiones:** adapt: Potentially relevant: 12 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Neural Network-based Automatic Factor Construction. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0373 — Evaluate paper: Unlocking The Future of Food Security Through Access to Finance for Sustainable Agribusiness Perf...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.79s
+- **Cambios:** docs/knowledge/papers/2511.18576v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Unlocking The Future of Food Security Through Acce. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0374 — Evaluate paper: A Quantum algorithm for linear PDEs arising in Finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.88s
+- **Cambios:** docs/knowledge/papers/1912.02753v2.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A Quantum algorithm for linear PDEs arising in Fin. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0375 — Evaluate paper: MME-Finance: A Multimodal Finance Benchmark for Expert-level Understanding and Reasoning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.87s
+- **Cambios:** docs/knowledge/papers/2411.03314v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: MME-Finance: A Multimodal Finance Benchmark for Ex. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0376 — Evaluate paper: Text mining arXiv: a look through quantitative finance papers
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.73s
+- **Cambios:** docs/knowledge/papers/2401.01751v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Text mining arXiv: a look through quantitative fin. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0377 — Evaluate paper: Detecting intraday financial market states using temporal clustering
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.07s
+- **Cambios:** docs/knowledge/papers/1508.04900v3.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Detecting intraday financial market states using t. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0378 — Evaluate paper: A Terminology and Quantitative Framework for Assessing the Habitability of Solar System and Extra...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.94s
+- **Cambios:** docs/knowledge/papers/2505.22808v1.md
+- **Decisiones:** discard: Low relevance: irrelevant keywords (3) outweigh relevant (2)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A Terminology and Quantitative Framework for Asses. Decision: discard.
+```
+
+</details>
+
+## PAPER-0379 — Evaluate paper: Bitcoin, Currencies, and Fragility
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.64s
+- **Cambios:** docs/knowledge/papers/2106.14204v2.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Bitcoin, Currencies, and Fragility. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0380 — Evaluate paper: Constrained Tabular Diffusion for Finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.80s
+- **Cambios:** docs/knowledge/papers/2606.28674v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Constrained Tabular Diffusion for Finance. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0381 — Evaluate paper: Honest Small Decision Models for Finance: Scale, Specialization Collapse, and Mixed-Corpus Remedi...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.97s
+- **Cambios:** docs/knowledge/papers/2611.03755v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Honest Small Decision Models for Finance: Scale, S. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0382 — Evaluate paper: EXAONE Finance 1.0: An Attention-free Time Series Foundation Model for Financial Time Series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.77s
+- **Cambios:** docs/knowledge/papers/2609.04239v2.md
+- **Decisiones:** adapt: Potentially relevant: 9 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: EXAONE Finance 1.0: An Attention-free Time Series . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0383 — Evaluate paper: The Evolution of Reinforcement Learning in Quantitative Finance: A Survey
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.82s
+- **Cambios:** docs/knowledge/papers/2408.10932v3.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The Evolution of Reinforcement Learning in Quantit. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0384 — Evaluate paper: Introduction to Solving Quant Finance Problems with Time-Stepped FBSDE and Deep Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.97s
+- **Cambios:** docs/knowledge/papers/1911.12231v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Introduction to Solving Quant Finance Problems wit. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0385 — Evaluate paper: Explaining AI in Finance: Past, Present, Prospects
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.76s
+- **Cambios:** docs/knowledge/papers/2306.02773v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Explaining AI in Finance: Past, Present, Prospects. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0386 — Evaluate paper: Free Lunch
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.83s
+- **Cambios:** docs/knowledge/papers/2304.05366v3.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Free Lunch. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0387 — Evaluate paper: FinRL: A Deep Reinforcement Learning Library for Automated Stock Trading in Quantitative Finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.11s
+- **Cambios:** docs/knowledge/papers/2011.09607v2.md
+- **Decisiones:** adapt: Potentially relevant: 11 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: FinRL: A Deep Reinforcement Learning Library for A. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0388 — Evaluate paper: AI in Finance: Challenges, Techniques and Opportunities
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.92s
+- **Cambios:** docs/knowledge/papers/2107.09051v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: AI in Finance: Challenges, Techniques and Opportun. Decision: discard.
+```
+
+</details>
+
+## PAPER-0389 — Evaluate paper: A Rational Finance Explanation of the Stock Predictability Puzzle
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.70s
+- **Cambios:** docs/knowledge/papers/1911.02194v1.md
+- **Decisiones:** adapt: Potentially relevant: 9 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A Rational Finance Explanation of the Stock Predic. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0390 — Evaluate paper: The LLM Pro Finance Suite: Multilingual Large Language Models for Financial Applications
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.14s
+- **Cambios:** docs/knowledge/papers/2511.08621v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The LLM Pro Finance Suite: Multilingual Large Lang. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0391 — Evaluate paper: X-Value adjustments: accounting versus economic management perspectives
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.88s
+- **Cambios:** docs/knowledge/papers/2009.04514v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: X-Value adjustments: accounting versus economic ma. Decision: discard.
+```
+
+</details>
+
+## PAPER-0392 — Evaluate paper: Generative Adversarial Networks in finance: an overview
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.92s
+- **Cambios:** docs/knowledge/papers/2512.21798v2.md
+- **Decisiones:** adapt: Potentially relevant: 9 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Generative Adversarial Networks in finance: an ove. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0393 — Evaluate paper: QuantMind: A Context-Engineering Based Knowledge Framework for Quantitative Finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.95s
+- **Cambios:** docs/knowledge/papers/2509.21507v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: QuantMind: A Context-Engineering Based Knowledge F. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0394 — Evaluate paper: Recent Advances in Reinforcement Learning in Finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.70s
+- **Cambios:** docs/knowledge/papers/2112.04553v4.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Recent Advances in Reinforcement Learning in Finan. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0395 — Evaluate paper: The Role of Social Feedback in Financing of Technology Ventures
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.78s
+- **Cambios:** docs/knowledge/papers/1301.2196v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The Role of Social Feedback in Financing of Techno. Decision: discard.
+```
+
+</details>
+
+## PAPER-0396 — Evaluate paper: Large language models in finance : what is financial sentiment?
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.89s
+- **Cambios:** docs/knowledge/papers/2311.10723v2.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Large language models in finance : what is financi. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0397 — Evaluate paper: Biased Roulette Wheel: A Quantitative Trading Strategy Approach
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.69s
+- **Cambios:** docs/knowledge/papers/1609.09601v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Biased Roulette Wheel: A Quantitative Trading Stra. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0398 — Evaluate paper: IT Strategic alignment in the decentralized finance (DeFi): CBDC and digital currencies
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.85s
+- **Cambios:** docs/knowledge/papers/2405.10678v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: IT Strategic alignment in the decentralized financ. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0399 — Evaluate paper: International Trade Finance from the Origins to the Present: Market Structures, Regulation and Go...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.86s
+- **Cambios:** docs/knowledge/papers/2009.08668v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: International Trade Finance from the Origins to th. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0400 — Evaluate paper: Rational Finance Approach to Behavioral Option Pricing
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.84s
+- **Cambios:** docs/knowledge/papers/2005.05310v1.md
+- **Decisiones:** adapt: Potentially relevant: 8 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Rational Finance Approach to Behavioral Option Pri. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0401 — Evaluate paper: The rise of digital finance: Financial inclusion or debt trap
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.80s
+- **Cambios:** docs/knowledge/papers/2201.09221v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The rise of digital finance: Financial inclusion o. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0402 — Evaluate paper: Bank Networks from Text: Interrelations, Centrality and Determinants
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.84s
+- **Cambios:** docs/knowledge/papers/1406.7752v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Bank Networks from Text: Interrelations, Centralit. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0403 — Evaluate paper: A Scoping Review of ChatGPT Research in Accounting and Finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.68s
+- **Cambios:** docs/knowledge/papers/2412.05731v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A Scoping Review of ChatGPT Research in Accounting. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0404 — Evaluate paper: Re(Visiting) Time Series Foundation Models in Finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.84s
+- **Cambios:** docs/knowledge/papers/2511.18578v2.md
+- **Decisiones:** adapt: Potentially relevant: 10 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Re(Visiting) Time Series Foundation Models in Fina. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0405 — Evaluate paper: The financial framework of the sustainability of health universal coverage in Italy. A quantitati...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.72s
+- **Cambios:** docs/knowledge/papers/1207.6278v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The financial framework of the sustainability of h. Decision: discard.
+```
+
+</details>
+
+## PAPER-0406 — Evaluate paper: Artificial Intelligence-based Analysis of Change in Public Finance between US and International M...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.01s
+- **Cambios:** docs/knowledge/papers/2403.18823v1.md
+- **Decisiones:** adapt: Potentially relevant: 11 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Artificial Intelligence-based Analysis of Change i. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0407 — Evaluate paper: From Deep Learning to LLMs: A survey of AI in Quantitative Investment
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.81s
+- **Cambios:** docs/knowledge/papers/2503.21422v1.md
+- **Decisiones:** adapt: Potentially relevant: 8 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: From Deep Learning to LLMs: A survey of AI in Quan. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0408 — Evaluate paper: Analyzing Nursing Assistant Attitudes Towards Empathic Geriatric Caregiving Using Quantitative Et...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.83s
+- **Cambios:** docs/knowledge/papers/2405.08948v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Analyzing Nursing Assistant Attitudes Towards Empa. Decision: discard.
+```
+
+</details>
+
+## PAPER-0409 — Evaluate paper: Statistical properties of stock order books: empirical results and models
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.78s
+- **Cambios:** docs/knowledge/papers/cond-mat_0203511v2.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Statistical properties of stock order books: empir. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0410 — Evaluate paper: De-risking renewable energy investments: Assessing contract design and project finance using oper...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.77s
+- **Cambios:** docs/knowledge/papers/2605.23400v1.md
+- **Decisiones:** adapt: Potentially relevant: 9 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: De-risking renewable energy investments: Assessing. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0411 — Evaluate paper: A framework for anomaly detection using language modeling, and its applications to finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.90s
+- **Cambios:** docs/knowledge/papers/1908.09156v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A framework for anomaly detection using language m. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0412 — Evaluate paper: Fractional processes as models in stochastic finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.85s
+- **Cambios:** docs/knowledge/papers/1004.3106v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Fractional processes as models in stochastic finan. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0413 — Evaluate paper: Nonlinear PDEs risen when solving some optimization problems in finance, and their solutions
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.61s
+- **Cambios:** docs/knowledge/papers/1510.04899v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Nonlinear PDEs risen when solving some optimizatio. Decision: discard.
+```
+
+</details>
+
+## PAPER-0414 — Evaluate paper: Causal Discovery via Simultaneous DAG Recovery Using the Angles Space of Directional Dependence M...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.71s
+- **Cambios:** docs/knowledge/papers/2504.15268v18.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Causal Discovery via Simultaneous DAG Recovery Usi. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0415 — Evaluate paper: FTX's downfall and Binance's consolidation: The fragility of centralised digital finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.93s
+- **Cambios:** docs/knowledge/papers/2302.11371v3.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: FTX's downfall and Binance's consolidation: The fr. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0416 — Evaluate paper: Decentralized Finance (DeFi)
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.83s
+- **Cambios:** docs/knowledge/papers/2405.10678v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Decentralized Finance (DeFi). Decision: adapt.
+```
+
+</details>
+
+## PAPER-0417 — Evaluate paper: Using pseudo-parabolic and fractional equations for option pricing in jump diffusion models
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.75s
+- **Cambios:** docs/knowledge/papers/1002.1995v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Using pseudo-parabolic and fractional equations fo. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0418 — Evaluate paper: Integration Amplitude Loading as a General Primitive for Quantum Monte Carlo Integration in Finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.71s
+- **Cambios:** docs/knowledge/papers/2611.39896v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Integration Amplitude Loading as a General Primiti. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0419 — Evaluate paper: Epistemic Limits of Empirical Finance: Causal Reductionism and Self-Reference
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.74s
+- **Cambios:** docs/knowledge/papers/2311.16570v6.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Epistemic Limits of Empirical Finance: Causal Redu. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0420 — Evaluate paper: On the new properties of conditional expectations with applications in finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.80s
+- **Cambios:** docs/knowledge/papers/2210.02859v2.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: On the new properties of conditional expectations . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0421 — Evaluate paper: Learn to Accumulate Evidence from All Training Samples: Theory and Practice
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.67s
+- **Cambios:** docs/knowledge/papers/2306.11113v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Learn to Accumulate Evidence from All Training Sam. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0422 — Evaluate paper: The Modern Mathematics of Deep Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.76s
+- **Cambios:** docs/knowledge/papers/2105.04026v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The Modern Mathematics of Deep Learning. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0423 — Evaluate paper: Deep Learning and Computational Physics (Lecture Notes)
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.90s
+- **Cambios:** docs/knowledge/papers/2301.00942v1.md
+- **Decisiones:** discard: Low relevance: irrelevant keywords (1) outweigh relevant (2)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Deep Learning and Computational Physics (Lecture N. Decision: discard.
+```
+
+</details>
+
+## PAPER-0424 — Evaluate paper: Monodense Deep Neural Model for Determining Item Price Elasticity
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.02s
+- **Cambios:** docs/knowledge/papers/2603.29261v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Monodense Deep Neural Model for Determining Item P. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0425 — Evaluate paper: A multitask deep learning model for real-time deployment in embedded systems
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.84s
+- **Cambios:** docs/knowledge/papers/1711.00146v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A multitask deep learning model for real-time depl. Decision: discard.
+```
+
+</details>
+
+## PAPER-0426 — Evaluate paper: DILIE: Deep Internal Learning for Image Enhancement
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.80s
+- **Cambios:** docs/knowledge/papers/2012.06469v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: DILIE: Deep Internal Learning for Image Enhancemen. Decision: discard.
+```
+
+</details>
+
+## PAPER-0427 — Evaluate paper: Deep learning observables in computational fluid dynamics
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.83s
+- **Cambios:** docs/knowledge/papers/1903.03040v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Deep learning observables in computational fluid d. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0428 — Evaluate paper: Generalized Regularized Evidential Deep Learning Models: Theory and Comprehensive Evaluation
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.89s
+- **Cambios:** docs/knowledge/papers/2512.23753v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Generalized Regularized Evidential Deep Learning M. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0429 — Evaluate paper: Activation Analysis of a Byte-Based Deep Neural Network for Malware Classification
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.98s
+- **Cambios:** docs/knowledge/papers/1903.04717v2.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Activation Analysis of a Byte-Based Deep Neural Ne. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0430 — Evaluate paper: Predicting Thrombectomy Recanalization from CT Imaging Using Deep Learning Models
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.89s
+- **Cambios:** docs/knowledge/papers/2302.04143v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Predicting Thrombectomy Recanalization from CT Ima. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0431 — Evaluate paper: PePR: Performance Per Resource Unit as a Metric to Promote Small-Scale Deep Learning in Medical I...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.75s
+- **Cambios:** docs/knowledge/papers/2403.12562v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: PePR: Performance Per Resource Unit as a Metric to. Decision: discard.
+```
+
+</details>
+
+## PAPER-0432 — Evaluate paper: DeepCFL: Deep Contextual Features Learning from a Single Image
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.79s
+- **Cambios:** docs/knowledge/papers/2011.03712v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: DeepCFL: Deep Contextual Features Learning from a . Decision: discard.
+```
+
+</details>
+
+## PAPER-0433 — Evaluate paper: Solution of Physics-based Bayesian Inverse Problems with Deep Generative Priors
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.93s
+- **Cambios:** docs/knowledge/papers/2107.02926v2.md
+- **Decisiones:** discard: Low relevance: irrelevant keywords (3) outweigh relevant (1)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Solution of Physics-based Bayesian Inverse Problem. Decision: discard.
+```
+
+</details>
+
+## PAPER-0434 — Evaluate paper: Hybrid deep learning-based strategy for the hepatocellular carcinoma cancer grade classification ...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.93s
+- **Cambios:** docs/knowledge/papers/2412.03084v2.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Hybrid deep learning-based strategy for the hepato. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0435 — Evaluate paper: Memorization in Deep Neural Networks: Does the Loss Function matter?
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.93s
+- **Cambios:** docs/knowledge/papers/2107.09957v2.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Memorization in Deep Neural Networks: Does the Los. Decision: discard.
+```
+
+</details>
+
+## PAPER-0436 — Evaluate paper: DCIL: Deep Contextual Internal Learning for Image Restoration and Image Retargeting
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.64s
+- **Cambios:** docs/knowledge/papers/1912.04229v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: DCIL: Deep Contextual Internal Learning for Image . Decision: discard.
+```
+
+</details>
+
+## PAPER-0437 — Evaluate paper: On the approximation of rough functions with deep neural networks
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.80s
+- **Cambios:** docs/knowledge/papers/1912.06732v2.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: On the approximation of rough functions with deep . Decision: discard.
+```
+
+</details>
+
+## PAPER-0438 — Evaluate paper: AI for trading strategies
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.88s
+- **Cambios:** docs/knowledge/papers/2208.07168v1.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: AI for trading strategies. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0439 — Evaluate paper: On ADMM in Deep Learning: Convergence and Saturation-Avoidance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.79s
+- **Cambios:** docs/knowledge/papers/1902.02060v3.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: On ADMM in Deep Learning: Convergence and Saturati. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0440 — Evaluate paper: Why & When Deep Learning Works: Looking Inside Deep Learnings
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.98s
+- **Cambios:** docs/knowledge/papers/1705.03921v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Why & When Deep Learning Works: Looking Inside Dee. Decision: discard.
+```
+
+</details>
+
+## PAPER-0441 — Evaluate paper: BDLOB: Bayesian Deep Convolutional Neural Networks for Limit Order Books
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.85s
+- **Cambios:** docs/knowledge/papers/1811.10041v1.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: BDLOB: Bayesian Deep Convolutional Neural Networks. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0442 — Evaluate paper: Chord Label Personalization through Deep Learning of Integrated Harmonic Interval-based Represent...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.85s
+- **Cambios:** docs/knowledge/papers/1706.09552v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Chord Label Personalization through Deep Learning . Decision: discard.
+```
+
+</details>
+
+## PAPER-0443 — Evaluate paper: A Brief Survey of Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.11s
+- **Cambios:** docs/knowledge/papers/1708.05866v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A Brief Survey of Deep Reinforcement Learning. Decision: discard.
+```
+
+</details>
+
+## PAPER-0444 — Evaluate paper: A physics-assisted deep neural network-based closure framework for velocity gradient dynamics in ...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.91s
+- **Cambios:** docs/knowledge/papers/2607.21152v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A physics-assisted deep neural network-based closu. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0445 — Evaluate paper: ScreenerNet: Learning Self-Paced Curriculum for Deep Neural Networks
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.66s
+- **Cambios:** docs/knowledge/papers/1801.00904v4.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: ScreenerNet: Learning Self-Paced Curriculum for De. Decision: discard.
+```
+
+</details>
+
+## PAPER-0446 — Evaluate paper: Classifying Options for Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.91s
+- **Cambios:** docs/knowledge/papers/1604.08153v3.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Classifying Options for Deep Reinforcement Learnin. Decision: discard.
+```
+
+</details>
+
+## PAPER-0447 — Evaluate paper: Explainable Deep Learning: A Field Guide for the Uninitiated
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.00s
+- **Cambios:** docs/knowledge/papers/2004.14545v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Explainable Deep Learning: A Field Guide for the U. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0448 — Evaluate paper: On the Importance of Strong Baselines in Bayesian Deep Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.80s
+- **Cambios:** docs/knowledge/papers/1811.09385v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: On the Importance of Strong Baselines in Bayesian . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0449 — Evaluate paper: 151 Estrategias de Trading (151 Trading Strategies)
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.86s
+- **Cambios:** docs/knowledge/papers/1912.04492v1.md
+- **Decisiones:** adapt: Potentially relevant: 9 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 151 Estrategias de Trading (151 Trading Strategies. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0450 — Evaluate paper: Vibe-Trading: Towards Agent-Native Trading
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.75s
+- **Cambios:** docs/knowledge/papers/2611.24845v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Vibe-Trading: Towards Agent-Native Trading. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0451 — Evaluate paper: Practical Deep Reinforcement Learning Approach for Stock Trading
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.90s
+- **Cambios:** docs/knowledge/papers/1811.07522v3.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Practical Deep Reinforcement Learning Approach for. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0452 — Evaluate paper: Deep Reinforcement Learning: An Overview
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.93s
+- **Cambios:** docs/knowledge/papers/1701.07274v6.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Deep Reinforcement Learning: An Overview. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0453 — Evaluate paper: Deep Bayesian Multi-Target Learning for Recommender Systems
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.93s
+- **Cambios:** docs/knowledge/papers/1902.09154v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Deep Bayesian Multi-Target Learning for Recommende. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0454 — Evaluate paper: Generalization in Deep Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.74s
+- **Cambios:** docs/knowledge/papers/1710.05468v9.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Generalization in Deep Learning. Decision: discard.
+```
+
+</details>
+
+## PAPER-0455 — Evaluate paper: Multi-agent Deep Reinforcement Learning with Extremely Noisy Observations
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.79s
+- **Cambios:** docs/knowledge/papers/1812.00922v1.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Multi-agent Deep Reinforcement Learning with Extre. Decision: discard.
+```
+
+</details>
+
+## PAPER-0456 — Evaluate paper: Biologically inspired architectures for sample-efficient deep reinforcement learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.65s
+- **Cambios:** docs/knowledge/papers/1911.11285v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Biologically inspired architectures for sample-eff. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0457 — Evaluate paper: Deep Learning Model for Finding New Superconductors
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.77s
+- **Cambios:** docs/knowledge/papers/1812.01995v4.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Deep Learning Model for Finding New Superconductor. Decision: discard.
+```
+
+</details>
+
+## PAPER-0458 — Evaluate paper: Application of deep reinforcement learning for Indian stock trading automation
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.97s
+- **Cambios:** docs/knowledge/papers/2106.16088v1.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Application of deep reinforcement learning for Ind. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0459 — Evaluate paper: Comparing Deep Reinforcement Learning and Evolutionary Methods in Continuous Control
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.84s
+- **Cambios:** docs/knowledge/papers/1712.00006v2.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Comparing Deep Reinforcement Learning and Evolutio. Decision: discard.
+```
+
+</details>
+
+## PAPER-0460 — Evaluate paper: Playing Atari with Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.71s
+- **Cambios:** docs/knowledge/papers/1312.5602v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Playing Atari with Deep Reinforcement Learning. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0461 — Evaluate paper: The Peril of Popular Deep Learning Uncertainty Estimation Methods
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.11s
+- **Cambios:** docs/knowledge/papers/2112.05000v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The Peril of Popular Deep Learning Uncertainty Est. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0462 — Evaluate paper: An Application of Deep Reinforcement Learning to Algorithmic Trading
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.82s
+- **Cambios:** docs/knowledge/papers/2004.06627v3.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: An Application of Deep Reinforcement Learning to A. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0463 — Evaluate paper: How to Discount Deep Reinforcement Learning: Towards New Dynamic Strategies
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.87s
+- **Cambios:** docs/knowledge/papers/1512.02011v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: How to Discount Deep Reinforcement Learning: Towar. Decision: discard.
+```
+
+</details>
+
+## PAPER-0464 — Evaluate paper: Deep learning for photoacoustic imaging: a survey
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.87s
+- **Cambios:** docs/knowledge/papers/2008.04221v4.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Deep learning for photoacoustic imaging: a survey. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0465 — Evaluate paper: Model-Based Regularization for Deep Reinforcement Learning with Transcoder Networks
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.85s
+- **Cambios:** docs/knowledge/papers/1809.01906v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Model-Based Regularization for Deep Reinforcement . Decision: discard.
+```
+
+</details>
+
+## PAPER-0466 — Evaluate paper: PathologyGAN: Learning deep representations of cancer tissue
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.78s
+- **Cambios:** docs/knowledge/papers/1907.02644v5.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: PathologyGAN: Learning deep representations of can. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0467 — Evaluate paper: Ensemble properties of high frequency data and intraday trading rules
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.94s
+- **Cambios:** docs/knowledge/papers/1202.2447v2.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Ensemble properties of high frequency data and int. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0468 — Evaluate paper: Layer-Specific Adaptive Learning Rates for Deep Networks
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.07s
+- **Cambios:** docs/knowledge/papers/1510.04609v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Layer-Specific Adaptive Learning Rates for Deep Ne. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0469 — Evaluate paper: Convex Dominance in Deep Learning I: A Scaling Law of Loss and Learning Rate
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.83s
+- **Cambios:** docs/knowledge/papers/2602.07145v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Convex Dominance in Deep Learning I: A Scaling Law. Decision: discard.
+```
+
+</details>
+
+## PAPER-0470 — Evaluate paper: Multi-annotator Deep Learning: A Probabilistic Framework for Classification
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.82s
+- **Cambios:** docs/knowledge/papers/2304.02539v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Multi-annotator Deep Learning: A Probabilistic Fra. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0471 — Evaluate paper: Conditional Deep Gaussian Processes: empirical Bayes hyperdata learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.87s
+- **Cambios:** docs/knowledge/papers/2110.00568v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Conditional Deep Gaussian Processes: empirical Bay. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0472 — Evaluate paper: Compute and Energy Consumption Trends in Deep Learning Inference
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.92s
+- **Cambios:** docs/knowledge/papers/2109.05472v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Compute and Energy Consumption Trends in Deep Lear. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0473 — Evaluate paper: Iterative Surrogate Model Optimization (ISMO): An active learning algorithm for PDE constrained o...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.82s
+- **Cambios:** docs/knowledge/papers/2008.05730v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Iterative Surrogate Model Optimization (ISMO): An . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0474 — Evaluate paper: Dynamic Grid Trading Strategy: From Zero Expectation to Market Outperformance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.87s
+- **Cambios:** docs/knowledge/papers/2506.11921v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Dynamic Grid Trading Strategy: From Zero Expectati. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0475 — Evaluate paper: Theoretical Perspectives on Deep Learning Methods in Inverse Problems
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.79s
+- **Cambios:** docs/knowledge/papers/2206.14373v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Theoretical Perspectives on Deep Learning Methods . Decision: discard.
+```
+
+</details>
+
+## PAPER-0476 — Evaluate paper: An Information-Theoretic Optimality Principle for Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.81s
+- **Cambios:** docs/knowledge/papers/1708.01867v5.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: An Information-Theoretic Optimality Principle for . Decision: discard.
+```
+
+</details>
+
+## PAPER-0477 — Evaluate paper: Birds look like cars: Adversarial analysis of intrinsically interpretable deep learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.96s
+- **Cambios:** docs/knowledge/papers/2503.08636v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Birds look like cars: Adversarial analysis of intr. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0478 — Evaluate paper: Financial Trading as a Game: A Deep Reinforcement Learning Approach
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.67s
+- **Cambios:** docs/knowledge/papers/1807.02787v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Financial Trading as a Game: A Deep Reinforcement . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0479 — Evaluate paper: Deep conditional distribution learning via conditional Föllmer flow
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.87s
+- **Cambios:** docs/knowledge/papers/2402.01460v4.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Deep conditional distribution learning via conditi. Decision: discard.
+```
+
+</details>
+
+## PAPER-0480 — Evaluate paper: Deep Reinforcement Learning for Automated Stock Trading: An Ensemble Strategy
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.90s
+- **Cambios:** docs/knowledge/papers/2111.05188v1.md
+- **Decisiones:** adapt: Potentially relevant: 12 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Deep Reinforcement Learning for Automated Stock Tr. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0481 — Evaluate paper: DGM: A deep learning algorithm for solving partial differential equations
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.81s
+- **Cambios:** docs/knowledge/papers/1708.07469v5.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: DGM: A deep learning algorithm for solving partial. Decision: discard.
+```
+
+</details>
+
+## PAPER-0482 — Evaluate paper: On Improving Deep Reinforcement Learning for POMDPs
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.90s
+- **Cambios:** docs/knowledge/papers/1804.06309v2.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: On Improving Deep Reinforcement Learning for POMDP. Decision: discard.
+```
+
+</details>
+
+## PAPER-0483 — Evaluate paper: d3rlpy: An Offline Deep Reinforcement Learning Library
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.94s
+- **Cambios:** docs/knowledge/papers/2111.03788v2.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: d3rlpy: An Offline Deep Reinforcement Learning Lib. Decision: discard.
+```
+
+</details>
+
+## PAPER-0484 — Evaluate paper: ZPD Teaching Strategies for Deep Reinforcement Learning from Demonstrations
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.79s
+- **Cambios:** docs/knowledge/papers/1910.12154v1.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: ZPD Teaching Strategies for Deep Reinforcement Lea. Decision: discard.
+```
+
+</details>
+
+## PAPER-0485 — Evaluate paper: Backtest of Trading Systems on Candle Charts
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.68s
+- **Cambios:** docs/knowledge/papers/1412.5558v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Backtest of Trading Systems on Candle Charts. Decision: discard.
+```
+
+</details>
+
+## PAPER-0486 — Evaluate paper: Deep Reinforcement Learning for Multi-Domain Dialogue Systems
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.76s
+- **Cambios:** docs/knowledge/papers/2111.05188v1.md
+- **Decisiones:** adapt: Potentially relevant: 12 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Deep Reinforcement Learning for Multi-Domain Dialo. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0487 — Evaluate paper: Deep Iterative and Adaptive Learning for Graph Neural Networks
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.69s
+- **Cambios:** docs/knowledge/papers/1912.07832v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Deep Iterative and Adaptive Learning for Graph Neu. Decision: discard.
+```
+
+</details>
+
+## PAPER-0488 — Evaluate paper: Reimagining Application User Interface (UI) Design using Deep Learning Methods: Challenges and Op...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.79s
+- **Cambios:** docs/knowledge/papers/2303.13055v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Reimagining Application User Interface (UI) Design. Decision: discard.
+```
+
+</details>
+
+## PAPER-0489 — Evaluate paper: An Ensemble Method of Deep Reinforcement Learning for Automated Cryptocurrency Trading
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.91s
+- **Cambios:** docs/knowledge/papers/2309.00626v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: An Ensemble Method of Deep Reinforcement Learning . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0490 — Evaluate paper: Deep Metric Learning by Online Soft Mining and Class-Aware Attention
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.97s
+- **Cambios:** docs/knowledge/papers/1811.01459v3.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Deep Metric Learning by Online Soft Mining and Cla. Decision: discard.
+```
+
+</details>
+
+## PAPER-0491 — Evaluate paper: The Open Ant: A Robot Platform for Reinforcement Learning Research
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.93s
+- **Cambios:** docs/knowledge/papers/2607.18488v1.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The Open Ant: A Robot Platform for Reinforcement L. Decision: discard.
+```
+
+</details>
+
+## PAPER-0492 — Evaluate paper: Value Bonuses using Ensemble Errors for Exploration in Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.88s
+- **Cambios:** docs/knowledge/papers/2602.12375v1.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Value Bonuses using Ensemble Errors for Exploratio. Decision: discard.
+```
+
+</details>
+
+## PAPER-0493 — Evaluate paper: Causal-Paced Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.79s
+- **Cambios:** docs/knowledge/papers/2507.02910v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Causal-Paced Deep Reinforcement Learning. Decision: discard.
+```
+
+</details>
+
+## PAPER-0494 — Evaluate paper: Exploring Hierarchy-Aware Inverse Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.89s
+- **Cambios:** docs/knowledge/papers/1807.05037v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Exploring Hierarchy-Aware Inverse Reinforcement Le. Decision: discard.
+```
+
+</details>
+
+## PAPER-0495 — Evaluate paper: Towards Formalizing Reinforcement Learning Theory: A Robbins-Siegmund Approach
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 3.95s
+- **Cambios:** docs/knowledge/papers/2511.03618v2.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Towards Formalizing Reinforcement Learning Theory:. Decision: discard.
+```
+
+</details>
+
+## PAPER-0496 — Evaluate paper: Anderson Acceleration for Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.60s
+- **Cambios:** docs/knowledge/papers/1809.09501v1.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Anderson Acceleration for Reinforcement Learning. Decision: discard.
+```
+
+</details>
+
+## PAPER-0497 — Evaluate paper: A Tutorial on Meta-Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.61s
+- **Cambios:** docs/knowledge/papers/2301.08028v4.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A Tutorial on Meta-Reinforcement Learning. Decision: discard.
+```
+
+</details>
+
+## PAPER-0498 — Evaluate paper: Stabilizing Extreme Q-learning by Maclaurin Expansion
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.53s
+- **Cambios:** docs/knowledge/papers/2406.04896v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Stabilizing Extreme Q-learning by Maclaurin Expans. Decision: discard.
+```
+
+</details>
+
+## PAPER-0499 — Evaluate paper: MERL: Multi-Head Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.61s
+- **Cambios:** docs/knowledge/papers/1909.11939v6.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: MERL: Multi-Head Reinforcement Learning. Decision: discard.
+```
+
+</details>
+
+## PAPER-0500 — Evaluate paper: Compression and Localization in Reinforcement Learning for ATARI Games
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.57s
+- **Cambios:** docs/knowledge/papers/1904.09489v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Compression and Localization in Reinforcement Lear. Decision: discard.
+```
+
+</details>
+
+## PAPER-0501 — Evaluate paper: Accelerating Training in Pommerman with Imitation and Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 5.07s
+- **Cambios:** docs/knowledge/papers/1911.04947v2.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Accelerating Training in Pommerman with Imitation . Decision: discard.
+```
+
+</details>
+
+## PAPER-0502 — Evaluate paper: Reinforcement Learning with Stepwise Fairness Constraints
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.55s
+- **Cambios:** docs/knowledge/papers/2211.03994v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Reinforcement Learning with Stepwise Fairness Cons. Decision: discard.
+```
+
+</details>
+
+## PAPER-0503 — Evaluate paper: Will it Blend? Composing Value Functions in Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.30s
+- **Cambios:** docs/knowledge/papers/1807.04439v1.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Will it Blend? Composing Value Functions in Reinfo. Decision: discard.
+```
+
+</details>
+
+## PAPER-0504 — Evaluate paper: Memory-Efficient Episodic Control Reinforcement Learning with Dynamic Online k-means
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.60s
+- **Cambios:** docs/knowledge/papers/1911.09560v1.md
+- **Decisiones:** discard: Low relevance: irrelevant keywords (1) outweigh relevant (1)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Memory-Efficient Episodic Control Reinforcement Le. Decision: discard.
+```
+
+</details>
+
+## PAPER-0505 — Evaluate paper: Sample-Efficient Reinforcement Learning with Maximum Entropy Mellowmax Episodic Control
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.55s
+- **Cambios:** docs/knowledge/papers/1911.09615v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Sample-Efficient Reinforcement Learning with Maxim. Decision: discard.
+```
+
+</details>
+
+## PAPER-0506 — Evaluate paper: A Demonstration of Issues with Value-Based Multiobjective Reinforcement Learning Under Stochastic...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.32s
+- **Cambios:** docs/knowledge/papers/2004.06277v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A Demonstration of Issues with Value-Based Multiob. Decision: discard.
+```
+
+</details>
+
+## PAPER-0507 — Evaluate paper: Learning Multimodal Transition Dynamics for Model-Based Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.79s
+- **Cambios:** docs/knowledge/papers/1705.00470v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Learning Multimodal Transition Dynamics for Model-. Decision: discard.
+```
+
+</details>
+
+## PAPER-0508 — Evaluate paper: Time Adaptive Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.79s
+- **Cambios:** docs/knowledge/papers/2004.08600v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Time Adaptive Reinforcement Learning. Decision: discard.
+```
+
+</details>
+
+## PAPER-0509 — Evaluate paper: An Optimistic Perspective on Offline Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.42s
+- **Cambios:** docs/knowledge/papers/1907.04543v4.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: An Optimistic Perspective on Offline Reinforcement. Decision: discard.
+```
+
+</details>
+
+## PAPER-0510 — Evaluate paper: Directed Policy Gradient for Safe Reinforcement Learning with Human Advice
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.45s
+- **Cambios:** docs/knowledge/papers/1808.04096v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Directed Policy Gradient for Safe Reinforcement Le. Decision: discard.
+```
+
+</details>
+
+## PAPER-0511 — Evaluate paper: Constrained Reinforcement Learning Using Successor Representations
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.51s
+- **Cambios:** docs/knowledge/papers/2607.24057v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Constrained Reinforcement Learning Using Successor. Decision: discard.
+```
+
+</details>
+
+## PAPER-0512 — Evaluate paper: Learning to Navigate in Mazes with Novel Layouts using Abstract Top-down Maps
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.47s
+- **Cambios:** docs/knowledge/papers/2412.12024v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Learning to Navigate in Mazes with Novel Layouts u. Decision: discard.
+```
+
+</details>
+
+## PAPER-0513 — Evaluate paper: Reinforcement learning with learned gadgets to tackle hard quantum problems on real hardware
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.58s
+- **Cambios:** docs/knowledge/papers/2411.00230v3.md
+- **Decisiones:** discard: Low relevance: irrelevant keywords (2) outweigh relevant (1)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Reinforcement learning with learned gadgets to tac. Decision: discard.
+```
+
+</details>
+
+## PAPER-0514 — Evaluate paper: Pre-trained Word Embeddings for Goal-conditional Transfer Learning in Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.67s
+- **Cambios:** docs/knowledge/papers/2007.05196v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Pre-trained Word Embeddings for Goal-conditional T. Decision: discard.
+```
+
+</details>
+
+## PAPER-0515 — Evaluate paper: FairDICE: Fairness-Driven Offline Multi-Objective Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.37s
+- **Cambios:** docs/knowledge/papers/2506.08062v2.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: FairDICE: Fairness-Driven Offline Multi-Objective . Decision: discard.
+```
+
+</details>
+
+## PAPER-0516 — Evaluate paper: Impoola: The Power of Average Pooling for Image-Based Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.62s
+- **Cambios:** docs/knowledge/papers/2503.05546v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Impoola: The Power of Average Pooling for Image-Ba. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0517 — Evaluate paper: Vanishing Bias Heuristic-guided Reinforcement Learning Algorithm
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.56s
+- **Cambios:** docs/knowledge/papers/2306.10216v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Vanishing Bias Heuristic-guided Reinforcement Lear. Decision: discard.
+```
+
+</details>
+
+## PAPER-0518 — Evaluate paper: Rating-based Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.36s
+- **Cambios:** docs/knowledge/papers/2307.16348v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Rating-based Reinforcement Learning. Decision: discard.
+```
+
+</details>
+
+## PAPER-0519 — Evaluate paper: Burning RED: Unlocking Subtask-Driven Reinforcement Learning and Risk-Awareness in Average-Reward...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.52s
+- **Cambios:** docs/knowledge/papers/2410.10578v11.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Burning RED: Unlocking Subtask-Driven Reinforcemen. Decision: discard.
+```
+
+</details>
+
+## PAPER-0520 — Evaluate paper: Comparison and Unification of Three Regularization Methods in Batch Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.48s
+- **Cambios:** docs/knowledge/papers/2109.08134v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Comparison and Unification of Three Regularization. Decision: discard.
+```
+
+</details>
+
+## PAPER-0521 — Evaluate paper: RLCache: Automated Cache Management Using Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.43s
+- **Cambios:** docs/knowledge/papers/1909.13839v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: RLCache: Automated Cache Management Using Reinforc. Decision: discard.
+```
+
+</details>
+
+## PAPER-0522 — Evaluate paper: Language-Conditioned Reinforcement Learning to Solve Misunderstandings with Action Corrections
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.42s
+- **Cambios:** docs/knowledge/papers/2211.10168v1.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Language-Conditioned Reinforcement Learning to Sol. Decision: discard.
+```
+
+</details>
+
+## PAPER-0523 — Evaluate paper: Maximum Entropy Model-based Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.58s
+- **Cambios:** docs/knowledge/papers/2112.01195v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Maximum Entropy Model-based Reinforcement Learning. Decision: discard.
+```
+
+</details>
+
+## PAPER-0524 — Evaluate paper: Sample-Efficient Reinforcement Learning via Counterfactual-Based Data Augmentation
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.28s
+- **Cambios:** docs/knowledge/papers/1911.09615v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Sample-Efficient Reinforcement Learning via Counte. Decision: discard.
+```
+
+</details>
+
+## PAPER-0525 — Evaluate paper: Reinforcement Learning for Portfolio Optimization with a Financial Goal and Defined Time Horizons
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.42s
+- **Cambios:** docs/knowledge/papers/2511.18076v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Reinforcement Learning for Portfolio Optimization . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0526 — Evaluate paper: Benchmarking Robustness of Deep Reinforcement Learning approaches to Online Portfolio Management
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.44s
+- **Cambios:** docs/knowledge/papers/2306.10950v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Benchmarking Robustness of Deep Reinforcement Lear. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0527 — Evaluate paper: Tutorial and Survey on Probabilistic Graphical Model and Variational Inference in Deep Reinforcem...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.41s
+- **Cambios:** docs/knowledge/papers/1908.09381v5.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Tutorial and Survey on Probabilistic Graphical Mod. Decision: discard.
+```
+
+</details>
+
+## PAPER-0528 — Evaluate paper: Towards General Negotiation Strategies with End-to-End Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.35s
+- **Cambios:** docs/knowledge/papers/2406.15096v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Towards General Negotiation Strategies with End-to. Decision: discard.
+```
+
+</details>
+
+## PAPER-0529 — Evaluate paper: Efficient Reinforcement Learning via Initial Pure Exploration
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.55s
+- **Cambios:** docs/knowledge/papers/1911.09615v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Efficient Reinforcement Learning via Initial Pure . Decision: discard.
+```
+
+</details>
+
+## PAPER-0530 — Evaluate paper: Reinforcement Learning for Improving Agent Design
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.27s
+- **Cambios:** docs/knowledge/papers/1810.03779v3.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Reinforcement Learning for Improving Agent Design. Decision: discard.
+```
+
+</details>
+
+## PAPER-0531 — Evaluate paper: Multi-task Maximum Entropy Inverse Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.64s
+- **Cambios:** docs/knowledge/papers/1805.08882v2.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Multi-task Maximum Entropy Inverse Reinforcement L. Decision: discard.
+```
+
+</details>
+
+## PAPER-0532 — Evaluate paper: How Should We Meta-Learn Reinforcement Learning Algorithms?
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.37s
+- **Cambios:** docs/knowledge/papers/2507.17668v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: How Should We Meta-Learn Reinforcement Learning Al. Decision: discard.
+```
+
+</details>
+
+## PAPER-0533 — Evaluate paper: Strategic Dialogue Management via Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.47s
+- **Cambios:** docs/knowledge/papers/1511.08099v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Strategic Dialogue Management via Deep Reinforceme. Decision: discard.
+```
+
+</details>
+
+## PAPER-0534 — Evaluate paper: Zero-Shot Reinforcement Learning Under Partial Observability
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.44s
+- **Cambios:** docs/knowledge/papers/2506.15446v1.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Zero-Shot Reinforcement Learning Under Partial Obs. Decision: discard.
+```
+
+</details>
+
+## PAPER-0535 — Evaluate paper: End-to-End Reinforcement Learning for Torque Based Variable Height Hopping
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.44s
+- **Cambios:** docs/knowledge/papers/2406.15096v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: End-to-End Reinforcement Learning for Torque Based. Decision: discard.
+```
+
+</details>
+
+## PAPER-0536 — Evaluate paper: Continual Reinforcement Learning deployed in Real-life using Policy Distillation and Sim2Real Tra...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.54s
+- **Cambios:** docs/knowledge/papers/1906.04452v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Continual Reinforcement Learning deployed in Real-. Decision: discard.
+```
+
+</details>
+
+## PAPER-0537 — Evaluate paper: TROFI: Trajectory-Ranked Offline Inverse Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.22s
+- **Cambios:** docs/knowledge/papers/2506.22008v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: TROFI: Trajectory-Ranked Offline Inverse Reinforce. Decision: discard.
+```
+
+</details>
+
+## PAPER-0538 — Evaluate paper: Iterative Policy-Space Expansion in Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.45s
+- **Cambios:** docs/knowledge/papers/1912.02532v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Iterative Policy-Space Expansion in Reinforcement . Decision: discard.
+```
+
+</details>
+
+## PAPER-0539 — Evaluate paper: Distributional Robustness and Regularization in Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.53s
+- **Cambios:** docs/knowledge/papers/2003.02894v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Distributional Robustness and Regularization in Re. Decision: discard.
+```
+
+</details>
+
+## PAPER-0540 — Evaluate paper: Surprise-Adaptive Intrinsic Motivation for Unsupervised Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.47s
+- **Cambios:** docs/knowledge/papers/2405.17243v2.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Surprise-Adaptive Intrinsic Motivation for Unsuper. Decision: discard.
+```
+
+</details>
+
+## PAPER-0541 — Evaluate paper: Reinforcement Learning in System Identification
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.60s
+- **Cambios:** docs/knowledge/papers/2212.07123v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Reinforcement Learning in System Identification. Decision: discard.
+```
+
+</details>
+
+## PAPER-0542 — Evaluate paper: A Deep Reinforcement Learning Framework For Financial Portfolio Management
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.42s
+- **Cambios:** docs/knowledge/papers/1912.03905v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A Deep Reinforcement Learning Framework For Financ. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0543 — Evaluate paper: RLCard: A Toolkit for Reinforcement Learning in Card Games
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.54s
+- **Cambios:** docs/knowledge/papers/1910.04376v2.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: RLCard: A Toolkit for Reinforcement Learning in Ca. Decision: discard.
+```
+
+</details>
+
+## PAPER-0544 — Evaluate paper: Iterative Model-Based Reinforcement Learning Using Simulations in the Differentiable Neural Computer
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.42s
+- **Cambios:** docs/knowledge/papers/1906.07248v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Iterative Model-Based Reinforcement Learning Using. Decision: discard.
+```
+
+</details>
+
+## PAPER-0545 — Evaluate paper: Robust Reinforcement Learning on Graphs for Logistics optimization
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.42s
+- **Cambios:** docs/knowledge/papers/2003.02894v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Robust Reinforcement Learning on Graphs for Logist. Decision: discard.
+```
+
+</details>
+
+## PAPER-0546 — Evaluate paper: Intelligent Offloading in Vehicular Edge Computing: A Comprehensive Review of Deep Reinforcement ...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.56s
+- **Cambios:** docs/knowledge/papers/2502.06963v3.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Intelligent Offloading in Vehicular Edge Computing. Decision: discard.
+```
+
+</details>
+
+## PAPER-0547 — Evaluate paper: Multi-view Disentanglement for Reinforcement Learning with Multiple Cameras
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.42s
+- **Cambios:** docs/knowledge/papers/2404.14064v2.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Multi-view Disentanglement for Reinforcement Learn. Decision: discard.
+```
+
+</details>
+
+## PAPER-0548 — Evaluate paper: Endpoint Replay: Compressing the Recency Buffer in Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.63s
+- **Cambios:** docs/knowledge/papers/2607.25123v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Endpoint Replay: Compressing the Recency Buffer in. Decision: discard.
+```
+
+</details>
+
+## PAPER-0549 — Evaluate paper: Learning in Low-Dimensional Subspaces: Orthogonal Bottlenecks for Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.58s
+- **Cambios:** docs/knowledge/papers/2605.26012v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Learning in Low-Dimensional Subspaces: Orthogonal . Decision: discard.
+```
+
+</details>
+
+## PAPER-0550 — Evaluate paper: Bad-Policy Density: A Measure of Reinforcement Learning Hardness
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.72s
+- **Cambios:** docs/knowledge/papers/2110.03424v1.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Bad-Policy Density: A Measure of Reinforcement Lea. Decision: discard.
+```
+
+</details>
+
+## PAPER-0551 — Evaluate paper: Offline Reinforcement Learning from Datasets with Structured Non-Stationarity
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.14s
+- **Cambios:** docs/knowledge/papers/2406.04896v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Offline Reinforcement Learning from Datasets with . Decision: discard.
+```
+
+</details>
+
+## PAPER-0552 — Evaluate paper: On Connections between Constrained Optimization and Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.41s
+- **Cambios:** docs/knowledge/papers/1910.08476v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: On Connections between Constrained Optimization an. Decision: discard.
+```
+
+</details>
+
+## PAPER-0553 — Evaluate paper: Learning as Reinforcement: Applying Principles of Neuroscience for More General Reinforcement Lea...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.70s
+- **Cambios:** docs/knowledge/papers/2004.09043v1.md
+- **Decisiones:** discard: Low relevance: irrelevant keywords (1) outweigh relevant (0)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Learning as Reinforcement: Applying Principles of . Decision: discard.
+```
+
+</details>
+
+## PAPER-0554 — Evaluate paper: Characterizing Policy Divergence for Personalized Meta-Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.48s
+- **Cambios:** docs/knowledge/papers/2010.04816v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Characterizing Policy Divergence for Personalized . Decision: discard.
+```
+
+</details>
+
+## PAPER-0555 — Evaluate paper: Reinforcement-Learning Portfolio Allocation with Dynamic Embedding of Market Information
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.25s
+- **Cambios:** docs/knowledge/papers/2501.17992v1.md
+- **Decisiones:** adapt: Potentially relevant: 10 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Reinforcement-Learning Portfolio Allocation with D. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0556 — Evaluate paper: Equivalence Between Wasserstein and Value-Aware Loss for Model-based Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.32s
+- **Cambios:** docs/knowledge/papers/1806.01265v2.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Equivalence Between Wasserstein and Value-Aware Lo. Decision: discard.
+```
+
+</details>
+
+## PAPER-0557 — Evaluate paper: Variational Policy Propagation for Multi-agent Reinforcement Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.59s
+- **Cambios:** docs/knowledge/papers/2004.08883v4.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Variational Policy Propagation for Multi-agent Rei. Decision: discard.
+```
+
+</details>
+
+## PAPER-0558 — Evaluate paper: A Bandit Framework for Optimal Selection of Reinforcement Learning Agents
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.56s
+- **Cambios:** docs/knowledge/papers/1902.03657v1.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A Bandit Framework for Optimal Selection of Reinfo. Decision: discard.
+```
+
+</details>
+
+## PAPER-0559 — Evaluate paper: Review of Deep Reinforcement Learning for Autonomous Driving
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.48s
+- **Cambios:** docs/knowledge/papers/2502.06963v3.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Review of Deep Reinforcement Learning for Autonomo. Decision: discard.
+```
+
+</details>
+
+## PAPER-0560 — Evaluate paper: Demonstration-efficient Inverse Reinforcement Learning in Procedurally Generated Environments
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 5.44s
+- **Cambios:** docs/knowledge/papers/2012.02527v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Demonstration-efficient Inverse Reinforcement Lear. Decision: discard.
+```
+
+</details>
+
+## PAPER-0561 — Evaluate paper: Uncertainty relations in models of market microstructure
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.78s
+- **Cambios:** docs/knowledge/papers/math_0409076v2.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Uncertainty relations in models of market microstr. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0562 — Evaluate paper: Limit Order Book Dynamics in Matching Markets: Microstructure, Spread, and Execution Slippage
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.95s
+- **Cambios:** docs/knowledge/papers/2511.20606v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Limit Order Book Dynamics in Matching Markets: Mic. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0563 — Evaluate paper: The Anatomy of a Decentralized Prediction Market: Microstructure Evidence from the Polymarket Ord...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.61s
+- **Cambios:** docs/knowledge/papers/2604.24366v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The Anatomy of a Decentralized Prediction Market: . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0564 — Evaluate paper: Optimal execution with nonlinear transient market impact
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.88s
+- **Cambios:** docs/knowledge/papers/1412.4839v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Optimal execution with nonlinear transient market . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0565 — Evaluate paper: Market Microstructure of Non Fungible Tokens
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 5.21s
+- **Cambios:** docs/knowledge/papers/2112.03172v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Market Microstructure of Non Fungible Tokens. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0566 — Evaluate paper: Stock market microstructure inference via multi-agent reinforcement learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 5.10s
+- **Cambios:** docs/knowledge/papers/1909.07748v5.md
+- **Decisiones:** adapt: Potentially relevant: 8 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Stock market microstructure inference via multi-ag. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0567 — Evaluate paper: The microstructure of high frequency markets
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.98s
+- **Cambios:** docs/knowledge/papers/1709.02015v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The microstructure of high frequency markets. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0568 — Evaluate paper: Foreign Exchange Market Microstructure and the WM/Reuters 4pm Fix
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.73s
+- **Cambios:** docs/knowledge/papers/1501.07778v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Foreign Exchange Market Microstructure and the WM/. Decision: discard.
+```
+
+</details>
+
+## PAPER-0569 — Evaluate paper: Evolution of Market Microstructure in the Age of AI
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.88s
+- **Cambios:** docs/knowledge/papers/2609.33058v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Evolution of Market Microstructure in the Age of A. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0570 — Evaluate paper: The Inelastic Market Hypothesis: A Microstructural Interpretation
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.90s
+- **Cambios:** docs/knowledge/papers/2108.00242v5.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The Inelastic Market Hypothesis: A Microstructural. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0571 — Evaluate paper: High frequency market microstructure noise estimates and liquidity measures
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.85s
+- **Cambios:** docs/knowledge/papers/0906.1444v1.md
+- **Decisiones:** adapt: Potentially relevant: 8 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: High frequency market microstructure noise estimat. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0572 — Evaluate paper: TradeFM: A Generative Foundation Model for Trade-flow and Market Microstructure
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.96s
+- **Cambios:** docs/knowledge/papers/2602.23784v1.md
+- **Decisiones:** adapt: Potentially relevant: 9 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: TradeFM: A Generative Foundation Model for Trade-f. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0573 — Evaluate paper: Short-term equity dynamics and endogenous market fluctuations
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 5.07s
+- **Cambios:** docs/knowledge/papers/math_0406067v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Short-term equity dynamics and endogenous market f. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0574 — Evaluate paper: Semi Markov model for market microstructure
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.82s
+- **Cambios:** docs/knowledge/papers/1305.0105v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Semi Markov model for market microstructure. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0575 — Evaluate paper: Market Microstructure During Financial Crisis: Dynamics of Informed and Heuristic-Driven Trading
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.66s
+- **Cambios:** docs/knowledge/papers/1606.03590v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Market Microstructure During Financial Crisis: Dyn. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0576 — Evaluate paper: Market Impact: A Systematic Study of Limit Orders
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 5.00s
+- **Cambios:** docs/knowledge/papers/1802.08502v5.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Market Impact: A Systematic Study of Limit Orders. Decision: discard.
+```
+
+</details>
+
+## PAPER-0577 — Evaluate paper: Can Agent-Based Models Probe Market Microstructure?
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.72s
+- **Cambios:** docs/knowledge/papers/1611.08510v3.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Can Agent-Based Models Probe Market Microstructure. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0578 — Evaluate paper: Consistency of MLE for partially observed diffusions, with application in market microstructure m...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 5.14s
+- **Cambios:** docs/knowledge/papers/2201.07656v3.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Consistency of MLE for partially observed diffusio. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0579 — Evaluate paper: The Privacy Subsidy in Market Microstructure
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.82s
+- **Cambios:** docs/knowledge/papers/2609.10543v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The Privacy Subsidy in Market Microstructure. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0580 — Evaluate paper: What Happens When Institutional Liquidity Enters Prediction Markets: Identification, Measurement,...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.74s
+- **Cambios:** docs/knowledge/papers/2604.10005v3.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: What Happens When Institutional Liquidity Enters P. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0581 — Evaluate paper: The development of battery storage systems in Germany: A market review (status 2023)
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.90s
+- **Cambios:** docs/knowledge/papers/2203.06762v3.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The development of battery storage systems in Germ. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0582 — Evaluate paper: Adaptive Optimal Market Making Strategies with Inventory Liquidation Cos
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.96s
+- **Cambios:** docs/knowledge/papers/2405.11444v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Adaptive Optimal Market Making Strategies with Inv. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0583 — Evaluate paper: Explainable Patterns in Cryptocurrency Microstructure
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.76s
+- **Cambios:** docs/knowledge/papers/2602.00776v1.md
+- **Decisiones:** adapt: Potentially relevant: 10 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Explainable Patterns in Cryptocurrency Microstruct. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0584 — Evaluate paper: The Signal Credibility Index for Prediction Markets: A Microstructure-Grounded Diagnostic with We...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.87s
+- **Cambios:** docs/knowledge/papers/2604.27041v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The Signal Credibility Index for Prediction Market. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0585 — Evaluate paper: Microstructure sensitive fatigue life prediction model for SLM fabricated Hastelloy-X
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.92s
+- **Cambios:** docs/knowledge/papers/2211.08305v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Microstructure sensitive fatigue life prediction m. Decision: discard.
+```
+
+</details>
+
+## PAPER-0586 — Evaluate paper: Pragmatic Information Rates, Generalizations of the Kelly Criterion, and Financial Market Efficiency
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.89s
+- **Cambios:** docs/knowledge/papers/0903.2243v5.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Pragmatic Information Rates, Generalizations of th. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0587 — Evaluate paper: M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.86s
+- **Cambios:** docs/knowledge/papers/2608.19227v2.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: M3: A State-Event Generative Foundation Model for . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0588 — Evaluate paper: The microstructural foundations of leverage effect and rough volatility
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.91s
+- **Cambios:** docs/knowledge/papers/1609.05177v1.md
+- **Decisiones:** adapt: Potentially relevant: 8 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The microstructural foundations of leverage effect. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0589 — Evaluate paper: Unifying Market Microstructure and Dynamic Asset Pricing
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.80s
+- **Cambios:** docs/knowledge/papers/2304.02356v3.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Unifying Market Microstructure and Dynamic Asset P. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0590 — Evaluate paper: Steady coexistence of the subjects of the market representing the private and state capital
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.92s
+- **Cambios:** docs/knowledge/papers/0812.4028v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Steady coexistence of the subjects of the market r. Decision: discard.
+```
+
+</details>
+
+## PAPER-0591 — Evaluate paper: A Microstructure Analysis of Coupling in CFMMs
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 5.09s
+- **Cambios:** docs/knowledge/papers/2510.06095v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A Microstructure Analysis of Coupling in CFMMs. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0592 — Evaluate paper: Looking into informal currency markets as Limit Order Books: impact of market makers
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 5.09s
+- **Cambios:** docs/knowledge/papers/2503.03858v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Looking into informal currency markets as Limit Or. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0593 — Evaluate paper: Asset Pricing in the Presence of Market Microstructure Noise
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.88s
+- **Cambios:** docs/knowledge/papers/2511.00308v1.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Asset Pricing in the Presence of Market Microstruc. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0594 — Evaluate paper: Housing Market Microstructure
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.89s
+- **Cambios:** docs/knowledge/papers/0907.1853v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Housing Market Microstructure. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0595 — Evaluate paper: Market Impact of Small Orders
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.90s
+- **Cambios:** docs/knowledge/papers/2201.02983v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Market Impact of Small Orders. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0596 — Evaluate paper: Comparing Prediction Market Structures, With an Application to Market Making
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.84s
+- **Cambios:** docs/knowledge/papers/1009.1446v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Comparing Prediction Market Structures, With an Ap. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0597 — Evaluate paper: SoK: Market Microstructure for Decentralized Prediction Markets (DePMs)
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.88s
+- **Cambios:** docs/knowledge/papers/2510.15612v5.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: SoK: Market Microstructure for Decentralized Predi. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0598 — Evaluate paper: Behind the price: on the role of agent's reflexivity in financial market microstructure
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.83s
+- **Cambios:** docs/knowledge/papers/1708.07047v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Behind the price: on the role of agent's reflexivi. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0599 — Evaluate paper: Simulating and analyzing a sparse order book: an application to intraday electricity markets
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.69s
+- **Cambios:** docs/knowledge/papers/2410.06839v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Simulating and analyzing a sparse order book: an a. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0600 — Evaluate paper: An Impulse Control Approach to Market Making in a Hawkes LOB Market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 5.01s
+- **Cambios:** docs/knowledge/papers/2510.26438v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: An Impulse Control Approach to Market Making in a . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0601 — Evaluate paper: Properties of the wealth process in a market microstructure model
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.77s
+- **Cambios:** docs/knowledge/papers/math_0502105v2.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Properties of the wealth process in a market micro. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0602 — Evaluate paper: SHIFT: A Highly Realistic Financial Market Simulation Platform
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.66s
+- **Cambios:** docs/knowledge/papers/2002.11158v3.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: SHIFT: A Highly Realistic Financial Market Simulat. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0603 — Evaluate paper: Adaptive Agents and Data Quality in Agent-Based Financial Markets
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.99s
+- **Cambios:** docs/knowledge/papers/2311.15974v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Adaptive Agents and Data Quality in Agent-Based Fi. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0604 — Evaluate paper: The critical transaction cost in market impact games: a proof for convex decay kernels, and count...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.93s
+- **Cambios:** docs/knowledge/papers/2612.01403v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The critical transaction cost in market impact gam. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0605 — Evaluate paper: How markets slowly digest changes in supply and demand
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.78s
+- **Cambios:** docs/knowledge/papers/0809.0822v1.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: How markets slowly digest changes in supply and de. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0606 — Evaluate paper: Arbitrage Analysis in Polymarket NBA Markets
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.89s
+- **Cambios:** docs/knowledge/papers/2605.00864v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Arbitrage Analysis in Polymarket NBA Markets. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0607 — Evaluate paper: Market or Markets? Investigating Google Search's Market Shares Under Horizontal and Vertical Segm...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 5.05s
+- **Cambios:** docs/knowledge/papers/2407.11918v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Market or Markets? Investigating Google Search's M. Decision: discard.
+```
+
+</details>
+
+## PAPER-0608 — Evaluate paper: Liquidity Dynamics in RFQ Markets and Impact on Pricing
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.77s
+- **Cambios:** docs/knowledge/papers/2309.04216v3.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Liquidity Dynamics in RFQ Markets and Impact on Pr. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0609 — Evaluate paper: Agent-Based Simulation of a Perpetual Futures Market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.82s
+- **Cambios:** docs/knowledge/papers/2501.09404v1.md
+- **Decisiones:** adapt: Potentially relevant: 11 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Agent-Based Simulation of a Perpetual Futures Mark. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0610 — Evaluate paper: Imbalance attractors for a strategic model of market microstructure
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.61s
+- **Cambios:** docs/knowledge/papers/math_0605421v1.md
+- **Decisiones:** discard: Low relevance: irrelevant keywords (1) outweigh relevant (2)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Imbalance attractors for a strategic model of mark. Decision: discard.
+```
+
+</details>
+
+## PAPER-0611 — Evaluate paper: Scaling Laws for the Market Microstructure of the Interdealer Broker Markets
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.85s
+- **Cambios:** docs/knowledge/papers/cond-mat_9808240v2.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Scaling Laws for the Market Microstructure of the . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0612 — Evaluate paper: Predicting Market Troughs: A Machine Learning Approach with Causal Interpretation
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.76s
+- **Cambios:** docs/knowledge/papers/2509.05922v1.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Predicting Market Troughs: A Machine Learning Appr. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0613 — Evaluate paper: Price impact without order book: A study of the OTC credit index market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.75s
+- **Cambios:** docs/knowledge/papers/1609.04620v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Price impact without order book: A study of the OT. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0614 — Evaluate paper: Who sets the range? Funding mechanics and 4h context in crypto markets
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.68s
+- **Cambios:** docs/knowledge/papers/2601.06084v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Who sets the range? Funding mechanics and 4h conte. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0615 — Evaluate paper: Reduced form modeling of limit order markets
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.49s
+- **Cambios:** docs/knowledge/papers/1006.4517v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Reduced form modeling of limit order markets. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0616 — Evaluate paper: The amazing power of dimensional analysis: Quantifying market impact
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.23s
+- **Cambios:** docs/knowledge/papers/1702.05434v2.md
+- **Decisiones:** discard: Low relevance: irrelevant keywords (1) outweigh relevant (2)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The amazing power of dimensional analysis: Quantif. Decision: discard.
+```
+
+</details>
+
+## PAPER-0617 — Evaluate paper: Statistical properties of the phase transitions in a spin model for market microstructure
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.27s
+- **Cambios:** docs/knowledge/papers/cond-mat_0203511v2.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Statistical properties of the phase transitions in. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0618 — Evaluate paper: Risk-Sensitive Compact Decision Trees for Autonomous Execution in Presence of Simulated Market Re...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.46s
+- **Cambios:** docs/knowledge/papers/1906.02312v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Risk-Sensitive Compact Decision Trees for Autonomo. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0619 — Evaluate paper: Market Microstructure Knowledge Needed for Controlling an Intra-Day Trading Process
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.38s
+- **Cambios:** docs/knowledge/papers/1302.4592v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Market Microstructure Knowledge Needed for Control. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0620 — Evaluate paper: Stylized Facts and Market Microstructure: An In-Depth Exploration of German Bond Futures Market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.43s
+- **Cambios:** docs/knowledge/papers/2401.10722v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Stylized Facts and Market Microstructure: An In-De. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0621 — Evaluate paper: SoK: Decentralized Exchanges (DEX) with Automated Market Maker (AMM) Protocols
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.45s
+- **Cambios:** docs/knowledge/papers/2103.12732v7.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: SoK: Decentralized Exchanges (DEX) with Automated . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0622 — Evaluate paper: A simple microstructural explanation of the concavity of price impact
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.60s
+- **Cambios:** docs/knowledge/papers/2001.01860v2.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A simple microstructural explanation of the concav. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0623 — Evaluate paper: An approximate solution for options market-making in high dimension
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.16s
+- **Cambios:** docs/knowledge/papers/2009.00907v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: An approximate solution for options market-making . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0624 — Evaluate paper: Models for the impact of all order book events
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.21s
+- **Cambios:** docs/knowledge/papers/1107.3364v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Models for the impact of all order book events. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0625 — Evaluate paper: Microstructure under the Microscope: Tools to Survive and Thrive in The Age of (Too Much) Informa...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.77s
+- **Cambios:** docs/knowledge/papers/1703.08812v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Microstructure under the Microscope: Tools to Surv. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0626 — Evaluate paper: The Mathematics of Market Timing
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.47s
+- **Cambios:** docs/knowledge/papers/1712.05031v1.md
+- **Decisiones:** adapt: Potentially relevant: 8 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The Mathematics of Market Timing. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0627 — Evaluate paper: Current log-periodic view on future world market development
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.41s
+- **Cambios:** docs/knowledge/papers/0802.4043v2.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Current log-periodic view on future world market d. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0628 — Evaluate paper: Testing if the market microstructure noise is fully explained by the informational content of som...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.45s
+- **Cambios:** docs/knowledge/papers/1709.02502v4.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Testing if the market microstructure noise is full. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0629 — Evaluate paper: Passive Market Impact: A Point Process Approach
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.48s
+- **Cambios:** docs/knowledge/papers/2412.07461v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Passive Market Impact: A Point Process Approach. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0630 — Evaluate paper: Modeling aggressive market order placements with Hawkes factor models
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.35s
+- **Cambios:** docs/knowledge/papers/1811.08076v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Modeling aggressive market order placements with H. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0631 — Evaluate paper: E2EAI: End-to-End Deep Learning Framework for Active Investing
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.39s
+- **Cambios:** docs/knowledge/papers/2305.16364v1.md
+- **Decisiones:** adapt: Potentially relevant: 9 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: E2EAI: End-to-End Deep Learning Framework for Acti. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0632 — Evaluate paper: Factor Investing with a Deep Multi-Factor Model
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.31s
+- **Cambios:** docs/knowledge/papers/2210.12462v1.md
+- **Decisiones:** adapt: Potentially relevant: 10 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Factor Investing with a Deep Multi-Factor Model. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0633 — Evaluate paper: iQUANT: Interactive Quantitative Investment Using Sparse Regression Factors
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.38s
+- **Cambios:** docs/knowledge/papers/2104.11485v1.md
+- **Decisiones:** adapt: Potentially relevant: 12 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: iQUANT: Interactive Quantitative Investment Using . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0634 — Evaluate paper: Banning short-haul flights and investing in high-speed railways for a sustainable future?
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.11s
+- **Cambios:** docs/knowledge/papers/2502.05192v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Banning short-haul flights and investing in high-s. Decision: discard.
+```
+
+</details>
+
+## PAPER-0635 — Evaluate paper: Beyond Prompting: An Autonomous Framework for Systematic Factor Investing via Agentic AI
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.63s
+- **Cambios:** docs/knowledge/papers/2603.14288v2.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Beyond Prompting: An Autonomous Framework for Syst. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0636 — Evaluate paper: Comprehensive Unified Models of Structural and Reduced Form Models for Defaultable Fixed Income B...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.30s
+- **Cambios:** docs/knowledge/papers/1309.1647v3.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Comprehensive Unified Models of Structural and Red. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0637 — Evaluate paper: Constraints for non-zero secondary loadings in confirmatory factor analysis
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.44s
+- **Cambios:** docs/knowledge/papers/1503.03405v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Constraints for non-zero secondary loadings in con. Decision: discard.
+```
+
+</details>
+
+## PAPER-0638 — Evaluate paper: Factor Investing: A Bayesian Hierarchical Approach
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.43s
+- **Cambios:** docs/knowledge/papers/1902.01015v3.md
+- **Decisiones:** adapt: Potentially relevant: 11 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Factor Investing: A Bayesian Hierarchical Approach. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0639 — Evaluate paper: Deep Reinforcement Learning in Factor Investment
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.43s
+- **Cambios:** docs/knowledge/papers/2111.05188v1.md
+- **Decisiones:** adapt: Potentially relevant: 13 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Deep Reinforcement Learning in Factor Investment. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0640 — Evaluate paper: Investing for the Long Run
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.42s
+- **Cambios:** docs/knowledge/papers/1705.03929v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Investing for the Long Run. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0641 — Evaluate paper: Long Term Optimal Investment in Matrix Valued Factor Models
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.41s
+- **Cambios:** docs/knowledge/papers/1408.7010v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Long Term Optimal Investment in Matrix Valued Fact. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0642 — Evaluate paper: New Physics versus Quenching Factors in Coherent Neutrino Scattering
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.62s
+- **Cambios:** docs/knowledge/papers/2502.12308v2.md
+- **Decisiones:** discard: Low relevance: irrelevant keywords (2) outweigh relevant (1)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: New Physics versus Quenching Factors in Coherent N. Decision: discard.
+```
+
+</details>
+
+## PAPER-0643 — Evaluate paper: Optimization Method of Multi-factor Investment Model Driven by Deep Learning for Risk Control
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.35s
+- **Cambios:** docs/knowledge/papers/2507.00332v1.md
+- **Decisiones:** adapt: Potentially relevant: 8 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Optimization Method of Multi-factor Investment Mod. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0644 — Evaluate paper: Continuous-Time Portfolio Choice Under Monotone Mean-Variance Preferences-Stochastic Factor Case
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.31s
+- **Cambios:** docs/knowledge/papers/1403.3212v2.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Continuous-Time Portfolio Choice Under Monotone Me. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0645 — Evaluate paper: Projected Estimation for Large-dimensional Matrix Factor Models
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.56s
+- **Cambios:** docs/knowledge/papers/2003.10285v3.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Projected Estimation for Large-dimensional Matrix . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0646 — Evaluate paper: Finite-Horizon Reversible Investment under Multi-Factor Dynamics
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.19s
+- **Cambios:** docs/knowledge/papers/2609.36405v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Finite-Horizon Reversible Investment under Multi-F. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0647 — Evaluate paper: Lattice QCD and the Timelike Pion Form Factor
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.32s
+- **Cambios:** docs/knowledge/papers/1105.1892v2.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Lattice QCD and the Timelike Pion Form Factor. Decision: discard.
+```
+
+</details>
+
+## PAPER-0648 — Evaluate paper: Optimal Investment and Consumption in a Stochastic Factor Model
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.61s
+- **Cambios:** docs/knowledge/papers/2509.09452v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Optimal Investment and Consumption in a Stochastic. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0649 — Evaluate paper: Stability number and f-factors in graphs
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.34s
+- **Cambios:** docs/knowledge/papers/1011.0636v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Stability number and f-factors in graphs. Decision: discard.
+```
+
+</details>
+
+## PAPER-0650 — Evaluate paper: Impact of Investing Characteristics on Financial Performance of Individual Investors: An Explorat...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.36s
+- **Cambios:** docs/knowledge/papers/2311.00384v1.md
+- **Decisiones:** adapt: Potentially relevant: 8 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Impact of Investing Characteristics on Financial P. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0651 — Evaluate paper: A multi-country dynamic factor model with stochastic volatility for euro area business cycle anal...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.66s
+- **Cambios:** docs/knowledge/papers/2001.03935v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A multi-country dynamic factor model with stochast. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0652 — Evaluate paper: Factor-of-iid Schreier decorations of lattices in Euclidean spaces
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.58s
+- **Cambios:** docs/knowledge/papers/2101.12577v2.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Factor-of-iid Schreier decorations of lattices in . Decision: discard.
+```
+
+</details>
+
+## PAPER-0653 — Evaluate paper: Investing Is Compression
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.74s
+- **Cambios:** docs/knowledge/papers/2604.10758v5.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Investing Is Compression. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0654 — Evaluate paper: Translation Invariance of Investment
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.43s
+- **Cambios:** docs/knowledge/papers/math_0703078v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Translation Invariance of Investment. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0655 — Evaluate paper: The Applications of Graph Theory to Investing
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.02s
+- **Cambios:** docs/knowledge/papers/1902.00786v1.md
+- **Decisiones:** adapt: Potentially relevant: 8 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The Applications of Graph Theory to Investing. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0656 — Evaluate paper: Frozen Factor or Spectral Band? In LoRA, the Factor Matters More at Low Rank
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.30s
+- **Cambios:** docs/knowledge/papers/2610.06621v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Frozen Factor or Spectral Band? In LoRA, the Facto. Decision: discard.
+```
+
+</details>
+
+## PAPER-0657 — Evaluate paper: Optimal proportional reinsurance and investment for stochastic factor models
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.37s
+- **Cambios:** docs/knowledge/papers/1806.01223v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Optimal proportional reinsurance and investment fo. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0658 — Evaluate paper: Spin g-factor due to electronic interactions in graphene
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.31s
+- **Cambios:** docs/knowledge/papers/1601.07454v2.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Spin g-factor due to electronic interactions in gr. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0659 — Evaluate paper: Bayesian Nonparametric Factor Analysis via Marginalized Dirichlet Process Column Clustering with ...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.47s
+- **Cambios:** docs/knowledge/papers/2609.34546v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Bayesian Nonparametric Factor Analysis via Margina. Decision: discard.
+```
+
+</details>
+
+## PAPER-0660 — Evaluate paper: Better to stay apart: asset commonality, bipartite network centrality, and investment strategies
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.50s
+- **Cambios:** docs/knowledge/papers/1811.01624v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Better to stay apart: asset commonality, bipartite. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0661 — Evaluate paper: Measurement of D0 -> pilnu (Klnu) and their form factors
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.54s
+- **Cambios:** docs/knowledge/papers/hep-ex_0510003v3.md
+- **Decisiones:** discard: Low relevance: irrelevant keywords (1) outweigh relevant (1)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Measurement of D0 -> pilnu (Klnu) and their form f. Decision: discard.
+```
+
+</details>
+
+## PAPER-0662 — Evaluate paper: The mean and variance of the reciprocal merit factor of four classes of binary sequences
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.32s
+- **Cambios:** docs/knowledge/papers/1911.11246v2.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The mean and variance of the reciprocal merit fact. Decision: discard.
+```
+
+</details>
+
+## PAPER-0663 — Evaluate paper: Corrections to Friis noise factor formulas for cascade networks
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.27s
+- **Cambios:** docs/knowledge/papers/2506.09900v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Corrections to Friis noise factor formulas for cas. Decision: discard.
+```
+
+</details>
+
+## PAPER-0664 — Evaluate paper: Neutrino Mass, Dark Energy, and the Linear Growth Factor
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.73s
+- **Cambios:** docs/knowledge/papers/0709.0253v2.md
+- **Decisiones:** discard: Low relevance: irrelevant keywords (2) outweigh relevant (1)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Neutrino Mass, Dark Energy, and the Linear Growth . Decision: discard.
+```
+
+</details>
+
+## PAPER-0665 — Evaluate paper: A QR Decomposition Approach to Factor Modelling: A Thesis Report
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.18s
+- **Cambios:** docs/knowledge/papers/1811.11302v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A QR Decomposition Approach to Factor Modelling: A. Decision: discard.
+```
+
+</details>
+
+## PAPER-0666 — Evaluate paper: Soft factors from classical scattering on the Reissner-Nordström spacetime
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.40s
+- **Cambios:** docs/knowledge/papers/2005.03613v2.md
+- **Decisiones:** discard: Low relevance: irrelevant keywords (1) outweigh relevant (1)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Soft factors from classical scattering on the Reis. Decision: discard.
+```
+
+</details>
+
+## PAPER-0667 — Evaluate paper: Note on the Merit Factors of Sequences
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.18s
+- **Cambios:** docs/knowledge/papers/math_0506048v4.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Note on the Merit Factors of Sequences. Decision: discard.
+```
+
+</details>
+
+## PAPER-0668 — Evaluate paper: A Novel Multivariate Model Based on Dominant Factor for Laser-induced Breakdown Spectroscopy Meas...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.16s
+- **Cambios:** docs/knowledge/papers/1012.2735v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A Novel Multivariate Model Based on Dominant Facto. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0669 — Evaluate paper: A game theoretical approach to homothetic robust forward investment performance processes in stoc...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.43s
+- **Cambios:** docs/knowledge/papers/2005.10660v2.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A game theoretical approach to homothetic robust f. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0670 — Evaluate paper: Theoretical Frameworks for Integrating Sustainability Factors into Institutional Investment Decis...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.52s
+- **Cambios:** docs/knowledge/papers/2502.13148v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Theoretical Frameworks for Integrating Sustainabil. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0671 — Evaluate paper: Quenching factor measurement for NaI(Tl) scintillation crystal
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.40s
+- **Cambios:** docs/knowledge/papers/1809.10310v2.md
+- **Decisiones:** discard: Low relevance: irrelevant keywords (1) outweigh relevant (1)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Quenching factor measurement for NaI(Tl) scintilla. Decision: discard.
+```
+
+</details>
+
+## PAPER-0672 — Evaluate paper: The Dressing Factor and Crossing Equations
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.44s
+- **Cambios:** docs/knowledge/papers/0904.4575v3.md
+- **Decisiones:** discard: Low relevance: irrelevant keywords (1) outweigh relevant (2)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: The Dressing Factor and Crossing Equations. Decision: discard.
+```
+
+</details>
+
+## PAPER-0673 — Evaluate paper: Optimizing Investment Strategies with Lazy Factor and Probability Weighting: A Price Portfolio Fo...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.45s
+- **Cambios:** docs/knowledge/papers/2306.07928v1.md
+- **Decisiones:** adapt: Potentially relevant: 10 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Optimizing Investment Strategies with Lazy Factor . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0674 — Evaluate paper: Nucleon Form Factors '99
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.37s
+- **Cambios:** docs/knowledge/papers/hep-ph_9909468v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Nucleon Form Factors '99. Decision: discard.
+```
+
+</details>
+
+## PAPER-0675 — Evaluate paper: Investment Timing and Technological Breakthroughs
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.44s
+- **Cambios:** docs/knowledge/papers/2106.05112v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Investment Timing and Technological Breakthroughs. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0676 — Evaluate paper: Collectivised Pension Investment with Homogeneous Epstein-Zin Preferences
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.31s
+- **Cambios:** docs/knowledge/papers/1911.10047v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Collectivised Pension Investment with Homogeneous . Decision: adapt.
+```
+
+</details>
+
+## PAPER-0677 — Evaluate paper: Navigating Uncertainty in ESG Investing
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.31s
+- **Cambios:** docs/knowledge/papers/2310.02163v3.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Navigating Uncertainty in ESG Investing. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0678 — Evaluate paper: Financial Markets and ESG: How Big Data is Transforming Sustainable Investing in Developing count...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.23s
+- **Cambios:** docs/knowledge/papers/2503.06696v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Financial Markets and ESG: How Big Data is Transfo. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0679 — Evaluate paper: Quant Convergence: Bridging Classical Value Investing and Modern Factor Models for Systematic Equ...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.29s
+- **Cambios:** docs/knowledge/papers/2606.24575v1.md
+- **Decisiones:** adapt: Potentially relevant: 9 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Quant Convergence: Bridging Classical Value Invest. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0680 — Evaluate paper: Virtual photons in the pion form factors and the energy-momentum tensor
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.42s
+- **Cambios:** docs/knowledge/papers/hep-ph_9908261v2.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Virtual photons in the pion form factors and the e. Decision: discard.
+```
+
+</details>
+
+## PAPER-0681 — Evaluate paper: Sequential optimizing investing strategy with neural networks
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.26s
+- **Cambios:** docs/knowledge/papers/1002.2265v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Sequential optimizing investing strategy with neur. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0682 — Evaluate paper: $\sin^2θ_W$ and neutrino electromagnetic interactions in CE$\barν_e$NS with different quenching f...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.38s
+- **Cambios:** docs/knowledge/papers/2203.08892v2.md
+- **Decisiones:** discard: Low relevance: irrelevant keywords (2) outweigh relevant (2)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: $\sin^2θ_W$ and neutrino electromagnetic interacti. Decision: discard.
+```
+
+</details>
+
+## PAPER-0683 — Evaluate paper: Follow The Money: Exploring the Key Factors Influencing Investment in African Startups
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.58s
+- **Cambios:** docs/knowledge/papers/2401.05760v1.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Follow The Money: Exploring the Key Factors Influe. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0684 — Evaluate paper: Predictive Modeling: An Optimized and Dynamic Solution Framework for Systematic Value Investing
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.72s
+- **Cambios:** docs/knowledge/papers/1709.03226v1.md
+- **Decisiones:** adapt: Potentially relevant: 6 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Predictive Modeling: An Optimized and Dynamic Solu. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0685 — Evaluate paper: Gamma-Ray Burst and Relativistic Shells: The Surface Filling Factor
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.25s
+- **Cambios:** docs/knowledge/papers/astro-ph_9802200v2.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Gamma-Ray Burst and Relativistic Shells: The Surfa. Decision: discard.
+```
+
+</details>
+
+## PAPER-0686 — Evaluate paper: Electromagnetic nucleon form factors from QCD sum rules
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.42s
+- **Cambios:** docs/knowledge/papers/hep-ph_0302271v2.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Electromagnetic nucleon form factors from QCD sum . Decision: discard.
+```
+
+</details>
+
+## PAPER-0687 — Evaluate paper: Generalized Alpha Investing: Definitions, Optimality Results, and Application to Public Databases
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.49s
+- **Cambios:** docs/knowledge/papers/1307.0522v1.md
+- **Decisiones:** discard: Low relevance: only 0 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Generalized Alpha Investing: Definitions, Optimali. Decision: discard.
+```
+
+</details>
+
+## PAPER-0688 — Evaluate paper: A stochastic noise model based excess noise factor expressions for staircase avalanche photodiodes
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.41s
+- **Cambios:** docs/knowledge/papers/2506.14722v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: A stochastic noise model based excess noise factor. Decision: discard.
+```
+
+</details>
+
+## PAPER-0689 — Evaluate paper: Analysis of Factors Affecting the Entry of Foreign Direct Investment into Indonesia (Case Study o...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.33s
+- **Cambios:** docs/knowledge/papers/2408.01985v1.md
+- **Decisiones:** adapt: Potentially relevant: 4 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Analysis of Factors Affecting the Entry of Foreign. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0690 — Evaluate paper: DBOT: Artificial Intelligence for Systematic Long-Term Investing
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.39s
+- **Cambios:** docs/knowledge/papers/2504.05639v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: DBOT: Artificial Intelligence for Systematic Long-. Decision: discard.
+```
+
+</details>
+
+## PAPER-0691 — Evaluate paper: Scale Factor Duality for Conformal Cyclic Cosmologies
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.34s
+- **Cambios:** docs/knowledge/papers/1604.08032v3.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Scale Factor Duality for Conformal Cyclic Cosmolog. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0692 — Evaluate paper: Crosswashing in Sustainable Investing: Unveiling Strategic Practices Impacting ESG Scores
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.35s
+- **Cambios:** docs/knowledge/papers/2407.00751v1.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Crosswashing in Sustainable Investing: Unveiling S. Decision: discard.
+```
+
+</details>
+
+## PAPER-0693 — Evaluate paper: On the optimal investment-consumption and life insurance selection problem with an external stoch...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.24s
+- **Cambios:** docs/knowledge/papers/1808.04608v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: On the optimal investment-consumption and life ins. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0694 — Evaluate paper: Learning from the past in an irreversible investment problem
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.78s
+- **Cambios:** docs/knowledge/papers/2508.21731v3.md
+- **Decisiones:** discard: Low relevance: only 2 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Learning from the past in an irreversible investme. Decision: discard.
+```
+
+</details>
+
+## PAPER-0695 — Evaluate paper: Elastic Enhancement Factor: from Mesoscopic Systems to Macroscopic Analogous Devices
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.43s
+- **Cambios:** docs/knowledge/papers/1411.6211v3.md
+- **Decisiones:** adapt: Potentially relevant: 3 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Elastic Enhancement Factor: from Mesoscopic System. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0696 — Evaluate paper: ChatGPT-based Investment Portfolio Selection
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.33s
+- **Cambios:** docs/knowledge/papers/2308.06260v1.md
+- **Decisiones:** adapt: Potentially relevant: 7 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: ChatGPT-based Investment Portfolio Selection. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0697 — Evaluate paper: Phase Space Factor for Two-Body Decay if One Product is a Stable Tachyon
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.80s
+- **Cambios:** docs/knowledge/papers/0801.1957v3.md
+- **Decisiones:** discard: Low relevance: irrelevant keywords (3) outweigh relevant (1)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Phase Space Factor for Two-Body Decay if One Produ. Decision: discard.
+```
+
+</details>
+
+## PAPER-0698 — Evaluate paper: Optimal Investment-Consumption-Insurance with Partial Information and Correlation Between Assets ...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.65s
+- **Cambios:** docs/knowledge/papers/1911.10047v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Optimal Investment-Consumption-Insurance with Part. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0699 — Evaluate paper: Investing for Discovery in Astronomy
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.58s
+- **Cambios:** docs/knowledge/papers/1907.11700v1.md
+- **Decisiones:** adapt: Potentially relevant: 5 relevant keywords found
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Investing for Discovery in Astronomy. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0700 — Evaluate paper: How important is choice of the scaling factor in standardizing citations?
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.21s
+- **Cambios:** docs/knowledge/papers/1810.13288v1.md
+- **Decisiones:** discard: Low relevance: only 1 relevant keywords
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: How important is choice of the scaling factor in s. Decision: discard.
+```
+
+</details>
+
+## PAPER-0034 — Evaluate paper: Decomposing Crowd Wisdom: Domain-Specific Calibration Dynamics in Prediction Markets
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 209 passed, 1 skipped, 1 warning in 4.54s
+- **Cambios:** docs/knowledge/papers/
+- **Decisiones:** Discard: not relevant
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed. Decision: discard (irrelevant).
+```
+
+</details>

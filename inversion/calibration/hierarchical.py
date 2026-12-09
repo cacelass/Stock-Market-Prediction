@@ -23,7 +23,7 @@ API:
     >>> print(result.calibrator, result.hierarchy)
 
     >>> from inversion.calibration.hierarchical import evaluate_calibration
-    >>> eval_result = evaluate_calibration(df, calibrator="platt", hierarchy="league")
+    >>> eval_result = evaluate_calibration(df, calibrator="platt", hierarchy="sector")
 """
 
 from __future__ import annotations
@@ -86,7 +86,7 @@ CALIBRATORS: dict[str, Callable[[], object]] = {
     "segmented": lambda: SegmentedIsotonicCalibrator(min_samples=30),
 }
 
-HIERARCHY_LEVELS: list[str] = ["global", "league", "season"]
+HIERARCHY_LEVELS: list[str] = ["global", "sector", "season"]
 
 
 # ── Dataclasses ────────────────────────────────────────────────────────────────
@@ -156,7 +156,7 @@ def _fit_at_level(
     """Ajusta un calibrador en el nivel jerárquico indicado.
 
     - **global**: calibra con TODOS los datos de ``train``.
-    - **league**: si ``df`` tiene columna ``competition``, calibra por liga.
+    - **sector**: si ``df`` tiene columna ``competition``, calibra por liga.
     - **season**: calibra por liga + season.
 
     Devuelve ``(probs_calibradas, group_tag)`` donde ``group_tag`` es la
@@ -169,8 +169,8 @@ def _fit_at_level(
         calibrator.fit(train_probs, train_y)
         return calibrator.predict(train_probs), "global"
 
-    # league / season: ajustar por grupos
-    if hierarchy_level == "league":
+    # sector / season: ajustar por grupos
+    if hierarchy_level == "sector":
         group_col: list | str = "competition"
     else:
         group_col = ["competition", "season"]
@@ -226,7 +226,7 @@ def _predict_at_level(
     """Predice con el calibrador ajustado en el nivel jerárquico.
 
     Para **global** usa ``calibrator.predict`` directamente.
-    Para **league/season** busca el calibrador del grupo correspondiente a cada
+    Para **sector/season** busca el calibrador del grupo correspondiente a cada
     fila de ``test_df``.
     """
     test_probs = np.asarray(test_probs, dtype=float)
@@ -234,7 +234,7 @@ def _predict_at_level(
     if hierarchy_level == "global":
         return calibrator.predict(test_probs)
 
-    if hierarchy_level == "league":
+    if hierarchy_level == "sector":
         group_col: list | str = "competition"
     else:
         group_col = ["competition", "season"]
@@ -331,7 +331,7 @@ def nested_walk_forward(
                 else:
                     # Reconstruir group_tags para predict
                     group_tags: dict[str, object] = {}
-                    if hierarchy == "league":
+                    if hierarchy == "sector":
                         group_col: list | str = "competition"
                     else:
                         group_col = ["competition", "season"]
@@ -459,7 +459,7 @@ def evaluate_calibration(
         df: DataFrame con las columnas necesarias (season, competition,
             prob_home, prob_draw, prob_away, goals_home, goals_away).
         calibrator: nombre en ``CALIBRATORS`` (platt, isotonic, segmented).
-        hierarchy: nivel jerárquico (global, league, season).
+        hierarchy: nivel jerárquico (global, sector, season).
 
     Returns:
         Dict con ``brier``, ``logloss``, ``ece``, ``n_folds`` y ``folds``
@@ -505,7 +505,7 @@ def evaluate_calibration(
             cal.fit(train_probs, train_y)
             test_calibrated = cal.predict(test_probs)
         else:
-            if hierarchy == "league":
+            if hierarchy == "sector":
                 group_col: list | str = "competition"
             else:
                 group_col = ["competition", "season"]

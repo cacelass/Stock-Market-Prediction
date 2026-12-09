@@ -9,7 +9,7 @@ Salida: reports/ah_calibration_gap_close.json
 
 Uso:
     uv run python -m edgebet.calibration.check_gap_close \
-        --leagues laliga,laliga2,bundesliga,bundesliga2,premier,seriea,ligue1,championship
+        --sectors laliga,laliga2,bundesliga,bundesliga2,premier,seriea,ligue1,championship
 """
 from __future__ import annotations
 
@@ -37,14 +37,14 @@ def _ev_teo(p: float, odd: float) -> float:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--leagues", default=",".join(DEFAULT_LEAGUES))
+    ap.add_argument("--sectors", default=",".join(DEFAULT_LEAGUES))
     args = ap.parse_args()
-    leagues = [item for item in args.leagues.split(",") if item]
+    sectors = [item for item in args.sectors.split(",") if item]
 
-    models = load_models_from_disk()  # {league: AhCalibrationModel | None}
+    models = load_models_from_disk()  # {sector: AhCalibrationModel | None}
 
     rows = []
-    for lg in leagues:
+    for lg in sectors:
         oof = pd.read_parquet(REPORTS_DIR / f"oof_preds_{lg}.parquet")
         matches = pd.read_parquet(DATA_PROCESSED / f"matches_{lg}.parquet")
         signals = build_ah_signals(oof, matches, lg, ev_threshold=EV_THRESHOLD)
@@ -53,7 +53,7 @@ def main() -> None:
             p_m = s["p_model"]
             p_cal = model.predict(np.array([p_m]))[0] if model is not None else p_m
             rows.append({
-                "league": lg,
+                "sector": lg,
                 "p_model": p_m,
                 "odd": s["odd"],
                 "ev_theo_raw": s["ev_theo"],
@@ -78,8 +78,8 @@ def main() -> None:
         "anti_inflation_ok": bool(np.all(df["anti_inflation"])) if len(df) else True,
         "n_with_model": int(np.sum(df["p_cal"] < df["p_model"] - 1e-9)),
     }
-    by_league = (
-        df.groupby("league")[["ev_theo_raw", "ev_theo_cal", "ev_real"]]
+    by_sector = (
+        df.groupby("sector")[["ev_theo_raw", "ev_theo_cal", "ev_real"]]
         .mean()
         .rename(columns={
             "ev_theo_raw": "ev_theo_raw_mean",
@@ -87,18 +87,18 @@ def main() -> None:
             "ev_real": "ev_real_mean",
         })
     )
-    by_league["gap_raw_pp"] = (by_league["ev_theo_raw_mean"]
-                               - by_league["ev_real_mean"]) * 100
-    by_league["gap_cal_pp"] = (by_league["ev_theo_cal_mean"]
-                               - by_league["ev_real_mean"]) * 100
-    out = {"pooled": pooled, "by_league": by_league.round(4).to_dict("index")}
+    by_sector["gap_raw_pp"] = (by_sector["ev_theo_raw_mean"]
+                               - by_sector["ev_real_mean"]) * 100
+    by_sector["gap_cal_pp"] = (by_sector["ev_theo_cal_mean"]
+                               - by_sector["ev_real_mean"]) * 100
+    out = {"pooled": pooled, "by_sector": by_sector.round(4).to_dict("index")}
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     (REPORTS_DIR / "ah_calibration_gap_close.json").write_text(
         json.dumps(out, indent=2))
 
     print(json.dumps(out["pooled"], indent=2))
     print("\nBY LEAGUE (gap_raw_pp -> gap_cal_pp):")
-    for lg, rec in out["by_league"].items():
+    for lg, rec in out["by_sector"].items():
         print(f"  {lg:15s} {rec['gap_raw_pp']:+.2f} -> {rec['gap_cal_pp']:+.2f}")
 
 

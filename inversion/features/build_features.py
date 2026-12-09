@@ -27,9 +27,9 @@ try:
 except ImportError:
     pass
 
-from edgebet.features.contextual_factors import add_contextual_features
-from edgebet.features.feature_availability import CONTRACT  # noqa: F401 — re-exported para tests
-from edgebet.features.feature_impl import (  # noqa: F401 — re-exported for tests & CLI
+from inversion.features.contextual_factors import add_contextual_features
+from inversion.features.feature_availability import CONTRACT  # noqa: F401 — re-exported para tests
+from inversion.features.feature_impl import (  # noqa: F401 — re-exported for tests & CLI
     _KNOWN_DERBIS,
     DECAY_HALF_LIFE,
     ELO_BASE,
@@ -56,11 +56,11 @@ from edgebet.features.feature_impl import (  # noqa: F401 — re-exported for te
     add_sot_efficiency_features,
     add_xg_pressure_features,
 )
-from edgebet.features.home_advantage import add_home_advantage_features
-from edgebet.features.momentum import add_momentum_features
-from edgebet.features.opponent_adjusted import add_competition_form, add_opponent_adjusted_xg, add_squad_quality_features, estimate_team_strengths
-from edgebet.features.referee_features import compute_referee_stats
-from edgebet.features.set_pieces import add_set_piece_features
+from inversion.features.home_advantage import add_home_advantage_features
+from inversion.features.momentum import add_momentum_features
+from inversion.features.opponent_adjusted import add_competition_form, add_opponent_adjusted_xg, add_squad_quality_features, estimate_team_strengths
+from inversion.features.referee_features import compute_referee_stats
+from inversion.features.set_pieces import add_set_piece_features
 
 logger = logging.getLogger(__name__)
 
@@ -199,7 +199,7 @@ def build_features(
     # Gate temporal: bloquea leakage antes de construir features (punto real).
     _audit = bool(audit_mode or temporal_contract == "strict")
     if _audit:
-        from edgebet.data.feature_store import enforce_temporal_contract
+        from inversion.data.feature_store import enforce_temporal_contract
 
         enforce_temporal_contract(
             df,
@@ -258,7 +258,7 @@ def build_features(
     # se excluyeron f_mkt_move_*/f_close_draw_shin/f_pinnacle_ou_implied de
     # LEAKY_FEATURES en audit_and_redesign.py.
     if include_off_contract:
-        from edgebet.features.market_features import add_market_features
+        from inversion.features.market_features import add_market_features
 
         df = add_market_features(df)
     # IMP-007: microestructura de mercado desde reports/odds_history/*.jsonl
@@ -268,7 +268,7 @@ def build_features(
     # el dataset; 13 en laliga) y crecera segun acumule el cron, asi que la
     # ganancia OOS se mide antes de activarlas al contrato.
     if include_off_contract:
-        from edgebet.features.odds_microstructure import add_odds_microstructure_features
+        from inversion.features.odds_microstructure import add_odds_microstructure_features
 
         df = add_odds_microstructure_features(df)
     _log_memory_usage("after block 3 (market features)")
@@ -313,7 +313,7 @@ def build_features(
     # Gate temporal de salida (mismo contrato): bloquea si el df resultante
     # quedó contaminado. Sin WARN en modo auditoría.
     if _audit:
-        from edgebet.data.feature_store import enforce_temporal_contract
+        from inversion.data.feature_store import enforce_temporal_contract
 
         enforce_temporal_contract(
             df,
@@ -746,7 +746,7 @@ def get_feature_columns(df: Optional[pd.DataFrame] = None, league: Optional[str]
     # Aplicar filtro óptimo si se solicita
     if use_optimal and league is not None:
         try:
-            from edgebet.features.feature_filter import get_useful_features
+            from inversion.features.feature_filter import get_useful_features
 
             useful = get_useful_features(league)
             if useful:
@@ -776,7 +776,7 @@ def get_selected_feature_columns(league: Optional[str] = None) -> list[str]:
     """
     from pathlib import Path
 
-    from edgebet.features.elasticnet_selector import ElasticNetSelector, load_features_for_selection
+    from inversion.features.elasticnet_selector import ElasticNetSelector, load_features_for_selection
 
     lg = league or "laliga"
 
@@ -862,7 +862,7 @@ def preprocess_data(
     import joblib
     from sklearn.preprocessing import MinMaxScaler, RobustScaler, StandardScaler
 
-    from edgebet.utils.paths import ARTIFACTS_DIR, PROCESSED_DATA_DIR
+    from inversion.utils.paths import ARTIFACTS_DIR, PROCESSED_DATA_DIR
 
     if target_col not in df.columns:
         raise KeyError(f"Falta la columna target '{target_col}'")
@@ -922,7 +922,7 @@ def process_input(
     """
     import joblib
 
-    from edgebet.utils.paths import ARTIFACTS_DIR
+    from inversion.utils.paths import ARTIFACTS_DIR
 
     scaler_path = ARTIFACTS_DIR / "scaler.joblib"
     if not scaler_path.exists():

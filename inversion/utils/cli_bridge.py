@@ -13,7 +13,7 @@ from inversion.utils.team_names import normalize_canonical as _normalize_team
 def _model_name_for_leagues(leagues: str) -> str:
     """Nombre canónico del modelo para un conjunto de ligas."""
     lg = leagues.strip().lower().replace(" ", "_")
-    return f"edgebet_model_clean_{lg}" if lg else "edgebet_model_clean"
+    return f"stock_prediction_model_{lg}" if lg else "stock_prediction_model"
 
 # load_models_and_history: re-exportado desde cli/scan_loaders (lazy para evitar ciclo)
 def load_models_and_history(leagues: str):

@@ -38,9 +38,9 @@ from typing import Mapping
 import numpy as np
 import pandas as pd
 
-from edgebet.betting.asian_handicap import devig_ah_odds
-from edgebet.betting.ev_calculator import implied_prob_shin
-from edgebet.betting.odds_conversion import (
+from inversion.betting.asian_handicap import devig_ah_odds
+from inversion.betting.ev_calculator import implied_prob_shin
+from inversion.betting.odds_conversion import (
     _DC_LAM_MAX,
     _DC_LAM_MIN,
     _dc_1x2_from_matrix,

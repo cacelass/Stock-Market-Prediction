@@ -6,7 +6,7 @@ Columns used: HS/AS, HST/AST, HC/AC, HF/AF, HY/AY, HR/AR
 Rolling windows: 3, 5 per team with shift(1) — no leakage.
 
 Integration in build_features.py:
-    from edgebet.features.advanced_stats_fdco import add_advanced_stats_fdco
+    from inversion.features.advanced_stats_fdco import add_advanced_stats_fdco
     df = add_advanced_stats_fdco(df)
 """
 

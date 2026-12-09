@@ -13,7 +13,7 @@ Targets:
   6. Report             — JSON + console summary, written to reports/
 
 Usage (in audit_and_redesign.py or tasks.py):
-    from edgebet.features.feature_selector import run_feature_audit
+    from inversion.features.feature_selector import run_feature_audit
     keep, report = run_feature_audit(X_train, y_train, feature_cols, league="laliga")
 """
 

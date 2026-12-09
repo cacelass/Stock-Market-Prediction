@@ -122,8 +122,8 @@ class AhCalibrationModel:
     p_modelo (p_cal = min(p_cal, p_model)).
     """
 
-    def __init__(self, league: str, reg_c: float = REG_C) -> None:
-        self.league = league
+    def __init__(self, sector: str, reg_c: float = REG_C) -> None:
+        self.sector = sector
         self.reg_c = reg_c
         self.a_: Optional[float] = None
         self.b_: Optional[float] = None
@@ -163,7 +163,7 @@ class AhCalibrationModel:
                 continue
         if best is None or not np.isfinite(best.x).all():
             logger.warning("[%s] ah_calibration: no se pudo ajustar — sin modelo.",
-                           self.league)
+                           self.sector)
             self.a_, self.b_ = None, None
             return self
         self.a_, self.b_ = float(best.x[0]), float(best.x[1])
@@ -174,7 +174,7 @@ class AhCalibrationModel:
         self.brier_cal_ = float(np.mean((left - y) ** 2))
         logger.info(
             "[%s] ah_calibration: ajustado n=%d  a=%.3f b=%.3f  Brier raw=%.4f cal=%.4f",
-            self.league, n, self.a_, self.b_,
+            self.sector, n, self.a_, self.b_,
             self.brier_raw_, self.brier_cal_,
         )
         return self
@@ -221,9 +221,9 @@ class AhCalibrationModel:
 # ──────────────────────────────────────────────────────────────────────────────
 # Integración: calibrar la probabilidad AH de una señal del scan/EV
 # ──────────────────────────────────────────────────────────────────────────────
-def _model_path(league: str, models_dir: Path | None = None) -> Path:
+def _model_path(sector: str, models_dir: Path | None = None) -> Path:
     models_dir = models_dir or MODELS_DIR
-    return models_dir / f"ah_calibration_{league}.pkl"
+    return models_dir / f"ah_calibration_{sector}.pkl"
 
 
 def load_models_from_disk(
@@ -231,13 +231,13 @@ def load_models_from_disk(
 ) -> dict:
     """Carga todos los modelos AH guardados; ligas sin modelo -> None.
 
-    Devuelve un dict `{league: AhCalibrationModel | None}`. Un modelo
+    Devuelve un dict `{sector: AhCalibrationModel | None}`. Un modelo
     inexistente o no ajustado se representa como None (fallback).
     """
     models_dir = models_dir or MODELS_DIR
     models: dict = {}
-    for league in AH_LEAGUES:
-        path = _model_path(league, models_dir)
+    for sector in AH_LEAGUES:
+        path = _model_path(sector, models_dir)
         try:
             model = AhCalibrationModel.load(path)
         except (FileNotFoundError, EOFError, pickle.UnpicklingError, AttributeError):
@@ -245,13 +245,13 @@ def load_models_from_disk(
         else:
             if not model.is_fitted:
                 model = None
-        models[league] = model
+        models[sector] = model
     return models
 
 
 def calibrate_ah_probability(
     p_modelo: float | np.ndarray,
-    league: str,
+    sector: str,
     *,
     models_dir: Path | None = None,
     enabled: bool = True,
@@ -272,37 +272,37 @@ def calibrate_ah_probability(
     if not enabled:
         out = arr
     else:
-        path = _model_path(league, models_dir)
+        path = _model_path(sector, models_dir)
         if not path.exists():
             logger.debug("[%s] ah_calibration: sin modelo (%s) — p sin cambio.",
-                         league, path)
+                         sector, path)
             out = arr
         else:
             try:
                 model = AhCalibrationModel.load(path)
             except (FileNotFoundError, EOFError, pickle.UnpicklingError, AttributeError) as e:
                 logger.warning("[%s] ah_calibration: carga falló (%s) — p sin cambio.",
-                               league, e)
+                               sector, e)
                 out = arr
             else:
                 out = model.predict(arr, anti_inflation=anti_inflation)
     return float(out[0]) if scalar else out
 
 
-def _get_flag(edge_config: dict, league: str = "") -> bool:
+def _get_flag(edge_config: dict, sector: str = "") -> bool:
     """Lee `ah_calibration_enabled` de _betting_params.
 
     Soporta flag global y por liga:
-      - `_betting_params.ah_calibration_by_league.{league}` tiene prioridad.
+      - `_betting_params.ah_calibration_by_sector.{sector}` tiene prioridad.
       - Si no existe, usa `_betting_params.ah_calibration_enabled` (default True).
     Evidencia MODEL-050: gap 24.85->3.12pp en 6/8 ligas; en bundesliga2 y
     laliga2 no mejora (gap 17.54 y 23.02). Por eso el default por liga es:
     True en 6 ligas, False en bundesliga2 y laliga2.
     """
     params = edge_config.get("_betting_params", {}) if isinstance(edge_config, dict) else {}
-    by_league = params.get("ah_calibration_by_league", {})
-    if isinstance(by_league, dict) and league and league in by_league:
-        return bool(by_league[league])
+    by_sector = params.get("ah_calibration_by_sector", {})
+    if isinstance(by_sector, dict) and sector and sector in by_sector:
+        return bool(by_sector[sector])
     return bool(params.get("ah_calibration_enabled", True))
 
 
@@ -310,7 +310,7 @@ def _get_flag(edge_config: dict, league: str = "") -> bool:
 # Fit: construir los modelos por liga desde el diagnóstico OOF
 # ──────────────────────────────────────────────────────────────────────────────
 def fit_ah_calibration_models(
-    leagues: list[str] | None = None,
+    sectors: list[str] | None = None,
     *,
     reports_dir: Path | None = None,
     models_dir: Path | None = None,
@@ -326,9 +326,9 @@ def fit_ah_calibration_models(
     reports_dir = reports_dir or REPORTS_DIR
     models_dir = models_dir or MODELS_DIR
     from inversion.backtest.eval_ah_calibration import build_ah_signals
-    leagues = list(leagues or [])
+    sectors = list(sectors or [])
     summary: dict = {}
-    for lg in leagues:
+    for lg in sectors:
         oof_path = reports_dir / f"oof_preds_{lg}.parquet"
         m_path = reports_dir.parent / "data" / "processed" / f"matches_{lg}.parquet"
         if not oof_path.exists() or not m_path.exists():
@@ -344,7 +344,7 @@ def fit_ah_calibration_models(
             continue
         p_model = np.array([s["p_model"] for s in signals], dtype=float)
         y = np.array([success_fraction(s["result"]) for s in signals], dtype=float)
-        model = AhCalibrationModel(league=lg).fit(p_model, y)
+        model = AhCalibrationModel(sector=lg).fit(p_model, y)
         model.save(_model_path(lg, models_dir))
         summary[lg] = {
             "fitted": True,
@@ -373,7 +373,7 @@ def fit_ah_calibration_models(
         "feature": "MODEL-049",
         "min_n_fit": MIN_N_FIT,
         "anti_inflation": "p_cal = min(p_cal, p_model) siempre",
-        "leagues": summary,
+        "sectors": summary,
     }
     (models_dir / "ah_calibration_manifest.json").write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False)
@@ -384,10 +384,10 @@ def fit_ah_calibration_models(
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser(description="Fita modelos de calibración AH por liga")
-    ap.add_argument("--leagues", default="laliga,laliga2,bundesliga,bundesliga2,premier,seriea,ligue1,championship")
+    ap.add_argument("--sectors", default="laliga,laliga2,bundesliga,bundesliga2,premier,seriea,ligue1,championship")
     ap.add_argument("--ev-threshold", type=float, default=0.15)
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO)
-    lg_list = [item.strip() for item in args.leagues.split(",") if item.strip()]
+    lg_list = [item.strip() for item in args.sectors.split(",") if item.strip()]
     res = fit_ah_calibration_models(lg_list, ev_threshold=args.ev_threshold)
     print(json.dumps(res, indent=2, ensure_ascii=False))

@@ -14,7 +14,7 @@ modelo tenga edge positivo OOS.
 
 Estado por liga persistido en `reports/risk_governor_state.json`; reset manual:
 
-    python -m edgebet.risk.governor --reset --league all
+    python -m edgebet.risk.governor --reset --sector all
 """
 from __future__ import annotations
 
@@ -53,7 +53,7 @@ CP_RECENT = 10
 class GovernorDecision:
     """Multiplicador de stake y motivos de una evaluación por liga."""
 
-    league: str
+    sector: str
     stake_multiplier: float
     reasons: tuple[str, ...]
     state: dict[str, Any]
@@ -88,7 +88,7 @@ class RiskGovernor:
         try:
             return json.loads(self.state_path.read_text(encoding="utf-8"))
         except Exception:
-            return {"leagues": {}}
+            return {"sectors": {}}
 
     def _save(self) -> None:
         self.state_path.parent.mkdir(parents=True, exist_ok=True)
@@ -96,32 +96,32 @@ class RiskGovernor:
         tmp.write_text(json.dumps(self._state, indent=1, ensure_ascii=False), encoding="utf-8")
         tmp.replace(self.state_path)
 
-    def _league_state(self, league: str) -> dict[str, Any]:
-        leagues = self._state.setdefault("leagues", {})
-        return leagues.setdefault(
-            league,
+    def _sector_state(self, sector: str) -> dict[str, Any]:
+        sectors = self._state.setdefault("sectors", {})
+        return sectors.setdefault(
+            sector,
             {"pause": 0, "half": 0, "last_event": None, "manual_reset_at": None},
         )
 
-    def state(self, league: str) -> dict[str, Any]:
-        return dict(self._league_state(league))
+    def state(self, sector: str) -> dict[str, Any]:
+        return dict(self._sector_state(sector))
 
-    def reset(self, league: str | None = None, manual: bool = True) -> None:
+    def reset(self, sector: str | None = None, manual: bool = True) -> None:
         """Limpia el estado de una liga (o de todas) y lo persiste."""
-        if league is None:
-            self._state = {"leagues": {}}
+        if sector is None:
+            self._state = {"sectors": {}}
         else:
-            self._state.setdefault("leagues", {}).pop(league, None)
+            self._state.setdefault("sectors", {}).pop(sector, None)
         if manual:
-            self._state.setdefault("leagues", {}).setdefault(
-                league or "_all",
+            self._state.setdefault("sectors", {}).setdefault(
+                sector or "_all",
                 {"pause": 0, "half": 0, "last_event": None, "manual_reset_at": None},
             )["manual_reset_at"] = True
         self._save()
 
     def evaluate(
         self,
-        league: str,
+        sector: str,
         *,
         recent_results: list[bool],
         expected_win_rate: float,
@@ -135,7 +135,7 @@ class RiskGovernor:
         liquidadas (nunca de la señal que se está evaluando). El estado de
         pausa/medio stake se descuenta una vez por llamada (un scan).
         """
-        st = self._league_state(league)
+        st = self._sector_state(sector)
         reasons: list[str] = []
         multiplier = 1.0
 
@@ -188,18 +188,18 @@ class RiskGovernor:
         if update:
             self._save()
         return GovernorDecision(
-            league=league,
+            sector=sector,
             stake_multiplier=float(multiplier),
             reasons=tuple(reasons),
             state=dict(st),
         )
 
 
-def _load_league_history(league: str) -> dict[str, list]:
+def _load_sector_history(sector: str) -> dict[str, list]:
     """Últimas apuestas liquidadas de una liga para alimentar al gobernador."""
     import pandas as pd
 
-    path = HISTORY_DIR / f"{league}.csv"
+    path = HISTORY_DIR / f"{sector}.csv"
     if not path.exists():
         return {"won": [], "p": [], "ret": [], "brier": []}
     df = pd.read_csv(path).sort_values("date").tail(RUIN_WINDOW)
@@ -228,14 +228,14 @@ def apply_governor_to_signals(
     if os.environ.get("EDGEBET_RISK_GOVERNOR") != "1":
         return signals
     governor = RiskGovernor(state_path)
-    by_league: dict[str, list[dict]] = {}
+    by_sector: dict[str, list[dict]] = {}
     for s in signals:
-        by_league.setdefault(str(s.get("league", "laliga")), []).append(s)
-    for league, group in by_league.items():
-        hist = _load_league_history(league)
+        by_sector.setdefault(str(s.get("sector", "laliga")), []).append(s)
+    for sector, group in by_sector.items():
+        hist = _load_sector_history(sector)
         expected = float(np.mean(hist["p"])) if hist["p"] else 0.5
         decision = governor.evaluate(
-            league,
+            sector,
             recent_results=hist["won"],
             expected_win_rate=expected,
             returns=hist["ret"],
@@ -252,13 +252,13 @@ def apply_governor_to_signals(
 def main() -> None:
     ap = argparse.ArgumentParser(description="Reset manual del gobernador de riesgo")
     ap.add_argument("--reset", action="store_true", help="limpia el estado")
-    ap.add_argument("--league", default="all", help="liga o 'all'")
+    ap.add_argument("--sector", default="all", help="liga o 'all'")
     args = ap.parse_args()
     if not args.reset:
         ap.error("usa --reset")
-    league = None if args.league == "all" else args.league
-    RiskGovernor().reset(league, manual=True)
-    print(f"reset manual: {args.league}")
+    sector = None if args.sector == "all" else args.sector
+    RiskGovernor().reset(sector, manual=True)
+    print(f"reset manual: {args.sector}")
 
 
 if __name__ == "__main__":

@@ -699,33 +699,33 @@ def cross_fit_tail_calibrate(
 def resolve_tail_calibrator(
     edge_config: dict,
     model_meta: dict,
-    league: str,
+    sector: str,
 ) -> Optional["TailOnlyCalibrator"]:
     """Devuelve el TailOnlyCalibrator que debe usar el scan para una liga.
 
     La activación es estrictamente opt-in (MODEL-042, gate MODEL-001):
-      - edge_config[league].tail_calibration_enabled == true (default false)
+      - edge_config[sector].tail_calibration_enabled == true (default false)
       - Y el modelo guardado expone ``iso_tail_home`` (un TailOnlyCalibrator
         real, p.ej. entrenado por train_clean con el flag activo).
 
     En cualquier otro caso devuelve None → el scan produce exactamente las
     mismas probs raw que hoy (regresión garantizada).
     """
-    cfg = edge_config.get(league, {}) if isinstance(edge_config, dict) else {}
+    cfg = edge_config.get(sector, {}) if isinstance(edge_config, dict) else {}
     if not isinstance(cfg, dict) or not cfg.get("tail_calibration_enabled"):
         return None
     tail = model_meta.get("iso_tail_home")
     if isinstance(tail, TailOnlyCalibrator) and tail.is_fitted():
         logger.info(
             "[%s] tail_calibration_enabled=true y iso_tail_home presente — aplicando TailOnlyCalibrator(lo=%.2f, n=%d).",
-            league,
+            sector,
             tail.lo,
             tail.n_fit_,
         )
         return tail
     logger.warning(
         "[%s] tail_calibration_enabled=true pero sin TailOnlyCalibrator ajustado en el modelo — se ignora (probs raw).",
-        league,
+        sector,
     )
     return None
 

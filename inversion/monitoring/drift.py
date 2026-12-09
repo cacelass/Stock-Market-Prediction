@@ -91,9 +91,9 @@ _BRIER_WARNING_BY_LEAGUE: dict[str, float] = {
     "championship": 0.002,
 }
 
-def get_drift_thresholds(league: str = "") -> tuple[float, float]:
+def get_drift_thresholds(sector: str = "") -> tuple[float, float]:
     """Devuelve (critical, warning) thresholds para la liga dada."""
-    lg = league.lower()
+    lg = sector.lower()
     return (
         _BRIER_CRITICAL_BY_LEAGUE.get(lg, BRIER_CRITICAL),
         _BRIER_WARNING_BY_LEAGUE.get(lg, BRIER_WARNING),
@@ -266,18 +266,18 @@ class DriftMonitor:
     para detectar tendencias de degradación a lo largo del tiempo.
     """
 
-    def __init__(self, history_path: Path | None = None, league: str = "") -> None:
+    def __init__(self, history_path: Path | None = None, sector: str = "") -> None:
         # `None` y no `DRIFT_HISTORY_PATH` como default: un default se evalúa al
         # IMPORTAR, así que quedaba clavado y la constante del módulo dejaba de
         # ser la fuente de verdad (los tests la redirigían y este __init__ seguía
         # escribiendo en el reports/ real). Con late-binding se resuelve al llamar.
         if history_path is None:
             history_path = DRIFT_HISTORY_PATH
-        # Use per-league history file to avoid trend contamination across leagues
-        if league and history_path == DRIFT_HISTORY_PATH:
-            history_path = DRIFT_HISTORY_PATH.parent / f"drift_history_{league.lower()}.json"
+        # Use per-sector history file to avoid trend contamination across sectors
+        if sector and history_path == DRIFT_HISTORY_PATH:
+            history_path = DRIFT_HISTORY_PATH.parent / f"drift_history_{sector.lower()}.json"
         self.history_path = history_path
-        self._league = league
+        self._sector = sector
         self._history: list[dict] = self._load_history()
 
     # ── API pública ───────────────────────────────────────────────────────────
@@ -331,10 +331,10 @@ class DriftMonitor:
         brier_delta = None
         if brier_new is not None and brier_baseline is not None:
             brier_delta = brier_new - brier_baseline
-            _league_ctx = (context or {}).get("competition", (context or {}).get("league", ""))
+            _sector_ctx = (context or {}).get("competition", (context or {}).get("sector", ""))
             signals.append(self._check_brier(
                 brier_new, brier_baseline, brier_delta,
-                league=_league_ctx, n_new=n_new, brier_std=brier_std,
+                sector=_sector_ctx, n_new=n_new, brier_std=brier_std,
             ))
 
         # 2. Yield reciente
@@ -452,11 +452,11 @@ class DriftMonitor:
             h for h in self._history[-last_n:]
             if h.get("brier_new") is not None
         ]
-        # Extra filter: if league is set, only include same-league entries
-        if self._league:
+        # Extra filter: if sector is set, only include same-sector entries
+        if self._sector:
             _lg_recent = [
                 h for h in recent
-                if (h.get("context") or {}).get("league", self._league) == self._league
+                if (h.get("context") or {}).get("sector", self._sector) == self._sector
             ]
             if _lg_recent:
                 recent = _lg_recent
@@ -476,11 +476,11 @@ class DriftMonitor:
 
     def _check_brier(
         self, brier_new: float, brier_baseline: float, delta: float,
-        league: str = "",
+        sector: str = "",
         n_new: Optional[int] = None,
         brier_std: Optional[float] = None,
     ) -> DriftSignal:
-        _crit, _warn = get_drift_thresholds(league)
+        _crit, _warn = get_drift_thresholds(sector)
         crit = adaptive_delta(_crit, brier_std, n_new)
         warn = adaptive_delta(_warn, brier_std, n_new)
         # El warning nunca puede quedar por encima del crítico.
@@ -499,7 +499,7 @@ class DriftMonitor:
                 message   = (
                     f"degradación crítica: {brier_new:.5f} vs baseline {brier_baseline:.5f} "
                     f"(Δ={delta:+.5f} ≥ {crit:.4f})"
-                    + (f" [umbral reducido para {league} (beats=False)]" if _crit < BRIER_CRITICAL else "")
+                    + (f" [umbral reducido para {sector} (beats=False)]" if _crit < BRIER_CRITICAL else "")
                     + adaptive_note
                 ),
                 action    = "make train  — reentrenamiento completo desde cero.",

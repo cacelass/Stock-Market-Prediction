@@ -68,14 +68,14 @@ class SignalMC:
 
     Attributes:
         market:   nombre del mercado (p.ej. "ah_home_m05_home", "ou_over_25").
-        match_id: identificador del partido (los mercados del MISMO partido
+        asset_id: identificador del partido (los mercados del MISMO partido
                   comparten el factor común de goles → covarianza positiva).
         p:        probabilidad modelo (apertura) de que este lado gane.
         odds:     cuota decimal de APERTURA del lado.
     """
 
     market: str
-    match_id: str
+    asset_id: str
     p: float
     odds: float
 

@@ -124,7 +124,7 @@ class ModelMonitor:
         outcomes: np.ndarray,
         timestamps: Optional[list] = None,
         quotas: Optional[np.ndarray] = None,
-        leagues: Optional[list] = None,
+        sectors: Optional[list] = None,
         markets: Optional[list] = None,
         odds_open: Optional[np.ndarray] = None,
         odds_close: Optional[np.ndarray] = None,

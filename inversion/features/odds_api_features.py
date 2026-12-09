@@ -17,7 +17,7 @@ Features extracted:
   - Volume proxy (number of bookmakers offering odds)
 
 Integration in build_features.py:
-    from edgebet.features.odds_api_features import add_odds_api_features
+    from inversion.features.odds_api_features import add_odds_api_features
     df = add_odds_api_features(df)
 
 Usage:

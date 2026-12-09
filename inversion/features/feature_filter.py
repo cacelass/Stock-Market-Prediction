@@ -7,7 +7,7 @@ Basado en el análisis de importancia de LightGBM (reports/feature_selection_lal
 - 137 intermedios
 
 Uso:
-    from edgebet.features.feature_filter import get_useful_features, filter_features
+    from inversion.features.feature_filter import get_useful_features, filter_features
 
     # Obtener lista de features útiles
     useful = get_useful_features("laliga2")

@@ -137,7 +137,7 @@ FORBIDDEN_FEATURE_PREFIXES = FORBIDDEN_PREFIXES   # alias público para tests
 
 
 
-from edgebet.features.feature_impl_rolling import (  # noqa: E402
+from inversion.features.feature_impl_rolling import (  # noqa: E402
     DECAY_HALF_LIFE,
     _group_rolling_flat,
 )
@@ -307,7 +307,7 @@ def _shin_2way_vectorized(home_odds: np.ndarray, away_odds: np.ndarray) -> np.nd
     fila a fila: mismo contrato, una sola fuente de verdad. f_consensus_ah_ou
     es OFF del entrenamiento (no está en get_feature_columns), así que esta
     alineación no desalinea el modelo activo."""
-    from edgebet.betting.ev_calculator import implied_prob_shin
+    from inversion.betting.ev_calculator import implied_prob_shin
 
     home_odds = np.asarray(home_odds, dtype=float)
     away_odds = np.asarray(away_odds, dtype=float)

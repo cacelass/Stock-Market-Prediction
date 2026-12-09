@@ -84,7 +84,7 @@ def _load_league_structure() -> dict:
         import json as _jls
         # FIX 2026-07-14: parents[3] apuntaba fuera del repo → el config
         # nunca se encontraba y siempre se usaban los defaults.
-        from edgebet.utils.paths import REPORTS_DIR as _rd
+        from inversion.utils.paths import REPORTS_DIR as _rd
         _ec = _rd / "edge_config.json"
         if _ec.exists():
             return _jls.loads(_ec.read_text()).get("_league_structure", {})
@@ -371,7 +371,7 @@ def _add_team_flags(df: pd.DataFrame) -> pd.DataFrame:
     # Separar esta señal del resto del dataset ayuda en [1.0-1.5) y [3.5+).
     if "home_team" in df.columns:
         try:
-            from edgebet.models.audit_and_redesign import TEAM_PRIOR_CONFIG as _TPC
+            from inversion.models.audit_and_redesign import TEAM_PRIOR_CONFIG as _TPC
             _outlier_home = df["home_team"].str.lower().str.strip().map(
                 lambda t: float(_TPC.get(t, {}).get("lh_mult", 1.0) > 1.60)
             ).fillna(0.0).astype("float32")

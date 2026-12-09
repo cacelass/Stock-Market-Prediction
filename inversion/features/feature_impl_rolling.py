@@ -980,7 +980,7 @@ def add_regression_features(df: pd.DataFrame) -> pd.DataFrame:
     # f_prior_promoted_home/away: flag promovido (distintas distribuciones de goles)
     if "home_team" in df.columns and "away_team" in df.columns:
         try:
-            from edgebet.models.audit_and_redesign import TEAM_PRIOR_CONFIG
+            from inversion.models.audit_and_redesign import TEAM_PRIOR_CONFIG
             _lm_h = float(df["goals_home"].mean()) if "goals_home" in df.columns else 1.40
             _lm_a = float(df["goals_away"].mean()) if "goals_away" in df.columns else 1.10
 

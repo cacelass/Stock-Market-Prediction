@@ -47,7 +47,7 @@ from typing import Optional
 import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
-from edgebet.features.league_stats import get_cached_priors
+from inversion.features.league_stats import get_cached_priors
 
 logger = logging.getLogger(__name__)
 
