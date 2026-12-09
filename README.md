@@ -4,6 +4,10 @@
 
 Exploración técnica de Machine Learning aplicado a series temporales financieras. El objetivo no fue buscar rentabilidad, sino enfrentarse a un problema real con alta incertidumbre y aprender de los errores — especialmente del **overfitting** y del **data leakage**.
 
+[![Version](https://img.shields.io/badge/Version-0.1.33-green)](https://github.com/cacelass/Stock-Market-Prediction)
+
+**Versión:** 0.1.33
+
 > CI: al publicar el repositorio, sustituye la URL del badge por la de tu fork.
 > [![CI](https://github.com/cacelass/dskit/actions/workflows/ci.yml/badge.svg)](https://github.com/cacelass/dskit/actions/workflows/ci.yml)
 >
