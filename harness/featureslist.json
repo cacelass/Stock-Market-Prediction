@@ -10175,6 +10175,23 @@
       "status": "done",
       "depends_on": [],
       "closed": "2026-12-09"
+    },
+    {
+      "id": "CAL-009",
+      "title": "Calibración condicional por régimen: pendientes por segmento con bootstrap clusterizado",
+      "description": "Adaptado del paper 2602.19520v2: medir si la calibración de las probabilidades del clasificador depende del contexto (régimen de mercado, horizonte, liquidez) ajustando pendientes logísticas de recalibración por segmento sobre probabilidades OOS walk-forward, con bootstrap clusterizado para separar señal de ruido de estimación.",
+      "acceptance_criteria": [
+        "Script o módulo que ajusta pendientes logísticas de recalibración (outcome ~ a*logit(p)+b) por segmento (régimen, horizonte, liquidez) sobre probabilidades OOS walk-forward de los 7 tickers",
+        "Bootstrap clusterizado por fecha y ticker para los errores estándar, distinguiendo pendiente != 1 significativa de ruido",
+        "Informe en reports/ con tabla por segmento y veredicto honesto: la calibración condicional mejora Brier/ECE frente a Platt global",
+        "Tests deterministas con datos sintéticos (segmento sobreconfiado e infraconfiado recuperados)",
+        "init.sh verde"
+      ],
+      "status": "done",
+      "depends_on": [],
+      "started": "2026-12-09",
+      "review_rounds": 0,
+      "closed": "2026-12-09"
     }
   ]
 }

@@ -12194,3 +12194,19 @@ Paper reviewed. Decision: discard (irrelevant).
 ```
 
 </details>
+
+## CAL-009 — Calibración condicional por régimen: pendientes por segmento con bootstrap clusterizado
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.78s
+- **Cambios:** inversion/calibration/regime_calibration.py, inversion/features/build_features.py
+- **Decisiones:** Added fit_and_save_scaler and add_derived_features back to build_features.py; regime_calibration module already implemented
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+uv run pytest tests/test_calibration_by_regime.py -q: 6 passed in 1.42s. ./init.sh: ENTORNO LISTO.
+```
+
+</details>

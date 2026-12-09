@@ -967,3 +967,59 @@ def _apply_logcols(df: pd.DataFrame, cols: list[str]) -> pd.DataFrame:
         if col in df.columns:
             df[col] = np.log1p(df[col])
     return df
+
+
+def add_derived_features(df):
+    """Calcula todos los indicadores técnicos y lags sobre el DataFrame."""
+    import numpy as np
+    import pandas as pd
+
+    df = df.sort_values("timestamp").copy() if "timestamp" in df.columns else df.copy()
+
+    if "timestamp" in df.columns:
+        df["timestamp"] = pd.to_datetime(df["timestamp"])
+
+    df["return"] = df["close"].pct_change()
+    df["volatility"] = df["return"].rolling(window=20).std()
+
+    delta = df["close"].diff()
+    gain = delta.where(delta > 0, 0).rolling(window=14).mean()
+    loss = (-delta.where(delta < 0, 0)).rolling(window=14).mean()
+    rs = gain / (loss + 1e-9)
+    df["rsi"] = 100 - (100 / (1 + rs))
+
+    df["hl_range"] = (df["high"] - df["low"]) / df["close"]
+    df["oc_range"] = (df["open"] - df["close"]) / df["close"]
+
+    df["ma_50"] = df["close"].rolling(50).mean()
+    df["ma_200"] = df["close"].rolling(200).mean()
+
+    df["log_volume"] = np.log1p(df["volume"])
+
+    if "vwap" not in df.columns:
+        df["vwap"] = (df["high"] + df["low"] + df["close"]) / 3
+    df["vwap_ratio"] = df["close"] / df["vwap"]
+
+    df["lag_1"] = df["return"].shift(1)
+    df["lag_5"] = df["return"].shift(5)
+    df["lag_20"] = df["return"].shift(20)
+
+    return df
+
+
+def fit_and_save_scaler(X, filename=None):
+    """Entrena y persiste un StandardScaler. Devuelve el scaler ajustado."""
+    import joblib
+    import numpy as np
+    from sklearn.preprocessing import StandardScaler
+    from inversion.utils import paths
+
+    X_arr = X.values if hasattr(X, "values") else np.asarray(X)
+    scaler = StandardScaler()
+    scaler.fit(X_arr)
+
+    save_path = paths.SCALER_FILE if filename is None else paths.MODELS_DIR / filename
+    save_path.parent.mkdir(parents=True, exist_ok=True)
+    joblib.dump(scaler, save_path)
+
+    return scaler
