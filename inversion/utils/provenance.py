@@ -127,7 +127,7 @@ def _liga_from_name(name: str) -> str:
     if name.startswith("matches_"):
         sector = name[len("metrics_"):]
         if sector.endswith("_features"):
-            league = league[: -len("_features")]
+            sector = sector[: -len("_features")]
         return sector
     return name
 

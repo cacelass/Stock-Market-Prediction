@@ -15,9 +15,9 @@ from pathlib import Path
 
 from inversion.cli.base import (
     SCAN_LOG_PATH,
-    _model_name_for_leagues,
+    _model_name_for_sectors,
     _normalize_team,
-    _primary_league,
+    _primary_sector,
     logger,
 )
 
@@ -84,8 +84,8 @@ class FeatureEvolver:
         "add_rolling_ratios",
     ]
 
-    def __init__(self, league: str, kb: EvolvingKnowledgeBase):
-        self.league = league
+    def __init__(self, sector: str, kb: EvolvingKnowledgeBase):
+        self.sector = sector
         self.kb = kb
 
     def propose(self) -> str:
@@ -101,14 +101,14 @@ class FeatureEvolver:
         from inversion.utils.paths import REPORTS_DIR
 
         if strategy == "drop_constant_features":
-            report_path = REPORTS_DIR / "feature_agent" / f"feature_agent_report_{self.league}.json"
+            report_path = REPORTS_DIR / "feature_agent" / f"feature_agent_report_{self.sector}.json"
             if report_path.exists():
                 report = json.loads(report_path.read_text())
                 const = report.get("constant_variables", {}).get("constant", [])
                 return {"action": "add_to_exclusion", "features": const[:20], "n": len(const)}
 
         elif strategy == "merge_highly_correlated":
-            report_path = REPORTS_DIR / "feature_agent" / f"feature_agent_report_{self.league}.json"
+            report_path = REPORTS_DIR / "feature_agent" / f"feature_agent_report_{self.sector}.json"
             if report_path.exists():
                 report = json.loads(report_path.read_text())
                 pairs = report.get("intercorrelation", {}).get("high_corr_pairs", [])
@@ -116,7 +116,7 @@ class FeatureEvolver:
 
         elif strategy == "retrain_with_best_params":
             result = subprocess.run(
-                ["python", "tasks.py", "train", "--leagues", self.league],
+                ["python", "tasks.py", "train", "--sectors", self.sector],
                 capture_output=True, text=True, timeout=300,
             )
             return {"stdout": result.stdout[-200:], "returncode": result.returncode}
@@ -134,7 +134,7 @@ class FeatureEvolver:
 
     def run(self) -> dict:
         proposal = self.propose()
-        logger.info("🧪 [%s] Evolver propone: %s", self.league, proposal)
+        logger.info("🧪 [%s] Evolver propone: %s", self.sector, proposal)
         result = self.implement(proposal)
         verdict, note = self.evaluate(proposal, result)
         self.kb.add_step(proposal, result, verdict)
@@ -143,7 +143,7 @@ class FeatureEvolver:
 
 
 def task_auto_improve(
-    leagues: str = "laliga,laliga2,bundesliga,bundesliga2,premier,seriea,ligue1,championship",
+    sectors: str = "technology,healthcare,finance",
     force: bool = False,
     min_days_between_runs: int = 7,
 ) -> None:
@@ -175,13 +175,13 @@ def task_auto_improve(
     logger.info("═══ AUTO-IMPROVE (Evolving) ═══")
     logger.info(kb.summary())
 
-    league_list = [item.strip() for item in leagues.split(",") if item.strip()]
+    sector_list = [item.strip() for item in sectors.split(",") if item.strip()]
     results = []
 
-    for lg in league_list:
+    for lg in sector_list:
         # Paso 1: Auditoría actual
         try:
-            _audit_mod.task_audit(leagues=lg)
+            _audit_mod.task_audit(sectors=sg)
             results.append(f"✅ {lg}: audit OK")
         except Exception as e:
             results.append(f"❌ {lg}: audit falló ({e})")
@@ -196,22 +196,22 @@ def task_auto_improve(
 
         # Paso 3: Re-entrenamiento
         try:
-            _train_mod.task_train(leagues=lg, fast=False)
+            _train_mod.task_train(sectors=sg, fast=False)
             results.append(f"   {lg}: re-train OK")
         except Exception as e:
             results.append(f"   {lg}: re-train falló ({e})")
 
         # Paso 4: Post-audit
         try:
-            _audit_mod.task_audit(leagues=lg)
+            _audit_mod.task_audit(sectors=sg)
             results.append(f"   {lg}: post-audit OK")
         except Exception as e:
             results.append(f"   {lg}: post-audit falló ({e})")
 
     # Actualizar edge_config.json con nuevos valores
     try:
-        for lg in league_list:
-            _mn = _model_name_for_leagues(lg)
+        for lg in sector_list:
+            _mn = _model_name_for_sectors(lg)
             _mp = MODELS_DIR / f"{_mn}_meta.json"
             if _mp.exists():
                 meta = _json_ai.loads(_mp.read_text())
@@ -233,7 +233,7 @@ def task_auto_improve(
     _log_path.write_text(_json_ai.dumps({
         "last_run": datetime.now(timezone.utc).isoformat(),
         "results": results,
-        "leagues": league_list,
+        "sectors": sector_list,
     }, indent=2))
 
     logger.info("✅ Auto-improve evolutivo completado")
@@ -250,20 +250,20 @@ def task_auto_improve(
 
 
 def task_auto_fix(
-    leagues: str = "laliga,laliga2,bundesliga,bundesliga2,premier,seriea,ligue1,championship",
+    sectors: str = "technology,healthcare,finance,laliga2,bundesliga,bundesliga2,premier,seriea,ligue1,championship",
     dry_run: bool = False,
 ) -> None:
     import json as _json_af
     from inversion.utils.paths import MODELS_DIR, REPORTS_DIR
 
-    league_list = [item.strip() for item in leagues.split(",") if item.strip()]
+    sector_list = [item.strip() for item in sectors.split(",") if item.strip()]
     logger.info("═══ AUTO-FIX %s ═══", "DRY-RUN" if dry_run else "EXECUTING")
 
     fixes = []
 
     # ── Fix 1: under-dispersion en meta.json ─────────────────────────────
-    for lg in league_list:
-        _mn = _model_name_for_leagues(lg)
+    for lg in sector_list:
+        _mn = _model_name_for_sectors(lg)
         _mp = MODELS_DIR / f"{_mn}_meta.json"
         if not _mp.exists():
             continue

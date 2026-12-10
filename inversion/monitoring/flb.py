@@ -616,7 +616,7 @@ def monitor_flb(
     date_col = "date" if "date" in matches_df.columns else None
 
     # Resolver columnas de competición
-    comp_col = "sector" if "competition" in matches_df.columns else None
+    comp_col = "sector" if "sector" in matches_df.columns else None
 
     report: dict[str, Any] = {
         "generated_at": pd.Timestamp.now(tz="UTC").isoformat(),
@@ -758,7 +758,7 @@ def monitor_flb(
             "verdict": verdict,
         }
 
-        report["sectors"][sector] = league_result
+        report["sectors"][sector] = sector_result
 
     # ── Resumen global ─────────────────────────────────────────────────
     sectors_reported = report["sectors"]

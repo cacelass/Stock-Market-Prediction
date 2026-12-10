@@ -23,7 +23,7 @@ _PREDICTED_KEYS = (
     "forecast", "pick", "predicted_outcome", "model_pick", "pred_outcome",
 )
 _ODDS_KEYS = ("odds", "odd", "market_odds", "price", "decimal_odds", "bet_odds", "odds_taken")
-_LEAGUE_KEYS = ("league", "competition", "comp", "tournament", "division", "liga")
+_SECTOR_KEYS = ("sector", "sector_col", "comp", "tournament", "division", "liga")
 _DATE_KEYS = ("date", "match_date", "datetime", "timestamp", "time", "matchday_date")
 _MONTH_KEYS = ("month", "month_of_year", "mes")
 _PROB_KEYS = ("probs", "probabilities", "proba", "probability", "p")
@@ -214,8 +214,8 @@ class ResearchAgent:
                 pr = "" if predicted_raw is None else str(predicted_raw).strip().lower()
                 is_error = a != pr
             odds = _extract_odds(p, predicted_canonical)
-            league = _get(p, *_LEAGUE_KEYS)
-            league = None if league is None else str(league)
+            sector = _get(p, *_SECTOR_KEYS)
+            sector = None if sector is None else str(sector)
             month = _extract_month(p)
             out.append(
                 {
@@ -226,7 +226,7 @@ class ResearchAgent:
                     "predicted_canonical": predicted_canonical,
                     "error": is_error,
                     "odds": odds,
-                    "league": league,
+                    "sector": sector,
                     "month": month,
                 }
             )
@@ -297,17 +297,17 @@ class ResearchAgent:
 
         patterns: list[ErrorPattern] = []
 
-        by_league: dict[str, list[dict]] = {}
+        by_sector: dict[str, list[dict]] = {}
         for e in enriched:
-            if e["league"]:
-                by_league.setdefault(e["league"], []).append(e)
-        for league, grp in by_league.items():
+            if e["sector"]:
+                by_sector.setdefault(e["sector"], []).append(e)
+        for sector, grp in by_sector.items():
             pat = self._make_pattern(
-                scenario=f"league:{league}",
+                scenario=f"sector:{sector}",
                 group=grp,
                 baseline=baseline,
-                description=f"Mayor tasa de error en la liga {league}.",
-                evidence_extra={"league": league},
+                description=f"Mayor tasa de error en la sector {sector}.",
+                evidence_extra={"sector": sector},
             )
             if pat is not None:
                 patterns.append(pat)

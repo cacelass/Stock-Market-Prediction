@@ -331,7 +331,7 @@ class DriftMonitor:
         brier_delta = None
         if brier_new is not None and brier_baseline is not None:
             brier_delta = brier_new - brier_baseline
-            _sector_ctx = (context or {}).get("competition", (context or {}).get("sector", ""))
+            _sector_ctx = (context or {}).get("sector", (context or {}).get("sector", ""))
             signals.append(self._check_brier(
                 brier_new, brier_baseline, brier_delta,
                 sector=_sector_ctx, n_new=n_new, brier_std=brier_std,

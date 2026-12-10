@@ -1,3 +1,5 @@
+# DEPRECATED: market_monitor.py uses sports column names (home_team, away_team).
+# Adapt for stock data: replace with asset_name, counterparty_name.
 """MODEL-054 — Monitor de CLV y de-vig para el pipeline AH de Edgebet.
 
 Integra en produccion (no prototipo) las metricas de proceso validadas en
@@ -580,7 +582,7 @@ def build_report(sectors: Iterable[str] = DEFAULT_SECTORS) -> dict:
     payload = {
         "report": "market_monitor",
         "generated": date.today().isoformat(),
-        "sectors": {sector: sector_metrics(sector) for league in leagues},
+        "sectors": {sector: sector_metrics(sector) for sector in sectors},
     }
     out_path = REPORTS_DIR / f"market_monitor_{date.today().isoformat()}.json"
     out_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
