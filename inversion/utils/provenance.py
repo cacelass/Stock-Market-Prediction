@@ -125,10 +125,10 @@ def _locked_update(path: Path, updater: Callable[[Any], Any]) -> None:
 def _liga_from_name(name: str) -> str:
     """Deriva la liga desde el nombre del dataset: matches_laliga_features -> laliga."""
     if name.startswith("matches_"):
-        league = name[len("matches_"):]
-        if league.endswith("_features"):
+        sector = name[len("metrics_"):]
+        if sector.endswith("_features"):
             league = league[: -len("_features")]
-        return league
+        return sector
     return name
 
 
@@ -204,7 +204,7 @@ def dataset_hash_from_manifest(name: str) -> str:
 
 def log_ingestion_event(
     stage: str,
-    competition: str,
+    sector: str,
     status: str = "error",
     error: str = "",
     detail: str = "",
@@ -216,7 +216,7 @@ def log_ingestion_event(
 
     Args:
         stage:        Etapa de la ingesta (p. ej. "fdco_fetch", "understat_xg").
-        competition:  Liga afectada.
+        sector:  Sector afectado.
         status:       "error" (aborta) o "warning" (continúa degradado).
         error:        Tipo/mensaje de la excepción.
         detail:       Contexto adicional (p. ej. temporada afectada).
@@ -224,7 +224,7 @@ def log_ingestion_event(
     event = {
         "timestamp": _now_iso(),
         "stage": stage,
-        "competition": competition,
+        "sector": sector,
         "status": status,
         "error": error,
         "detail": detail,

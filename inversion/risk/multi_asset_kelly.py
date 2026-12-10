@@ -47,8 +47,8 @@ def _match_key(sig: dict, idx: int) -> Any:
     key = _get_field(sig, _MATCH_KEYS)
     if key is None:
         # Fallback: par home/away si está disponible
-        home = sig.get("home") or sig.get("home_team")
-        away = sig.get("away") or sig.get("away_team")
+        home = sig.get("home") or sig.get("sector")
+        away = sig.get("away") or sig.get("asset")
         if home is not None or away is not None:
             return (home, away)
         return idx  # sin info → cada apuesta su propio partido

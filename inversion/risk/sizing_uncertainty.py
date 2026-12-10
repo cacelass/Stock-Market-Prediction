@@ -9,7 +9,7 @@ from typing import Iterable, Sequence
 import numpy as np
 import pandas as pd
 
-from inversion.betting.ev_calculator import (
+from inversion.risk.ev_calculator import (
     KELLY_EV_FRACTION,
     MAX_STAKE_PCT,
     kelly_pct_conservative,
@@ -48,7 +48,7 @@ def ic_confidence_multiplier(ic_lo: float, ic_hi: float) -> float:
 
 def intervals_by_group(
     df: pd.DataFrame,
-    group_cols: Sequence[str] | str = ("league",),
+    group_cols: Sequence[str] | str = ("sector",),
     p_model_col: str = "p_model",
     p_market_col: str = "p_market",
     y_col: str = "y",
@@ -110,7 +110,7 @@ def kelly_pct_ic_conservative(
     fraction: float = KELLY_EV_FRACTION,
     max_pct: float = MAX_STAKE_PCT,
     confidence: str = "MEDIA",
-    league: str = "",
+    
 ) -> float:
     base = kelly_pct_conservative(
         p_model,
@@ -119,7 +119,7 @@ def kelly_pct_ic_conservative(
         fraction=fraction,
         max_pct=max_pct,
         confidence=confidence,
-        league=league,
+        
     )
     mult = ic_confidence_multiplier(ic_lo, ic_hi)
     return float(base * mult)
@@ -149,9 +149,9 @@ def simulate_stake_sensitivity(
                 p_implied = bet["p_implied"]
                 odds = bet["odds"]
                 won = bool(bet["won"])
-                league = bet.get("league", "") if "league" in bets_df.columns else ""
-                if pd.isna(league):
-                    league = ""
+                sector = bet.get("sector", "") if "sector" in bets_df.columns else ""
+                if pd.isna(sector):
+                    sector = ""
                 if mode == "kelly_conservative":
                     stake_pct = kelly_pct_conservative(
                         p_model,
@@ -159,7 +159,7 @@ def simulate_stake_sensitivity(
                         odds,
                         fraction=frac,
                         max_pct=MAX_STAKE_PCT,
-                        league=str(league),
+                        sector=str(sector),
                     )
                 elif mode == "kelly_ic_conservative":
                     ic_lo = bet.get("ic_lo", float("nan"))
@@ -176,7 +176,7 @@ def simulate_stake_sensitivity(
                         ic_hi,
                         fraction=frac,
                         max_pct=MAX_STAKE_PCT,
-                        league=str(league),
+                        sector=str(sector),
                     )
                 else:
                     stake_pct = 0.0

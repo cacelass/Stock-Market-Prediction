@@ -186,7 +186,7 @@ def main() -> None:
     num_cols = [
         c for c in df.select_dtypes(include=[np.number]).columns
         if c not in [
-            "match_id", "league_id", "season", "date",
+            "match_id", "sector_id", "season", "date",
             "home_goals", "away_goals", "goals_home", "goals_away", "Div",
         ]
     ]

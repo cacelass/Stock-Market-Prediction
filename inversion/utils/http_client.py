@@ -3,7 +3,7 @@
 Motivación
 ----------
 En desarrollo (tests, experimentos, `make scan` repetido) no se debe gastar
-cuota de The Odds API, football-data.org ni API-Football. Antes cada módulo
+cuota de The Odds API, data-source.org ni Market-API. Antes cada módulo
 tenía su propia caché —o ninguna— y no había forma de forzar "no llames".
 
 Modos (`EDGEBET_HTTP_MODE`)

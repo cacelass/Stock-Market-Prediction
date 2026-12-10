@@ -24,8 +24,8 @@ generados (desde CLV-005 tambien lee ``reports/oof_preds_*.parquet``; no
 reentrena nada). Salida periodica a ``reports/market_monitor_YYYYMMDD.json``.
 
 USO:
-    uv run python -m edgebet.monitoring.market_monitor                # 3 ligas
-    uv run python -m edgebet.monitoring.market_monitor --leagues laliga
+    uv run python -m inversion.monitoring.market_monitor                # 3 ligas
+    uv run python -m inversion.monitoring.market_monitor --sectors laliga
 """
 
 from __future__ import annotations
@@ -39,12 +39,12 @@ import numpy as np
 import pandas as pd
 
 from inversion.backtest.eval_ah_calibration import align_oof_matches
-from inversion.betting.ev_calculator import implied_prob_shin
+from inversion.risk.ev_calculator import implied_prob_shin
 from inversion.calibration.calibrate import expected_calibration_error
 from inversion.utils.paths import DATA_PROCESSED, REPORTS_DIR
 
 DEVIG_METHODS = ("multiplicative", "additive", "power", "shin")
-DEFAULT_LEAGUES = ("premier", "laliga", "seriea")
+DEFAULT_SECTORS = ("technology", "healthcare", "finance")
 ALERT_MAX_OVERROUND = 0.12      # margen > 12% -> linea anomala
 ALERT_MOVE_ZSCORE = 3.0         # movimiento open->close > 3σ de la liga
 ALERT_TOP_N = 20                # maximo de alertas reportadas por liga
@@ -127,11 +127,11 @@ def _log_loss(probs: np.ndarray, y: np.ndarray) -> float:
     return float(-np.mean(np.log(p[np.arange(len(y)), y])))
 
 
-def _load_league_df(league: str) -> pd.DataFrame:
-    """Carga data/processed/matches_{league}_features.parquet con columnas mínimas."""
-    path = DATA_PROCESSED / f"matches_{league}_features.parquet"
+def _load_sector_df(sector: str) -> pd.DataFrame:
+    """Carga data/processed/metrics_{sector}_features.parquet con columnas mínimas."""
+    path = DATA_PROCESSED / f"metrics_{sector}_features.parquet"
     if not path.exists():
-        raise FileNotFoundError(f"no existe data/processed para liga '{league}': {path}")
+        raise FileNotFoundError(f"no existe data/processed para sector '{sector}': {path}")
     df = pd.read_parquet(path)
     keep = [
         c for c in (
@@ -152,7 +152,7 @@ def _load_league_df(league: str) -> pd.DataFrame:
                  "mkt_close_h", "mkt_close_d", "mkt_close_a")
     missing = [c for c in odds_cols if c not in df.columns]
     if missing:
-        raise ValueError(f"{league}: faltan columnas de cuotas: {missing}")
+        raise ValueError(f"{sector}: faltan columnas de cuotas: {missing}")
     df = df.dropna(subset=list(odds_cols)).reset_index(drop=True)
     return df
 
@@ -164,10 +164,10 @@ _MODEL_PROB_COLS = ("p_model_h", "p_model_d", "p_model_a")
 _OOF_PROB_SRC = ("prob_home_cal", "prob_draw_cal", "prob_away_cal")
 
 
-def _attach_model_probs(df: pd.DataFrame, league: str) -> tuple[pd.DataFrame, int]:
+def _attach_model_probs(df: pd.DataFrame, sector: str) -> tuple[pd.DataFrame, int]:
     """Adjunta al df del monitor la probabilidad 1X2 del modelo (OOF).
 
-    Lee ``reports/oof_preds_{league}.parquet`` (predicciones OUT-OF-FOLD
+    Lee ``reports/oof_preds_{sector}.parquet`` (predicciones OUT-OF-FOLD
     calibradas ``prob_*_cal``), lo empareja con ``df`` mediante
     ``align_oof_matches`` (mismo criterio por fecha y orden ``mkt_close_h``) y
     devuelve ``(df, n_model)`` con las columnas ``p_model_h``/``p_model_d``/
@@ -187,7 +187,7 @@ def _attach_model_probs(df: pd.DataFrame, league: str) -> tuple[pd.DataFrame, in
     for col in _MODEL_PROB_COLS:
         out[col] = np.nan
 
-    path = REPORTS_DIR / f"oof_preds_{league}.parquet"
+    path = REPORTS_DIR / f"oof_preds_{sector}.parquet"
     if not path.exists():
         return out, 0
     try:
@@ -517,10 +517,10 @@ def anomalous_line_alerts(
 
 # ── Por liga y reporte ──────────────────────────────────────────────────────
 
-def league_metrics(league: str, devig_method: str = "shin") -> dict:
+def sector_metrics(sector: str, devig_method: str = "shin") -> dict:
     """Métricas completas de una liga: devig comparado, CLV, alertas."""
-    df = _load_league_df(league)
-    df, _ = _attach_model_probs(df, league)
+    df = _load_sector_df(sector)
+    df, _ = _attach_model_probs(df, sector)
     comparison = devig_comparison(df)
     recommended = _pick_recommended(comparison)
     alerts = anomalous_line_alerts(df, top_n=ALERT_TOP_N)
@@ -534,7 +534,7 @@ def league_metrics(league: str, devig_method: str = "shin") -> dict:
         if len(pinn_df):
             pinn_metrics = _metrics_from_df(pinn_df, recommended)
     return {
-        "league": league,
+        "sector": sector,
         "n": int(len(df)),
         "metrics": metrics,
         "devig_comparison": comparison,
@@ -546,10 +546,10 @@ def league_metrics(league: str, devig_method: str = "shin") -> dict:
 
 
 def _print_summary(payload: dict) -> None:
-    for league, data in payload["leagues"].items():
+    for sector, data in payload["sectors"].items():
         m = data["metrics"]
         print(
-            f"[{league}] n={m['n']} | CLV={m['clv_mean_pct']}% "
+            f"[{sector}] n={m['n']} | CLV={m['clv_mean_pct']}% "
             f"median={m['clv_median_pct']}% beat={m['beat_close_pct']}% | "
             f"margin={m['margin_mean_pct']}% | ECE={m['ece']} ll={m['log_loss']} | "
             f"devig={data['recommended_devig']} | alertas={data['alerts_n']}"
@@ -575,12 +575,12 @@ def _print_summary(payload: dict) -> None:
             print(f"    ! {a['type']} {a['date']} {a['teams']} value={val}")
 
 
-def build_report(leagues: Iterable[str] = DEFAULT_LEAGUES) -> dict:
+def build_report(sectors: Iterable[str] = DEFAULT_SECTORS) -> dict:
     """Genera reports/market_monitor_YYYYMMDD.json y resumen en consola."""
     payload = {
         "report": "market_monitor",
         "generated": date.today().isoformat(),
-        "leagues": {league: league_metrics(league) for league in leagues},
+        "sectors": {sector: sector_metrics(sector) for league in leagues},
     }
     out_path = REPORTS_DIR / f"market_monitor_{date.today().isoformat()}.json"
     out_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
@@ -591,12 +591,12 @@ def build_report(leagues: Iterable[str] = DEFAULT_LEAGUES) -> dict:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Monitor CLV/de-vig por liga -> reports/")
     parser.add_argument(
-        "--leagues", default=",".join(DEFAULT_LEAGUES),
+        "--sectors", default=",".join(DEFAULT_SECTORS),
         help="ligas separadas por coma (default: premier,laliga,seriea)",
     )
     args = parser.parse_args(argv)
-    leagues = [lg.strip() for lg in args.leagues.split(",") if lg.strip()]
-    build_report(leagues)
+    sectors = [st.strip() for lg in args.sectors.split(",") if lg.strip()]
+    build_report(sectors)
     return 0
 
 

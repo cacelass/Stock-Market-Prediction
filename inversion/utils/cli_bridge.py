@@ -9,16 +9,16 @@ from __future__ import annotations
 # _normalize_team: re-exportado desde utils/team_names (NORM-001)
 from inversion.utils.team_names import normalize_canonical as _normalize_team
 
-# _model_name_for_leagues: lógica de naming de modelos por liga
-def _model_name_for_leagues(leagues: str) -> str:
+# _model_name_for_sectors: lógica de naming de modelos por liga
+def _model_name_for_sectors(sectors: str) -> str:
     """Nombre canónico del modelo para un conjunto de ligas."""
-    lg = leagues.strip().lower().replace(" ", "_")
+    sg = sectors.strip().lower().replace(" ", "_")
     return f"stock_prediction_model_{lg}" if lg else "stock_prediction_model"
 
 # load_models_and_history: re-exportado desde cli/scan_loaders (lazy para evitar ciclo)
-def load_models_and_history(leagues: str):
+def load_models_and_history(sectors: str):
     """Carga modelos e históricos por liga. Delega a cli/scan_loaders."""
     from inversion.cli.scan_loaders import load_models_and_history as _load
-    return _load(leagues)
+    return _load(sectors)
 
-__all__ = ["_normalize_team", "_model_name_for_leagues", "load_models_and_history"]
+__all__ = ["_normalize_team", "_model_name_for_sectors", "load_models_and_history"]

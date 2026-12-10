@@ -1,16 +1,16 @@
 """edgebet/risk/portfolio_engine.py — Motor de riesgo y portafolio.
 
-Motor de riesgo independiente que supervisa TODAS las apuestas antes de ejecutar.
-No predice quién gana — gestiona el riesgo de SI apuestas.
+Motor de riesgo independiente que supervisa TODAS las posicións antes de ejecutar.
+No predice quién gana — gestiona el riesgo de SI posicións.
 
 5 componentes:
   1. Dynamic Kelly con descuento por incertidumbre (IC del Brier)
   2. Matriz de correlación entre mercados + límite de exposición conjunta
   3. Drawdown protection: normal / reducido / conservador / stop+audit
-  4. Monte Carlo bankroll: 10K simulaciones con percentiles de capital
+  4. Monte Carlo capital: 10K simulaciones con percentiles de capital
   5. Reserve System configurable (default 10%)
 
-API: RiskPortfolioEngine.evaluate_bet(bet) → PortfolioReport con stake y gate.
+API: RiskPortfolioEngine.evaluate_position(bet) → PortfolioReport con stake y gate.
 """
 
 from __future__ import annotations
@@ -24,14 +24,14 @@ import numpy as np
 # ── Dataclasses ──────────────────────────────────────────────────────────────
 
 @dataclass(frozen=True)
-class BetSignal:
-    """Señal de apuesta con toda la información necesaria para el riesgo."""
+class PositionSignal:
+    """Señal de posición con toda la información necesaria para el riesgo."""
     bet_id: str
     market_type: str
     odds: float
     p_model: float
     p_implied: float
-    league: str
+    sector: str
     confidence: float          # 0-1, incertidumbre del modelo (IC del Brier)
     brier_ic_lo: float
     brier_ic_hi: float
@@ -44,8 +44,8 @@ class BetSignal:
 @dataclass(frozen=True)
 class DrawdownState:
     """Estado actual del drawdown."""
-    current_bankroll: float
-    peak_bankroll: float
+    current_capital: float
+    peak_capital: float
     drawdown_pct: float
     regime: str                # "normal", "reduced", "conservative", "stop"
     stake_multiplier: float    # 1.0, 0.75, 0.5, 0.0
@@ -54,15 +54,15 @@ class DrawdownState:
 
 @dataclass(frozen=True)
 class MonteCarloResult:
-    """Resultado de Monte Carlo del bankroll."""
+    """Resultado de Monte Carlo del capital."""
     n_simulations: int
-    initial_bankroll: float
-    final_bankroll_percentiles: dict[str, float]  # {p5, p25, p50, p75, p95}
-    probability_ruin: float             # probabilidad de bankroll <= 0
+    initial_capital: float
+    final_capital_percentiles: dict[str, float]  # {p5, p25, p50, p75, p95}
+    probability_ruin: float             # probabilidad de capital <= 0
     probability_drawdown_10: float      # probabilidad de DD >= 10%
     probability_drawdown_25: float      # probabilidad de DD >= 25%
-    expected_bankroll_1y: float         # bankroll esperado en 1 año (250 días)
-    expected_bankroll_3y: float         # bankroll esperado en 3 años
+    expected_capital_1y: float         # capital esperado en 1 año (250 días)
+    expected_capital_3y: float         # capital esperado en 3 años
     max_expected_drawdown: float        # DD máximo esperado (percentil 95)
 
 
@@ -74,7 +74,7 @@ class PortfolioReport:
     drawdown_state: DrawdownState
     monte_carlo: MonteCarloResult | None
     reserve_pct: float
-    operational_bankroll: float
+    operational_capital: float
     gate_status: str
     gate_reason: str | None
 
@@ -97,7 +97,7 @@ class RiskPortfolioEngine:
 
     def __init__(
         self,
-        initial_bankroll: float = 1000.0,
+        initial_capital: float = 1000.0,
         kelly_fraction: float = 0.15,
         max_stake_pct: float = 0.03,
         reserve_pct: float = 0.10,
@@ -105,7 +105,7 @@ class RiskPortfolioEngine:
         n_mc_simulations: int = 10000,
         dd_thresholds: dict[str, float] | None = None,
     ) -> None:
-        self.initial_bankroll = initial_bankroll
+        self.initial_capital = initial_capital
         self.kelly_fraction = kelly_fraction
         self.max_stake_pct = max_stake_pct
         self.reserve_pct = reserve_pct
@@ -117,8 +117,8 @@ class RiskPortfolioEngine:
 
     def dynamic_kelly_stake(
         self,
-        bet: BetSignal,
-        current_bankroll: float,
+        bet: PositionSignal,
+        current_capital: float,
     ) -> tuple[float, str]:
         """Calcula stake dinámico con descuento por incertidumbre.
 
@@ -159,7 +159,7 @@ class RiskPortfolioEngine:
 
     def compute_correlation_matrix(
         self,
-        signals: list[BetSignal],
+        signals: list[PositionSignal],
     ) -> np.ndarray:
         """Construye matriz de correlación entre mercados.
 
@@ -181,7 +181,7 @@ class RiskPortfolioEngine:
 
     def joint_exposure(
         self,
-        signals: list[BetSignal],
+        signals: list[PositionSignal],
         correlation_matrix: np.ndarray,
         max_joint_exposure: float = 0.15,
     ) -> dict:
@@ -191,7 +191,7 @@ class RiskPortfolioEngine:
         Si exposure > max_joint_exposure → reduce stakes proporcionalmente.
 
         FIX-002: antes calculaba el ``reduction_factor`` pero el loop que debía
-        aplicarlo era un ``pass`` (BetSignal es frozen). Ahora devuelve también
+        aplicarlo era un ``pass`` (PositionSignal es frozen). Ahora devuelve también
         ``signals``: la lista con los stakes ya reducidos (copias vía
         ``dataclasses.replace``), lista para que el caller la use.
 
@@ -236,8 +236,8 @@ class RiskPortfolioEngine:
 
     def update_drawdown(
         self,
-        current_bankroll: float,
-        peak_bankroll: float,
+        current_capital: float,
+        peak_capital: float,
     ) -> DrawdownState:
         """Actualiza estado de drawdown y determina régimen.
 
@@ -249,10 +249,10 @@ class RiskPortfolioEngine:
 
         Nota: 0.15 ≤ dd < 0.20 entra en conservative (sin gap).
         """
-        if peak_bankroll <= 0:
-            peak_bankroll = current_bankroll
+        if peak_capital <= 0:
+            peak_capital = current_capital
 
-        dd_pct = (peak_bankroll - current_bankroll) / peak_bankroll if peak_bankroll > 0 else 0.0
+        dd_pct = (peak_capital - current_capital) / peak_capital if peak_capital > 0 else 0.0
 
         # Los threshold son límites superiores del rango (no mínimos de entrada)
         # Se revisan de mayor a menor para asignar el régimen más restrictivo
@@ -273,8 +273,8 @@ class RiskPortfolioEngine:
         audit_triggered = regime == "stop"
 
         return DrawdownState(
-            current_bankroll=current_bankroll,
-            peak_bankroll=peak_bankroll,
+            current_capital=current_capital,
+            peak_capital=peak_capital,
             drawdown_pct=round(dd_pct, 6),
             regime=regime,
             stake_multiplier=multiplier,
@@ -289,14 +289,14 @@ class RiskPortfolioEngine:
         expected_stake_pct: float,
         volatility: float,
         days_horizon: int = 250,
-        initial_bankroll: float = 1000.0,
+        initial_capital: float = 1000.0,
     ) -> MonteCarloResult:
-        """Simula N trayectorias de bankroll con ruido gaussiano.
+        """Simula N trayectorias de capital con ruido gaussiano.
 
-        Cada día: bankroll *= (1 + yield + noise)
+        Cada día: capital *= (1 + yield + noise)
         donde noise ~ N(0, volatility).
 
-        Returns percentiles 5, 25, 50, 75, 95 del bankroll final,
+        Returns percentiles 5, 25, 50, 75, 95 del capital final,
         probabilidad de ruin, probabilidad de DD >= 10%, DD máximo esperado.
         """
         rng = np.random.default_rng(42)
@@ -307,23 +307,23 @@ class RiskPortfolioEngine:
         )
 
         # Trajectorias: acumulamos producto
-        # bankroll[t+1] = bankroll[t] * (1 + shock_t)
+        # capital[t+1] = capital[t] * (1 + shock_t)
         # Usamos acumulativo de log returns para estabilidad numérica
         log_returns = np.log(np.maximum(1.0 + daily_shocks, 1e-10))
-        trajectories = initial_bankroll * np.exp(np.cumsum(log_returns, axis=1))
+        trajectories = initial_capital * np.exp(np.cumsum(log_returns, axis=1))
 
-        # Extraemos percentiles del bankroll final
-        final_bankrolls = trajectories[:, -1]
+        # Extraemos percentiles del capital final
+        final_capitals = trajectories[:, -1]
         percentiles = {
-            "p5": float(np.percentile(final_bankrolls, 5)),
-            "p25": float(np.percentile(final_bankrolls, 25)),
-            "p50": float(np.percentile(final_bankrolls, 50)),
-            "p75": float(np.percentile(final_bankrolls, 75)),
-            "p95": float(np.percentile(final_bankrolls, 95)),
+            "p5": float(np.percentile(final_capitals, 5)),
+            "p25": float(np.percentile(final_capitals, 25)),
+            "p50": float(np.percentile(final_capitals, 50)),
+            "p75": float(np.percentile(final_capitals, 75)),
+            "p95": float(np.percentile(final_capitals, 95)),
         }
 
         # Probabilidad de ruin
-        probability_ruin = float(np.mean(final_bankrolls <= 0))
+        probability_ruin = float(np.mean(final_capitals <= 0))
 
         # Probabilidad de drawdown >= 10% y >= 25%
         peak_acc = np.maximum.accumulate(trajectories, axis=1)
@@ -332,8 +332,8 @@ class RiskPortfolioEngine:
         prob_dd_25 = float(np.mean(np.max(dd_acc, axis=1) >= 0.25))
 
         # Esperados a 1 y 3 años
-        bankroll_1y = float(np.mean(trajectories[:, min(250, days_horizon) - 1]))
-        bankroll_3y = float(np.mean(trajectories[:, -1])) if days_horizon <= 750 else \
+        capital_1y = float(np.mean(trajectories[:, min(250, days_horizon) - 1]))
+        capital_3y = float(np.mean(trajectories[:, -1])) if days_horizon <= 750 else \
             float(np.mean(trajectories[:, -1]))
 
         # DD máximo esperado (percentil 95 del DD máximo por simulación)
@@ -342,32 +342,32 @@ class RiskPortfolioEngine:
 
         return MonteCarloResult(
             n_simulations=self.n_mc_simulations,
-            initial_bankroll=initial_bankroll,
-            final_bankroll_percentiles=percentiles,
+            initial_capital=initial_capital,
+            final_capital_percentiles=percentiles,
             probability_ruin=probability_ruin,
             probability_drawdown_10=prob_dd_10,
             probability_drawdown_25=prob_dd_25,
-            expected_bankroll_1y=bankroll_1y,
-            expected_bankroll_3y=bankroll_3y,
+            expected_capital_1y=capital_1y,
+            expected_capital_3y=capital_3y,
             max_expected_drawdown=max_expected_dd,
         )
 
     # ── 5. Evaluate Bet ────────────────────────────────────────────────
 
-    def evaluate_bet(
+    def evaluate_position(
         self,
-        bet: BetSignal,
-        current_bankroll: float,
-        peak_bankroll: float,
+        bet: PositionSignal,
+        current_capital: float,
+        peak_capital: float,
         correlation_matrix: np.ndarray | None = None,
         monte_carlo_result: MonteCarloResult | None = None,
     ) -> PortfolioReport:
-        """Evalúa una apuesta completa con todos los componentes del engine.
+        """Evalúa una posición completa con todos los componentes del engine.
 
         Returns PortfolioReport con stake, gate_status, gate_reason.
         """
         # 1. Dynamic Kelly
-        kelly_stake, kelly_status = self.dynamic_kelly_stake(bet, current_bankroll)
+        kelly_stake, kelly_status = self.dynamic_kelly_stake(bet, current_capital)
 
         # 2. Correlation exposure (single-bet: C = [[1.0]], exposure = stake²)
         exposure_pct = 0.0
@@ -380,13 +380,13 @@ class RiskPortfolioEngine:
                 kelly_stake = kelly_stake * reduction_factor
 
         # 3. Drawdown check
-        dd_state = self.update_drawdown(current_bankroll, peak_bankroll)
+        dd_state = self.update_drawdown(current_capital, peak_capital)
 
         # 4. Monte Carlo (already pre-computed by caller)
         mc_result = monte_carlo_result
 
         # 5. Reserve System
-        operational_bankroll = current_bankroll * (1.0 - self.reserve_pct)
+        operational_capital = current_capital * (1.0 - self.reserve_pct)
 
         # Determine gate
         gate_status = kelly_status
@@ -409,7 +409,7 @@ class RiskPortfolioEngine:
             drawdown_state=dd_state,
             monte_carlo=mc_result,
             reserve_pct=self.reserve_pct,
-            operational_bankroll=operational_bankroll,
+            operational_capital=operational_capital,
             gate_status=gate_status,
             gate_reason=gate_reason,
         )

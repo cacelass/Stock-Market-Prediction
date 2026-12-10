@@ -28,17 +28,17 @@ class MarketDiscovery:
     """Descubre mercados disponibles para competiciones y eventos."""
 
     def __init__(self):
-        self._competition_markets: Dict[str, List[MarketType]] = {}
+        self._sector_markets: Dict[str, List[MarketType]] = {}
 
-    def discover_for_competition(
+    def discover_for_sector(
         self,
-        competition: str,
+        sector: str,
         available_data: Optional[Dict[str, Any]] = None,
     ) -> List[DiscoveredMarket]:
         """Descubre mercados disponibles para una competición.
 
         Args:
-            competition: Nombre de la competición (e.g. "laliga")
+            sector: Nombre de la competición (e.g. "laliga")
             available_data: Dict con info sobre datos disponibles
         """
         from .market_registry import list_markets
@@ -70,17 +70,17 @@ class MarketDiscovery:
 
     def get_available_markets(
         self,
-        competition: str,
+        sector: str,
         available_data: Optional[Dict[str, Any]] = None,
     ) -> List[MarketType]:
         """Retorna solo los mercados disponibles."""
-        discovered = self.discover_for_competition(competition, available_data)
+        discovered = self.discover_for_sector(sector, available_data)
         return [d.market_type for d in discovered if d.available]
 
-    def register_competition_markets(
+    def register_sector_markets(
         self,
-        competition: str,
+        sector: str,
         markets: List[MarketType],
     ) -> None:
         """Registra mercados disponibles para una competición."""
-        self._competition_markets[competition] = markets
+        self._sector_markets[sector] = markets

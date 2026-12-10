@@ -4,7 +4,7 @@ La calibración jerárquica prueba calibradores a diferentes niveles de
 granularidad:
 
   * **Global**: todos los datos juntos.
-  * **League**: separado por liga (columna ``competition``).
+  * **sector**: separado por liga (columna ``sector_col``).
   * **Season**: separado por liga + temporada.
 
 El nested walk-forward tiene un bucle exterior (walk-forward por temporada,
@@ -156,7 +156,7 @@ def _fit_at_level(
     """Ajusta un calibrador en el nivel jerárquico indicado.
 
     - **global**: calibra con TODOS los datos de ``train``.
-    - **sector**: si ``df`` tiene columna ``competition``, calibra por liga.
+    - **sector**: si ``df`` tiene columna ``sector_col``, calibra por liga.
     - **season**: calibra por liga + season.
 
     Devuelve ``(probs_calibradas, group_tag)`` donde ``group_tag`` es la
@@ -171,9 +171,9 @@ def _fit_at_level(
 
     # sector / season: ajustar por grupos
     if hierarchy_level == "sector":
-        group_col: list | str = "competition"
+        group_col: list | str = "sector_col"
     else:
-        group_col = ["competition", "season"]
+        group_col = ["sector_col", "season"]
 
     if isinstance(group_col, str) and group_col not in df.columns:
         calibrator.fit(train_probs, train_y)
@@ -235,9 +235,9 @@ def _predict_at_level(
         return calibrator.predict(test_probs)
 
     if hierarchy_level == "sector":
-        group_col: list | str = "competition"
+        group_col: list | str = "sector_col"
     else:
-        group_col = ["competition", "season"]
+        group_col = ["sector_col", "season"]
 
     preds = np.empty(len(test_probs), dtype=float)
     default_cal = group_tags.get(group_tag) if group_tags else None
@@ -276,7 +276,7 @@ def nested_walk_forward(
     Los intervalos de confianza se calculan con bootstrap sobre los folds.
 
     Args:
-        df: DataFrame con columnas ``season``, ``competition``,
+        df: DataFrame con columnas ``season``, ``sector_col``,
             ``prob_home``, ``prob_draw``, ``prob_away``, ``goals_home``,
             ``goals_away``.
         min_train_seasons: mínimo de temporadas para el train walk-forward.
@@ -285,7 +285,7 @@ def nested_walk_forward(
     Returns:
         ``HierarchySelection`` con el calibrador/jerarquía ganador.
     """
-    from inversion.models.compare_goal_models import season_folds, outcome_index
+    from inversion.calibration.compare_goal_models import season_folds, outcome_index
 
     folds = season_folds(df, min_train_seasons=min_train_seasons)
     if len(folds) == 0:
@@ -332,9 +332,9 @@ def nested_walk_forward(
                     # Reconstruir group_tags para predict
                     group_tags: dict[str, object] = {}
                     if hierarchy == "sector":
-                        group_col: list | str = "competition"
+                        group_col: list | str = "sector_col"
                     else:
-                        group_col = ["competition", "season"]
+                        group_col = ["sector_col", "season"]
 
                     for groups, grp_df in train.groupby(group_col):
                         key = _make_group_key(groups, group_col)
@@ -456,7 +456,7 @@ def evaluate_calibration(
     jerárquico.
 
     Args:
-        df: DataFrame con las columnas necesarias (season, competition,
+        df: DataFrame con las columnas necesarias (season, sector_col,
             prob_home, prob_draw, prob_away, goals_home, goals_away).
         calibrator: nombre en ``CALIBRATORS`` (platt, isotonic, segmented).
         hierarchy: nivel jerárquico (global, sector, season).
@@ -465,7 +465,7 @@ def evaluate_calibration(
         Dict con ``brier``, ``logloss``, ``ece``, ``n_folds`` y ``folds``
         (lista de dicts con métricas por fold).
     """
-    from inversion.models.compare_goal_models import season_folds, outcome_index
+    from inversion.calibration.compare_goal_models import season_folds, outcome_index
 
     if calibrator not in CALIBRATORS:
         raise ValueError(
@@ -506,9 +506,9 @@ def evaluate_calibration(
             test_calibrated = cal.predict(test_probs)
         else:
             if hierarchy == "sector":
-                group_col: list | str = "competition"
+                group_col: list | str = "sector_col"
             else:
-                group_col = ["competition", "season"]
+                group_col = ["sector_col", "season"]
 
             group_tags: dict[str, object] = {}
             for groups, grp_df in train.groupby(group_col):

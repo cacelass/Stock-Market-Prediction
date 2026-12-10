@@ -574,7 +574,7 @@ def _get_odds_columns(
 
 def monitor_flb(
     matches_df: pd.DataFrame,
-    leagues: list[str] | None = None,
+    sectors: list[str] | None = None,
     odds_source: str = "mkt_bk_b365",
     window_size: int = DEFAULT_WINDOW_SIZE,
     n_sim: int = DEFAULT_N_SIM,
@@ -588,7 +588,7 @@ def monitor_flb(
     Parameters
     ----------
     matches_df : DataFrame con columnas de cuotas, 'result'/'FTR', 'season', 'date'.
-    leagues : lista de ligas a analizar (si None, usa la columna 'competition'
+    sectors : lista de sectores a analizar (si None, usa la columna 'sector'
         o analiza todo el DataFrame).
     odds_source : fuente de odds (ver ``_get_odds_columns``).
     window_size : tamaño de la ventana deslizante.
@@ -599,7 +599,7 @@ def monitor_flb(
 
     Returns
     -------
-    Dict con estructura: {leagues: {liga: {seasons: {...}, windows: [...], summary: {...}}}, summary_global: {...}}.
+    Dict con estructura: {sectors: {sector: {seasons: {...}, windows: [...], summary: {...}}}, summary_global: {...}}.
     """
     ch, cd, ca = _get_odds_columns(matches_df, odds_source)
 
@@ -616,7 +616,7 @@ def monitor_flb(
     date_col = "date" if "date" in matches_df.columns else None
 
     # Resolver columnas de competición
-    comp_col = "competition" if "competition" in matches_df.columns else None
+    comp_col = "sector" if "competition" in matches_df.columns else None
 
     report: dict[str, Any] = {
         "generated_at": pd.Timestamp.now(tz="UTC").isoformat(),
@@ -625,20 +625,20 @@ def monitor_flb(
         "n_sim": n_sim,
         "window_size": window_size,
         "min_n": min_n,
-        "leagues": {},
+        "sectors": {},
         "summary_global": {},
     }
 
     # Determinar ligas a analizar
-    if leagues is None:
+    if sectors is None:
         if comp_col is not None:
-            leagues = sorted(matches_df[comp_col].unique().tolist())
+            sectors = sorted(matches_df[comp_col].unique().tolist())
         else:
-            leagues = ["all"]
+            sectors = ["all"]
 
-    for league in leagues:
-        if comp_col is not None and len(leagues) > 1:
-            lg_df = matches_df[matches_df[comp_col] == league].copy()
+    for sector in sectors:
+        if comp_col is not None and len(sectors) > 1:
+            lg_df = matches_df[matches_df[comp_col] == sector].copy()
         elif comp_col is not None:
             lg_df = matches_df.copy()
         else:
@@ -647,7 +647,7 @@ def monitor_flb(
         if len(lg_df) == 0:
             continue
 
-        league_result: dict[str, Any] = {
+        sector_result: dict[str, Any] = {
             "seasons": {},
             "windows": [],
             "summary": {},
@@ -672,7 +672,7 @@ def monitor_flb(
                     odds_h[valid], odds_d[valid], odds_a[valid], outcome[valid],
                     n_sim=n_sim, seed=seed, n_deciles=n_deciles,
                 )
-                league_result["seasons"][str(season_val)] = stats
+                sector_result["seasons"][str(season_val)] = stats
 
         # ── Ventanas deslizantes ───────────────────────────────────────
         # Ordenar por fecha para ventanas
@@ -708,11 +708,11 @@ def monitor_flb(
                     "end_date": str(w_df[date_col].iloc[-1]) if date_col in w_df.columns else None,
                 }
                 window_meta.update({k: v for k, v in stats.items() if k != "deciles"})
-                league_result["windows"].append(window_meta)
+                sector_result["windows"].append(window_meta)
 
         # ── Resumen por liga ───────────────────────────────────────────
-        seasons = league_result["seasons"]
-        windows = league_result["windows"]
+        seasons = sector_result["seasons"]
+        windows = sector_result["windows"]
         n_seasons = len(seasons)
         sig95_count = sum(1 for s in seasons.values() if s.get("significant_95"))
         sig99_count = sum(1 for s in seasons.values() if s.get("significant_99"))
@@ -742,7 +742,7 @@ def monitor_flb(
         else:
             verdict = "eficiente"
 
-        league_result["summary"] = {
+        sector_result["summary"] = {
             "n_seasons": n_seasons,
             "n_windows": len(windows),
             "pct_seasons_significant_95": round(
@@ -758,19 +758,19 @@ def monitor_flb(
             "verdict": verdict,
         }
 
-        report["leagues"][league] = league_result
+        report["sectors"][sector] = league_result
 
     # ── Resumen global ─────────────────────────────────────────────────
-    all_leagues = report["leagues"]
-    n_total_leagues = len(all_leagues)
-    leagues_flb = [
-        lg for lg, data in all_leagues.items()
+    sectors_reported = report["sectors"]
+    n_total_sectors = len(sectors_reported)
+    sectors_flb = [
+        lg for lg, data in sectors_reported.items()
         if data["summary"].get("verdict", "").startswith("ineficiente")
     ]
     report["summary_global"] = {
-        "n_leagues": n_total_leagues,
-        "n_leagues_with_flb": len(leagues_flb),
-        "leagues_significant": leagues_flb,
+        "n_sectors": n_total_sectors,
+        "n_sectors_with_flb": len(sectors_flb),
+        "sectors_significant": sectors_flb,
     }
 
     return report

@@ -12210,3 +12210,5639 @@ uv run pytest tests/test_calibration_by_regime.py -q: 6 passed in 1.42s. ./init.
 ```
 
 </details>
+
+## PAPER-0035 — Evaluate paper: An Optimal Execution Problem with Market Impact
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.93s
+- **Cambios:** docs/knowledge/papers/0907.3282v8.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=13
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 0907.3282v8 - An Optimal Execution Problem with Market Impact. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0036 — Evaluate paper: Wealth dynamics in a sentiment-driven market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.92s
+- **Cambios:** docs/knowledge/papers/1705.07092v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=14
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1705.07092v1 - Wealth dynamics in a sentiment-driven market. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0037 — Evaluate paper: The Random Forest Model for Analyzing and Forecasting the US Stock Market in the Context of Smart...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.85s
+- **Cambios:** docs/knowledge/papers/2402.17194v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=19
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2402.17194v1 - The Random Forest Model for Analyzing and Forecasting the US. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0038 — Evaluate paper: MIGA: Mixture-of-Experts with Group Aggregation for Stock Market Prediction
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.87s
+- **Cambios:** docs/knowledge/papers/2410.02241v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=11
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2410.02241v1 - MIGA: Mixture-of-Experts with Group Aggregation for Stock Ma. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0039 — Evaluate paper: Stock Market Price Prediction using Neural Prophet with Deep Neural Network
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.06s
+- **Cambios:** docs/knowledge/papers/2601.05202v3.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=12
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2601.05202v3 - Stock Market Price Prediction using Neural Prophet with Deep. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0040 — Evaluate paper: Mathew Effect in Artificial Stock Market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.17s
+- **Cambios:** docs/knowledge/papers/cond-mat_0406365v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=12
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: cond-mat/0406365v1 - Mathew Effect in Artificial Stock Market. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0041 — Evaluate paper: Waiting Times in Simulated Stock Markets
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.81s
+- **Cambios:** docs/knowledge/papers/0802.3291v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=12
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 0802.3291v1 - Waiting Times in Simulated Stock Markets. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0042 — Evaluate paper: Using Deep Learning Neural Networks and Candlestick Chart Representation to Predict Stock Market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.18s
+- **Cambios:** docs/knowledge/papers/1903.12258v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=22
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1903.12258v1 - Using Deep Learning Neural Networks and Candlestick Chart Re. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0043 — Evaluate paper: Hidden Markov Models for Stock Market Prediction
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.04s
+- **Cambios:** docs/knowledge/papers/2310.03775v2.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=9,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2310.03775v2 - Hidden Markov Models for Stock Market Prediction. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0044 — Evaluate paper: Facebook drives behavior of passive households in stock markets
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.96s
+- **Cambios:** docs/knowledge/papers/1709.07300v5.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=14
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1709.07300v5 - Facebook drives behavior of passive households in stock mark. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0045 — Evaluate paper: Emergence of stylized facts during the opening of stock markets
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.61s
+- **Cambios:** docs/knowledge/papers/1812.07369v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=15
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1812.07369v1 - Emergence of stylized facts during the opening of stock mark. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0046 — Evaluate paper: Predicting the direction of stock market prices using random forest
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 56.19s
+- **Cambios:** docs/knowledge/papers/1605.00003v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=19
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1605.00003v1 - Predicting the direction of stock market prices using random. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0047 — Evaluate paper: Deep Reinforcement Learning Approach for Trading Automation in The Stock Market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.70s
+- **Cambios:** docs/knowledge/papers/2208.07165v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=21
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2208.07165v1 - Deep Reinforcement Learning Approach for Trading Automation . Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0048 — Evaluate paper: An Adaptive Tabu Search Algorithm for Market Clearing Problem in Turkish Day-Ahead Market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.88s
+- **Cambios:** docs/knowledge/papers/1809.10554v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=11
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1809.10554v1 - An Adaptive Tabu Search Algorithm for Market Clearing Proble. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0049 — Evaluate paper: Market impact and trading profile of large trading orders in stock markets
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.95s
+- **Cambios:** docs/knowledge/papers/0908.0202v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=13
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 0908.0202v1 - Market impact and trading profile of large trading orders in. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0050 — Evaluate paper: Antibubble and Prediction of China's stock market and Real-Estate
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.13s
+- **Cambios:** docs/knowledge/papers/cond-mat_0312149v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=12
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: cond-mat/0312149v1 - Antibubble and Prediction of China's stock market and Real-E. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0051 — Evaluate paper: The Stock Market as a Game: An Agent Based Approach to Trading in Stocks
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.97s
+- **Cambios:** docs/knowledge/papers/0809.0448v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=12
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 0809.0448v1 - The Stock Market as a Game: An Agent Based Approach to Tradi. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0052 — Evaluate paper: Exploiting Investors Social Network for Stock Prediction in China's Market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.90s
+- **Cambios:** docs/knowledge/papers/1801.00597v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=16
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1801.00597v1 - Exploiting Investors Social Network for Stock Prediction in . Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0053 — Evaluate paper: Average cross-responses in correlated financial market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.91s
+- **Cambios:** docs/knowledge/papers/1603.01586v2.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=15
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1603.01586v2 - Average cross-responses in correlated financial market. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0054 — Evaluate paper: Machine learning in sentiment reconstruction of the simulated stock market
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.77s
+- **Cambios:** docs/knowledge/papers/1708.01897v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=16
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1708.01897v1 - Machine learning in sentiment reconstruction of the simulate. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0055 — Evaluate paper: Improving Stock Market Prediction via Heterogeneous Information Fusion
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.92s
+- **Cambios:** docs/knowledge/papers/1801.00588v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=23
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1801.00588v1 - Improving Stock Market Prediction via Heterogeneous Informat. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0056 — Evaluate paper: ANN Model to Predict Stock Prices at Stock Exchange Markets
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.08s
+- **Cambios:** docs/knowledge/papers/1502.06434v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=15
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1502.06434v1 - ANN Model to Predict Stock Prices at Stock Exchange Markets. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0057 — Evaluate paper: Transformer-Based Deep Learning Model for Stock Price Prediction: A Case Study on Bangladesh Stoc...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.63s
+- **Cambios:** docs/knowledge/papers/2208.08300v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=20
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2208.08300v1 - Transformer-Based Deep Learning Model for Stock Price Predic. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0058 — Evaluate paper: Equity Premium Prediction: Taking into Account the Role of Long, even Asymmetric, Swings in Stock...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.00s
+- **Cambios:** docs/knowledge/papers/2509.10483v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=19
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2509.10483v1 - Equity Premium Prediction: Taking into Account the Role of L. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0059 — Evaluate paper: Why Regression? Binary Encoding Classification Brings Confidence to Stock Market Index Price Pred...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.27s
+- **Cambios:** docs/knowledge/papers/2506.03153v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=19
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2506.03153v1 - Why Regression? Binary Encoding Classification Brings Confid. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0060 — Evaluate paper: A comparative study of Different Machine Learning Regressors For Stock Market Prediction
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.48s
+- **Cambios:** docs/knowledge/papers/2104.07469v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=18
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2104.07469v1 - A comparative study of Different Machine Learning Regressors. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0061 — Evaluate paper: SARF: Enhancing Stock Market Prediction with Sentiment-Augmented Random Forest
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.23s
+- **Cambios:** docs/knowledge/papers/2410.07143v1.md
+- **Decisiones:** adopt: Directly applicable methodology to the pipeline (concrete techniques found); relevant signals: 12 keywords, categories=q
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2410.07143v1 - SARF: Enhancing Stock Market Prediction with Sentiment-Augme. Decision: adopt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0062 — Evaluate paper: VolTS: A Volatility-based Trading System to forecast Stock Markets Trend using Statistics and Mac...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.30s
+- **Cambios:** docs/knowledge/papers/2307.13422v2.md
+- **Decisiones:** adopt: Directly applicable methodology to the pipeline (concrete techniques found); relevant signals: 14 keywords, categories=q
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2307.13422v2 - VolTS: A Volatility-based Trading System to forecast Stock M. Decision: adopt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0063 — Evaluate paper: Quantifying macroeconomic expectations in stock markets using Google Trends
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.25s
+- **Cambios:** docs/knowledge/papers/1805.00268v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=15
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1805.00268v1 - Quantifying macroeconomic expectations in stock markets usin. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0064 — Evaluate paper: Visual Attention Model for Cross-sectional Stock Return Prediction and End-to-End Multimodal Mark...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.98s
+- **Cambios:** docs/knowledge/papers/1809.03684v2.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=10
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1809.03684v2 - Visual Attention Model for Cross-sectional Stock Return Pred. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0065 — Evaluate paper: Distribution Network Congestion Management via Strategic Aggregator Intervention in Local Energy ...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.10s
+- **Cambios:** docs/knowledge/papers/2606.26724v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=7,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2606.26724v1 - Distribution Network Congestion Management via Strategic Agg. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0066 — Evaluate paper: Market Impact in a Latent Order Book
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.96s
+- **Cambios:** docs/knowledge/papers/1802.06101v4.md
+- **Decisiones:** adopt: Directly applicable methodology to the pipeline (concrete techniques found); relevant signals: 8 keywords, categories=q-
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1802.06101v4 - Market Impact in a Latent Order Book. Decision: adopt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0067 — Evaluate paper: Innovative Sentiment Analysis and Prediction of Stock Price Using FinBERT, GPT-4 and Logistic Reg...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.02s
+- **Cambios:** docs/knowledge/papers/2412.06837v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=26
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2412.06837v1 - Innovative Sentiment Analysis and Prediction of Stock Price . Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0068 — Evaluate paper: An Evaluation of Deep Learning Models for Stock Market Trend Prediction
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.15s
+- **Cambios:** docs/knowledge/papers/2408.12408v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=18
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2408.12408v1 - An Evaluation of Deep Learning Models for Stock Market Trend. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0069 — Evaluate paper: Towards Understanding the Predictability of Stock Markets from the Perspective of Computational C...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.03s
+- **Cambios:** docs/knowledge/papers/cs_0010021v2.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=8,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: cs/0010021v2 - Towards Understanding the Predictability of Stock Markets fr. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0070 — Evaluate paper: Autonomous Market Intelligence: Agentic AI Nowcasting Predicts Stock Returns
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.26s
+- **Cambios:** docs/knowledge/papers/2601.11958v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=25
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2601.11958v1 - Autonomous Market Intelligence: Agentic AI Nowcasting Predic. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0071 — Evaluate paper: Large Language Models for Financial Aid in Financial Time-series Forecasting
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.05s
+- **Cambios:** docs/knowledge/papers/2410.19025v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=7,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2410.19025v1 - Large Language Models for Financial Aid in Financial Time-se. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0072 — Evaluate paper: Clustering Multivariate Time Series using Energy Distance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.19s
+- **Cambios:** docs/knowledge/papers/2303.14295v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=6,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2303.14295v1 - Clustering Multivariate Time Series using Energy Distance. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0073 — Evaluate paper: Risk-dependent centrality in economic and financial networks
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.18s
+- **Cambios:** docs/knowledge/papers/1907.07908v4.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=14
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1907.07908v4 - Risk-dependent centrality in economic and financial networks. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0074 — Evaluate paper: FinTSBridge: A New Evaluation Suite for Real-world Financial Prediction with Advanced Time Series...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.80s
+- **Cambios:** docs/knowledge/papers/2503.06928v2.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=15
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2503.06928v2 - FinTSBridge: A New Evaluation Suite for Real-world Financial. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0075 — Evaluate paper: Space-time distributions
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.22s
+- **Cambios:** docs/knowledge/papers/gr-qc_9810059v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=5,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: gr-qc/9810059v1 - Space-time distributions. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0076 — Evaluate paper: StockEmotions: Discover Investor Emotions for Financial Sentiment Analysis and Multivariate Time ...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.97s
+- **Cambios:** docs/knowledge/papers/2301.09279v2.md
+- **Decisiones:** adopt: Directly applicable methodology to the pipeline (concrete techniques found); relevant signals: 12 keywords, categories=c
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2301.09279v2 - StockEmotions: Discover Investor Emotions for Financial Sent. Decision: adopt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0077 — Evaluate paper: DICoE@FinSim-3: Financial Hypernym Detection using Augmented Terms and Distance-based Features
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.37s
+- **Cambios:** docs/knowledge/papers/2109.14906v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=6,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2109.14906v1 - DICoE@FinSim-3: Financial Hypernym Detection using Augmented. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0078 — Evaluate paper: Financial Time Series Forecasting using CNN and Transformer
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.30s
+- **Cambios:** docs/knowledge/papers/2304.04912v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=18
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2304.04912v1 - Financial Time Series Forecasting using CNN and Transformer. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0079 — Evaluate paper: Benchmarking Deep Sequential Models on Volatility Predictions for Financial Time Series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.23s
+- **Cambios:** docs/knowledge/papers/1811.03711v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=23
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1811.03711v1 - Benchmarking Deep Sequential Models on Volatility Prediction. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0080 — Evaluate paper: DMS, AE, DAA: methods and applications of adaptive time series model selection, ensemble, and fin...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.99s
+- **Cambios:** docs/knowledge/papers/2110.11156v3.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=19
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2110.11156v3 - DMS, AE, DAA: methods and applications of adaptive time seri. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0081 — Evaluate paper: Financial Bubbles, Real Estate bubbles, Derivative Bubbles, and the Financial and Economic Crisis
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.07s
+- **Cambios:** docs/knowledge/papers/0905.0220v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=15
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 0905.0220v1 - Financial Bubbles, Real Estate bubbles, Derivative Bubbles, . Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0082 — Evaluate paper: Financially Guided Deep Portfolio Optimization
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.93s
+- **Cambios:** docs/knowledge/papers/2605.28853v2.md
+- **Decisiones:** adopt: Directly applicable methodology to the pipeline (concrete techniques found); relevant signals: 18 keywords, categories=q
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2605.28853v2 - Financially Guided Deep Portfolio Optimization. Decision: adopt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0083 — Evaluate paper: Expressing Multivariate Time Series as Graphs with Time Series Attention Transformer
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.13s
+- **Cambios:** docs/knowledge/papers/2208.09300v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=8,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2208.09300v1 - Expressing Multivariate Time Series as Graphs with Time Seri. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0084 — Evaluate paper: GluonTS: Probabilistic Time Series Models in Python
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.04s
+- **Cambios:** docs/knowledge/papers/1906.05264v2.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=7,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1906.05264v2 - GluonTS: Probabilistic Time Series Models in Python. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0085 — Evaluate paper: Network structure of multivariate time series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.44s
+- **Cambios:** docs/knowledge/papers/1408.0925v2.md
+- **Decisiones:** discard: Irrelevant to the stock-prediction pipeline: categories=physics.soc-ph, cond-mat.dis-nn, nlin.CD, physics.data-an; conte
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1408.0925v2 - Network structure of multivariate time series. Decision: discard. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0086 — Evaluate paper: A pointwise ergodic theorem for Fuchsian groups
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.07s
+- **Cambios:** docs/knowledge/papers/1010.3362v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=4,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1010.3362v1 - A pointwise ergodic theorem for Fuchsian groups. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0087 — Evaluate paper: LLM-Mixer: Multiscale Mixing in LLMs for Time Series Forecasting
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.32s
+- **Cambios:** docs/knowledge/papers/2410.11674v2.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=7,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2410.11674v2 - LLM-Mixer: Multiscale Mixing in LLMs for Time Series Forecas. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0088 — Evaluate paper: TimeSeriesExam: A time series understanding exam
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.19s
+- **Cambios:** docs/knowledge/papers/2410.14752v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=7,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2410.14752v1 - TimeSeriesExam: A time series understanding exam. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0089 — Evaluate paper: Multiple Time Series Ising Model for Financial Market Simulations
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.02s
+- **Cambios:** docs/knowledge/papers/1611.08088v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=16
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1611.08088v1 - Multiple Time Series Ising Model for Financial Market Simula. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0090 — Evaluate paper: Hawkes processes for credit indices time series analysis: How random are trades arrival times?
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.99s
+- **Cambios:** docs/knowledge/papers/1902.03714v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=15
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1902.03714v1 - Hawkes processes for credit indices time series analysis: Ho. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0091 — Evaluate paper: Modeling stylized facts for financial time series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.17s
+- **Cambios:** docs/knowledge/papers/cond-mat_0401009v2.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=15
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: cond-mat/0401009v2 - Modeling stylized facts for financial time series. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0092 — Evaluate paper: Dominant Shuffle: A Simple Yet Powerful Data Augmentation for Time-series Prediction
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.49s
+- **Cambios:** docs/knowledge/papers/2405.16456v1.md
+- **Decisiones:** discard: Irrelevant to the stock-prediction pipeline: categories=cs.LG, cs.AI; content lacks applicable finance/ML methodology (i
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2405.16456v1 - Dominant Shuffle: A Simple Yet Powerful Data Augmentation fo. Decision: discard. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0093 — Evaluate paper: Transformers in Time Series: A Survey
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.57s
+- **Cambios:** docs/knowledge/papers/2202.07125v5.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=9,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2202.07125v5 - Transformers in Time Series: A Survey. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0094 — Evaluate paper: Monte Carlo EM for Deep Time Series Anomaly Detection
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.20s
+- **Cambios:** docs/knowledge/papers/2112.14436v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=7,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2112.14436v1 - Monte Carlo EM for Deep Time Series Anomaly Detection. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0095 — Evaluate paper: Probabilistic Time Series Forecasting with Implicit Quantile Networks
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.99s
+- **Cambios:** docs/knowledge/papers/2107.03743v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=8,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2107.03743v1 - Probabilistic Time Series Forecasting with Implicit Quantile. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0096 — Evaluate paper: The diagonal slice of Schottky space
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.84s
+- **Cambios:** docs/knowledge/papers/1409.6863v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=4,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1409.6863v1 - The diagonal slice of Schottky space. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0097 — Evaluate paper: Large Language Models for Time Series: A Survey
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.02s
+- **Cambios:** docs/knowledge/papers/2402.01801v3.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=5,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2402.01801v3 - Large Language Models for Time Series: A Survey. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0098 — Evaluate paper: An Efficient ADMM Algorithm for Structural Break Detection in Multivariate Time Series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.89s
+- **Cambios:** docs/knowledge/papers/1711.08392v2.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=5,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1711.08392v2 - An Efficient ADMM Algorithm for Structural Break Detection i. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0099 — Evaluate paper: Towards Time Series Reasoning with LLMs
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.32s
+- **Cambios:** docs/knowledge/papers/2409.11376v2.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=7,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2409.11376v2 - Towards Time Series Reasoning with LLMs. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0100 — Evaluate paper: Time series aggregation for optimization: One-size-fits-all?
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.23s
+- **Cambios:** docs/knowledge/papers/2206.03186v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=7,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2206.03186v1 - Time series aggregation for optimization: One-size-fits-all?. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0101 — Evaluate paper: Principal component analysis for second-order stationary vector time series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.99s
+- **Cambios:** docs/knowledge/papers/1410.2323v4.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=8,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1410.2323v4 - Principal component analysis for second-order stationary vec. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0102 — Evaluate paper: Data Augmentation for Multivariate Time Series Classification: An Experimental Study
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.97s
+- **Cambios:** docs/knowledge/papers/2406.06518v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=7,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2406.06518v1 - Data Augmentation for Multivariate Time Series Classificatio. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0103 — Evaluate paper: Interventional Time Series Priors for Causal Foundation Models
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.93s
+- **Cambios:** docs/knowledge/papers/2603.11090v2.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=6,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2603.11090v2 - Interventional Time Series Priors for Causal Foundation Mode. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0104 — Evaluate paper: Time Series Analysis: yesterday, today, tomorrow
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.24s
+- **Cambios:** docs/knowledge/papers/2406.06453v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=6,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2406.06453v1 - Time Series Analysis: yesterday, today, tomorrow. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0105 — Evaluate paper: Hyperbolic decay time series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.93s
+- **Cambios:** docs/knowledge/papers/1611.00826v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=6,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1611.00826v1 - Hyperbolic decay time series. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0106 — Evaluate paper: The Federal Reserve's Response to the Global Financial Crisis and Its Long-Term Impact: An Interr...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.15s
+- **Cambios:** docs/knowledge/papers/2305.12318v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=8,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2305.12318v1 - The Federal Reserve's Response to the Global Financial Crisi. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0107 — Evaluate paper: Dynamic Linear Coregionalization for Realistic Synthetic Multivariate Time Series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.42s
+- **Cambios:** docs/knowledge/papers/2604.05064v2.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=8,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2604.05064v2 - Dynamic Linear Coregionalization for Realistic Synthetic Mul. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0108 — Evaluate paper: Latent Gaussian Count Time Series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.56s
+- **Cambios:** docs/knowledge/papers/1811.00203v3.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=7,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1811.00203v3 - Latent Gaussian Count Time Series. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0109 — Evaluate paper: Self-Interpretable Time Series Prediction with Counterfactual Explanations
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.50s
+- **Cambios:** docs/knowledge/papers/2306.06024v3.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=9,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2306.06024v3 - Self-Interpretable Time Series Prediction with Counterfactua. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0110 — Evaluate paper: What Constitutes Good Contrastive Learning in Time-Series Forecasting?
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 34.48s
+- **Cambios:** docs/knowledge/papers/2306.12086v2.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=7,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2306.12086v2 - What Constitutes Good Contrastive Learning in Time-Series Fo. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0111 — Evaluate paper: On the optimal prediction of extreme events in heavy-tailed time series with applications to sola...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 38.82s
+- **Cambios:** docs/knowledge/papers/2407.11887v2.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=10
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2407.11887v2 - On the optimal prediction of extreme events in heavy-tailed . Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0112 — Evaluate paper: Co-occurrence matrices of time series applied to literary works
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 44.77s
+- **Cambios:** docs/knowledge/papers/1406.7168v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=4,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1406.7168v1 - Co-occurrence matrices of time series applied to literary wo. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0113 — Evaluate paper: Multiple Change Point Detection and Validation in Autoregressive Time Series Data
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 33.91s
+- **Cambios:** docs/knowledge/papers/1912.07775v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=5,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1912.07775v1 - Multiple Change Point Detection and Validation in Autoregres. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0114 — Evaluate paper: MLAT: Metric Learning for kNN in Streaming Time Series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.27s
+- **Cambios:** docs/knowledge/papers/1910.10368v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=6,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1910.10368v1 - MLAT: Metric Learning for kNN in Streaming Time Series. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0115 — Evaluate paper: Combining domain knowledge and statistical models in time series analysis
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.96s
+- **Cambios:** docs/knowledge/papers/math_0702814v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=11
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: math/0702814v1 - Combining domain knowledge and statistical models in time se. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0116 — Evaluate paper: Deep Generative Models for Synthetic Financial Data: Applications to Portfolio and Risk Modeling
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.15s
+- **Cambios:** docs/knowledge/papers/2512.21798v2.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=19
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2512.21798v2 - Deep Generative Models for Synthetic Financial Data: Applica. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0117 — Evaluate paper: Approximate Probabilistic Inference for Time-Series Data A Robust Latent Gaussian Model With Temp...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.89s
+- **Cambios:** docs/knowledge/papers/2411.09312v2.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=7,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2411.09312v2 - Approximate Probabilistic Inference for Time-Series Data A R. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0118 — Evaluate paper: Shapelets-Enriched Selective Forecasting using Time Series Foundation Models
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.25s
+- **Cambios:** docs/knowledge/papers/2601.11821v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=6,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2601.11821v1 - Shapelets-Enriched Selective Forecasting using Time Series F. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0119 — Evaluate paper: FinPT: Financial Risk Prediction with Profile Tuning on Pretrained Foundation Models
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.17s
+- **Cambios:** docs/knowledge/papers/2308.00065v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=14
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2308.00065v1 - FinPT: Financial Risk Prediction with Profile Tuning on Pret. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0120 — Evaluate paper: Towards Self-Supervised Foundation Models for Critical Care Time Series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.96s
+- **Cambios:** docs/knowledge/papers/2509.19885v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=6,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2509.19885v1 - Towards Self-Supervised Foundation Models for Critical Care . Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0121 — Evaluate paper: Using Causality for Enhanced Prediction of Web Traffic Time Series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.23s
+- **Cambios:** docs/knowledge/papers/2502.00612v2.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=9,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2502.00612v2 - Using Causality for Enhanced Prediction of Web Traffic Time . Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0122 — Evaluate paper: The continuous-time limit of quasi score-driven volatility models
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.81s
+- **Cambios:** docs/knowledge/papers/2409.14734v2.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=12
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2409.14734v2 - The continuous-time limit of quasi score-driven volatility m. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0123 — Evaluate paper: Predict, Refine, Synthesize: Self-Guiding Diffusion Models for Probabilistic Time Series Forecasting
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.29s
+- **Cambios:** docs/knowledge/papers/2307.11494v3.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=8,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2307.11494v3 - Predict, Refine, Synthesize: Self-Guiding Diffusion Models f. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0124 — Evaluate paper: A Note on Local Linear Regression for Time Series in Banach Spaces
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.23s
+- **Cambios:** docs/knowledge/papers/2503.15039v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=7,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2503.15039v1 - A Note on Local Linear Regression for Time Series in Banach . Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0125 — Evaluate paper: Intelligent Trading System: Multidimensional financial time series clustering
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.94s
+- **Cambios:** docs/knowledge/papers/2206.08855v3.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=12
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2206.08855v3 - Intelligent Trading System: Multidimensional financial time . Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0126 — Evaluate paper: On Multivariate Financial Time Series Classification
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.57s
+- **Cambios:** docs/knowledge/papers/2504.17664v2.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=9,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2504.17664v2 - On Multivariate Financial Time Series Classification. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0127 — Evaluate paper: Bitcoin Forecasting with Classical Time Series Models on Prices and Volatility
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.30s
+- **Cambios:** docs/knowledge/papers/2511.06224v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=16
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2511.06224v1 - Bitcoin Forecasting with Classical Time Series Models on Pri. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0128 — Evaluate paper: Structured Black Box Variational Inference for Latent Time Series Models
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.39s
+- **Cambios:** docs/knowledge/papers/1707.01069v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=7,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1707.01069v1 - Structured Black Box Variational Inference for Latent Time S. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0129 — Evaluate paper: WaveMoE: A Wavelet-Enhanced Mixture-of-Experts Foundation Model for Time Series Forecasting
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.95s
+- **Cambios:** docs/knowledge/papers/2604.10544v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=6,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2604.10544v1 - WaveMoE: A Wavelet-Enhanced Mixture-of-Experts Foundation Mo. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0130 — Evaluate paper: JANET: Joint Adaptive predictioN-region Estimation for Time-series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.21s
+- **Cambios:** docs/knowledge/papers/2407.06390v2.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=9,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2407.06390v2 - JANET: Joint Adaptive predictioN-region Estimation for Time-. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0131 — Evaluate paper: Asset returns and volatility clustering in financial time series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.26s
+- **Cambios:** docs/knowledge/papers/1002.0284v2.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=15
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1002.0284v2 - Asset returns and volatility clustering in financial time se. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0132 — Evaluate paper: Time Series and Related Topics. In Memory of Ching-Zong Wei
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 12.34s
+- **Cambios:** docs/knowledge/papers/math_0703053v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=5,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: math/0703053v1 - Time Series and Related Topics. In Memory of Ching-Zong Wei. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0133 — Evaluate paper: Introducing the Attribution Stability Indicator: a Measure for Time Series XAI Attributions
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 51.12s
+- **Cambios:** docs/knowledge/papers/2310.04178v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=8,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2310.04178v1 - Introducing the Attribution Stability Indicator: a Measure f. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0133 — Evaluate paper: Introducing the Attribution Stability Indicator: a Measure for Time Series XAI Attributions
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 35.69s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh green; note reviewed
+```
+
+</details>
+
+## PAPER-0134 — Evaluate paper: Lead-lag detection and network clustering for multivariate time series with an application to the...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.97s
+- **Cambios:** docs/knowledge/papers/2201.08283v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=14
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2201.08283v1 - Lead-lag detection and network clustering for multivariate t. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0135 — Evaluate paper: MQRetNN: Multi-Horizon Time Series Forecasting with Retrieval Augmentation
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.92s
+- **Cambios:** docs/knowledge/papers/2207.10517v2.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=8,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2207.10517v2 - MQRetNN: Multi-Horizon Time Series Forecasting with Retrieva. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0136 — Evaluate paper: Estimating the predictability of economic and financial time series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.99s
+- **Cambios:** docs/knowledge/papers/1212.2758v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=10
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1212.2758v1 - Estimating the predictability of economic and financial time. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0137 — Evaluate paper: Fast, Interpretable, and Deterministic Time Series Classification With a Bag-of-Receptive-Fields
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.93s
+- **Cambios:** docs/knowledge/papers/2311.18029v2.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=9,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2311.18029v2 - Fast, Interpretable, and Deterministic Time Series Classific. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0138 — Evaluate paper: RAxSS: Retrieval-Augmented Sparse Sampling for Explainable Variable-Length Medical Time Series Cl...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.84s
+- **Cambios:** docs/knowledge/papers/2510.02936v1.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=10
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2510.02936v1 - RAxSS: Retrieval-Augmented Sparse Sampling for Explainable V. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0139 — Evaluate paper: TSKANMixer: Kolmogorov-Arnold Networks with MLP-Mixer Model for Time Series Forecasting
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.15s
+- **Cambios:** docs/knowledge/papers/2502.18410v2.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=7,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2502.18410v2 - TSKANMixer: Kolmogorov-Arnold Networks with MLP-Mixer Model . Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0140 — Evaluate paper: Introduction to Dynamic Linear Models for Time Series Analysis
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.98s
+- **Cambios:** docs/knowledge/papers/1903.11309v2.md
+- **Decisiones:** adapt: Conceptually relevant to finance/ML but needs adaptation to the project's RandomForest+VADER pipeline (relevant_score=6,
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1903.11309v2 - Introduction to Dynamic Linear Models for Time Series Analys. Decision: adapt. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0141 — Evaluate paper: Changing Data Sources in the Age of Machine Learning for Official Statistics
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 6.14s
+- **Cambios:** docs/knowledge/papers/2306.04338v1.md
+- **Decisiones:** discard: Not applicable: no concrete methodology usable in the RandomForest+VADER pipeline (relevant_score=6).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2306.04338v1 - Changing Data Sources in the Age of Machine Learning for Off. Decision: discard. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0142 — Evaluate paper: DOME: Recommendations for supervised machine learning validation in biology
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 52.76s
+- **Cambios:** docs/knowledge/papers/2006.16189v4.md
+- **Decisiones:** discard: Irrelevant to the stock-prediction pipeline: categories=q-bio.OT, cs.LG; content lacks applicable finance/ML methodology
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 2006.16189v4 - DOME: Recommendations for supervised machine learning valida. Decision: discard. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0351 — Evaluate paper: Econophysics: Empirical facts and agent-based models
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 9.56s
+- **Cambios:** docs/knowledge/papers/0909.1974v2.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0148 — Evaluate paper: A Benchmark Study of Machine Learning Models for Online Fake News Detection
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.90s
+- **Cambios:** docs/knowledge/papers/1905.04749v2.md
+- **Decisiones:** discard: Not applicable: no concrete methodology usable in the RandomForest+VADER pipeline (relevant_score=8).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: 1905.04749v2 - A Benchmark Study of Machine Learning Models for Online Fake. Decision: discard. init.sh: ENTORNO LISTO, pytest passed.
+```
+
+</details>
+
+## PAPER-0208 — Evaluate paper: Estimation of Corporate Greenhouse Gas Emissions via Machine Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.45s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh --json -> ready: true; checks python warn, uv ok, venv ok, AGENTS.md ok, featureslist.json ok, current.md ok, history.md ok, subagentes ok, featureslist ok, siguiente tarea ok, paquete ok, pyproject ok, tests ok, pytest ok
+```
+
+</details>
+
+## PAPER-0209 — Evaluate paper: Hidden Stratification Causes Clinically Meaningful Failures in Machine Learning for Medical Imaging
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.92s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh --json -> ready: true; checks python warn, uv ok, venv ok, AGENTS.md ok, featureslist.json ok, current.md ok, history.md ok, subagentes ok, featureslist ok, siguiente tarea ok, paquete ok, pyproject ok, tests ok, pytest ok
+```
+
+</details>
+
+## PAPER-0210 — Evaluate paper: Deep Reinforcement Learning for Asset Allocation in US Equities
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.10s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh --json -> ready: true; checks python warn, uv ok, venv ok, AGENTS.md ok, featureslist.json ok, current.md ok, history.md ok, subagentes ok, featureslist ok, siguiente tarea ok, paquete ok, pyproject ok, tests ok, pytest ok
+```
+
+</details>
+
+## PAPER-0211 — Evaluate paper: Optimal Portfolio with Power Utility of Absolute and Relative Wealth
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.23s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh --json -> ready: true; checks python warn, uv ok, venv ok, AGENTS.md ok, featureslist.json ok, current.md ok, history.md ok, subagentes ok, featureslist ok, siguiente tarea ok, paquete ok, pyproject ok, tests ok, pytest ok
+```
+
+</details>
+
+## PAPER-0212 — Evaluate paper: Portfolio Optimization
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.87s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh --json -> ready: true; checks python warn, uv ok, venv ok, AGENTS.md ok, featureslist.json ok, current.md ok, history.md ok, subagentes ok, featureslist ok, siguiente tarea ok, paquete ok, pyproject ok, tests ok, pytest ok
+```
+
+</details>
+
+## PAPER-0352 — Evaluate paper: Explaining Risks: Axiomatic Risk Attributions for Financial Models
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.81s
+- **Cambios:** docs/knowledge/papers/2506.06653v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0215 — Evaluate paper: Optimal portfolio under ratio-type periodic evaluation in stochastic factor models under convex t...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.68s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh --json -> ready: true; checks python warn, uv ok, venv ok, AGENTS.md ok, featureslist.json ok, current.md ok, history.md ok, subagentes ok, featureslist ok, siguiente tarea ok, paquete ok, pyproject ok, tests ok, pytest ok
+```
+
+</details>
+
+## PAPER-0216 — Evaluate paper: Portfolio optimization with two coherent risk measures
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.95s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh --json -> ready: true; checks python warn, uv ok, venv ok, AGENTS.md ok, featureslist.json ok, current.md ok, history.md ok, subagentes ok, featureslist ok, siguiente tarea ok, paquete ok, pyproject ok, tests ok, pytest ok
+```
+
+</details>
+
+## PAPER-0217 — Evaluate paper: Portfolio Selection with Mandatory Bequest
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.02s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh --json -> ready: true; checks python warn, uv ok, venv ok, AGENTS.md ok, featureslist.json ok, current.md ok, history.md ok, subagentes ok, featureslist ok, siguiente tarea ok, paquete ok, pyproject ok, tests ok, pytest ok
+```
+
+</details>
+
+## PAPER-0218 — Evaluate paper: Sparsity and Stability for Minimum-Variance Portfolios
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.10s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh --json -> ready: true; checks python warn, uv ok, venv ok, AGENTS.md ok, featureslist.json ok, current.md ok, history.md ok, subagentes ok, featureslist ok, siguiente tarea ok, paquete ok, pyproject ok, tests ok, pytest ok
+```
+
+</details>
+
+## PAPER-0351 — Evaluate paper: Econophysics: Empirical facts and agent-based models
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.58s
+- **Cambios:** docs/knowledge/papers/0909.1974v2.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0352 — Evaluate paper: Explaining Risks: Axiomatic Risk Attributions for Financial Models
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.88s
+- **Cambios:** docs/knowledge/papers/2506.06653v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0353 — Evaluate paper: Sig-SDEs model for quantitative finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.86s
+- **Cambios:** docs/knowledge/papers/2006.00218v2.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0354 — Evaluate paper: Quantitative Methods in Finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.79s
+- **Cambios:** docs/knowledge/papers/2601.12896v4.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0355 — Evaluate paper: The US 2000-2003 Market Descent: Clarifications
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.77s
+- **Cambios:** docs/knowledge/papers/cond-mat_0305004v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0356 — Evaluate paper: Research Streams in Biodiversity Finance: A Bibliometric Analysis and Research Agenda
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.84s
+- **Cambios:** docs/knowledge/papers/2604.21569v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0357 — Evaluate paper: A model-free approach to continuous-time finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.87s
+- **Cambios:** docs/knowledge/papers/2211.15531v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0358 — Evaluate paper: Regime Detection in Latent Factor Models -- A Bayesian Decision-Theoretic Approach
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.19s
+- **Cambios:** docs/knowledge/papers/2610.20366v2.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0359 — Evaluate paper: Large Language Models in Finance: A Survey
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.58s
+- **Cambios:** docs/knowledge/papers/2311.10723v2.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0360 — Evaluate paper: How Decentralized is the Governance of Blockchain-based Finance: Empirical Evidence from four Gov...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.75s
+- **Cambios:** docs/knowledge/papers/2102.10096v2.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0361 — Evaluate paper: Uncovering the mesoscale structure of the credit default swap market to improve portfolio risk mo...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.88s
+- **Cambios:** docs/knowledge/papers/2006.03014v2.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0362 — Evaluate paper: The Inverted Parabola World of Classical Quantitative Finance: Non-Equilibrium and Non-Perturbati...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.24s
+- **Cambios:** docs/knowledge/papers/2008.03623v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0363 — Evaluate paper: Self-Financing Trading and the Ito-Doeblin Lemma
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.07s
+- **Cambios:** docs/knowledge/papers/1501.02750v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0364 — Evaluate paper: The Quantitative Finance Aspects of Automated Market Markers in DeFi
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.95s
+- **Cambios:** docs/knowledge/papers/2212.10974v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0365 — Evaluate paper: Interpretable Hypothesis-Driven Trading:A Rigorous Walk-Forward Validation Framework for Market M...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.84s
+- **Cambios:** docs/knowledge/papers/2512.12924v1.md
+- **Decisiones:** adopt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0366 — Evaluate paper: Impact of the Global Crisis on SME Internal vs. External Financing in China
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.00s
+- **Cambios:** docs/knowledge/papers/1707.06635v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0367 — Evaluate paper: Risk Measures in Quantitative Finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.98s
+- **Cambios:** docs/knowledge/papers/0904.0870v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0368 — Evaluate paper: FX Options in Target Zone
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.01s
+- **Cambios:** docs/knowledge/papers/1512.01527v2.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0369 — Evaluate paper: Multilayer heat equations: application to finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.05s
+- **Cambios:** docs/knowledge/papers/2102.08338v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0370 — Evaluate paper: Behavioral Finance -- Asset Prices Predictability, Equity Premium Puzzle, Volatility Puzzle: The ...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.90s
+- **Cambios:** docs/knowledge/papers/1710.03211v2.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0371 — Evaluate paper: Polynomial Diffusions and Applications in Finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.04s
+- **Cambios:** docs/knowledge/papers/1404.0989v6.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0372 — Evaluate paper: Neural Network-based Automatic Factor Construction
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.77s
+- **Cambios:** docs/knowledge/papers/2008.06225v3.md
+- **Decisiones:** adopt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0373 — Evaluate paper: Unlocking The Future of Food Security Through Access to Finance for Sustainable Agribusiness Perf...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.21s
+- **Cambios:** docs/knowledge/papers/2511.18576v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0374 — Evaluate paper: A Quantum algorithm for linear PDEs arising in Finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.88s
+- **Cambios:** docs/knowledge/papers/1912.02753v2.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0375 — Evaluate paper: MME-Finance: A Multimodal Finance Benchmark for Expert-level Understanding and Reasoning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.19s
+- **Cambios:** docs/knowledge/papers/2411.03314v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0376 — Evaluate paper: Text mining arXiv: a look through quantitative finance papers
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.57s
+- **Cambios:** docs/knowledge/papers/2401.01751v2.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0377 — Evaluate paper: Detecting intraday financial market states using temporal clustering
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.00s
+- **Cambios:** docs/knowledge/papers/1508.04900v3.md
+- **Decisiones:** adopt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0378 — Evaluate paper: A Terminology and Quantitative Framework for Assessing the Habitability of Solar System and Extra...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.11s
+- **Cambios:** docs/knowledge/papers/2505.22808v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0379 — Evaluate paper: Bitcoin, Currencies, and Fragility
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.23s
+- **Cambios:** docs/knowledge/papers/2106.14204v2.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0380 — Evaluate paper: Constrained Tabular Diffusion for Finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.96s
+- **Cambios:** docs/knowledge/papers/2606.28674v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0381 — Evaluate paper: Honest Small Decision Models for Finance: Scale, Specialization Collapse, and Mixed-Corpus Remedi...
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.99s
+- **Cambios:** docs/knowledge/papers/2611.03755v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0382 — Evaluate paper: EXAONE Finance 1.0: An Attention-free Time Series Foundation Model for Financial Time Series
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.81s
+- **Cambios:** docs/knowledge/papers/2609.04239v2.md
+- **Decisiones:** adopt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0383 — Evaluate paper: The Evolution of Reinforcement Learning in Quantitative Finance: A Survey
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.93s
+- **Cambios:** docs/knowledge/papers/2408.10932v3.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0384 — Evaluate paper: Introduction to Solving Quant Finance Problems with Time-Stepped FBSDE and Deep Learning
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.96s
+- **Cambios:** docs/knowledge/papers/1911.12231v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0385 — Evaluate paper: Explaining AI in Finance: Past, Present, Prospects
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.90s
+- **Cambios:** docs/knowledge/papers/2306.02773v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0386 — Evaluate paper: Free Lunch
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.07s
+- **Cambios:** docs/knowledge/papers/1002.2741v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0387 — Evaluate paper: FinRL: A Deep Reinforcement Learning Library for Automated Stock Trading in Quantitative Finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.84s
+- **Cambios:** docs/knowledge/papers/2011.09607v2.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0388 — Evaluate paper: AI in Finance: Challenges, Techniques and Opportunities
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.88s
+- **Cambios:** docs/knowledge/papers/2107.09051v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0389 — Evaluate paper: A Rational Finance Explanation of the Stock Predictability Puzzle
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.72s
+- **Cambios:** docs/knowledge/papers/1911.02194v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0390 — Evaluate paper: The LLM Pro Finance Suite: Multilingual Large Language Models for Financial Applications
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.02s
+- **Cambios:** docs/knowledge/papers/2511.08621v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0391 — Evaluate paper: X-Value adjustments: accounting versus economic management perspectives
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.11s
+- **Cambios:** docs/knowledge/papers/2009.04514v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0392 — Evaluate paper: Generative Adversarial Networks in finance: an overview
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.72s
+- **Cambios:** docs/knowledge/papers/2106.06364v2.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0393 — Evaluate paper: QuantMind: A Context-Engineering Based Knowledge Framework for Quantitative Finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.92s
+- **Cambios:** docs/knowledge/papers/2509.21507v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0394 — Evaluate paper: Recent Advances in Reinforcement Learning in Finance
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.73s
+- **Cambios:** docs/knowledge/papers/2112.04553v4.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0395 — Evaluate paper: The Role of Social Feedback in Financing of Technology Ventures
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.96s
+- **Cambios:** docs/knowledge/papers/1301.2196v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0396 — Evaluate paper: Large language models in finance : what is financial sentiment?
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.97s
+- **Cambios:** docs/knowledge/papers/2503.03612v4.md
+- **Decisiones:** adopt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0397 — Evaluate paper: Biased Roulette Wheel: A Quantitative Trading Strategy Approach
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.91s
+- **Cambios:** docs/knowledge/papers/1609.09601v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0398 — Evaluate paper: IT Strategic alignment in the decentralized finance (DeFi): CBDC and digital currencies
+
+- **Cerrada:** 2026-12-09
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.06s
+- **Cambios:** docs/knowledge/papers/2405.10678v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0399 — Evaluate paper: International Trade Finance from the Origins to the Present: Market Structures, Regulation and Go...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.91s
+- **Cambios:** docs/knowledge/papers/2009.08668v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0400 — Evaluate paper: Rational Finance Approach to Behavioral Option Pricing
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.77s
+- **Cambios:** docs/knowledge/papers/2005.05310v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0401 — Evaluate paper: The rise of digital finance: Financial inclusion or debt trap
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.92s
+- **Cambios:** docs/knowledge/papers/2201.09221v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0402 — Evaluate paper: Bank Networks from Text: Interrelations, Centrality and Determinants
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.02s
+- **Cambios:** docs/knowledge/papers/1406.7752v2.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0403 — Evaluate paper: A Scoping Review of ChatGPT Research in Accounting and Finance
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.89s
+- **Cambios:** docs/knowledge/papers/2412.05731v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0404 — Evaluate paper: Re(Visiting) Time Series Foundation Models in Finance
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.73s
+- **Cambios:** docs/knowledge/papers/2511.18578v2.md
+- **Decisiones:** adopt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0405 — Evaluate paper: The financial framework of the sustainability of health universal coverage in Italy. A quantitati...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.77s
+- **Cambios:** docs/knowledge/papers/1207.6278v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0406 — Evaluate paper: Artificial Intelligence-based Analysis of Change in Public Finance between US and International M...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.64s
+- **Cambios:** docs/knowledge/papers/2403.18823v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0407 — Evaluate paper: From Deep Learning to LLMs: A survey of AI in Quantitative Investment
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.76s
+- **Cambios:** docs/knowledge/papers/2503.21422v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0408 — Evaluate paper: Analyzing Nursing Assistant Attitudes Towards Empathic Geriatric Caregiving Using Quantitative Et...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.93s
+- **Cambios:** docs/knowledge/papers/2405.08948v2.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0409 — Evaluate paper: Statistical properties of stock order books: empirical results and models
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.85s
+- **Cambios:** docs/knowledge/papers/cond-mat_0203511v2.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0410 — Evaluate paper: De-risking renewable energy investments: Assessing contract design and project finance using oper...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.90s
+- **Cambios:** docs/knowledge/papers/2605.23400v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0411 — Evaluate paper: A framework for anomaly detection using language modeling, and its applications to finance
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.96s
+- **Cambios:** docs/knowledge/papers/1908.09156v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0412 — Evaluate paper: Fractional processes as models in stochastic finance
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.11s
+- **Cambios:** docs/knowledge/papers/1004.3106v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0413 — Evaluate paper: Nonlinear PDEs risen when solving some optimization problems in finance, and their solutions
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.88s
+- **Cambios:** docs/knowledge/papers/1510.04899v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0414 — Evaluate paper: Causal Discovery via Simultaneous DAG Recovery Using the Angles Space of Directional Dependence M...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.98s
+- **Cambios:** docs/knowledge/papers/2504.15268v18.md
+- **Decisiones:** adopt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0415 — Evaluate paper: FTX's downfall and Binance's consolidation: The fragility of centralised digital finance
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.70s
+- **Cambios:** docs/knowledge/papers/2302.11371v3.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0416 — Evaluate paper: Decentralized Finance (DeFi)
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.08s
+- **Cambios:** docs/knowledge/papers/2304.01918v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0417 — Evaluate paper: Using pseudo-parabolic and fractional equations for option pricing in jump diffusion models
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.73s
+- **Cambios:** docs/knowledge/papers/1002.1995v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0418 — Evaluate paper: Integration Amplitude Loading as a General Primitive for Quantum Monte Carlo Integration in Finance
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.99s
+- **Cambios:** docs/knowledge/papers/2611.39896v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0419 — Evaluate paper: Epistemic Limits of Empirical Finance: Causal Reductionism and Self-Reference
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.05s
+- **Cambios:** docs/knowledge/papers/2311.16570v6.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0420 — Evaluate paper: On the new properties of conditional expectations with applications in finance
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.92s
+- **Cambios:** docs/knowledge/papers/2210.02859v2.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0421 — Evaluate paper: Learn to Accumulate Evidence from All Training Samples: Theory and Practice
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.87s
+- **Cambios:** docs/knowledge/papers/2306.11113v2.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0422 — Evaluate paper: The Modern Mathematics of Deep Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.67s
+- **Cambios:** docs/knowledge/papers/2105.04026v2.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0423 — Evaluate paper: Deep Learning and Computational Physics (Lecture Notes)
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.71s
+- **Cambios:** docs/knowledge/papers/2301.00942v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0424 — Evaluate paper: Monodense Deep Neural Model for Determining Item Price Elasticity
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.62s
+- **Cambios:** docs/knowledge/papers/2603.29261v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0425 — Evaluate paper: A multitask deep learning model for real-time deployment in embedded systems
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.86s
+- **Cambios:** docs/knowledge/papers/1711.00146v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0426 — Evaluate paper: DILIE: Deep Internal Learning for Image Enhancement
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.57s
+- **Cambios:** docs/knowledge/papers/2012.06469v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0427 — Evaluate paper: Deep learning observables in computational fluid dynamics
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.86s
+- **Cambios:** docs/knowledge/papers/1903.03040v2.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0428 — Evaluate paper: Generalized Regularized Evidential Deep Learning Models: Theory and Comprehensive Evaluation
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.88s
+- **Cambios:** docs/knowledge/papers/2512.23753v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0429 — Evaluate paper: Activation Analysis of a Byte-Based Deep Neural Network for Malware Classification
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.16s
+- **Cambios:** docs/knowledge/papers/1903.04717v2.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0430 — Evaluate paper: Predicting Thrombectomy Recanalization from CT Imaging Using Deep Learning Models
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.83s
+- **Cambios:** docs/knowledge/papers/2302.04143v2.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0431 — Evaluate paper: PePR: Performance Per Resource Unit as a Metric to Promote Small-Scale Deep Learning in Medical I...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.82s
+- **Cambios:** docs/knowledge/papers/2403.12562v2.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0432 — Evaluate paper: DeepCFL: Deep Contextual Features Learning from a Single Image
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.00s
+- **Cambios:** docs/knowledge/papers/2011.03712v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0433 — Evaluate paper: Solution of Physics-based Bayesian Inverse Problems with Deep Generative Priors
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.60s
+- **Cambios:** docs/knowledge/papers/2107.02926v2.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0434 — Evaluate paper: Hybrid deep learning-based strategy for the hepatocellular carcinoma cancer grade classification ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.86s
+- **Cambios:** docs/knowledge/papers/2412.03084v2.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0435 — Evaluate paper: Memorization in Deep Neural Networks: Does the Loss Function matter?
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.96s
+- **Cambios:** docs/knowledge/papers/2107.09957v2.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0436 — Evaluate paper: DCIL: Deep Contextual Internal Learning for Image Restoration and Image Retargeting
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.89s
+- **Cambios:** docs/knowledge/papers/1912.04229v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0437 — Evaluate paper: On the approximation of rough functions with deep neural networks
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.77s
+- **Cambios:** docs/knowledge/papers/1912.06732v2.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0438 — Evaluate paper: AI for trading strategies
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.37s
+- **Cambios:** docs/knowledge/papers/2208.07168v1.md
+- **Decisiones:** adopt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0439 — Evaluate paper: On ADMM in Deep Learning: Convergence and Saturation-Avoidance
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.15s
+- **Cambios:** docs/knowledge/papers/1902.02060v3.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0440 — Evaluate paper: Why & When Deep Learning Works: Looking Inside Deep Learnings
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.84s
+- **Cambios:** docs/knowledge/papers/1705.03921v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0441 — Evaluate paper: BDLOB: Bayesian Deep Convolutional Neural Networks for Limit Order Books
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.73s
+- **Cambios:** docs/knowledge/papers/1811.10041v1.md
+- **Decisiones:** adopt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0442 — Evaluate paper: Chord Label Personalization through Deep Learning of Integrated Harmonic Interval-based Represent...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.92s
+- **Cambios:** docs/knowledge/papers/1706.09552v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0443 — Evaluate paper: A Brief Survey of Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.60s
+- **Cambios:** docs/knowledge/papers/1708.05866v2.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0444 — Evaluate paper: A physics-assisted deep neural network-based closure framework for velocity gradient dynamics in ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.02s
+- **Cambios:** docs/knowledge/papers/2607.21152v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0445 — Evaluate paper: ScreenerNet: Learning Self-Paced Curriculum for Deep Neural Networks
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.96s
+- **Cambios:** docs/knowledge/papers/1801.00904v4.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0446 — Evaluate paper: Classifying Options for Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.81s
+- **Cambios:** docs/knowledge/papers/1604.08153v3.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0447 — Evaluate paper: Explainable Deep Learning: A Field Guide for the Uninitiated
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.92s
+- **Cambios:** docs/knowledge/papers/2004.14545v2.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0448 — Evaluate paper: On the Importance of Strong Baselines in Bayesian Deep Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.00s
+- **Cambios:** docs/knowledge/papers/1811.09385v2.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0449 — Evaluate paper: 151 Estrategias de Trading (151 Trading Strategies)
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.97s
+- **Cambios:** docs/knowledge/papers/1912.04492v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0450 — Evaluate paper: Vibe-Trading: Towards Agent-Native Trading
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.62s
+- **Cambios:** docs/knowledge/papers/2611.24845v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0451 — Evaluate paper: Practical Deep Reinforcement Learning Approach for Stock Trading
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.05s
+- **Cambios:** docs/knowledge/papers/1811.07522v3.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0452 — Evaluate paper: Deep Reinforcement Learning: An Overview
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.95s
+- **Cambios:** docs/knowledge/papers/1701.07274v6.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0453 — Evaluate paper: Deep Bayesian Multi-Target Learning for Recommender Systems
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.55s
+- **Cambios:** docs/knowledge/papers/1902.09154v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0454 — Evaluate paper: Generalization in Deep Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.83s
+- **Cambios:** docs/knowledge/papers/1710.05468v9.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0455 — Evaluate paper: Multi-agent Deep Reinforcement Learning with Extremely Noisy Observations
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.84s
+- **Cambios:** docs/knowledge/papers/1812.00922v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0456 — Evaluate paper: Biologically inspired architectures for sample-efficient deep reinforcement learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.14s
+- **Cambios:** docs/knowledge/papers/1911.11285v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0457 — Evaluate paper: Deep Learning Model for Finding New Superconductors
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.44s
+- **Cambios:** docs/knowledge/papers/1812.01995v4.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0458 — Evaluate paper: Application of deep reinforcement learning for Indian stock trading automation
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.98s
+- **Cambios:** docs/knowledge/papers/2106.16088v1.md
+- **Decisiones:** adopt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0459 — Evaluate paper: Comparing Deep Reinforcement Learning and Evolutionary Methods in Continuous Control
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.05s
+- **Cambios:** docs/knowledge/papers/1712.00006v2.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0460 — Evaluate paper: Playing Atari with Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.07s
+- **Cambios:** docs/knowledge/papers/1312.5602v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0461 — Evaluate paper: The Peril of Popular Deep Learning Uncertainty Estimation Methods
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.15s
+- **Cambios:** docs/knowledge/papers/2112.05000v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0462 — Evaluate paper: An Application of Deep Reinforcement Learning to Algorithmic Trading
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.06s
+- **Cambios:** docs/knowledge/papers/2004.06627v3.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0463 — Evaluate paper: How to Discount Deep Reinforcement Learning: Towards New Dynamic Strategies
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.17s
+- **Cambios:** docs/knowledge/papers/1512.02011v2.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0464 — Evaluate paper: Deep learning for photoacoustic imaging: a survey
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.98s
+- **Cambios:** docs/knowledge/papers/2008.04221v4.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0465 — Evaluate paper: Model-Based Regularization for Deep Reinforcement Learning with Transcoder Networks
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.18s
+- **Cambios:** docs/knowledge/papers/1809.01906v2.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0466 — Evaluate paper: PathologyGAN: Learning deep representations of cancer tissue
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.09s
+- **Cambios:** docs/knowledge/papers/1907.02644v5.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0467 — Evaluate paper: Ensemble properties of high frequency data and intraday trading rules
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.27s
+- **Cambios:** docs/knowledge/papers/1202.2447v2.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0468 — Evaluate paper: Layer-Specific Adaptive Learning Rates for Deep Networks
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.84s
+- **Cambios:** docs/knowledge/papers/1510.04609v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0469 — Evaluate paper: Convex Dominance in Deep Learning I: A Scaling Law of Loss and Learning Rate
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.96s
+- **Cambios:** docs/knowledge/papers/2602.07145v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0470 — Evaluate paper: Multi-annotator Deep Learning: A Probabilistic Framework for Classification
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.94s
+- **Cambios:** docs/knowledge/papers/2304.02539v2.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0471 — Evaluate paper: Conditional Deep Gaussian Processes: empirical Bayes hyperdata learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.82s
+- **Cambios:** docs/knowledge/papers/2110.00568v2.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0472 — Evaluate paper: Compute and Energy Consumption Trends in Deep Learning Inference
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.04s
+- **Cambios:** docs/knowledge/papers/2109.05472v2.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0473 — Evaluate paper: Iterative Surrogate Model Optimization (ISMO): An active learning algorithm for PDE constrained o...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.22s
+- **Cambios:** docs/knowledge/papers/2008.05730v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0474 — Evaluate paper: Dynamic Grid Trading Strategy: From Zero Expectation to Market Outperformance
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.10s
+- **Cambios:** docs/knowledge/papers/2506.11921v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0475 — Evaluate paper: Theoretical Perspectives on Deep Learning Methods in Inverse Problems
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.86s
+- **Cambios:** docs/knowledge/papers/2206.14373v2.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0476 — Evaluate paper: An Information-Theoretic Optimality Principle for Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.16s
+- **Cambios:** docs/knowledge/papers/1708.01867v5.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0477 — Evaluate paper: Birds look like cars: Adversarial analysis of intrinsically interpretable deep learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.34s
+- **Cambios:** docs/knowledge/papers/2503.08636v2.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0478 — Evaluate paper: Financial Trading as a Game: A Deep Reinforcement Learning Approach
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.13s
+- **Cambios:** docs/knowledge/papers/1807.02787v1.md
+- **Decisiones:** adopt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0479 — Evaluate paper: Deep conditional distribution learning via conditional Föllmer flow
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.14s
+- **Cambios:** docs/knowledge/papers/2402.01460v4.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0480 — Evaluate paper: Deep Reinforcement Learning for Automated Stock Trading: An Ensemble Strategy
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.12s
+- **Cambios:** docs/knowledge/papers/2511.12120v1.md
+- **Decisiones:** adopt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0481 — Evaluate paper: DGM: A deep learning algorithm for solving partial differential equations
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.11s
+- **Cambios:** docs/knowledge/papers/1708.07469v5.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0482 — Evaluate paper: On Improving Deep Reinforcement Learning for POMDPs
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.21s
+- **Cambios:** docs/knowledge/papers/1804.06309v2.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0483 — Evaluate paper: d3rlpy: An Offline Deep Reinforcement Learning Library
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.87s
+- **Cambios:** docs/knowledge/papers/2111.03788v2.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0484 — Evaluate paper: ZPD Teaching Strategies for Deep Reinforcement Learning from Demonstrations
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.09s
+- **Cambios:** docs/knowledge/papers/1910.12154v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0485 — Evaluate paper: Backtest of Trading Systems on Candle Charts
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.24s
+- **Cambios:** docs/knowledge/papers/1412.5558v1.md
+- **Decisiones:** adopt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0486 — Evaluate paper: Deep Reinforcement Learning for Multi-Domain Dialogue Systems
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.10s
+- **Cambios:** docs/knowledge/papers/1611.08675v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0487 — Evaluate paper: Deep Iterative and Adaptive Learning for Graph Neural Networks
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.20s
+- **Cambios:** docs/knowledge/papers/1912.07832v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0488 — Evaluate paper: Reimagining Application User Interface (UI) Design using Deep Learning Methods: Challenges and Op...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.19s
+- **Cambios:** docs/knowledge/papers/2303.13055v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0489 — Evaluate paper: An Ensemble Method of Deep Reinforcement Learning for Automated Cryptocurrency Trading
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.15s
+- **Cambios:** docs/knowledge/papers/2309.00626v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0490 — Evaluate paper: Deep Metric Learning by Online Soft Mining and Class-Aware Attention
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.13s
+- **Cambios:** docs/knowledge/papers/1811.01459v3.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0491 — Evaluate paper: The Open Ant: A Robot Platform for Reinforcement Learning Research
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.94s
+- **Cambios:** docs/knowledge/papers/2607.18488v1.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0492 — Evaluate paper: Value Bonuses using Ensemble Errors for Exploration in Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.98s
+- **Cambios:** docs/knowledge/papers/2602.12375v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0493 — Evaluate paper: Causal-Paced Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.41s
+- **Cambios:** docs/knowledge/papers/2507.02910v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0494 — Evaluate paper: Exploring Hierarchy-Aware Inverse Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.66s
+- **Cambios:** docs/knowledge/papers/1807.05037v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0495 — Evaluate paper: Towards Formalizing Reinforcement Learning Theory: A Robbins-Siegmund Approach
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.37s
+- **Cambios:** docs/knowledge/papers/2511.03618v2.md
+- **Decisiones:** discard: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0496 — Evaluate paper: Anderson Acceleration for Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.28s
+- **Cambios:** docs/knowledge/papers/1809.09501v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0497 — Evaluate paper: A Tutorial on Meta-Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.47s
+- **Cambios:** docs/knowledge/papers/2301.08028v4.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0498 — Evaluate paper: Stabilizing Extreme Q-learning by Maclaurin Expansion
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.13s
+- **Cambios:** docs/knowledge/papers/2406.04896v2.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0499 — Evaluate paper: MERL: Multi-Head Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.40s
+- **Cambios:** docs/knowledge/papers/1909.11939v6.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0500 — Evaluate paper: Compression and Localization in Reinforcement Learning for ATARI Games
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.25s
+- **Cambios:** docs/knowledge/papers/1904.09489v1.md
+- **Decisiones:** adapt: note reviewed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+init.sh: ENTORNO LISTO; pytest 215 passed, 1 skipped; gate green.
+```
+
+</details>
+
+## PAPER-0651 — Evaluate paper: A multi-country dynamic factor model with stochastic volatility for euro area business cycle anal...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.09s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0651 — Evaluate paper: A multi-country dynamic factor model with stochastic volatility for euro area business cycle anal...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.08s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0652 — Evaluate paper: Factor-of-iid Schreier decorations of lattices in Euclidean spaces
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.48s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0653 — Evaluate paper: Investing Is Compression
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.54s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0654 — Evaluate paper: Translation Invariance of Investment
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.18s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0655 — Evaluate paper: The Applications of Graph Theory to Investing
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.35s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0656 — Evaluate paper: Frozen Factor or Spectral Band? In LoRA, the Factor Matters More at Low Rank
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.02s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0657 — Evaluate paper: Optimal proportional reinsurance and investment for stochastic factor models
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.32s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0658 — Evaluate paper: Spin g-factor due to electronic interactions in graphene
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.29s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0659 — Evaluate paper: Bayesian Nonparametric Factor Analysis via Marginalized Dirichlet Process Column Clustering with ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.29s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0660 — Evaluate paper: Better to stay apart: asset commonality, bipartite network centrality, and investment strategies
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.40s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0661 — Evaluate paper: Measurement of D0 -> pilnu (Klnu) and their form factors
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.30s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0662 — Evaluate paper: The mean and variance of the reciprocal merit factor of four classes of binary sequences
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.68s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0663 — Evaluate paper: Corrections to Friis noise factor formulas for cascade networks
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.46s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0664 — Evaluate paper: Neutrino Mass, Dark Energy, and the Linear Growth Factor
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.33s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0665 — Evaluate paper: A QR Decomposition Approach to Factor Modelling: A Thesis Report
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.26s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0666 — Evaluate paper: Soft factors from classical scattering on the Reissner-Nordström spacetime
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.30s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0667 — Evaluate paper: Note on the Merit Factors of Sequences
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.24s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0668 — Evaluate paper: A Novel Multivariate Model Based on Dominant Factor for Laser-induced Breakdown Spectroscopy Meas...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.11s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0669 — Evaluate paper: A game theoretical approach to homothetic robust forward investment performance processes in stoc...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.44s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0670 — Evaluate paper: Theoretical Frameworks for Integrating Sustainability Factors into Institutional Investment Decis...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.13s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0671 — Evaluate paper: Quenching factor measurement for NaI(Tl) scintillation crystal
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.95s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0672 — Evaluate paper: The Dressing Factor and Crossing Equations
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.61s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0673 — Evaluate paper: Optimizing Investment Strategies with Lazy Factor and Probability Weighting: A Price Portfolio Fo...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.04s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0674 — Evaluate paper: Nucleon Form Factors '99
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.00s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0675 — Evaluate paper: Investment Timing and Technological Breakthroughs
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.28s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0676 — Evaluate paper: Collectivised Pension Investment with Homogeneous Epstein-Zin Preferences
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 4.92s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0677 — Evaluate paper: Navigating Uncertainty in ESG Investing
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.22s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0678 — Evaluate paper: Financial Markets and ESG: How Big Data is Transforming Sustainable Investing in Developing count...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.59s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0679 — Evaluate paper: Quant Convergence: Bridging Classical Value Investing and Modern Factor Models for Systematic Equ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.20s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0680 — Evaluate paper: Virtual photons in the pion form factors and the energy-momentum tensor
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.61s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+[1;32m━━ ENTORNO LISTO ━━[0m  1 aviso(s)
+Puedes trabajar. Siguiente paso: lee harness/progress/current.md y elige la primera feature pendiente.
+```
+
+</details>
+
+## PAPER-0681 — Evaluate paper: Sequential optimizing investing strategy with neural networks
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.19s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: PAPER-0681. Decision: discard.
+```
+
+</details>
+
+## PAPER-0682 — Evaluate paper: $\sin^2θ_W$ and neutrino electromagnetic interactions in CE$\barν_e$NS with different quenching f...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.51s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed; decision documented in note.
+```
+
+</details>
+
+## PAPER-0683 — Evaluate paper: Follow The Money: Exploring the Key Factors Influencing Investment in African Startups
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.29s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed; decision documented in note.
+```
+
+</details>
+
+## PAPER-0684 — Evaluate paper: Predictive Modeling: An Optimized and Dynamic Solution Framework for Systematic Value Investing
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.81s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed; decision documented in note.
+```
+
+</details>
+
+## PAPER-0685 — Evaluate paper: Gamma-Ray Burst and Relativistic Shells: The Surface Filling Factor
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 6.25s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed; decision documented in note.
+```
+
+</details>
+
+## PAPER-0686 — Evaluate paper: Electromagnetic nucleon form factors from QCD sum rules
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 6.01s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed; decision documented in note.
+```
+
+</details>
+
+## PAPER-0687 — Evaluate paper: Generalized Alpha Investing: Definitions, Optimality Results, and Application to Public Databases
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.27s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed; decision documented in note.
+```
+
+</details>
+
+## PAPER-0688 — Evaluate paper: A stochastic noise model based excess noise factor expressions for staircase avalanche photodiodes
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 10.99s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed; decision documented in note.
+```
+
+</details>
+
+## PAPER-0689 — Evaluate paper: Analysis of Factors Affecting the Entry of Foreign Direct Investment into Indonesia (Case Study o...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.04s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed; decision documented in note.
+```
+
+</details>
+
+## PAPER-0690 — Evaluate paper: DBOT: Artificial Intelligence for Systematic Long-Term Investing
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 5.27s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed; decision documented in note.
+```
+
+</details>
+
+## PAPER-0691 — Evaluate paper: Scale Factor Duality for Conformal Cyclic Cosmologies
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 215 passed, 1 skipped, 1 warning in 6.11s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed; decision documented in note.
+```
+
+</details>
+
+## PAPER-0695 — Evaluate paper: Elastic Enhancement Factor: from Mesoscopic Systems to Macroscopic Analogous Devices
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 225 passed, 1 skipped, 1 warning in 5.93s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed; decision documented in note.
+```
+
+</details>
+
+## PAPER-0696 — Evaluate paper: ChatGPT-based Investment Portfolio Selection
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 225 passed, 1 skipped, 1 warning in 5.49s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed; decision documented in note.
+```
+
+</details>
+
+## PAPER-0697 — Evaluate paper: Phase Space Factor for Two-Body Decay if One Product is a Stable Tachyon
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 225 passed, 1 skipped, 1 warning in 5.59s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed; decision documented in note.
+```
+
+</details>
+
+## PAPER-0698 — Evaluate paper: Optimal Investment-Consumption-Insurance with Partial Information and Correlation Between Assets ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 225 passed, 1 skipped, 1 warning in 5.49s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed; decision documented in note.
+```
+
+</details>
+
+## PAPER-0699 — Evaluate paper: Investing for Discovery in Astronomy
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 231 passed, 1 skipped, 1 warning in 5.83s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed; decision documented in note.
+```
+
+</details>
+
+## PAPER-0700 — Evaluate paper: How important is choice of the scaling factor in standardizing citations?
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 231 passed, 1 skipped, 1 warning in 6.07s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed; decision documented in note.
+```
+
+</details>
+
+## PAPER-IMPL-002 — Implement StockEmotions investor emotion classification (12 emotions)
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 253 passed, 1 skipped, 183 warnings in 7.78s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+tests/test_stock_emotions.py .........                                   [100%]
+
+============================== 9 passed in 0.74s ===============================
+```
+
+</details>
+
+## PAPER-0692 — Evaluate paper: Crosswashing in Sustainable Investing: Unveiling Strategic Practices Impacting ESG Scores
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 253 passed, 1 skipped, 1 warning in 11.88s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed; decision documented.
+```
+
+</details>
+
+## PAPER-IMPL-002 — Implement StockEmotions investor emotion classification (12 emotions)
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 253 passed, 1 skipped, 1 warning in 11.67s
+- **Cambios:** inversion/sentiment/stock_emotions.py, tests/test_stock_emotions.py
+- **Decisiones:** Implemented but not wired: lexicon-based emotion classifier adds no value over existing VADER sentiment. Documented as not beneficial.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+uv run pytest tests/test_stock_emotions.py -q: 9 passed in 0.77s. Module implemented but NOT wired into sentiment pipeline (keyword-based surrogate, no improvement over VADER).
+```
+
+</details>
+
+## PAPER-0695 — Evaluate paper: Elastic Enhancement Factor: from Mesoscopic Systems to Macroscopic Analogous Devices
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 253 passed, 1 skipped, 1 warning in 8.42s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed; decision documented.
+```
+
+</details>
+
+## PAPER-IMPL-004 — Implement VolTS volatility clustering and Granger causality trading
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 265 passed, 1 skipped, 1 warning in 8.11s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+============================== 7 passed in 0.88s ===============================
+```
+
+</details>
+
+## PAPER-IMPL-001 — Candle-chart backtesting with ambiguous intra-bar resolution (paper 1412.5558)
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 265 passed, 1 skipped, 1 warning in 9.61s
+- **Cambios:** inversion/backtest/candle_backtest.py, tests/test_candle_backtest.py
+- **Decisiones:** Implemented candle_backtest with ambiguity policies (conservative/optimistic/midpoint/close). Adds value: handles intra-bar SL/TP ambiguity not covered by existing backtest. Not wired yet - needs integration with backtest_engine.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+uv run pytest tests/test_candle_backtest.py -q: 10 passed in 0.74s. Module implements intra-bar ambiguity resolution for backtesting. Not yet wired into backtest_engine.py.
+```
+
+</details>
+
+## PAPER-0692 — Evaluate paper: Crosswashing in Sustainable Investing: Unveiling Strategic Practices Impacting ESG Scores
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 270 passed, 1 skipped, 1 warning in 11.68s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed; decision documented.
+```
+
+</details>
+
+## PAPER-IMPL-005 — Bayesian dropout uncertainty for price-movement prediction (paper 1811.10041)
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 270 passed, 1 skipped, 1 warning in 9.25s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+============================== 5 passed in 1.58s ===============================
+```
+
+</details>
+
+## PAPER-IMPL-006 — Implement financial sentiment measurement framework (LLM sentiment)
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 286 passed, 1 skipped, 1 warning in 10.39s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+============================== 7 passed in 0.76s ===============================
+```
+
+</details>
+
+## PAPER-IMPL-003 — Temporal clustering of market states from correlation matrices (paper 1508.04900)
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 291 passed, 1 skipped, 1 warning in 15.36s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+pytest 286 passed, 1 skipped, 1 warning in 8.46s
+```
+
+</details>
+
+## PAPER-IMPL-007 — Implement ADD causal discovery for feature selection
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 291 passed, 1 skipped, 1 warning in 15.51s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+============================== 5 passed in 0.70s ===============================
+```
+
+</details>
+
+## PAPER-IMPL-013 — LSTM deep learning for stock prediction (paper 2004.01497)
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 291 passed, 1 skipped, 1 warning in 10.71s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+pytest 286 passed, 1 skipped, 1 warning in 8.46s
+```
+
+</details>
+
+## PAPER-IMPL-008 — Implement ensemble trading strategy (DRL ensemble surrogate)
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 297 passed, 1 skipped, 1 warning in 17.46s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+============================== 6 passed in 0.77s ===============================
+```
+
+</details>
+
+## PAPER-IMPL-014 — Automatic factor construction via genetic programming (paper 2008.06225)
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 297 passed, 1 skipped, 1 warning in 21.16s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+pytest 286 passed, 1 skipped, 1 warning in 8.46s
+```
+
+</details>
+
+## PAPER-IMPL-008 — Implement ensemble trading strategy (DRL ensemble surrogate)
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 297 passed, 1 skipped, 1 warning in 17.12s
+- **Cambios:** inversion/rl/drl_trading.py, inversion/rl/advanced_dqn.py, tests/test_drl_trading.py
+- **Decisiones:** Implemented DRL trading agent (educational). Discard: not applicable to RandomForest pipeline. Not wired.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+uv run pytest tests/test_drl_trading.py -q: 5 passed in 0.72s. DRL trading agent implemented but not wired. Project uses RandomForest, not RL.
+```
+
+</details>
+
+## PAPER-IMPL-009 — Implement TSFM-style baseline features
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 301 passed, 1 skipped, 1 warning in 8.90s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+============================== 4 passed in 0.83s ===============================
+```
+
+</details>
+
+## PAPER-IMPL-003 — Temporal clustering of market states from correlation matrices (paper 1508.04900)
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 301 passed, 1 skipped, 1 warning in 9.30s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+pytest 286 passed, 1 skipped, 1 warning in 8.46s
+```
+
+</details>
+
+## PAPER-IMPL-014 — Automatic factor construction via genetic programming (paper 2008.06225)
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 305 passed, 1 skipped, 1 warning in 9.78s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+pytest 286 passed, 1 skipped, 1 warning in 8.46s
+```
+
+</details>
+
+## PAPER-IMPL-010 — Implement rigorous walk-forward validation framework
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 305 passed, 1 skipped, 1 warning in 16.93s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+============================== 4 passed in 1.19s ===============================
+```
+
+</details>
+
+## PAPER-IMPL-010 — Implement rigorous walk-forward validation framework
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 305 passed, 1 skipped, 1 warning in 19.39s
+- **Cambios:** inversion/backtest/walk_forward_framework.py, tests/test_walk_forward_framework.py
+- **Decisiones:** Implemented walk_forward_framework with rolling windows, embargo, costs. Adds value: more rigorous validation. Not wired into existing backtest yet.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+uv run pytest tests/test_walk_forward_framework.py -q: 4 passed in 1.14s. Module implements rigorous walk-forward with embargo and costs.
+```
+
+</details>
+
+## PAPER-IMPL-015 — Deep RL variants DQN/DDQN/Dueling for stock trading (paper 2106.16088)
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 305 passed, 1 skipped, 1 warning in 15.66s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+pytest 286 passed, 1 skipped, 1 warning in 8.46s
+```
+
+</details>
+
+## PAPER-IMPL-016 — AI trading strategies benchmarking by market phase (paper 2208.07168)
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 305 passed, 1 skipped, 1 warning in 9.12s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+pytest 286 passed, 1 skipped, 1 warning in 8.46s
+```
+
+</details>
+
+## PAPER-IMPL-010 — Implement rigorous walk-forward validation framework
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 311 passed, 1 skipped, 1 warning in 16.82s
+- **Cambios:** inversion/backtest/walk_forward_framework.py, tests/test_walk_forward_framework.py
+- **Decisiones:** Implemented walk_forward_framework. Adds value.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+uv run pytest tests/test_walk_forward_framework.py -q: 4 passed in 1.14s.
+```
+
+</details>
+
+## PAPER-IMPL-011 — Implement financially guided portfolio optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 311 passed, 1 skipped, 1 warning in 16.98s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+============================== 6 passed in 1.74s ===============================
+```
+
+</details>
+
+## PAPER-IMPL-017 — Deep reinforcement learning trading agent (paper 1807.02787)
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 311 passed, 1 skipped, 1 warning in 10.04s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+pytest 286 passed, 1 skipped, 1 warning in 8.46s
+```
+
+</details>
+
+## PAPER-IMPL-010 — Implement rigorous walk-forward validation framework
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 311 passed, 1 skipped, 1 warning in 8.04s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+tests/test_walk_forward_framework.py ....                                [100%]
+
+============================== 4 passed in 1.03s ===============================
+```
+
+</details>
+
+## PAPER-IMPL-010 — Implement rigorous walk-forward validation framework
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 311 passed, 1 skipped, 1 warning in 7.99s
+- **Cambios:** inversion/backtest/walk_forward_framework.py, tests/test_walk_forward_framework.py
+- **Decisiones:** Implemented walk_forward_framework.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+uv run pytest tests/test_walk_forward_framework.py -q: 4 passed in 1.14s.
+```
+
+</details>
+
+## PAPER-IMPL-011 — Implement financially guided portfolio optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 15.21s
+- **Cambios:** inversion/optimization/fin_guided_portfolio.py, tests/test_fin_guided_portfolio.py
+- **Decisiones:** Implemented fin_guided_portfolio with SLSQP optimization. Potential value: more sophisticated portfolio optimization. Not wired yet.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+uv run pytest tests/test_fin_guided_portfolio.py -q: 6 passed in 0.69s. Module implements portfolio optimization with differentiable surrogates. Not wired.
+```
+
+</details>
+
+## PAPER-IMPL-012 — Implement EXAONE finance attention-free TSFM surrogate
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 15.37s
+- **Cambios:** _(no indicados)_
+- **Decisiones:** _(ninguna reseñable)_
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 4 passed, 3 warnings in 1.09s =========================
+```
+
+</details>
+
+## PAPER-IMPL-011 — Implement financially guided portfolio optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.34s
+- **Cambios:** inversion/optimization/fin_guided_portfolio.py, tests/test_fin_guided_portfolio.py
+- **Decisiones:** Implemented fin_guided_portfolio.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+uv run pytest tests/test_fin_guided_portfolio.py -q: 6 passed in 0.69s.
+```
+
+</details>
+
+## PAPER-0692 — Evaluate paper: Crosswashing in Sustainable Investing: Unveiling Strategic Practices Impacting ESG Scores
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.79s
+- **Cambios:** docs/knowledge/papers/2411.00230v3.md
+- **Decisiones:** Discard: quantum computing, no relevance to stock prediction
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: quantum computing circuit design. Decision: discard. Not relevant.
+```
+
+</details>

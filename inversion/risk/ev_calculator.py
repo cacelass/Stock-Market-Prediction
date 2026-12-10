@@ -17,7 +17,7 @@ def kelly_pct_conservative(
     fraction: float = KELLY_EV_FRACTION,
     max_pct: float = MAX_STAKE_PCT,
     confidence: str = "MEDIA",
-    league: str = "",
+    
 ) -> float:
     """
     Porcentaje conservador del bankroll según Kelly.
