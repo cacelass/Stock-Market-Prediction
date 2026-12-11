@@ -30710,3 +30710,35 @@ Reviewed abstract (2607.17381v1, Karimi/Ahmadian); bank insolvency HJB model for
 ```
 
 </details>
+
+## PAPER-0321 — Evaluate paper: Determining Insolvency Regions in Banks: A Stochastic Dynamic Approach Integrating Liquidity and ...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 58.24s
+- **Cambios:** docs/knowledge/papers/2607.17381v1.md
+- **Decisiones:** Discard: bank insolvency/stochastic-control model (Basel III) is unrelated to RF+VADER 5-day >2% equity prediction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2607.17381v1, bank insolvency regions via HJB/liquidity-credit risk); supervisory banking model, no equity prediction relevance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0321 — Evaluate paper: Determining Insolvency Regions in Banks: A Stochastic Dynamic Approach Integrating Liquidity and ...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 54.80s
+- **Cambios:** docs/knowledge/papers/2607.17381v1.md
+- **Decisiones:** Discard: structural bank-solvency/HJB model for liquidity-credit interaction; unrelated to 7-ticker US equity direction prediction, RF+VADER features/model, or trading-risk modules in inversion/*.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (bank insolvency regions via stochastic HJB with liquidity/credit risk, Basel III LCR/NSFR, Iranian banks; Karimi & Ahmadian 2026); banking-supervision model, no equity-signal relevance; decision=discard; gate green
+```
+
+</details>
