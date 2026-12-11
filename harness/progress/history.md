@@ -28118,3 +28118,51 @@ Reviewed abstract; ICML-12 proceedings index only, no method or results; decisio
 ```
 
 </details>
+
+## PAPER-0204 — Evaluate paper: Proceedings of the 29th International Conference on Machine Learning (ICML-12)
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 55.08s
+- **Cambios:** docs/knowledge/papers/1207.4676v2.md
+- **Decisiones:** Discard: conference proceedings index only; no transferable algorithm, data, or evaluation method for the stock-prediction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract/content (ICML 2012 proceedings index, not a research paper). Decision=discard; no method or results to apply.
+```
+
+</details>
+
+## PAPER-0205 — Evaluate paper: Automated Machine Learning for Unsupervised Tabular Tasks
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 55.70s
+- **Cambios:** docs/knowledge/papers/2510.07569v2.md
+- **Decisiones:** Discard: unsupervised AutoML model-selection (clustering/outlier detection) does not fit supervised >2%/5-day RF classification pipeline; no portable signal/feature/evaluation contribution.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; LOTUS does optimal-transport model selection for unsupervised tabular outlier detection/clustering; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0206 — Evaluate paper: Learning Flat Latent Manifolds with VAEs
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 73.00s (0:01:13)
+- **Cambios:** docs/knowledge/papers/2002.04881v3.md
+- **Decisiones:** Discard: deep generative latent-geometry method not applicable to supervised tabular OHLCV+VADER RandomForest prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (VAE with flat Riemannian latent manifold regularization for similarity learning on image/video benchmarks). Decision=discard; no transferable signal/feature/evaluation for tabular RF+VADER stock pipeline.
+```
+
+</details>
