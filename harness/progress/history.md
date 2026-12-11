@@ -27366,3 +27366,259 @@ Reviewed abstract (LIME model-agnostic local explanations for black-box classifi
 ```
 
 </details>
+
+## PAPER-0200 — Evaluate paper: Stochastic Trust Region Inexact Newton Method for Large-scale Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 325 passed, 1 skipped, 4 warnings in 55.67s
+- **Cambios:** docs/knowledge/papers/1812.10426v3.md
+- **Decisiones:** Discard: second-order optimizer for large-scale gradient models, mismatched with sklearn RF tabular pipeline and no stock-prediction signal/feature/eval value.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (STRON stochastic trust-region inexact Newton optimizer for large-scale gradient learning; no finance content). Decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0200 — Evaluate paper: Stochastic Trust Region Inexact Newton Method for Large-scale Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 325 passed, 1 skipped, 4 warnings in 57.07s
+- **Cambios:** docs/knowledge/papers/1812.10426v3.md
+- **Decisiones:** Discard: second-order large-scale optimizer mismatched to sklearn RandomForest on small tabular OHLCV+VADER data; no finance signal/feature/validation/backtest value.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (STRON: stochastic trust-region inexact Newton for large-scale gradient-based learning). decision=discard; RF tabular pipeline has no large-scale Hessian/CG optimization loop; review-only.
+```
+
+</details>
+
+## PAPER-0200 — Evaluate paper: Stochastic Trust Region Inexact Newton Method for Large-scale Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 325 passed, 1 skipped, 4 warnings in 76.67s (0:01:16)
+- **Cambios:** docs/knowledge/papers/1812.10426v3.md
+- **Decisiones:** Discard: optimizer for large-scale second-order gradient training, mismatched with sklearn RandomForest on small tabular stock features; no financial signal/label/validation/backtest contribution.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; STRON is a stochastic trust-region Newton optimizer for large-scale gradient ML but project uses sklearn RandomForest on small tabular OHLCV+VADER data with no gradient/Hessian training loop; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0200 — Evaluate paper: Stochastic Trust Region Inexact Newton Method for Large-scale Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 325 passed, 1 skipped, 4 warnings in 71.13s (0:01:11)
+- **Cambios:** docs/knowledge/papers/1812.10426v3.md
+- **Decisiones:** Discard: second-order optimizer for gradient-based large-scale training does not apply to sklearn RF/GB tree models on small tabular OHLCV+VADER data; no finance signal/label/backtest/risk contribution.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; STRON is a stochastic trust-region Newton optimizer for large-scale gradient ML; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0200 — Evaluate paper: Stochastic Trust Region Inexact Newton Method for Large-scale Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 325 passed, 1 skipped, 4 warnings in 77.71s (0:01:17)
+- **Cambios:** docs/knowledge/papers/1812.10426v3.md
+- **Decisiones:** discard: second-order optimizer for large-scale gradient-based training; project uses RandomForest on small tabular OHLCV+VADER data, so no applicable component in inversion/models/train_model.py or elsewhere.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (STRON: stochastic trust-region inexact Newton optimizer for large-scale gradient ML); incompatible with sklearn RandomForest tabular pipeline and no finance signal/eval relevance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0201 — Evaluate paper: Federated Learning with Superquantile Aggregation for Heterogeneous Data
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 325 passed, 1 skipped, 4 warnings in 61.13s (0:01:01)
+- **Cambios:** docs/knowledge/papers/2112.09429v2.md
+- **Decisiones:** Discard: federated learning/aggregation method for multi-client settings, not applicable to single-node RF+VADER stock prediction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (federated superquantile aggregation for heterogeneous clients with DP; no finance signal). Decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0201 — Evaluate paper: Federated Learning with Superquantile Aggregation for Heterogeneous Data
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 325 passed, 1 skipped, 4 warnings in 61.27s (0:01:01)
+- **Cambios:** docs/knowledge/papers/2112.09429v2.md
+- **Decisiones:** Discard: federated optimization/privacy paper; not applicable to centralized OHLCV+VADER RandomForest training/backtest workflow.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (federated learning with superquantile/CVaR aggregation for heterogeneous clients + DP). decision=discard; no federated/distributed setting in this single-node RF+VADER pipeline; review-only.
+```
+
+</details>
+
+## PAPER-0191 — Evaluate paper: On Hyperparameter Optimization of Machine Learning Algorithms: Theory and Practice
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 325 passed, 1 skipped, 4 warnings in 55.05s
+- **Cambios:** docs/knowledge/papers/2007.15745v3.md
+- **Decisiones:** adapt: use as reference for RF hyperparameter search (n_estimators/max_depth/min_samples/max_features/class weight) but objective must use walk-forward/temporal splits per inversion/evaluation+backtest, never random CV due to leakage.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (HPO survey: grid/random/Bayesian/Hyperband strategies for ML models); relevant only as time-series-safe RF tuning reference for inversion/models/train_model.py; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0202 — Evaluate paper: Kernel Normalized Convolutional Networks for Privacy-Preserving Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 325 passed, 1 skipped, 4 warnings in 67.76s (0:01:07)
+- **Cambios:** docs/knowledge/papers/2210.00053v2.md
+- **Decisiones:** Discard: privacy-preserving CNN normalization method, not applicable to single-node sklearn RF+VADER stock prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (KernelNorm/LayerNorm/GroupNorm for FL/DP CNN training on image data; no finance/tabular RF relevance). Decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0191 — Evaluate paper: On Hyperparameter Optimization of Machine Learning Algorithms: Theory and Practice
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 325 passed, 1 skipped, 4 warnings in 79.10s (0:01:19)
+- **Cambios:** docs/knowledge/papers/2007.15745v3.md
+- **Decisiones:** Adapt as time-series-safe HPO checklist for RF param tuning in inversion/models/train_model.py; generic survey with no finance signal/features, so only methodological and must use walk-forward splits to avoid leakage.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey of HPO methods (grid/random/Bayesian/Hyperband) for ML models; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0202 — Evaluate paper: Kernel Normalized Convolutional Networks for Privacy-Preserving Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 325 passed, 1 skipped, 4 warnings in 89.75s (0:01:29)
+- **Cambios:** docs/knowledge/papers/2210.00053v2.md
+- **Decisiones:** Discard: normalization for privacy-preserving CNN training (FL/DP); not applicable to single-node tabular RandomForest stock-direction model.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (KernelNorm for CNNs in FL/DP/DP-FL image benchmarks). decision=discard; no federated/privacy/deep-CNN component in RF+VADER tabular pipeline; review-only.
+```
+
+</details>
+
+## PAPER-0202 — Evaluate paper: Kernel Normalized Convolutional Networks for Privacy-Preserving Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 325 passed, 1 skipped, 4 warnings in 76.75s (0:01:16)
+- **Cambios:** docs/knowledge/papers/2210.00053v2.md
+- **Decisiones:** Discard: privacy-preserving CNN normalization (federated/differential privacy) unrelated to sklearn RF on tabular OHLCV+VADER features; no trading signal, label, or evaluation contribution.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; KernelNorm/LayerNorm/GroupNorm comparison for CNNs in FL/DP/DP-FL on image data, no relation to tabular RandomForest stock prediction pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0192 — Evaluate paper: AutoML-Zero: Evolving Machine Learning Algorithms From Scratch
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 325 passed, 1 skipped, 4 warnings in 66.06s (0:01:06)
+- **Cambios:** docs/knowledge/papers/2003.03384v2.md
+- **Decisiones:** discard: AutoML algorithm-evolution research prototype with no transferable component for RF+VADER OHLCV features, labels, walk-forward evaluation, backtest, or risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (AutoML-Zero: evolutionary search discovers ML algorithms from primitive ops, CIFAR-10 demos); incompatible/irrelevant to fixed RF tabular stock pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0181 — Evaluate paper: Automatic Layout Generation with Applications in Machine Learning Engine Evaluation
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 325 passed, 1 skipped, 4 warnings in 75.63s (0:01:15)
+- **Cambios:** docs/knowledge/papers/1912.05796v1.md
+- **Decisiones:** Discard: VLSI layout/hotspot detection ML task unrelated to OHLCV+VADER stock-direction prediction, features, labels, or backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; paper is about ML-based lithography hotspot detection and synthetic VLSI layout generation, no finance/market/time-series content; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0203 — Evaluate paper: Why Interpretability in Machine Learning? An Answer Using Distributed Detection and Data Fusion T...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 325 passed, 1 skipped, 4 warnings in 76.13s (0:01:16)
+- **Cambios:** docs/knowledge/papers/1806.09710v1.md
+- **Decisiones:** Discard: conceptual human-in-the-loop interpretability theory, no implementable feature/model/evaluation/backtest contribution for RF+VADER stock prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (distributed detection/data-fusion theory for human+interpretable model decisions; conceptual, no finance/pipeline method). Decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0203 — Evaluate paper: Why Interpretability in Machine Learning? An Answer Using Distributed Detection and Data Fusion T...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 325 passed, 1 skipped, 4 warnings in 95.21s (0:01:35)
+- **Cambios:** docs/knowledge/papers/1806.09710v1.md
+- **Decisiones:** Discard: human-in-the-loop interpretability theory; no concrete implementable improvement for automated OHLCV+VADER RandomForest 5-day direction prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (distributed detection/data-fusion theory for interpretable vs black-box human-in-loop decisions). decision=discard; conceptual, no actionable signal/feature/eval/backtest for RF+VADER pipeline; review-only.
+```
+
+</details>
