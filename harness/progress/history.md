@@ -30230,3 +30230,19 @@ Reviewed abstract (ETF portfolio optimization/tail-risk: mean-variance, CVaR-min
 ```
 
 </details>
+
+## PAPER-0310 — Evaluate paper: Portfolio Optimization and Tail-Risk Analytics of Actively Managed ETFs
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 42.14s
+- **Cambios:** docs/knowledge/papers/2607.03082v1.md
+- **Decisiones:** Adapt (narrow): reference for VaR/ES/max-drawdown/POT-GPD tail diagnostics in inversion/evaluation/backtest and CVaR-vs-mean-variance benchmarking in inversion/risk/portfolio/portfolio_engine/evt; no predictive features/model impact.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Lamptey/Appiah/Shirvani/Ati-Tay/Rachev/Fabozzi 2026, 2607.03082v1, portfolio optimization and tail-risk analytics for actively managed ETFs); decision=adapt (narrow); useful as tail-risk diagnostic/CVaR-allocation reference for inversion/evaluation, backtest, risk/portfolio/evt, not a prediction signal; gate green
+```
+
+</details>
