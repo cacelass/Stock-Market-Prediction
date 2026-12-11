@@ -5779,10 +5779,11 @@
         "Value-add decision (adopt/adapt/discard) documented in the paper note",
         "If adopted, methodology linked to a feature, model or evaluation in the project"
       ],
-      "status": "in_progress",
+      "status": "done",
       "depends_on": [],
       "started": "2026-12-11",
-      "review_rounds": 0
+      "review_rounds": 0,
+      "closed": "2026-12-11"
     },
     {
       "id": "PAPER-0323",
@@ -5793,8 +5794,11 @@
         "Value-add decision (adopt/adapt/discard) documented in the paper note",
         "If adopted, methodology linked to a feature, model or evaluation in the project"
       ],
-      "status": "pending",
-      "depends_on": []
+      "status": "in_progress",
+      "depends_on": [],
+      "closed": "2026-12-11",
+      "started": "2026-12-11",
+      "review_rounds": 0
     },
     {
       "id": "PAPER-0324",
@@ -11074,6 +11078,18 @@
         "backtest_engine.py queda corregido o claramente deprecado/aislado",
         "predict_ensemble tiene test y flujo correcto",
         "documentacion/entrypoints indican el camino canonico"
+      ],
+      "status": "pending",
+      "depends_on": []
+    },
+    {
+      "id": "FUND-001",
+      "title": "Mandato de fondo: universo, horizonte, benchmark y limites de riesgo",
+      "description": "Definir mandato de inversion orientado a fondos: universo, horizonte, benchmark, limites de posicion/drawdown, kill-switch y criterio de promocion. Basado en evidencia OOS actual.",
+      "acceptance_criteria": [
+        "Documento de mandato con benchmark y limites cuantitativos",
+        "criterio de promocion/no-promocion definido",
+        "alineado con reportes OOS existentes"
       ],
       "status": "pending",
       "depends_on": []
