@@ -28854,3 +28854,19 @@ Reviewed abstract; infinite-horizon periodic ratio-utility portfolio control in 
 ```
 
 </details>
+
+## PAPER-0283 — Evaluate paper: Modelo de maturidade em gerenciamento de riscos em projetos (Project Risk Management Model Maturity)
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 37.01s
+- **Cambios:** docs/knowledge/papers/1801.06595v1.md
+- **Decisiones:** Discard: PM maturity/governance framework, no actionable market-prediction component
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (project risk management maturity model, PT-BR); decision=discard; organizational maturity framework, no quantitative finance/ML/trading method; gate verified
+```
+
+</details>
