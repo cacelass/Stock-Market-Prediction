@@ -125,3 +125,46 @@ Pipeline files with no functional predictive change: `main.py`, `inversion/data/
 - **No measurable predictive-model improvement in Pass 2.**
 - Pass 2 / pass-3 work added isolated imbalance/regime/evaluation/risk/validation helpers (some uncommitted), but they are **not wired** into the actual stock training/prediction pipeline (`main.py`, `make_dataset.py`, `build_features.py`, `train_model.py`, `predict_model.py`, `viabilidad.py`).
 - Therefore the production model's OOS edge is unchanged in evidence: still materially underperforms buy&hold (60.79% vs 281.23%, Sharpe 0.48). Any next claim of improvement requires wiring a change into the pipeline and rerunning `inversion/trading/viabilidad.py` (or an equivalent OOS evaluation) with before/after numbers.
+
+## 7) Pass 3 (third check, 2026-12-11)
+
+### What changed (inspected)
+
+Git commits inspected (`git show --name-only`):
+- `c519fd4 feat: adapt models/ensemble pass3 (DMS/AE weighting)` — changed `inversion/ensemble/weighted_ensemble.py`, `inversion/models/predict_ensemble.py`, added `tests/test_adapt_papers_pass3.py` and report.
+- `becb9f3 feat: adapt features/sentiment pass3 and stabilize model imports` — changed `inversion/features/sentiment_features.py`, `inversion/features/market_features.py`, `inversion/models/__init__.py` (lazy-load exports), added tests/report.
+- `ce39238 feat: adapt eval/risk improvements (pass 3)` — changed `inversion/risk/evt.py`, `inversion/backtest/walk_forward_framework.py`, `inversion/evaluation/strategy_benchmark.py`, added tests/report.
+
+### Wiring check (actual predictive/trading pipeline)
+
+Searched production entrypoints/pipeline files (`main.py`, `inversion/data/make_dataset.py`, `inversion/features/build_features.py`, `inversion/models/train_model.py`, `inversion/models/predict_model.py`, `inversion/trading/viabilidad.py`, `inversion/backtest/backtest_engine.py`):
+
+- **Sentiment/market feature helpers NOT wired:** no references to `add_sentiment_dynamics_features`, `add_emotion_features`, `add_predictability_features` outside `inversion/features/sentiment_features.py` and `inversion/features/market_features.py`. They cannot affect training/prediction/OOS metrics.
+- **Eval/risk helpers NOT wired:** no references to `break_even_hit_rate`, `timing_expected_value`, `scale_var_es_horizon`, `validate_no_lookahead` in the production pipeline files listed above.
+- **Ensemble change IS wired into the ensemble prediction path:** `inversion/models/predict_model.py` imports `predict_ensemble` (ensemble mode). `predict_ensemble.py` now loads `ensemble_config_<T>.json` weights via `_load_ensemble_weights()` and applies weighted average (AE, 2110.11156v3) instead of always equal-averaging. `weighted_ensemble.py` normalization fixed (divide by weight sum, not model count) and `select_model_dms()` added.
+- **But the reported OOS baseline pipeline is unchanged:** `inversion/trading/viabilidad.py` (source of the main OOS cartera metrics) trains its own RF per ticker and does **not** use `predict_ensemble`/weighted ensemble. `main.py`/RF train/predict path also unchanged functionally.
+
+### Measurement (evidence)
+
+1. **Targeted tests (pass 3):** `uv run pytest tests/test_adapt_papers_pass3.py tests/test_adapt_papers_pass3_features_sentiment.py tests/test_adapt_papers_pass3_eval_risk.py -q` → `16 passed in 1.61s` (2026-12-11).
+
+2. **Real wiring-effect measurement (saved ensemble models, 4 tickers with ensemble config/models on disk: AAPL/AMZN/GOOGL/META):** compared old behavior (equal average) vs new behavior (config weights applied by `predict_ensemble._load_ensemble_weights`) on the same saved models and the same last-30% chronological slice of `data/interim/features_<T>_ml_ready.csv` (`target_direction_5d`). This measures the effect of the pass-3 weighting change only (not a retrain, not the RF viabilidad pipeline).
+
+| Ticker | n_test | pos_rate | AUC equal (old) | AUC weighted (new) | ΔAUC (new-old) | Acc equal (old) | Acc weighted (new) | ΔAcc | Weights used |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| AAPL | 1332 | 0.3213 | 0.649455 | 0.650662 | +0.001207 | 0.743243 | 0.731982 | -0.011261 | rf_tech 0.7, hgb 0.1, rf_sent 0.2 |
+| AMZN | 1392 | 0.3261 | 0.681690 | 0.586488 | -0.095202 | 0.705460 | 0.538793 | -0.166667 | rf_tech 0.1, rf_sent 0.9 |
+| GOOGL | 1332 | 0.3431 | 0.598822 | 0.614497 | +0.015675 | 0.716967 | 0.695946 | -0.021021 | rf_tech 0.3, hgb 0.1, rf_sent 0.6 |
+| META | 926 | 0.3952 | 0.658704 | 0.604942 | -0.053762 | 0.709503 | 0.576674 | -0.132829 | hgb 0.1, rf_sent 0.9 |
+| **Mean** |  |  | **0.647168** | **0.614147** | **-0.033021** | **0.718793** | **0.635849** | **-0.082944** |  |
+
+Caveats (important): this is a weighting-scheme delta on pre-existing saved models; the last-30% slice may overlap with the data used when those ensemble models/weights were trained/optimized, so it is **not** a clean OOS retrain. But it is direct evidence of the pass-3 behavior change: applying the saved "optimized" weights is worse than the old equal average on 2/4 tickers by AUC and 4/4 by accuracy (mean ΔAUC -0.033, mean ΔAcc -0.083). The saved config files themselves already showed mixed `ensemble_optimized_auc` vs `ensemble_3model_auc` (AMZN/META optimized worse).
+
+3. **Main RF OOS metric (viabilidad) not rerun:** no material change to `inversion/trading/viabilidad.py` or the RF feature/training/prediction path it uses. Rerunning would measure data-window drift, not a pass-3 model improvement (same reasoning as Pass 2). Current evidenced RF OOS performance remains: cartera **60.79%** vs buy&hold **281.23%** (Sharpe 0.48, MaxDD -41.24%, 2/7 tickers beat B&H), per Pass 1 rerun.
+
+### Conclusion (Pass 3)
+
+- **No evidenced predictive improvement from Pass 3.** Pass 3 wiring/normalization for ensemble weights is real (tests pass; behavior changes), but on the 4 saved ensemble configs it performs **worse on average** than the previous equal-average ensemble (mean ΔAUC -0.033, mean ΔAcc -0.083; AMZN/META materially worse).
+- **No impact on the main reported OOS metric.** The RF+VADER viabilidad pipeline (the project's reported OOS baseline) was not changed; its evidenced result remains 60.79% vs 281.23% buy&hold.
+- **Sentiment/market new features are not wired** (`add_sentiment_dynamics_features`, `add_emotion_features`, `add_predictability_features`) and **eval/risk helpers are not wired** (`scale_var_es_horizon`, `validate_no_lookahead`, `break_even_hit_rate`, `timing_expected_value`) into the predictive pipeline; they add no measured performance.
+- **Practical read:** pass 3 improved code correctness for ensemble weight application but did not improve measured model performance; the saved "optimized" weights look overfit/unstable and should be revalidated (or defaulted to equal weighting) before treating the weighted ensemble as an improvement.
