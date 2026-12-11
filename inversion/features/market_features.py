@@ -96,3 +96,44 @@ def add_fundamental_features(df: pd.DataFrame) -> pd.DataFrame:
         df['yield_relative'] = df['dividend_yield'] / df['sector_yield']
     
     return df
+
+
+def add_predictability_features(
+    df: pd.DataFrame,
+    windows: tuple[int, ...] = (20, 60),
+    return_col: str = "returns",
+) -> pd.DataFrame:
+    """Rolling local predictability proxies (no look-ahead).
+
+    Lightweight adaptation of Giai Gianetto et al. (1212.2758v1): the paper
+    measures local predictability/sensitivity of financial returns and finds a
+    link with volatility. We expose cheap rolling proxies that an RF can use as
+    regime features: return autocorrelation (mean-reversion vs momentum),
+    sign-autocorrelation (directional predictability), and a variance-ratio
+    proxy (random-walk deviation). All use past-only rolling windows.
+    """
+    out = df.copy()
+    if return_col not in out.columns:
+        return out
+    r = pd.to_numeric(out[return_col], errors="coerce")
+    sign = np.sign(r).replace(0.0, np.nan)
+    for w in windows:
+        minp = max(10, w // 2)
+        # lag-1 autocorrelation of returns (predictability / mean reversion)
+        out[f"return_autocorr_{w}d"] = r.rolling(w, min_periods=minp).apply(
+            lambda x: float(pd.Series(x).autocorr(lag=1)) if len(pd.Series(x).dropna()) > 3 else np.nan,
+            raw=False,
+        )
+        # sign autocorrelation: directional persistence
+        out[f"sign_autocorr_{w}d"] = sign.rolling(w, min_periods=minp).apply(
+            lambda x: float(pd.Series(x).autocorr(lag=1)) if len(pd.Series(x).dropna()) > 3 else np.nan,
+            raw=False,
+        )
+        # variance-ratio proxy: Var(k-day) / (k*Var(1-day)); deviations from 1
+        # indicate trend/mean-reversion. use k=5 for short horizon relevance.
+        k = 5 if w >= 20 else 2
+        var1 = r.rolling(w, min_periods=minp).var()
+        rk = r.rolling(k, min_periods=k).sum()
+        vark = rk.rolling(w, min_periods=minp).var()
+        out[f"variance_ratio_{w}d"] = (vark / (k * var1.replace(0.0, np.nan))).replace([np.inf, -np.inf], np.nan)
+    return out

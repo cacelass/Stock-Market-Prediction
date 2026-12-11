@@ -1,8 +1,53 @@
 from __future__ import annotations
-import pandas as pd
 from typing import Optional
 
-from inversion.sentiment import compute_daily_sentiment
+import numpy as np
+import pandas as pd
+
+
+SENTIMENT_BASE_COLS = [
+    "sentiment_compound",
+    "sentiment_pos",
+    "sentiment_neg",
+    "sentiment_std",
+    "sentiment_pos_ratio",
+    "sentiment_neg_ratio",
+    "sentiment_news_count",
+]
+
+
+def _neutral_sentiment_frame(index: pd.Index) -> pd.DataFrame:
+    return pd.DataFrame({c: 0.0 for c in SENTIMENT_BASE_COLS}, index=index)
+
+
+def _normalize_news_df(
+    news_df: pd.DataFrame,
+    *,
+    text_col: str = "text",
+    date_col: str = "date",
+    ticker_col: str = "ticker",
+) -> pd.DataFrame:
+    """Normalize news columns to what the analyzer expects."""
+    news = news_df.copy()
+    # date column
+    if date_col != "fecha":
+        if date_col in news.columns:
+            news["fecha"] = pd.to_datetime(news[date_col], errors="coerce")
+        elif "fecha" not in news.columns and "date" in news.columns:
+            news["fecha"] = pd.to_datetime(news["date"], errors="coerce")
+    else:
+        if "fecha" in news.columns:
+            news["fecha"] = pd.to_datetime(news["fecha"], errors="coerce")
+    # text -> titulo/cuerpo expected by analyze_news
+    if text_col in news.columns:
+        if "titulo" not in news.columns:
+            news["titulo"] = news[text_col].astype(str)
+        if "cuerpo" not in news.columns:
+            news["cuerpo"] = ""
+    # ensure ticker column present
+    if ticker_col in news.columns and ticker_col != "ticker":
+        news["ticker"] = news[ticker_col]
+    return news
 
 
 def add_sentiment_features(
@@ -13,24 +58,213 @@ def add_sentiment_features(
     ticker_col: str = "ticker",
     join_on: Optional[list[str]] = None,
 ) -> pd.DataFrame:
+    """Merge daily VADER sentiment aggregates into a price/feature DataFrame.
+
+    Improvements over the bare merge (SARF, 2410.07143v1; sentiment dynamics
+    per 1812.04199v1 / 1705.00294v1): exposes dispersion (std), polarity ratios
+    and news volume, which give the RF signal about sentiment uncertainty and
+    attention, not just mean tone.
+    """
     out = df.copy()
     if news_df is None or news_df.empty:
-        # add neutral columns to avoid missing
-        for c in ["sentiment_compound", "sentiment_pos", "sentiment_neg"]:
+        neutral = _neutral_sentiment_frame(out.index)
+        for c in neutral.columns:
             if c not in out.columns:
-                out[c] = 0.0
+                out[c] = neutral[c].values
         return out
 
-    sdf = compute_daily_sentiment(news_df, text_col=text_col, date_col=date_col, ticker_col=ticker_col)
-    if sdf.empty:
-        for c in ["sentiment_compound", "sentiment_pos", "sentiment_neg"]:
-            if c not in out.columns:
-                out[c] = 0.0
-        return out
+    news = _normalize_news_df(news_df, text_col=text_col, date_col=date_col, ticker_col=ticker_col)
+    # score news if not already scored
+    if "compound" not in news.columns:
+        try:
+            from inversion.sentiment.analyzer import analyze_news
 
-    keys = join_on or ([date_col, ticker_col] if ticker_col in out.columns and ticker_col in sdf.columns else [date_col])
+            news = analyze_news(news, title_col="titulo", body_col="cuerpo", ticker_col=ticker_col)
+        except Exception:
+            # fallback: cannot score -> neutral
+            neutral = _neutral_sentiment_frame(out.index)
+            for c in neutral.columns:
+                if c not in out.columns:
+                    out[c] = neutral[c].values
+            return out
+
+    # compute daily aggregate locally (robust; avoids fragile analyzer/nltk import path)
+    sdf = news.copy()
+    day_col = "fecha" if "fecha" in sdf.columns else date_col
+    if day_col not in sdf.columns:
+        neutral = _neutral_sentiment_frame(out.index)
+        for c in neutral.columns:
+            if c not in out.columns:
+                out[c] = neutral[c].values
+        return out
+    sdf[day_col] = pd.to_datetime(sdf[day_col], errors="coerce").dt.normalize()
+    group_keys = [day_col, ticker_col] if ticker_col in sdf.columns else [day_col]
+
+    if "label" not in sdf.columns and "compound" in sdf.columns:
+        sdf["label"] = np.where(sdf["compound"] >= 0.2, "positive", np.where(sdf["compound"] <= -0.2, "negative", "neutral"))
+
+    agg = sdf.groupby(group_keys).agg(
+        sentiment_compound=("compound", "mean"),
+        sentiment_std=("compound", "std"),
+        sentiment_news_count=("compound", "count"),
+        _pos_count=("label", lambda x: (x == "positive").sum()),
+        _neg_count=("label", lambda x: (x == "negative").sum()),
+    ).reset_index()
+    agg["sentiment_pos_ratio"] = agg["_pos_count"] / agg["sentiment_news_count"].clip(lower=1)
+    agg["sentiment_neg_ratio"] = agg["_neg_count"] / agg["sentiment_news_count"].clip(lower=1)
+    agg["sentiment_pos"] = agg["sentiment_pos_ratio"]
+    agg["sentiment_neg"] = agg["sentiment_neg_ratio"]
+    agg["sentiment_std"] = agg["sentiment_std"].fillna(0.0)
+    agg = agg.drop(columns=["_pos_count", "_neg_count"])
+
+    # align join keys with out
+    if day_col != date_col and day_col in agg.columns and date_col in out.columns:
+        agg = agg.rename(columns={day_col: date_col})
+        day_col = date_col
+    keys = join_on or ([day_col, ticker_col] if ticker_col in out.columns and ticker_col in agg.columns else [day_col])
+    for k in keys:
+        if k in out.columns:
+            out[k] = pd.to_datetime(out[k], errors="coerce").dt.normalize() if "date" in k.lower() or k == "fecha" else out[k]
+        if k in agg.columns:
+            agg[k] = pd.to_datetime(agg[k], errors="coerce").dt.normalize() if "date" in k.lower() or k == "fecha" else agg[k]
+
+    keep = [k for k in keys if k in agg.columns] + [c for c in SENTIMENT_BASE_COLS if c in agg.columns]
+    sdf = agg[keep].drop_duplicates(subset=[k for k in keys if k in agg.columns])
     out = out.merge(sdf, on=keys, how="left")
-    for c in ["sentiment_compound", "sentiment_pos", "sentiment_neg"]:
+    for c in SENTIMENT_BASE_COLS:
         if c in out.columns:
-            out[c] = out[c].fillna(0.0)
+            out[c] = pd.to_numeric(out[c], errors="coerce").fillna(0.0)
+        else:
+            out[c] = 0.0
+    return out
+
+
+def add_sentiment_dynamics_features(
+    df: pd.DataFrame,
+    sentiment_col: str = "sentiment_compound",
+    windows: tuple[int, ...] = (3, 5, 10),
+    group_col: str | None = "ticker",
+) -> pd.DataFrame:
+    """Add lag/rolling sentiment dynamics (no look-ahead).
+
+    Motivated by SARF (2410.07143v1, sentiment-augmented RF) and evidence that
+    sentiment effects/volatility carry predictive information for short-horizon
+    returns (1812.04199v1; 1705.00294v1). Features capture momentum, reversal,
+    persistence, disagreement and attention shocks using only past information.
+    """
+    out = df.copy()
+    if sentiment_col not in out.columns:
+        return out
+
+    def _apply(group: pd.DataFrame) -> pd.DataFrame:
+        s = pd.to_numeric(group[sentiment_col], errors="coerce").fillna(0.0)
+        # lagged sentiment (past only)
+        group["sentiment_lag1"] = s.shift(1).fillna(0.0)
+        group["sentiment_lag2"] = s.shift(2).fillna(0.0)
+        # surprise / momentum: change vs previous day
+        group["sentiment_change_1d"] = (s - s.shift(1)).fillna(0.0)
+        for w in windows:
+            minp = max(2, w // 2)
+            rm = s.shift(1).rolling(w, min_periods=minp).mean()
+            rs = s.shift(1).rolling(w, min_periods=minp).std()
+            group[f"sentiment_ma_{w}d"] = rm.fillna(0.0)
+            group[f"sentiment_std_{w}d"] = rs.fillna(0.0)
+            # momentum: current vs rolling mean (uses shifted mean => no leakage)
+            group[f"sentiment_momentum_{w}d"] = (s - rm).fillna(0.0)
+            # z-score surprise
+            group[f"sentiment_zscore_{w}d"] = ((s - rm) / rs.replace(0.0, np.nan)).fillna(0.0)
+        # news attention dynamics (if available)
+        if "sentiment_news_count" in group.columns:
+            n = pd.to_numeric(group["sentiment_news_count"], errors="coerce").fillna(0.0)
+            group["sentiment_news_count_lag1"] = n.shift(1).fillna(0.0)
+            n_ma = n.shift(1).rolling(5, min_periods=2).mean()
+            group["sentiment_attention_shock_5d"] = (n - n_ma).fillna(0.0)
+        # disagreement proxy: rolling std of compound if not already present
+        if "sentiment_std" in group.columns:
+            d = pd.to_numeric(group["sentiment_std"], errors="coerce").fillna(0.0)
+            d_ma = d.shift(1).rolling(5, min_periods=2).mean()
+            group["sentiment_disagreement_ma_5d"] = d_ma.fillna(0.0)
+        return group
+
+    if group_col and group_col in out.columns:
+        parts = [_apply(g) for _, g in out.groupby(group_col, group_keys=False, sort=False)]
+        out = pd.concat(parts).loc[out.index]
+    else:
+        out = _apply(out)
+    return out
+
+
+def add_emotion_features(
+    df: pd.DataFrame,
+    news_df: Optional[pd.DataFrame] = None,
+    text_col: str = "text",
+    date_col: str = "date",
+    ticker_col: str = "ticker",
+    join_on: Optional[list[str]] = None,
+) -> pd.DataFrame:
+    """Aggregate StockEmotions lexicon signals per day (2301.09279v2).
+
+    Operationalizes the existing `inversion.sentiment.stock_emotions` lexicon
+    as tabular RF features (emotion counts/ratios) so the classifier can use
+    fine-grained investor emotions (panic/fear/optimism/...) beyond VADER polarity.
+    No heavy deps; neutral defaults when no news.
+    """
+    out = df.copy()
+    from inversion.sentiment.stock_emotions import EMOTIONS, _count_emotions
+
+    emotion_cols = [f"emo_{e}" for e in EMOTIONS]
+    if news_df is None or news_df.empty:
+        for c in emotion_cols:
+            if c not in out.columns:
+                out[c] = 0.0
+        return out
+
+    news = _normalize_news_df(news_df, text_col=text_col, date_col=date_col, ticker_col=ticker_col)
+    text_series = news["titulo"].fillna("").astype(str)
+    if "cuerpo" in news.columns:
+        text_series = (text_series + " " + news["cuerpo"].fillna("").astype(str)).str.strip()
+
+    emo_rows = text_series.apply(_count_emotions).apply(pd.Series)
+    emo_rows = emo_rows.rename(columns={e: f"emo_{e}" for e in EMOTIONS})
+    tmp = pd.concat([news[[c for c in [date_col, ticker_col, "fecha"] if c in news.columns]].reset_index(drop=True), emo_rows.reset_index(drop=True)], axis=1)
+    day_col = "fecha" if "fecha" in tmp.columns else date_col
+    tmp[day_col] = pd.to_datetime(tmp[day_col], errors="coerce")
+    keys = join_on or ([day_col, ticker_col] if ticker_col in tmp.columns and ticker_col in out.columns else [day_col])
+    agg = tmp.groupby([k for k in keys if k in tmp.columns])[emotion_cols].sum().reset_index()
+
+    # normalize by total emotion hits to get ratios (stable scale)
+    total = agg[emotion_cols].sum(axis=1).replace(0, np.nan)
+    for c in emotion_cols:
+        agg[c] = (agg[c] / total).fillna(0.0)
+
+    # align join keys on out (handle fecha/date name mismatch)
+    agg = agg.copy()
+    if day_col in agg.columns and date_col in out.columns and day_col != date_col:
+        agg = agg.rename(columns={day_col: date_col})
+    elif "fecha" in agg.columns and date_col in out.columns and "fecha" != date_col:
+        agg = agg.rename(columns={"fecha": date_col})
+    merge_keys = [k for k in keys if k in agg.columns and k in out.columns]
+    # ensure date key present
+    if date_col in agg.columns and date_col in out.columns and date_col not in merge_keys:
+        merge_keys.insert(0, date_col)
+    if "fecha" in agg.columns and "fecha" in out.columns and "fecha" not in merge_keys:
+        merge_keys.insert(0, "fecha")
+    # ensure ticker key aligns
+    if ticker_col in agg.columns and ticker_col in out.columns and ticker_col not in merge_keys:
+        merge_keys.append(ticker_col)
+    if not merge_keys:
+        for c in emotion_cols:
+            if c not in out.columns:
+                out[c] = 0.0
+        return out
+    for k in merge_keys:
+        if "date" in k.lower() or k == "fecha":
+            out[k] = pd.to_datetime(out[k], errors="coerce").dt.normalize()
+            agg[k] = pd.to_datetime(agg[k], errors="coerce").dt.normalize()
+    out = out.merge(agg[[k for k in merge_keys if k in agg.columns] + emotion_cols].drop_duplicates(subset=merge_keys), on=merge_keys, how="left")
+    for c in emotion_cols:
+        if c in out.columns:
+            out[c] = pd.to_numeric(out[c], errors="coerce").fillna(0.0)
+        else:
+            out[c] = 0.0
     return out

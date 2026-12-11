@@ -96,3 +96,32 @@ Therefore the delta is **not attributable to recent model changes**.
 - Inspected: `git log --oneline -10`, `git show --name-only` for `3e839d7` and `8e5165d`, `git diff` on pipeline files, grep for `add_clustering_features`.
 - Read baselines: `reports/backtest/VIABILIDAD.md` (HEAD), `reports/backtest/backtest_report.md`, `reports/walk_forward.csv`, `reports/walk_forward_antes_retuning.csv`, `reports/confianza_thresholds.csv`, `reports/calibration_by_regime.csv`, `docs/research/adapt_papers_implementation_report.md`.
 - Executed: `uv run python ... runpy.run_path('inversion/trading/viabilidad.py', run_name='__main__')` (OOS rerun; succeeded after stub workaround for missing `optuna` import chain; no code edits).
+
+## 6) Pass 2 (second check, 2026-12-11)
+
+### What changed since Pass 1 report
+
+Git state inspected: `git log --oneline -10` shows `a41bd18 feat: incremental adapt-paper improvements (pass 2)` (after the Pass 1 report commit `00b9dcb`) plus later `chore(harness): checkpoint paper review progress` commits with no predictive-pipeline code changes. `git status --short` also shows **uncommitted** working-tree changes.
+
+Code changes inspected:
+- **Committed (`a41bd18`)**: added `inversion/features/imbalance_handler.py` (`jitter` minority-oversampling option) and `inversion/features/regime_detection.py` (`confirm_regimes` persistence/confirmation helper), plus `tests/test_adapt_papers_pass2.py` and `docs/research/adapt_papers_implementation_report_pass2.md`.
+- **Uncommitted (working tree)**: modified `inversion/evaluation/strategy_benchmark.py` (adds `break_even_hit_rate`, `timing_expected_value`), `inversion/risk/evt.py` (adds `scale_var_es_horizon`), `inversion/backtest/walk_forward_framework.py` (adds `validate_no_lookahead`), and `inversion/features/build_features.py` (2-line deprecation comment only). Untracked `tests/test_adapt_papers_pass3_eval_risk.py` exists. Many other modified files are sports/multi-market/calibration/feature-selection modules (not part of the stock OOS pipeline).
+
+### Wiring check (actual predictive/trading pipeline)
+
+Searched for the new helpers in the production stock pipeline entrypoints/modules:
+- `grep -R "imbalance_handler|jitter|confirm_regimes|detect_regimes|break_even_hit_rate|timing_expected_value|scale_var_es_horizon|validate_no_lookahead|add_clustering_features|clustering_index" main.py inversion/data/make_dataset.py inversion/features/build_features.py inversion/models/train_model.py inversion/models/predict_model.py inversion/trading/viabilidad.py inversion/backtest/backtest_engine.py` => **no matches**.
+
+Pipeline files with no functional predictive change: `main.py`, `inversion/data/make_dataset.py`, `inversion/models/train_model.py`, `inversion/models/predict_model.py`, `inversion/trading/viabilidad.py` unchanged; `inversion/features/build_features.py` diff is comment-only.
+
+### Measurement
+
+- **Small credible measurement run (new isolated helpers):** `uv run pytest -q tests/test_adapt_papers_pass3_eval_risk.py` → `6 passed in 0.81s` (2026-12-11). This confirms the uncommitted eval/risk/look-ahead helpers behave as unit-tested; it does **not** measure trading/model performance.
+- **OOS predictive performance rerun:** **not rerun** in Pass 2 because no material change was wired into the stock training/prediction/backtest pipeline. A rerun would measure data-window/noise drift (as observed in Pass 1) rather than model improvement.
+- **Current evidenced performance remains unchanged from Pass 1:** OOS cartera **60.79%** vs buy&hold **281.23%** (Sharpe 0.48, MaxDD -41.24%, 2/7 tickers beat B&H), per the Pass 1 rerun of `inversion/trading/viabilidad.py`; stored baseline report remained 77.50% vs 281.70%.
+
+### Conclusion (Pass 2)
+
+- **No measurable predictive-model improvement in Pass 2.**
+- Pass 2 / pass-3 work added isolated imbalance/regime/evaluation/risk/validation helpers (some uncommitted), but they are **not wired** into the actual stock training/prediction pipeline (`main.py`, `make_dataset.py`, `build_features.py`, `train_model.py`, `predict_model.py`, `viabilidad.py`).
+- Therefore the production model's OOS edge is unchanged in evidence: still materially underperforms buy&hold (60.79% vs 281.23%, Sharpe 0.48). Any next claim of improvement requires wiring a change into the pipeline and rerunning `inversion/trading/viabilidad.py` (or an equivalent OOS evaluation) with before/after numbers.
