@@ -14,6 +14,11 @@ from __future__ import annotations
 import pandas as pd
 
 # Feature columns used by the model — must match predict_model.py
+# Source of truth for the stock ML feature contract.
+# - "Common" features are produced by inversion.features.build_features.add_derived_features().
+# - Macro/sentiment features may be absent depending on the dataset (e.g. GOOGL
+#   interim includes macro; other tickers may not). available_feature_cols()
+#   selects by presence, so missing optional columns are skipped safely.
 FEATURE_COLS: list[str] = [
     "return",
     "volatility",
@@ -32,17 +37,26 @@ FEATURE_COLS: list[str] = [
     "lag_5",
     "lag_20",
     "day_of_week",
+    "month",
+    "week_of_year",
     "quarter",
+    "bb_upper",
+    "bb_lower",
     "bb_position",
     "bb_width",
+    "atr_14",
     "atr_ratio",
+    "obv",
     "obv_change",
     "volume_ratio",
     "rsi_change",
     "rsi_ma",
+    "vol_5",
+    "vol_63",
     "vol_ratio",
-    "week_of_year",
+    "rolling_max",
     "drawdown",
+    # Macro / cross-asset (optional: present only in some interim datasets)
     "vix_level",
     "vix_ma20",
     "vix_change",

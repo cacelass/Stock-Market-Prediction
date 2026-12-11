@@ -129,8 +129,9 @@ def build_ml_ready(df: pd.DataFrame) -> pd.DataFrame:
     df = df.loc[has_future].copy()
     df["target"] = (future_return[has_future] > TARGET_THRESHOLD).astype(int)
     # Descarta las filas de calentamiento (ventanas móviles NaN) para dejar un
-    # dataset sin nulos, igual que data/raw/NVDA_ml_ready.csv.
-    df = df.dropna().reset_index(drop=True)
+    # dataset sin nulos, igual que data/raw/NVDA_ml_ready.csv. Solo se exige el
+    # esquema ml_ready (el builder puede añadir columnas extra opcionales).
+    df = df.dropna(subset=ML_READY_COLUMNS).reset_index(drop=True)
     return df[ML_READY_COLUMNS]
 
 

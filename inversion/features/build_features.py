@@ -1,3 +1,5 @@
+# DEPRECATED: Sports-specific feature. Use inversion.features.market_features instead.
+
 """
 Build features — feature engineering pipeline.
 
@@ -970,7 +972,12 @@ def _apply_logcols(df: pd.DataFrame, cols: list[str]) -> pd.DataFrame:
 
 
 def add_derived_features(df):
-    """Calcula todos los indicadores técnicos y lags sobre el DataFrame."""
+    """Calcula indicadores técnicos y lags sobre el DataFrame (pipeline de acciones).
+
+    Genera el esquema común usado por los datasets interim (features_*_ml_ready).
+    Las columnas macro/sentiment se añaden en otros pasos y pueden estar ausentes;
+    available_feature_cols() filtra por presencia.
+    """
     import numpy as np
     import pandas as pd
 
@@ -978,31 +985,88 @@ def add_derived_features(df):
 
     if "timestamp" in df.columns:
         df["timestamp"] = pd.to_datetime(df["timestamp"])
+        ts = df["timestamp"]
+        df["day_of_week"] = ts.dt.dayofweek
+        df["quarter"] = ts.dt.quarter
+        df["month"] = ts.dt.month
+        df["week_of_year"] = ts.dt.isocalendar().week.astype(int)
 
-    df["return"] = df["close"].pct_change()
+    close = df["close"]
+    high = df["high"]
+    low = df["low"]
+    open_ = df["open"]
+    volume = df["volume"]
+
+    df["return"] = close.pct_change()
     df["volatility"] = df["return"].rolling(window=20).std()
+    df["volatility_21"] = df["return"].rolling(window=21).std()
 
-    delta = df["close"].diff()
-    gain = delta.where(delta > 0, 0).rolling(window=14).mean()
-    loss = (-delta.where(delta < 0, 0)).rolling(window=14).mean()
+    delta = close.diff()
+    gain = delta.where(delta > 0, 0.0).rolling(window=14).mean()
+    loss = (-delta.where(delta < 0, 0.0)).rolling(window=14).mean()
     rs = gain / (loss + 1e-9)
     df["rsi"] = 100 - (100 / (1 + rs))
+    df["rsi_change"] = df["rsi"].diff(5)
+    df["rsi_ma"] = df["rsi"].rolling(window=10).mean()
 
-    df["hl_range"] = (df["high"] - df["low"]) / df["close"]
-    df["oc_range"] = (df["open"] - df["close"]) / df["close"]
+    df["hl_range"] = (high - low) / close
+    # Señal intradía open->close (positiva si cierra arriba de la apertura).
+    # No es un duplicado de `return` (close-to-close); mide el rango/dirección
+    # de la sesión. Se mantiene el nombre por compatibilidad.
+    df["oc_range"] = (close - open_) / open_.replace(0, np.nan)
 
-    df["ma_50"] = df["close"].rolling(50).mean()
-    df["ma_200"] = df["close"].rolling(200).mean()
+    df["ma_50"] = close.rolling(50).mean()
+    df["ma_200"] = close.rolling(200).mean()
 
-    df["log_volume"] = np.log1p(df["volume"])
+    # Bollinger bands reales (20, 2σ) — antes bb_upper/bb_lower eran degeneradas
+    # (correlación 1.0 con ma_50). Se mantienen los nombres por compatibilidad.
+    bb_mid = close.rolling(20).mean()
+    bb_std = close.rolling(20).std()
+    df["bb_upper"] = bb_mid + 2 * bb_std
+    df["bb_lower"] = bb_mid - 2 * bb_std
+    bb_den = (df["bb_upper"] - df["bb_lower"]).replace(0, np.nan)
+    df["bb_position"] = (close - df["bb_lower"]) / bb_den
+    df["bb_width"] = (df["bb_upper"] - df["bb_lower"]) / bb_mid.replace(0, np.nan)
 
+    df["log_volume"] = np.log1p(volume)
+
+    # Proxy de typical price cuando no hay VWAP real de mercado. Se mantiene el
+    # nombre `vwap`/`vwap_ratio` por compatibilidad con el contrato existente.
     if "vwap" not in df.columns:
-        df["vwap"] = (df["high"] + df["low"] + df["close"]) / 3
-    df["vwap_ratio"] = df["close"] / df["vwap"]
+        df["vwap"] = (high + low + close) / 3
+    df["vwap_ratio"] = close / df["vwap"].replace(0, np.nan)
 
     df["lag_1"] = df["return"].shift(1)
     df["lag_5"] = df["return"].shift(5)
     df["lag_20"] = df["return"].shift(20)
+
+    df["momentum_10"] = close.pct_change(10)
+    df["momentum_21"] = close.pct_change(21)
+    df["momentum_63"] = close.pct_change(63)
+
+    # ATR (14)
+    prev_close = close.shift(1)
+    tr = pd.concat(
+        [(high - low), (high - prev_close).abs(), (low - prev_close).abs()],
+        axis=1,
+    ).max(axis=1)
+    df["atr_14"] = tr.rolling(14).mean()
+    df["atr_ratio"] = df["atr_14"] / close.replace(0, np.nan)
+
+    # OBV y su variación (5 periodos)
+    direction = np.sign(close.diff()).fillna(0.0)
+    df["obv"] = (direction * volume).cumsum()
+    df["obv_change"] = df["obv"].pct_change(5)
+
+    vol_ma20 = volume.rolling(20).mean()
+    df["volume_ratio"] = volume / vol_ma20.replace(0, np.nan)
+
+    df["vol_5"] = df["return"].rolling(window=5).std()
+    df["vol_63"] = df["return"].rolling(window=63).std()
+    df["vol_ratio"] = df["vol_5"] / df["vol_63"].replace(0, np.nan)
+
+    df["rolling_max"] = close.rolling(63).max()
+    df["drawdown"] = (close - df["rolling_max"]) / df["rolling_max"].replace(0, np.nan)
 
     return df
 

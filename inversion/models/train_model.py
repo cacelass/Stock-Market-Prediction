@@ -15,7 +15,7 @@ from inversion.utils import paths
 # Features usadas por el modelo — deben coincidir con predict_model.py
 # Importadas desde constants.py para romper import circular
 # (ver inversion/models/constants.py)
-from inversion.models.constants import FEATURE_COLS, SENTIMENT_COLS
+from inversion.models.constants import FEATURE_COLS, SENTIMENT_COLS, available_feature_cols as _available_feature_cols
 
 
 def available_feature_cols(df: pd.DataFrame) -> list[str]:
@@ -27,10 +27,7 @@ def available_feature_cols(df: pd.DataFrame) -> list[str]:
     cargan features (predict, backtest, tuning, drift, shap, api) deben pasar
     por aquí en vez de copiar el filtro.
     """
-    cols = [c for c in FEATURE_COLS if c in df.columns]
-    if all(c in df.columns for c in SENTIMENT_COLS):
-        cols += SENTIMENT_COLS
-    return cols
+    return _available_feature_cols(df)
 
 
 def train_rf_model(
