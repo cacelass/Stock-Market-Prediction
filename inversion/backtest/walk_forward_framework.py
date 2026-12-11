@@ -91,4 +91,77 @@ def summarize(results: pd.DataFrame) -> dict:
     }
 
 
-__all__ = ["walk_forward_validate", "summarize"]
+def validate_no_lookahead(
+    results: pd.DataFrame,
+    *,
+    min_embargo: int = 0,
+    index: pd.Index | None = None,
+) -> dict:
+    """Valida que los splits walk-forward no tengan solapamiento/look-ahead.
+
+    Inspirado en la advertencia de look-ahead/survivorship bias de
+    Daniel et al. (0810.1922v1): una evaluación honesta exige que la
+    información de test sea posterior al final de train (más un embargo).
+
+    Comprueba por periodo:
+    - train_end < test_start
+    - si se pasa ``index`` (índice temporal ordenado del dataset), el gap de
+      filas entre train_end y test_start es >= min_embargo
+    - no hay solapamiento temporal entre train y test
+
+    Devuelve un resumen; lanza ``ValueError`` ante cualquier violación.
+    """
+    if results.empty:
+        return {"ok": True, "n_periods": 0, "violations": []}
+
+    required = {"train_start", "train_end", "test_start", "test_end"}
+    missing = required - set(results.columns)
+    if missing:
+        raise ValueError(f"faltan columnas para validar look-ahead: {sorted(missing)}")
+
+    violations: list[dict] = []
+    for _, row in results.iterrows():
+        tr_s = pd.Timestamp(row["train_start"])
+        tr_e = pd.Timestamp(row["train_end"])
+        te_s = pd.Timestamp(row["test_start"])
+        te_e = pd.Timestamp(row["test_end"])
+        period = int(row["period"]) if "period" in row and pd.notna(row["period"]) else None
+
+        if not (tr_s <= tr_e):
+            violations.append({"period": period, "kind": "train_order", "detail": f"{tr_s} > {tr_e}"})
+        if not (te_s <= te_e):
+            violations.append({"period": period, "kind": "test_order", "detail": f"{te_s} > {te_e}"})
+        if te_s <= tr_e:
+            violations.append(
+                {
+                    "period": period,
+                    "kind": "overlap",
+                    "detail": f"test_start {te_s} <= train_end {tr_e}",
+                }
+            )
+
+        if index is not None and min_embargo > 0:
+            idx = pd.Index(index)
+            try:
+                pos_train_end = int(idx.get_loc(tr_e))
+                pos_test_start = int(idx.get_loc(te_s))
+            except KeyError as exc:
+                violations.append({"period": period, "kind": "index_missing", "detail": str(exc)})
+                continue
+            gap = pos_test_start - pos_train_end - 1
+            if gap < min_embargo:
+                violations.append(
+                    {
+                        "period": period,
+                        "kind": "embargo",
+                        "detail": f"gap_rows={gap} < min_embargo={min_embargo}",
+                    }
+                )
+
+    if violations:
+        raise ValueError(f"look-ahead/leakage detectado en splits: {violations[:3]}")
+
+    return {"ok": True, "n_periods": int(len(results)), "violations": []}
+
+
+__all__ = ["walk_forward_validate", "summarize", "validate_no_lookahead"]

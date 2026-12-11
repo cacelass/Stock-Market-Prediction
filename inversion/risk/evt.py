@@ -14,7 +14,7 @@ from math import log
 import numpy as np
 from scipy.stats import genpareto
 
-__all__ = ["EVTFit", "fit_evt", "empirical_var_es"]
+__all__ = ["EVTFit", "fit_evt", "empirical_var_es", "scale_var_es_horizon"]
 
 
 @dataclass(frozen=True)
@@ -86,3 +86,46 @@ def empirical_var_es(losses: np.ndarray, *, q: float = 0.95) -> dict | None:
     tail = losses_pos[losses_pos >= var]
     es = float(np.mean(tail)) if len(tail) else float(var)
     return {"q": float(q), "n": int(len(losses_pos)), "var_q": var, "es_q": es}
+
+
+def scale_var_es_horizon(
+    var_1d: float,
+    es_1d: float | None = None,
+    horizon_days: int = 5,
+    *,
+    method: str = "sqrt",
+) -> dict:
+    """Escala VaR/ES de 1 periodo a ``horizon_days`` (paper 1408.2462v1).
+
+    Métodos:
+    - ``sqrt``: regla raíz-del-tiempo (baseline iid/gaussiano). Apropiado como
+      primera aproximación; subestima riesgo cuando hay colas pesadas o
+      dependencia serial.
+    - ``linear``: escalado lineal ``h * VaR`` (cota conservadora/aditiva para
+      dependencia extrema o clustering de pérdidas). Útil como límite superior.
+
+    La comparación sqrt vs linear expone el rango de incertidumbre de escalado
+    señalado por Spadafora et al. para colas leptocúrticas.
+    """
+    if horizon_days < 1:
+        raise ValueError("horizon_days debe ser >= 1")
+    if not np.isfinite(var_1d) or var_1d < 0:
+        raise ValueError("var_1d debe ser finito y >= 0")
+    if method == "sqrt":
+        factor = float(np.sqrt(horizon_days))
+    elif method == "linear":
+        factor = float(horizon_days)
+    else:
+        raise ValueError(f"method desconocido: {method!r} (usa 'sqrt' o 'linear')")
+
+    out = {
+        "horizon_days": int(horizon_days),
+        "method": method,
+        "scale_factor": factor,
+        "var_h": float(var_1d * factor),
+    }
+    if es_1d is not None:
+        if not np.isfinite(es_1d) or es_1d < 0:
+            raise ValueError("es_1d debe ser finito y >= 0")
+        out["es_h"] = float(es_1d * factor)
+    return out

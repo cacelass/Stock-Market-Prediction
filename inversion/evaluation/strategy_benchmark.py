@@ -161,3 +161,45 @@ def cost_adjusted_returns(
     cost = turnover * (float(cost_bps) / 10000.0)
     return gross - cost
 
+
+def break_even_hit_rate(
+    avg_win: float,
+    avg_loss: float,
+    *,
+    cost_per_trade: float = 0.0,
+) -> float:
+    """Hit rate mínimo para no perder en expectation (paper 1712.05031v1).
+
+    Con payoff asimétrico, ``p* = (avg_loss + cost) / (avg_win + avg_loss)``.
+    Útil para traducir el objetivo ">2% en 5 días" a una precisión mínima
+    exigible dado el tamaño medio de ganancia/pérdida y costes.
+    """
+    if avg_win <= 0:
+        raise ValueError("avg_win debe ser > 0")
+    if avg_loss < 0:
+        raise ValueError("avg_loss debe ser >= 0")
+    denom = avg_win + avg_loss
+    if denom <= 0:
+        raise ValueError("avg_win + avg_loss debe ser > 0")
+    p = (avg_loss + cost_per_trade) / denom
+    return float(np.clip(p, 0.0, 1.0))
+
+
+def timing_expected_value(
+    hit_rate: float,
+    avg_win: float,
+    avg_loss: float,
+    *,
+    cost_per_trade: float = 0.0,
+) -> float:
+    """Valor esperado por operación de una señal de timing (paper 1712.05031v1).
+
+    ``EV = p * avg_win - (1-p) * avg_loss - cost``. Positivo implica edge;
+    combinado con ``break_even_hit_rate`` hace explícita la asimetría de payoff.
+    """
+    if not (0.0 <= hit_rate <= 1.0):
+        raise ValueError("hit_rate debe estar en [0, 1]")
+    if avg_win <= 0 or avg_loss < 0:
+        raise ValueError("avg_win debe ser > 0 y avg_loss >= 0")
+    return float(hit_rate * avg_win - (1.0 - hit_rate) * avg_loss - cost_per_trade)
+
