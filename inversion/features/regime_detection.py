@@ -113,6 +113,54 @@ def detect_regimes(
     )
 
 
+def confirm_regimes(regimes: pd.Series, min_run: int = 3) -> pd.Series:
+    """Reduce regime-flip false alarms by requiring persistence.
+
+    A candidate regime switch is accepted only after it persists for
+    ``min_run`` consecutive observations; otherwise the previous confirmed
+    regime is kept. This implements the false-alarm/detection-delay tradeoff
+    highlighted in Engelund (2026, arXiv:2610.20366) in a lightweight form.
+
+    Parameters
+    ----------
+    regimes : Series of raw regime labels in chronological order.
+    min_run : minimum consecutive observations required to confirm a switch.
+
+    Returns
+    -------
+    Series of confirmed regime labels, same index as input.
+    """
+    if min_run <= 1 or len(regimes) == 0:
+        return regimes.copy()
+
+    values = regimes.tolist()
+    confirmed = [values[0]]
+    pending_label = values[0]
+    pending_count = 0
+
+    for raw in values[1:]:
+        current = confirmed[-1]
+        if raw == current:
+            pending_label = raw
+            pending_count = 0
+            confirmed.append(current)
+            continue
+
+        if raw == pending_label:
+            pending_count += 1
+        else:
+            pending_label = raw
+            pending_count = 1
+
+        if pending_count >= min_run:
+            confirmed.append(pending_label)
+            pending_count = 0
+        else:
+            confirmed.append(current)
+
+    return pd.Series(confirmed, index=regimes.index, dtype=regimes.dtype)
+
+
 def train_regime_model(
     ticker: str,
     csv_path: Path,

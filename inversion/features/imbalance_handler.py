@@ -22,6 +22,7 @@ def handle_class_imbalance(
     method: str = "balanced",
     k: int = 5,
     random_state: int = 42,
+    noise_scale: float = 0.01,
 ) -> Tuple[np.ndarray, np.ndarray]:
     """Handle class imbalance with the specified method.
 
@@ -36,11 +37,14 @@ def handle_class_imbalance(
           - "balanced"       : no resampling, use class_weight="balanced"
           - "smote"          : SMOTE oversampling of minority class
           - "adasyn"         : ADASYN (adaptive, focuses on hard examples)
+          - "jitter"         : minority oversampling with Gaussian noise (tabular jittering)
           - "focal"          : weight hard examples more (simulated)
     k : int
         Number of neighbors for SMOTE/ADASYN (default 5).
     random_state : int
         Seed for reproducibility.
+    noise_scale : float
+        Relative noise scale for jittering (fraction of per-feature std).
 
     Returns
     -------
@@ -68,12 +72,16 @@ def handle_class_imbalance(
         return _smote(X_minority, X_majority, k=k, random_state=random_state)
     elif method == "adasyn":
         return _adasyn(X_minority, X_majority, k=k, random_state=random_state)
+    elif method == "jitter":
+        return _jitter(X_minority, X_majority, noise_scale=noise_scale, random_state=random_state)
     elif method == "focal":
         # Focal loss is applied during training, not resampling.
         # Return data as-is but return weights for focal simulation.
         return X_arr, y_arr
     else:
-        raise ValueError(f"Unknown method: {method}. Use 'balanced', 'smote', 'adasyn', or 'focal'.")
+        raise ValueError(
+            f"Unknown method: {method}. Use 'balanced', 'smote', 'adasyn', 'jitter', or 'focal'."
+        )
 
 
 def _smote(
@@ -171,6 +179,46 @@ def _adasyn(
         np.ones(len(synthetic), dtype=int),
     ])
 
+    shuffle_idx = rng.permutation(len(X_new))
+    return X_new[shuffle_idx], y_new[shuffle_idx]
+
+
+def _jitter(
+    X_minority: np.ndarray,
+    X_majority: np.ndarray,
+    noise_scale: float = 0.01,
+    random_state: int = 42,
+) -> Tuple[np.ndarray, np.ndarray]:
+    """Jittering augmentation for tabular minority samples.
+
+    Creates synthetic minority rows by adding small Gaussian noise scaled by
+    per-feature standard deviation. This adapts MTS jittering (Ilbert et al.,
+    2024) to tabular feature matrices without interpolation artifacts.
+    """
+    rng = np.random.RandomState(random_state)
+    n_needed = len(X_majority) - len(X_minority)
+    if n_needed <= 0:
+        X_new = np.concatenate([X_majority, X_minority], axis=0)
+        y_new = np.concatenate(
+            [np.zeros(len(X_majority), dtype=int), np.ones(len(X_minority), dtype=int)]
+        )
+        return X_new, y_new
+
+    feat_std = X_minority.std(axis=0)
+    feat_std = np.where(feat_std < 1e-9, 1.0, feat_std)
+
+    # Sample minority rows with replacement and add Gaussian noise.
+    idx = rng.randint(0, len(X_minority), size=n_needed)
+    noise = rng.normal(loc=0.0, scale=noise_scale * feat_std, size=(n_needed, X_minority.shape[1]))
+    synthetic = X_minority[idx] + noise
+
+    X_new = np.concatenate([X_majority, X_minority, synthetic], axis=0)
+    y_new = np.concatenate(
+        [
+            np.zeros(len(X_majority), dtype=int),
+            np.ones(len(X_minority) + len(synthetic), dtype=int),
+        ]
+    )
     shuffle_idx = rng.permutation(len(X_new))
     return X_new[shuffle_idx], y_new[shuffle_idx]
 
