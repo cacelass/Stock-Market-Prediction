@@ -30742,3 +30742,131 @@ Reviewed abstract (bank insolvency regions via stochastic HJB with liquidity/cre
 ```
 
 </details>
+
+## PAPER-0322 — Evaluate paper: A new approach for scenario generation in Risk management
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 42.81s
+- **Cambios:** docs/knowledge/papers/0904.0624v2.md
+- **Decisiones:** Adapt (conceptual only): filtered-historical/SDE scenario generation could inform stress-testing P&L/drawdown in inversion/risk/ or inversion/backtest/; not applicable to RF classifier or feature pipeline; low priority.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (0904.0624v2, Ortega et al.); dynamic SDE-based scenario generation combining historical/MC simulation for banking risk management — conceptually useful for stress testing but not for direction prediction; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0322 — Evaluate paper: A new approach for scenario generation in Risk management
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 37.61s
+- **Cambios:** docs/knowledge/papers/0904.0624v2.md
+- **Decisiones:** Discard: banking SDE risk-factor scenario generation (HJM/Black-Scholes calibration) offers no actionable feature/model/backtest component for 7-ticker 5-day >2% pipeline; simpler stress tests would be preferable if needed.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (0904.0624v2, SDE-based scenario generation for banking risk management); not applicable to RF+VADER direction prediction and not a practical plug-in for equity backtest/risk; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0323 — Evaluate paper: The Epistemic Risk of Risk: A Modal Framework for Quantitative Risk Management
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 31.61s
+- **Cambios:** docs/knowledge/papers/2605.11200v1.md
+- **Decisiones:** Discard: epistemic/modal risk-governance framework with no implementable algorithm or metric for the project's ML/backtest/risk pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2605.11200v1, Assa); modal epistemic framework for risk governance (assurance/commitment operators) — philosophical, no computable method for equity prediction or risk sizing; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0323 — Evaluate paper: The Epistemic Risk of Risk: A Modal Framework for Quantitative Risk Management
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 41.34s
+- **Cambios:** docs/knowledge/papers/2605.11200v1.md
+- **Decisiones:** Discard: modal epistemic risk-governance framework (assurance/commitment operators) is not a quantitative method; no actionable contribution to features, RF model, sentiment, evaluation, backtest, or computable risk sizing.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2605.11200v1 Assa 2026, modal epistemic framework for risk governance with Kp/Bp operators). Decision=discard; conceptual governance philosophy with no implementable model/feature/metric for equity direction pipeline. Gate green.
+```
+
+</details>
+
+## PAPER-0323 — Evaluate paper: The Epistemic Risk of Risk: A Modal Framework for Quantitative Risk Management
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 34.91s
+- **Cambios:** docs/knowledge/papers/2605.11200v1.md
+- **Decisiones:** Discard: conceptual modal-logic governance paper (assurance/commitment operators, Moorean/Fitch diagnostics) with no predictive model, feature, calibration, or quantitative risk metric applicable to build_features/train_model/RF/sentiment/evaluation/backtest/risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; modal epistemic framework (Kp/Bp) for institutional risk governance with no computable trading/risk metric; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0323 — Evaluate paper: The Epistemic Risk of Risk: A Modal Framework for Quantitative Risk Management
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 48.04s
+- **Cambios:** docs/knowledge/papers/2605.11200v1.md
+- **Decisiones:** Discard: epistemic/modal risk-governance framework with no implementable algorithm or metric for the project's ML/backtest/risk pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2605.11200v1, Assa); modal epistemic framework for risk governance — philosophical, no computable method for equity prediction or risk sizing; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0324 — Evaluate paper: A risk management approach to capital allocation
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 35.59s
+- **Cambios:** docs/knowledge/papers/1506.04125v1.md
+- **Decisiones:** Discard: insurance Solvency 2 capital allocation method for multi-branch groups; no transferable feature/model/sentiment/evaluation component and not applicable to inversion/risk/ trading position sizing.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1506.04125v1 Maume-Deschamps et al. 2015, Solvency 2/ORSA capital allocation for multi-branch insurers). Decision=discard; insurance capital allocation unrelated to equity direction prediction or trading risk sizing. Gate green.
+```
+
+</details>
+
+## PAPER-0324 — Evaluate paper: A risk management approach to capital allocation
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 31.49s
+- **Cambios:** docs/knowledge/papers/1506.04125v1.md
+- **Decisiones:** Discard: insurance regulatory capital allocation (Solvency 2, multi-branch groups) unrelated to 7-ticker equity direction prediction, RF/VADER features, or trading-position risk controls in inversion/risk/backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Solvency 2/ORSA capital allocation for multi-branch insurers with coherence axioms, no equity prediction/risk-sizing method; decision=discard; gate green
+```
+
+</details>
