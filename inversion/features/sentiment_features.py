@@ -20,6 +20,19 @@ def _neutral_sentiment_frame(index: pd.Index) -> pd.DataFrame:
     return pd.DataFrame({c: 0.0 for c in SENTIMENT_BASE_COLS}, index=index)
 
 
+def _to_naive_day(series: pd.Series) -> pd.Series:
+    """Parse datetimes and normalize to naive day (UTC if tz-aware).
+
+    Timezone-safe: tz-aware inputs are converted to UTC before taking the day,
+    avoiding mixed-tz comparison errors and keeping joins deterministic.
+    """
+    s = pd.to_datetime(series, errors="coerce", utc=False)
+    # pd.to_datetime can return tz-aware or naive depending on input.
+    if hasattr(s.dt, "tz") and s.dt.tz is not None:
+        s = s.dt.tz_convert("UTC").dt.tz_localize(None)
+    return s.dt.normalize()
+
+
 def _normalize_news_df(
     news_df: pd.DataFrame,
     *,
@@ -97,7 +110,7 @@ def add_sentiment_features(
             if c not in out.columns:
                 out[c] = neutral[c].values
         return out
-    sdf[day_col] = pd.to_datetime(sdf[day_col], errors="coerce").dt.normalize()
+    sdf[day_col] = _to_naive_day(sdf[day_col])
     group_keys = [day_col, ticker_col] if ticker_col in sdf.columns else [day_col]
 
     if "label" not in sdf.columns and "compound" in sdf.columns:
@@ -124,9 +137,9 @@ def add_sentiment_features(
     keys = join_on or ([day_col, ticker_col] if ticker_col in out.columns and ticker_col in agg.columns else [day_col])
     for k in keys:
         if k in out.columns:
-            out[k] = pd.to_datetime(out[k], errors="coerce").dt.normalize() if "date" in k.lower() or k == "fecha" else out[k]
+            out[k] = _to_naive_day(out[k]) if "date" in k.lower() or k == "fecha" or k == "timestamp" else out[k]
         if k in agg.columns:
-            agg[k] = pd.to_datetime(agg[k], errors="coerce").dt.normalize() if "date" in k.lower() or k == "fecha" else agg[k]
+            agg[k] = _to_naive_day(agg[k]) if "date" in k.lower() or k == "fecha" or k == "timestamp" else agg[k]
 
     keep = [k for k in keys if k in agg.columns] + [c for c in SENTIMENT_BASE_COLS if c in agg.columns]
     sdf = agg[keep].drop_duplicates(subset=[k for k in keys if k in agg.columns])

@@ -189,6 +189,39 @@ def download_catalog(config_path: Path | None = None) -> list[Path]:
     return written
 
 
+def enrich_with_sentiment(
+    df: pd.DataFrame,
+    ticker: str,
+    *,
+    news_csv: str | Path | None = None,
+    sentiment_daily_csv: str | Path | None = None,
+    date_col: str = "timestamp",
+) -> pd.DataFrame:
+    """Enriquece un dataset de precios con sentimiento diario (sin leakage).
+
+    Ruta clara:
+      1) Genera el CSV diario con:
+           python -m inversion.sentiment.pipeline --ticker NVDA --source rss
+         (o --source gdelt --start ... --end ... para histórico)
+      2) Pásalo aquí vía `sentiment_daily_csv`, o pasa `news_csv` para puntuar
+         y agregar al vuelo (sin red).
+
+    Solo usa noticias disponibles antes/en el cierre (timezone-safe) y rellena
+    con neutro (0) cuando no hay cobertura.
+    """
+    from inversion.sentiment.pipeline import enrich_dataset_with_sentiment
+
+    news_df = pd.read_csv(news_csv) if news_csv else None
+    daily_df = pd.read_csv(sentiment_daily_csv) if sentiment_daily_csv else None
+    return enrich_dataset_with_sentiment(
+        df,
+        ticker=ticker,
+        news_df=news_df,
+        sentiment_daily_df=daily_df,
+        date_col=date_col,
+    )
+
+
 def process_raw_to_processed() -> list[Path]:
     """Procesa los CSV de data/raw/ y los escribe ordenados en data/processed/.
 

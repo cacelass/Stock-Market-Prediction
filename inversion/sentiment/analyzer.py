@@ -147,11 +147,22 @@ def compute_daily_sentiment(
     Returns:
         DataFrame con métricas diarias: mean_compound, median_compound, count, pos_ratio
     """
-    if ticker:
-        df = df[df[ticker] == ticker] if ticker in df.columns else df
+    if ticker and "ticker" in df.columns:
+        df = df[df["ticker"].astype(str).str.upper() == str(ticker).upper()]
+
+    if df.empty:
+        return pd.DataFrame(columns=[date_col, "mean_compound", "median_compound", "std_compound", "count", "pos_count", "neg_count", "neu_count", "pos_ratio", "neg_ratio", "neutral_ratio"])
+
+    work = df.copy()
+    work[date_col] = pd.to_datetime(work[date_col], errors="coerce")
+    work = work.dropna(subset=[date_col])
+    if "compound" not in work.columns:
+        work["compound"] = 0.0
+    if "label" not in work.columns:
+        work["label"] = "neutral"
 
     # Agrupar por fecha
-    daily = df.groupby(pd.Grouper(key=date_col, freq="D")).agg(
+    daily = work.groupby(pd.Grouper(key=date_col, freq="D")).agg(
         mean_compound=("compound", "mean"),
         median_compound=("compound", "median"),
         std_compound=("compound", "std"),

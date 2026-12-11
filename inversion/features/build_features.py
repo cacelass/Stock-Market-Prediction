@@ -64,6 +64,14 @@ from inversion.features.opponent_adjusted import add_competition_form, add_oppon
 from inversion.features.referee_features import compute_referee_stats
 from inversion.features.set_pieces import add_set_piece_features
 
+from inversion.features.technical_analysis import (
+    TA_FEATURE_COLUMNS,
+    add_pivot_features,
+    add_support_resistance_features,
+    add_technical_analysis_features,
+    add_trend_structure_features,
+)
+
 logger = logging.getLogger(__name__)
 
 __all__ = [
@@ -71,6 +79,12 @@ __all__ = [
     "build_features",
     "add_zone_specific_features",
     "get_feature_columns",
+    # Stock TA (soportes/resistencias/pivots/tendencia)
+    "add_technical_analysis_features",
+    "add_support_resistance_features",
+    "add_pivot_features",
+    "add_trend_structure_features",
+    "TA_FEATURE_COLUMNS",
     # Validación de contrato
     "assert_contract_complete",
     # Re-exported from feature_impl
@@ -1067,6 +1081,9 @@ def add_derived_features(df):
 
     df["rolling_max"] = close.rolling(63).max()
     df["drawdown"] = (close - df["rolling_max"]) / df["rolling_max"].replace(0, np.nan)
+
+    # Soportes/resistencias, pivots y estructura de tendencia (past-only).
+    df = add_technical_analysis_features(df)
 
     return df
 
