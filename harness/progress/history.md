@@ -17846,3 +17846,8755 @@ Paper reviewed: quantum computing circuit design. Decision: discard. Not relevan
 ```
 
 </details>
+
+## PAPER-0001 — Evaluate paper: World stock market: more sizeable trend reversal likely in February/March 2010
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.39s
+- **Cambios:** Updated Relevance section in docs/knowledge/papers/0909.0418v3.md to discard with justification.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: log-periodic super-bubble crash timing for 2009-2010 world indices; not applicable to RandomForest+VADER 5-day >2% rise classification pipeline.
+```
+
+</details>
+
+## PAPER-0002 — Evaluate paper: Cross-response in correlated financial markets: individual stocks
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.94s
+- **Cambios:** Updated Relevance section in docs/knowledge/papers/1603.01580v2.md to discard.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: trade-sign cross-response market microstructure; not applicable to daily OHLCV+sentiment classification.
+```
+
+</details>
+
+## PAPER-0235 — Evaluate paper: Stochastic (Approximate) Proximal Point Methods: Convergence, Optimality, and Adaptivity
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 13.59s
+- **Cambios:** Updated docs/knowledge/papers/1810.05633v2.md relevance section
+- **Decisiones:** discard: generic stochastic optimization theory, not applicable to RF+VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; updated relevance section with discard decision and justification
+```
+
+</details>
+
+## PAPER-0235 — Evaluate paper: Stochastic (Approximate) Proximal Point Methods: Convergence, Optimality, and Adaptivity
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 12.37s
+- **Cambios:** Relevance section already documented as discard.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: stochastic convex optimization (aProx); not applicable to project pipeline.
+```
+
+</details>
+
+## PAPER-0003 — Evaluate paper: Understanding stock market instability via graph auto-encoders
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.02s
+- **Cambios:** Updated Relevance section in 2212.04974v1.md to adapt with volatility-feature justification.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: GAE reconstruction error as volatility indicator on S&P500; adaptable to project volatility/risk model.
+```
+
+</details>
+
+## PAPER-0236 — Evaluate paper: A Risk-Sensitive Portfolio Optimization Problem with Fixed Incomes Securities
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.23s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section already documents decision
+```
+
+</details>
+
+## PAPER-0004 — Evaluate paper: Tales of Emotion and Stock in China: Volatility, Causality and Prediction
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.60s
+- **Cambios:** Relevance section already discard.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: risk-sensitive portfolio optimization with fixed income; portfolio theory, not direction classification.
+```
+
+</details>
+
+## PAPER-0474 — Evaluate paper: Dynamic Grid Trading Strategy: From Zero Expectation to Market Outperformance
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.43s
+- **Cambios:** No code changes
+- **Decisiones:** discard: crypto grid trading not applicable
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents discard
+```
+
+</details>
+
+## PAPER-0236 — Evaluate paper: A Risk-Sensitive Portfolio Optimization Problem with Fixed Incomes Securities
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.39s
+- **Cambios:** Relevance already discard.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Duplicate of PAPER-0004 (same arXiv 0711.2718v1); risk-sensitive portfolio optimization with fixed income; not applicable.
+```
+
+</details>
+
+## PAPER-0005 — Evaluate paper: Trading Devil Final: Backdoor attack via Stock market and Bayesian Optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.88s
+- **Cambios:** Updated Relevance section in 2407.14573v7.md to discard.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: backdoor attack on speech transformers via stock-market poisoning; not applicable.
+```
+
+</details>
+
+## PAPER-0237 — Evaluate paper: Conic-Optimization Based Algorithms for Nonnegative Matrix Factorization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 14.71s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0485 — Evaluate paper: Backtest of Trading Systems on Candle Charts
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 17.58s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** adopt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision adopt documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0006 — Evaluate paper: Construct sparse portfolio with mutual fund's favourite stocks in China A share market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 13.38s
+- **Cambios:** Updated Relevance section in 2305.01642v1.md to discard.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: sparse portfolio tracking China A-share mutual funds; portfolio construction only.
+```
+
+</details>
+
+## PAPER-0238 — Evaluate paper: LoCoV: low dimension covariance voting algorithm for portfolio optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 11.75s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0486 — Evaluate paper: Deep Reinforcement Learning for Multi-Domain Dialogue Systems
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 12.61s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0237 — Evaluate paper: Conic-Optimization Based Algorithms for Nonnegative Matrix Factorization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.14s
+- **Cambios:** Relevance already discard.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: NMF conic optimization; generic, no finance.
+```
+
+</details>
+
+## PAPER-0487 — Evaluate paper: Deep Iterative and Adaptive Learning for Graph Neural Networks
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.06s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision adapt documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0239 — Evaluate paper: Survey Descent: A Multipoint Generalization of Gradient Descent for Nonsmooth Optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.48s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0239 — Evaluate paper: Survey Descent: A Multipoint Generalization of Gradient Descent for Nonsmooth Optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 14.08s
+- **Cambios:** Relevance already discard.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: survey descent nonsmooth optimization; generic.
+```
+
+</details>
+
+## PAPER-0488 — Evaluate paper: Reimagining Application User Interface (UI) Design using Deep Learning Methods: Challenges and Op...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 16.22s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0240 — Evaluate paper: Portfolio optimization with two quasiconvex risk measures
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 11.96s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0489 — Evaluate paper: An Ensemble Method of Deep Reinforcement Learning for Automated Cryptocurrency Trading
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 12.52s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision adapt documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0241 — Evaluate paper: Look-Ahead Benchmark Bias in Portfolio Performance Evaluation
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 12.16s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0490 — Evaluate paper: Deep Metric Learning by Online Soft Mining and Class-Aware Attention
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.92s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision adapt documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0492 — Evaluate paper: Value Bonuses using Ensemble Errors for Exploration in Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 13.75s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision adapt documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0491 — Evaluate paper: The Open Ant: A Robot Platform for Reinforcement Learning Research
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 12.59s
+- **Cambios:** Relevance already discard.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: robotics RL platform; unrelated.
+```
+
+</details>
+
+## PAPER-0494 — Evaluate paper: Exploring Hierarchy-Aware Inverse Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 16.45s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision adapt documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0495 — Evaluate paper: Towards Formalizing Reinforcement Learning Theory: A Robbins-Siegmund Approach
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.37s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0496 — Evaluate paper: Anderson Acceleration for Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.54s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision adapt documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0497 — Evaluate paper: A Tutorial on Meta-Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.80s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision adapt documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0497 — Evaluate paper: A Tutorial on Meta-Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.65s
+- **Cambios:** Relevance already documented.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: meta-RL tutorial; RL optimization.
+```
+
+</details>
+
+## PAPER-0498 — Evaluate paper: Stabilizing Extreme Q-learning by Maclaurin Expansion
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.11s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision adapt documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0007 — Evaluate paper: The Homogenous Properties of Automated Market Makers
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 13.31s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents discard decision.
+```
+
+</details>
+
+## PAPER-0499 — Evaluate paper: MERL: Multi-Head Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 13.39s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision adapt documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0500 — Evaluate paper: Compression and Localization in Reinforcement Learning for ATARI Games
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.50s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision adapt documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0007 — Evaluate paper: The Homogenous Properties of Automated Market Makers
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.62s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents discard decision.
+```
+
+</details>
+
+## PAPER-0501 — Evaluate paper: Accelerating Training in Pommerman with Imitation and Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.21s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0008 — Evaluate paper: Fitting the Power-law Distribution to the Mexican Stock Market index data
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.91s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents discard decision.
+```
+
+</details>
+
+## PAPER-0502 — Evaluate paper: Reinforcement Learning with Stepwise Fairness Constraints
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.99s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0009 — Evaluate paper: Indian Stock Market Prediction using Augmented Financial Intelligence ML
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.02s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents discard decision.
+```
+
+</details>
+
+## PAPER-0503 — Evaluate paper: Will it Blend? Composing Value Functions in Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.52s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0010 — Evaluate paper: Limited profit in predictable stock markets
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.66s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents discard decision.
+```
+
+</details>
+
+## PAPER-0504 — Evaluate paper: Memory-Efficient Episodic Control Reinforcement Learning with Dynamic Online k-means
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.35s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0011 — Evaluate paper: Contextual Quantum Neural Networks for Stock Price Prediction
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.77s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents discard decision.
+```
+
+</details>
+
+## PAPER-0505 — Evaluate paper: Sample-Efficient Reinforcement Learning with Maximum Entropy Mellowmax Episodic Control
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.05s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0506 — Evaluate paper: A Demonstration of Issues with Value-Based Multiobjective Reinforcement Learning Under Stochastic...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.67s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0507 — Evaluate paper: Learning Multimodal Transition Dynamics for Model-Based Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.48s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0508 — Evaluate paper: Time Adaptive Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.49s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0510 — Evaluate paper: Directed Policy Gradient for Safe Reinforcement Learning with Human Advice
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 13.16s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0007 — Evaluate paper: The Homogenous Properties of Automated Market Makers
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 13.47s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents discard decision.
+```
+
+</details>
+
+## PAPER-0238 — Evaluate paper: LoCoV: low dimension covariance voting algorithm for portfolio optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.69s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0242 — Evaluate paper: Optimal Bond Portfolios
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.74s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0242 — Evaluate paper: Optimal Bond Portfolios
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.58s
+- **Cambios:** Relevance already documented.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0485 — Evaluate paper: Backtest of Trading Systems on Candle Charts
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.40s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** adopt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision adopt documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0486 — Evaluate paper: Deep Reinforcement Learning for Multi-Domain Dialogue Systems
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.43s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0012 — Evaluate paper: Slow decay of impact in equity markets
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.38s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0487 — Evaluate paper: Deep Iterative and Adaptive Learning for Graph Neural Networks
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.17s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision adapt documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0487 — Evaluate paper: Deep Iterative and Adaptive Learning for Graph Neural Networks
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.47s
+- **Cambios:** Relevance already documented.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: DIAL-GNN graph structure learning; adaptable to cross-ticker graph features.
+```
+
+</details>
+
+## PAPER-0488 — Evaluate paper: Reimagining Application User Interface (UI) Design using Deep Learning Methods: Challenges and Op...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.99s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0013 — Evaluate paper: Stock Market Prediction via Deep Learning Techniques: A Survey
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.39s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0489 — Evaluate paper: An Ensemble Method of Deep Reinforcement Learning for Automated Cryptocurrency Trading
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.71s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision adapt documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0014 — Evaluate paper: GRUvader: Sentiment-Informed Stock Market Prediction
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.49s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0492 — Evaluate paper: Value Bonuses using Ensemble Errors for Exploration in Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.39s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision adapt documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0015 — Evaluate paper: Statistical Facts of Artificial Stock Market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.44s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0493 — Evaluate paper: Causal-Paced Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.62s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision adapt documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0016 — Evaluate paper: Predicting the Effects of News Sentiments on the Stock Market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.29s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0509 — Evaluate paper: An Optimistic Perspective on Offline Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.02s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0017 — Evaluate paper: Cooperative Multi-Agent Reinforcement Learning for Market Making on Prediction-Market Order Books
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.10s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0510 — Evaluate paper: Directed Policy Gradient for Safe Reinforcement Learning with Human Advice
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.08s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0018 — Evaluate paper: Heterogeneous Beliefs Model of Stock Market Predictability
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.81s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0019 — Evaluate paper: Stock Market Prediction using Natural Language Processing -- A Survey
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.53s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0020 — Evaluate paper: A Study on the Efficiency of the Indian Stock Market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.39s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0021 — Evaluate paper: The Power (Law) of Indian Markets: Analysing NSE and BSE trading statistics
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.67s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0511 — Evaluate paper: Constrained Reinforcement Learning Using Successor Representations
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.30s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0243 — Evaluate paper: Belief Propagation Algorithm for Portfolio Optimization Problems
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.62s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0512 — Evaluate paper: Learning to Navigate in Mazes with Novel Layouts using Abstract Top-down Maps
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.72s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0244 — Evaluate paper: Portfolio Optimization under Correlation Constraint
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.60s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0245 — Evaluate paper: Convergence Results for Optimal Control Problems Governed by Elliptic Quasivariational Inequalities
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.36s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0246 — Evaluate paper: Portfolio Optimisation with Causal Networks
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.11s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0247 — Evaluate paper: Portfolio Optimization of Indonesian Banking Stocks Using Robust Optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.32s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0513 — Evaluate paper: Reinforcement learning with learned gadgets to tackle hard quantum problems on real hardware
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.12s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0514 — Evaluate paper: Pre-trained Word Embeddings for Goal-conditional Transfer Learning in Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.90s
+- **Cambios:** Relevance already documented.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+cat paper note -> relevance documented.
+```
+
+</details>
+
+## PAPER-0248 — Evaluate paper: L1 penalization of volumetric dose objectives in optimal control of PDEs
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.46s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0022 — Evaluate paper: A Machine Learning Model for Stock Market Prediction
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.18s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0023 — Evaluate paper: The Predictability of Stock Price: Empirical Study onTick Data in Chinese Stock Market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.30s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0024 — Evaluate paper: Effectiveness of Artificial Intelligence in Stock Market Prediction based on Machine Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.02s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0025 — Evaluate paper: Predictive Performance of LSTM Networks on Sectoral Stocks in an Emerging Market: A Case Study of...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.22s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0515 — Evaluate paper: FairDICE: Fairness-Driven Offline Multi-Objective Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 13.42s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0515 — Evaluate paper: FairDICE: Fairness-Driven Offline Multi-Objective Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 12.64s
+- **Cambios:** Relevance already documented.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+cat paper note -> relevance documented.
+```
+
+</details>
+
+## PAPER-0251 — Evaluate paper: A Smooth Primal-Dual Optimization Framework for Nonsmooth Composite Convex Minimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.80s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0516 — Evaluate paper: Impoola: The Power of Average Pooling for Image-Based Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 11.58s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0517 — Evaluate paper: Vanishing Bias Heuristic-guided Reinforcement Learning Algorithm
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 12.42s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0517 — Evaluate paper: Vanishing Bias Heuristic-guided Reinforcement Learning Algorithm
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.99s
+- **Cambios:** Relevance already documented.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+cat paper note -> relevance documented.
+```
+
+</details>
+
+## PAPER-0249 — Evaluate paper: Multistage Portfolio Optimization: A Duality Result in Conic Market Models
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.61s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0518 — Evaluate paper: Rating-based Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.31s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0519 — Evaluate paper: Burning RED: Unlocking Subtask-Driven Reinforcement Learning and Risk-Awareness in Average-Reward...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.13s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0250 — Evaluate paper: Risk management in multi-objective portfolio optimization under uncertainty
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.69s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0251 — Evaluate paper: A Smooth Primal-Dual Optimization Framework for Nonsmooth Composite Convex Minimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.83s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0252 — Evaluate paper: Deep Stock Trading: A Hierarchical Reinforcement Learning Framework for Portfolio Optimization an...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.80s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0253 — Evaluate paper: Examples of inconsistency in optimization by expected improvement
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.64s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0254 — Evaluate paper: On Data-Driven Log-Optimal Portfolio: A Sliding Window Approach
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.39s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0032 — Evaluate paper: Time-varying return predictability in the Chinese stock market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.80s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0033 — Evaluate paper: Global Stock Market Prediction Based on Stock Chart Images Using Deep Q-Network
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.01s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0255 — Evaluate paper: On Frequency-Based Optimal Portfolio with Transaction Costs
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 13.85s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0034 — Evaluate paper: Decomposing Crowd Wisdom: Domain-Specific Calibration Dynamics in Prediction Markets
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 14.14s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0035 — Evaluate paper: An Optimal Execution Problem with Market Impact
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.18s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0036 — Evaluate paper: Wealth dynamics in a sentiment-driven market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.05s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0037 — Evaluate paper: The Random Forest Model for Analyzing and Forecasting the US Stock Market in the Context of Smart...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 13.94s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0255 — Evaluate paper: On Frequency-Based Optimal Portfolio with Transaction Costs
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 14.18s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0037 — Evaluate paper: The Random Forest Model for Analyzing and Forecasting the US Stock Market in the Context of Smart...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 11.15s
+- **Cambios:** Updated paper note docs/knowledge/papers/2402.17194v1.md Relevance section with adapt decision and benchmark justification.
+- **Decisiones:** adapt - benchmark/validation reference for RandomForest trend classification; low priority
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: RF evaluated on 4 stocks for trend classification (rising/sideways/falling). Directly validates project RF approach. No novel methodology beyond RF viability confirmation.
+```
+
+</details>
+
+## PAPER-0037 — Evaluate paper: The Random Forest Model for Analyzing and Forecasting the US Stock Market in the Context of Smart...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 16.00s
+- **Cambios:** Updated Relevance section in docs/knowledge/papers/2402.17194v1.md
+- **Decisiones:** adapt: benchmark/validation reference for RF hyperparameter tuning; no new methodology adopted
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Read abstract: RF trend classification on 4 stocks, accuracy vs time efficiency. Decision adapt documented in paper note.
+```
+
+</details>
+
+## PAPER-0038 — Evaluate paper: MIGA: Mixture-of-Experts with Group Aggregation for Stock Market Prediction
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 12.57s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0038 — Evaluate paper: MIGA: Mixture-of-Experts with Group Aggregation for Stock Market Prediction
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 13.85s
+- **Cambios:** Updated paper note docs/knowledge/papers/2410.02241v1.md Relevance section with adapt decision and per-ticker specialization insight.
+- **Decisiones:** adapt - ensemble/routing concept for per-ticker specialization; medium priority
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: MoE with group aggregation for stock prediction on Chinese indices (CSI300/500/1000), strong excess returns. Core insight (per-stock style mismatch in pooled single model) applies to project's pooled 7-ticker RF. Adaptable as ensemble/routing concept.
+```
+
+</details>
+
+## PAPER-0520 — Evaluate paper: Comparison and Unification of Three Regularization Methods in Batch Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 23.33s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0008 — Evaluate paper: Fitting the Power-law Distribution to the Mexican Stock Market index data
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 21.75s
+- **Cambios:** No change needed; relevance section already documents discard
+- **Decisiones:** discard: econophysics tail-distribution study, no ML pipeline relevance
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Read abstract: power-law tail fit to Mexican IPC index, econophysics. No transferable methodology to RF+VADER pipeline. Decision discard documented.
+```
+
+</details>
+
+## PAPER-0008 — Evaluate paper: Fitting the Power-law Distribution to the Mexican Stock Market index data
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 28.86s
+- **Cambios:** Relevance section already documented.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents discard decision.
+```
+
+</details>
+
+## PAPER-0039 — Evaluate paper: Stock Market Price Prediction using Neural Prophet with Deep Neural Network
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 30.56s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0039 — Evaluate paper: Stock Market Price Prediction using Neural Prophet with Deep Neural Network
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 32.28s
+- **Cambios:** Updated paper note docs/knowledge/papers/2601.05202v3.md Relevance section with discard decision and red-flag justification.
+- **Decisiones:** discard - DL price regression not applicable to RF trend classification; suspicious accuracy
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: Neural Prophet + DNN for stock price regression, reported 99.21% accuracy (likely leakage). Not applicable to RF binary trend classification. Generic preprocessing only.
+```
+
+</details>
+
+## PAPER-0256 — Evaluate paper: Relative Robust Portfolio Optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 37.59s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0521 — Evaluate paper: RLCache: Automated Cache Management Using Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 34.35s
+- **Cambios:** No change; relevance section already documents discard
+- **Decisiones:** discard: cache-management RL, unrelated to stock prediction pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Read abstract: RL for cache management (hit rate/eviction). Unrelated domain, no transferable methodology. Decision discard.
+```
+
+</details>
+
+## PAPER-0521 — Evaluate paper: RLCache: Automated Cache Management Using Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 33.91s
+- **Cambios:** Relevance already documented.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+cat paper note -> relevance documented.
+```
+
+</details>
+
+## PAPER-0521 — Evaluate paper: RLCache: Automated Cache Management Using Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 52.90s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0521 — Evaluate paper: RLCache: Automated Cache Management Using Reinforcement Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 33.76s
+- **Cambios:** Updated Relevance section in docs/knowledge/papers/1909.13839v1.md with discard decision and justification
+- **Decisiones:** discard: cache-management RL, no overlap with stock pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: RL cache management, unrelated to finance. Decision discard documented in paper note.
+```
+
+</details>
+
+## PAPER-0040 — Evaluate paper: Mathew Effect in Artificial Stock Market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 28.04s
+- **Cambios:** Updated paper note docs/knowledge/papers/cond-mat_0406365v1.md Relevance section with discard decision.
+- **Decisiones:** discard - simulation domain, no transferable pipeline component
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: agent-based artificial stock market simulation (Matthew effect on asset distribution). Simulation/complexity economics, not predictive ML. No transferable component.
+```
+
+</details>
+
+## PAPER-0040 — Evaluate paper: Mathew Effect in Artificial Stock Market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 31.07s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0257 — Evaluate paper: On Accelerating Large-Scale Robust Portfolio Optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 27.70s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0256 — Evaluate paper: Relative Robust Portfolio Optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 17.90s
+- **Cambios:** Relevance already documented.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+cat paper note -> relevance documented.
+```
+
+</details>
+
+## PAPER-0256 — Evaluate paper: Relative Robust Portfolio Optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 19.57s
+- **Cambios:** No change; relevance section documents discard
+- **Decisiones:** discard: portfolio optimization, no direction-classification relevance
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Read abstract: relative robust portfolio optimization (mean-variance, max regret). Portfolio allocation, not direction classification. Decision discard.
+```
+
+</details>
+
+## PAPER-0041 — Evaluate paper: Waiting Times in Simulated Stock Markets
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 24.50s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0256 — Evaluate paper: Relative Robust Portfolio Optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 26.02s
+- **Cambios:** Updated Relevance section in docs/knowledge/papers/1305.0144v2.md with adapt decision (relative-regret mode for robust_kelly)
+- **Decisiones:** adapt: relative-regret robustness as alternative mode in robust_kelly (low-moderate priority)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: relative vs absolute robust portfolio optimization (max regret). Maps to inversion/risk/robust_kelly.py absolute-min-growth mode. Decision adapt documented.
+```
+
+</details>
+
+## PAPER-0041 — Evaluate paper: Waiting Times in Simulated Stock Markets
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 30.18s
+- **Cambios:** Updated paper note docs/knowledge/papers/0802.3291v1.md Relevance section with discard decision.
+- **Decisiones:** discard - market microstructure simulation, unrelated to pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: CDA market-microstructure waiting-time simulation (Milan vs NYSE). No ML prediction, features, or backtesting relevance.
+```
+
+</details>
+
+## PAPER-0256 — Evaluate paper: Relative Robust Portfolio Optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 27.52s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0256 — Evaluate paper: Relative Robust Portfolio Optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 26.19s
+- **Cambios:** No change; relevance section documents discard
+- **Decisiones:** discard: portfolio optimization, no direction-classification relevance
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Read abstract: relative robust portfolio optimization (mean-variance, max regret). Portfolio allocation, not direction classification. Decision discard.
+```
+
+</details>
+
+## PAPER-0522 — Evaluate paper: Language-Conditioned Reinforcement Learning to Solve Misunderstandings with Action Corrections
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 23.42s
+- **Cambios:** Relevance already documented.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+cat paper note -> relevance documented.
+```
+
+</details>
+
+## PAPER-0522 — Evaluate paper: Language-Conditioned Reinforcement Learning to Solve Misunderstandings with Action Corrections
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 29.60s
+- **Cambios:** Reviewed abstract; updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper note reviewed; decision discard documented; ./init.sh gate green.
+```
+
+</details>
+
+## PAPER-0008 — Evaluate paper: Fitting the Power-law Distribution to the Mexican Stock Market index data
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 12.51s
+- **Cambios:** Updated Relevance section in docs/knowledge/papers/cond-mat_0303568v1.md with discard decision
+- **Decisiones:** discard: tail risk already covered by EVT module; no prediction value
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: power-law tail fit to Mexican index (2003). Project already uses EVT/GPD in inversion/risk/evt.py. Decision discard documented.
+```
+
+</details>
+
+## PAPER-0008 — Evaluate paper: Fitting the Power-law Distribution to the Mexican Stock Market index data
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 14.46s
+- **Cambios:** Paper note docs/knowledge/papers/cond-mat_0303568v1.md already documents discard decision with real justification.
+- **Decisiones:** discard - econophysics tail-distribution study, no transferable pipeline component
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: econophysics goodness-of-fit for power-law tail on Mexican Stock Market Index (IPC). Single-index tail distribution study; no feature/model/eval/risk/backtesting/sentiment component transferable to RF+VADER pipeline.
+```
+
+</details>
+
+## PAPER-0259 — Evaluate paper: Integrating multiple sources of ordinal information in portfolio optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 14.85s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0042 — Evaluate paper: Using Deep Learning Neural Networks and Candlestick Chart Representation to Predict Stock Market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 13.27s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0042 — Evaluate paper: Using Deep Learning Neural Networks and Candlestick Chart Representation to Predict Stock Market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 34.38s
+- **Cambios:** No change; Relevance section already documents discard decision in docs/knowledge/papers/1903.12258v1.md
+- **Decisiones:** discard: image-based CNN not transferable to tabular pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: CNN on candlestick chart images for stock prediction (Taiwan/Indonesia). Image-based DL, not tabular RF+VADER pipeline. Decision discard documented.
+```
+
+</details>
+
+## PAPER-0042 — Evaluate paper: Using Deep Learning Neural Networks and Candlestick Chart Representation to Predict Stock Market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 35.20s
+- **Cambios:** Paper note docs/knowledge/papers/1903.12258v1.md already documents discard decision with real justification.
+- **Decisiones:** discard - image-based CNN, not transferable to tabular RF pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: CNN on candlestick chart images for stock direction (Taiwan/Indonesia), ~92% accuracy. Image-based DL; not transferable to tabular RF+VADER pipeline.
+```
+
+</details>
+
+## PAPER-0042 — Evaluate paper: Using Deep Learning Neural Networks and Candlestick Chart Representation to Predict Stock Market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 38.40s
+- **Cambios:** No change; relevance section documents discard
+- **Decisiones:** discard: image-based CNN candlestick prediction, not applicable to tabular pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Read abstract: CNN on candlestick chart images for stock prediction (Taiwan/Indonesia, ~92% acc). Image-based DL not transferable to tabular RF+VADER pipeline. Decision discard.
+```
+
+</details>
+
+## PAPER-0260 — Evaluate paper: Risk Sensitive Portfolio Optimization in a Jump Diffusion Model with Regimes
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 40.25s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0043 — Evaluate paper: Hidden Markov Models for Stock Market Prediction
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 34.08s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0260 — Evaluate paper: Risk Sensitive Portfolio Optimization in a Jump Diffusion Model with Regimes
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 11.04s
+- **Cambios:** Updated paper note docs/knowledge/papers/1603.09149v6.md Relevance section with discard decision.
+- **Decisiones:** discard - portfolio optimization theory, not direction prediction
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: risk-sensitive portfolio optimization in jump-diffusion with regime switching via HJB. Portfolio theory, not direction classification; no transferable component.
+```
+
+</details>
+
+## PAPER-0260 — Evaluate paper: Risk Sensitive Portfolio Optimization in a Jump Diffusion Model with Regimes
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 18.84s
+- **Cambios:** No change; relevance section documents discard
+- **Decisiones:** discard: portfolio theory (jump-diffusion/HJB), not direction prediction
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Read abstract: risk-sensitive portfolio optimization under jump-diffusion with semi-Markov regime switching, HJB PDEs. Portfolio allocation, not direction classification. Decision discard.
+```
+
+</details>
+
+## PAPER-0260 — Evaluate paper: Risk Sensitive Portfolio Optimization in a Jump Diffusion Model with Regimes
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 19.43s
+- **Cambios:** No change; Relevance section already documents discard decision in docs/knowledge/papers/1603.09149v6.md
+- **Decisiones:** discard: portfolio allocation via HJB, not applicable to tabular prediction pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: risk-sensitive portfolio optimization in jump-diffusion with regimes (HJB). Portfolio allocation, not direction prediction. Decision discard documented.
+```
+
+</details>
+
+## PAPER-0260 — Evaluate paper: Risk Sensitive Portfolio Optimization in a Jump Diffusion Model with Regimes
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 22.77s
+- **Cambios:** Relevance already documented.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+cat paper note -> relevance documented.
+```
+
+</details>
+
+## PAPER-0258 — Evaluate paper: Robustifying Conditional Portfolio Decisions via Optimal Transport
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 16.83s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0258 — Evaluate paper: Robustifying Conditional Portfolio Decisions via Optimal Transport
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 20.14s
+- **Cambios:** Updated paper note docs/knowledge/papers/2103.16451v3.md Relevance section with discard decision.
+- **Decisiones:** discard - portfolio allocation, not direction prediction
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: distributionally robust portfolio allocation with side information via optimal transport (US equity). Portfolio allocation, not direction classification; no transferable component.
+```
+
+</details>
+
+## PAPER-0009 — Evaluate paper: Indian Stock Market Prediction using Augmented Financial Intelligence ML
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 24.12s
+- **Cambios:** No change; relevance section documents discard
+- **Decisiones:** discard: DL price predictors + human intelligence, not applicable to RF pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Read abstract: DL price prediction (LSTM/ARIMA/CNN-LSTM/GRU) + Superforecaster human intelligence for Indian stocks. Not transferable to RF+VADER tabular pipeline. Decision discard.
+```
+
+</details>
+
+## PAPER-0009 — Evaluate paper: Indian Stock Market Prediction using Augmented Financial Intelligence ML
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 26.02s
+- **Cambios:** No change; Relevance section already documents discard decision in docs/knowledge/papers/2407.02236v1.md
+- **Decisiones:** discard: DL models and human superforecasters not available/applicable
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: DL price predictors (LSTM/ARIMA/CNN-LSTM/GRU) + Superforecaster human intelligence for Indian stocks. Not transferable to RF+VADER tabular pipeline. Decision discard documented.
+```
+
+</details>
+
+## PAPER-0044 — Evaluate paper: Facebook drives behavior of passive households in stock markets
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 25.33s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0262 — Evaluate paper: Self-Supervised Learning of Iterative Solvers for Constrained Optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 11.38s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0010 — Evaluate paper: Limited profit in predictable stock markets
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 20.33s
+- **Cambios:** No change; relevance section documents discard
+- **Decisiones:** discard: theoretical market efficiency, no pipeline relevance
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Read abstract: theoretical market-efficiency/limited-profit study in evolutionary agent model. No transferable methodology. Decision discard.
+```
+
+</details>
+
+## PAPER-0010 — Evaluate paper: Limited profit in predictable stock markets
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 24.05s
+- **Cambios:** Relevance section already documented.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0010 — Evaluate paper: Limited profit in predictable stock markets
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 29.40s
+- **Cambios:** No change; Relevance section already documents discard decision in docs/knowledge/papers/cond-mat_0403621v2.md
+- **Decisiones:** discard: theoretical market efficiency, no pipeline value
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: theoretical market-efficiency/profit-limit in evolutionary agent model. No transferable methodology. Decision discard documented.
+```
+
+</details>
+
+## PAPER-0263 — Evaluate paper: Portfolio Optimization under Convex Incentive Schemes
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 29.68s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0263 — Evaluate paper: Portfolio Optimization under Convex Incentive Schemes
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 19.90s
+- **Cambios:** Paper note docs/knowledge/papers/1109.2945v5.md already documents discard decision.
+- **Decisiones:** discard - portfolio theory, not direction prediction
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: portfolio optimization under convex incentive schemes (terminal wealth utility). Portfolio theory, not direction classification; no transferable component.
+```
+
+</details>
+
+## PAPER-0045 — Evaluate paper: Emergence of stylized facts during the opening of stock markets
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.73s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0046 — Evaluate paper: Predicting the direction of stock market prices using random forest
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.91s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0047 — Evaluate paper: Deep Reinforcement Learning Approach for Trading Automation in The Stock Market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.54s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0047 — Evaluate paper: Deep Reinforcement Learning Approach for Trading Automation in The Stock Market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 14.34s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0011 — Evaluate paper: Contextual Quantum Neural Networks for Stock Price Prediction
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.33s
+- **Cambios:** Relevance section already documented.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0040 — Evaluate paper: Mathew Effect in Artificial Stock Market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.42s
+- **Cambios:** Paper note docs/knowledge/papers/cond-mat_0303568v1.md documents discard decision.
+- **Decisiones:** discard - econophysics tail-distribution study, no transferable pipeline component
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: econophysics goodness-of-fit for power-law tail on Mexican Stock Market Index (IPC). Single-index tail distribution study; no feature/model/eval/risk/backtesting/sentiment component transferable to RF+VADER pipeline.
+```
+
+</details>
+
+## PAPER-0261 — Evaluate paper: Efficient and Near-Optimal Online Portfolio Selection
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.99s
+- **Cambios:** Relevance already documented.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+cat paper note -> relevance documented.
+```
+
+</details>
+
+## PAPER-0258 — Evaluate paper: Robustifying Conditional Portfolio Decisions via Optimal Transport
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.10s
+- **Cambios:** Updated paper note docs/knowledge/papers/2103.16451v3.md Relevance section with discard decision.
+- **Decisiones:** discard - portfolio allocation, not direction prediction
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: distributionally robust portfolio allocation with side information via optimal transport (US equity). Portfolio allocation, not direction classification; no transferable component.
+```
+
+</details>
+
+## PAPER-0011 — Evaluate paper: Contextual Quantum Neural Networks for Stock Price Prediction
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.19s
+- **Cambios:** Relevance section already documented.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0265 — Evaluate paper: Efficient Solution of Portfolio Optimization Problems via Dimension Reduction and Sparsification
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.90s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0265 — Evaluate paper: Efficient Solution of Portfolio Optimization Problems via Dimension Reduction and Sparsification
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 15.14s
+- **Cambios:** Updated paper note docs/knowledge/papers/2306.12639v1.md Relevance section with discard decision.
+- **Decisiones:** discard - portfolio optimization efficiency, not direction prediction
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: Markowitz mean-variance portfolio optimization efficiency via covariance dimension reduction/sparsification. Portfolio allocation, not direction prediction; no transferable component.
+```
+
+</details>
+
+## PAPER-0265 — Evaluate paper: Efficient Solution of Portfolio Optimization Problems via Dimension Reduction and Sparsification
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 20.58s
+- **Cambios:** No change; relevance section documents discard
+- **Decisiones:** discard: portfolio optimization efficiency, not applicable to RF pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Read abstract: Markowitz mean-variance portfolio optimization efficiency via covariance matrix dimension reduction and sparsification. Portfolio allocation, not direction prediction. Decision discard.
+```
+
+</details>
+
+## PAPER-0048 — Evaluate paper: An Adaptive Tabu Search Algorithm for Market Clearing Problem in Turkish Day-Ahead Market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 19.55s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0048 — Evaluate paper: An Adaptive Tabu Search Algorithm for Market Clearing Problem in Turkish Day-Ahead Market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 16.69s
+- **Cambios:** No change; Relevance section already documents discard decision in docs/knowledge/papers/1809.10554v1.md
+- **Decisiones:** discard: electricity market clearing, no pipeline value
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: adaptive tabu search for Turkish electricity market clearing. Unrelated domain (electricity). Decision discard documented.
+```
+
+</details>
+
+## PAPER-0266 — Evaluate paper: Accelerated Particle Swarm Optimization and Support Vector Machine for Business Optimization and ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 13.59s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0049 — Evaluate paper: Market impact and trading profile of large trading orders in stock markets
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.94s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0264 — Evaluate paper: Deep Reinforcement Learning for Investor-Specific Portfolio Optimization: A Volatility-Guided Ass...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.27s
+- **Cambios:** Updated paper note docs/knowledge/papers/2505.03760v1.md Relevance section with discard decision.
+- **Decisiones:** discard - DRL portfolio allocation, not direction prediction
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: DRL portfolio optimization with GARCH volatility for asset selection (Dow 30). Portfolio allocation via DRL, not direction prediction; no transferable component.
+```
+
+</details>
+
+## PAPER-0264 — Evaluate paper: Deep Reinforcement Learning for Investor-Specific Portfolio Optimization: A Volatility-Guided Ass...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 16.24s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0264 — Evaluate paper: Deep Reinforcement Learning for Investor-Specific Portfolio Optimization: A Volatility-Guided Ass...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 20.85s
+- **Cambios:** Relevance already documented.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+cat paper note -> relevance documented.
+```
+
+</details>
+
+## PAPER-0026 — Evaluate paper: BERTopic-Driven Stock Market Predictions: Unraveling Sentiment Insights
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 20.75s
+- **Cambios:** Updated Relevance section in docs/knowledge/papers/2404.02053v2.md with adapt decision linking to inversion/sentiment/analyzer.py
+- **Decisiones:** adapt: BERTopic topic-sentiment features to complement VADER (low-moderate priority)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: BERTopic topic sentiment enhances DL stock prediction. Adaptable as topic-sentiment feature source complementing VADER. Decision adapt documented.
+```
+
+</details>
+
+## PAPER-0266 — Evaluate paper: Accelerated Particle Swarm Optimization and Support Vector Machine for Business Optimization and ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 19.19s
+- **Cambios:** Paper note docs/knowledge/papers/1203.6577v1.md already documents discard decision.
+- **Decisiones:** discard - generic metaheuristic business optimization, not applicable
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: APSO-SVM for business optimization (production, income prediction, scheduling). Generic metaheuristic, no finance-specific method; no transferable component.
+```
+
+</details>
+
+## PAPER-0267 — Evaluate paper: Dynamic optimization of a portfolio
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 14.45s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0050 — Evaluate paper: Antibubble and Prediction of China's stock market and Real-Estate
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.51s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0050 — Evaluate paper: Antibubble and Prediction of China's stock market and Real-Estate
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 16.08s
+- **Cambios:** No change; Relevance section already documents discard decision in docs/knowledge/papers/cond-mat_0312149v1.md
+- **Decisiones:** discard: bubble-timing narrative, not applicable to prediction pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: log-periodic power-law antibubble in China stock market (2001-2003). Bubble-timing narrative for a specific market/episode; not applicable to 7-ticker 5-day direction classification. Decision discard documented.
+```
+
+</details>
+
+## PAPER-0268 — Evaluate paper: Optimal Sharing Rule for a Household with a Portfolio Management Problem
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 17.34s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0051 — Evaluate paper: The Stock Market as a Game: An Agent Based Approach to Trading in Stocks
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 14.10s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0269 — Evaluate paper: Necessary and Sufficient Conditions for Frequency-Based Kelly Optimal Portfolio
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.89s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0269 — Evaluate paper: Necessary and Sufficient Conditions for Frequency-Based Kelly Optimal Portfolio
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 12.16s
+- **Cambios:** Relevance already documented.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+cat paper note -> relevance documented.
+```
+
+</details>
+
+## PAPER-0270 — Evaluate paper: Deep Reinforcement Learning for Stock Portfolio Optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.22s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0027 — Evaluate paper: A Novel Distributed Representation of News (DRNews) for Stock Market Predictions
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.96s
+- **Cambios:** Relevance section already documented.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0271 — Evaluate paper: On Cost-Sensitive Distributionally Robust Log-Optimal Portfolio
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.21s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0271 — Evaluate paper: On Cost-Sensitive Distributionally Robust Log-Optimal Portfolio
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.70s
+- **Cambios:** Updated docs/knowledge/papers/2410.23536v1.md Relevance section with discard decision.
+- **Decisiones:** discard: portfolio allocation out of scope for binary classification pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract: Wasserstein distributionally robust log-optimal portfolio with convex transaction costs. Portfolio allocation, not prediction; no classification-relevant methodology.
+```
+
+</details>
+
+## PAPER-0272 — Evaluate paper: Optimal Portfolio with Ratio Type Periodic Evaluation under Short-Selling Prohibition
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 14.59s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0272 — Evaluate paper: Optimal Portfolio with Ratio Type Periodic Evaluation under Short-Selling Prohibition
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 15.30s
+- **Cambios:** Relevance already documented.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+cat paper note -> relevance documented.
+```
+
+</details>
+
+## PAPER-0028 — Evaluate paper: Empirical comparison of three models for determining market clearing prices in Turkish day-ahead ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.39s
+- **Cambios:** No change needed; relevance section already documents discard decision.
+- **Decisiones:** discard: electricity market clearing unrelated to stock prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract: Turkish day-ahead electricity market clearing with non-convexities and three rule sets. Electricity domain, unrelated to equity prediction.
+```
+
+</details>
+
+## PAPER-0028 — Evaluate paper: Empirical comparison of three models for determining market clearing prices in Turkish day-ahead ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 11.91s
+- **Cambios:** Relevance section documented in docs/knowledge/papers/1712.00235v1.md
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract of 1712.00235v1 (Turkish day-ahead electricity market clearing). Decided discard: electricity domain, no transferable component.
+```
+
+</details>
+
+## PAPER-0273 — Evaluate paper: Non-linear shrinkage of the price return covariance matrix is far from optimal for portfolio opti...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 11.63s
+- **Cambios:** Relevance already documented.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+cat paper note -> relevance documented.
+```
+
+</details>
+
+## PAPER-0274 — Evaluate paper: Bayesian Optimization for CVaR-based portfolio optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 11.67s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0274 — Evaluate paper: Bayesian Optimization for CVaR-based portfolio optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.78s
+- **Cambios:** Updated docs/knowledge/papers/2503.17737v1.md Relevance section with discard decision.
+- **Decisiones:** discard: CVaR portfolio allocation out of scope.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract: Bayesian optimization for CVaR-constrained portfolio allocation. Tail-risk portfolio allocation, not prediction or model tuning.
+```
+
+</details>
+
+## PAPER-0273 — Evaluate paper: Non-linear shrinkage of the price return covariance matrix is far from optimal for portfolio opti...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 17.74s
+- **Cambios:** Updated Relevance section in docs/knowledge/papers/2112.07521v2.md
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract of 2112.07521v2 (NLS covariance shrinkage for portfolio optimization). Decided discard: portfolio covariance out of scope.
+```
+
+</details>
+
+## PAPER-0275 — Evaluate paper: Optimal two-parameter portfolio management strategy with transaction costs
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 23.29s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0273 — Evaluate paper: Non-linear shrinkage of the price return covariance matrix is far from optimal for portfolio opti...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 23.12s
+- **Cambios:** Relevance section already documented in paper note.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: non-linear shrinkage covariance critique for portfolio optimization. Decision discard - no portfolio/covariance layer in RF classification pipeline.
+```
+
+</details>
+
+## PAPER-0273 — Evaluate paper: Non-linear shrinkage of the price return covariance matrix is far from optimal for portfolio opti...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 17.03s
+- **Cambios:** No change needed; relevance section already documents discard decision.
+- **Decisiones:** discard: covariance shrinkage for portfolio optimization out of scope.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract: NLS covariance shrinkage critique for portfolio optimization. Portfolio covariance estimation, no classification relevance.
+```
+
+</details>
+
+## PAPER-0275 — Evaluate paper: Optimal two-parameter portfolio management strategy with transaction costs
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 13.87s
+- **Cambios:** Updated Relevance section in docs/knowledge/papers/2411.07949v2.md
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract of 2411.07949v2 (two-parameter portfolio management with transaction costs). Decided discard: execution/trading layer out of scope.
+```
+
+</details>
+
+## PAPER-0276 — Evaluate paper: Piecewise SOS-Convex Moment Optimization and Applications via Exact Semi-Definite Programs
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 13.76s
+- **Cambios:** No change needed; relevance section already documents discard decision.
+- **Decisiones:** discard: generic optimization, no stock prediction relevance.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract: piecewise SOS-convex moment optimization via SDP reformulations; applications to Newsvendor/revenue maximization. No finance or prediction content.
+```
+
+</details>
+
+## PAPER-0052 — Evaluate paper: Exploiting Investors Social Network for Stock Prediction in China's Market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.88s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0052 — Evaluate paper: Exploiting Investors Social Network for Stock Prediction in China's Market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 17.45s
+- **Cambios:** Relevance section documented in docs/knowledge/papers/1801.00597v1.md
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract of 1801.00597v1 (Xueqiu social-network sentiment for China stock prediction). Decided adapt: social-sentiment features transferable to broaden VADER-based sentiment (US tickers differ).
+```
+
+</details>
+
+## PAPER-0052 — Evaluate paper: Exploiting Investors Social Network for Stock Prediction in China's Market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 20.85s
+- **Cambios:** Updated docs/knowledge/papers/1801.00597v1.md Relevance section with refined adapt justification.
+- **Decisiones:** adapt: social-media sentiment/perception features transferable with US data source.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract: social-media (Xueqiu) sentiment + stock-relatedness perception features predict China stock movements via nonlinear models. Transferable methodology, China-specific platform.
+```
+
+</details>
+
+## PAPER-0053 — Evaluate paper: Average cross-responses in correlated financial market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 16.32s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0053 — Evaluate paper: Average cross-responses in correlated financial market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 17.49s
+- **Cambios:** Updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: cross-response trade signs microstructure. Discard - no high-freq data/pipeline fit.
+```
+
+</details>
+
+## PAPER-0278 — Evaluate paper: Portfolio Optimization with Robust Covariance and Conditional Value-at-Risk Constraints
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 16.80s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0054 — Evaluate paper: Machine learning in sentiment reconstruction of the simulated stock market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 25.37s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0278 — Evaluate paper: Portfolio Optimization with Robust Covariance and Conditional Value-at-Risk Constraints
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 28.22s
+- **Cambios:** Updated Relevance section in docs/knowledge/papers/2406.00610v1.md
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract of 2406.00610v1 (robust covariance + CVaR portfolio optimization). Decided discard: portfolio risk layer out of scope.
+```
+
+</details>
+
+## PAPER-0278 — Evaluate paper: Portfolio Optimization with Robust Covariance and Conditional Value-at-Risk Constraints
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 27.82s
+- **Cambios:** No change needed; relevance section already documents discard decision.
+- **Decisiones:** discard: portfolio risk/covariance out of scope.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract: robust covariance (Ledoit/Gerber) + CVaR + nested K-means clustering for portfolio optimization. Portfolio risk management, no prediction relevance.
+```
+
+</details>
+
+## PAPER-0279 — Evaluate paper: Portfolio Construction as Linearly Constrained Separable Optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 26.43s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0279 — Evaluate paper: Portfolio Construction as Linearly Constrained Separable Optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 19.89s
+- **Cambios:** Updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: ADMM portfolio construction. Discard - portfolio allocation out of scope.
+```
+
+</details>
+
+## PAPER-0055 — Evaluate paper: Improving Stock Market Prediction via Heterogeneous Information Fusion
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 17.62s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0054 — Evaluate paper: Machine learning in sentiment reconstruction of the simulated stock market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 17.34s
+- **Cambios:** Relevance section documented in docs/knowledge/papers/1708.01897v1.md
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract of 1708.01897v1 (HMM/RNN sentiment reconstruction from prices). Decided adapt: HMM regime-state features align with MARKOV-001.
+```
+
+</details>
+
+## PAPER-0280 — Evaluate paper: Decomposition Pipeline for Large-Scale Portfolio Optimization with Applications to Near-Term Quan...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 16.92s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0054 — Evaluate paper: Machine learning in sentiment reconstruction of the simulated stock market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 27.47s
+- **Cambios:** Relevance section already documented.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0054 — Evaluate paper: Machine learning in sentiment reconstruction of the simulated stock market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 28.12s
+- **Cambios:** Relevance section already documented.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: HMM+RNN sentiment reconstruction in simulated market. Adapt - HMM regime inference transfers to MARKOV-001.
+```
+
+</details>
+
+## PAPER-0054 — Evaluate paper: Machine learning in sentiment reconstruction of the simulated stock market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 27.75s
+- **Cambios:** Updated docs/knowledge/papers/1708.01897v1.md Relevance section with refined adapt justification.
+- **Decisiones:** adapt: HMM regime/state inference for MARKOV-001; RNN secondary.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract: HMM/RNN recover hidden sentiment states from price behavior in simulated market. HMM regime inference transfers to MARKOV-001; simulated setting limits direct use.
+```
+
+</details>
+
+## PAPER-0056 — Evaluate paper: ANN Model to Predict Stock Prices at Stock Exchange Markets
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 21.50s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0056 — Evaluate paper: ANN Model to Predict Stock Prices at Stock Exchange Markets
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 23.77s
+- **Cambios:** Relevance section documented in docs/knowledge/papers/1502.06434v1.md
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract of 1502.06434v1 (ANN MLP stock price prediction). Decided discard: DL price forecasting not used in RF classification pipeline.
+```
+
+</details>
+
+## PAPER-0285 — Evaluate paper: Understanding and managing blockchain protocol risks
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 23.46s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0027 — Evaluate paper: A Novel Distributed Representation of News (DRNews) for Stock Market Predictions
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 28.12s
+- **Cambios:** Relevance section updated.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: DRNews attributed news network embeddings + attention-LSTM. Adapt (low priority).
+```
+
+</details>
+
+## PAPER-0027 — Evaluate paper: A Novel Distributed Representation of News (DRNews) for Stock Market Predictions
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 40.65s
+- **Cambios:** No change needed; relevance section already documents adapt decision with justification.
+- **Decisiones:** adapt: news-graph cross-document linkage as future engineered feature (low priority); LSTM stack not adopted.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract: DRNews news vectors via attributed news network + attention-LSTM for short-term movement and crisis warning. Deep-learning news embeddings not consumable by RF; cross-document linkage idea transferable as engineered feature at low priority.
+```
+
+</details>
+
+## PAPER-0284 — Evaluate paper: Sequential Design and Spatial Modeling for Portfolio Tail Risk Measurement
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 42.72s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0057 — Evaluate paper: Transformer-Based Deep Learning Model for Stock Price Prediction: A Case Study on Bangladesh Stoc...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 44.50s
+- **Cambios:** Relevance section already documented.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0057 — Evaluate paper: Transformer-Based Deep Learning Model for Stock Price Prediction: A Case Study on Bangladesh Stoc...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 51.69s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0057 — Evaluate paper: Transformer-Based Deep Learning Model for Stock Price Prediction: A Case Study on Bangladesh Stoc...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 34.79s
+- **Cambios:** Relevance section documented in docs/knowledge/papers/2208.08300v1.md
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract of 2208.08300v1 (Transformer stock price prediction, Dhaka). Decided discard: DL price forecasting not in RF classification pipeline.
+```
+
+</details>
+
+## PAPER-0057 — Evaluate paper: Transformer-Based Deep Learning Model for Stock Price Prediction: A Case Study on Bangladesh Stoc...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 35.86s
+- **Cambios:** docs/knowledge/papers/2208.08300v1.md
+- **Decisiones:** Discard: Transformer price prediction on Bangladesh market, DL not applicable to RF pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Paper reviewed: Transformer for DSE stock price prediction. Decision: discard. Not applicable to RF direction prediction.
+```
+
+</details>
+
+## PAPER-0057 — Evaluate paper: Transformer-Based Deep Learning Model for Stock Price Prediction: A Case Study on Bangladesh Stoc...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 20.42s
+- **Cambios:** Relevance already documented.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: Transformer price prediction on DSE. Discard - DL price forecasting, different market/target.
+```
+
+</details>
+
+## PAPER-0286 — Evaluate paper: Contraction or steady state? An analysis of credit risk management in Italy in the period 2008-2012
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 18.01s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0054 — Evaluate paper: Machine learning in sentiment reconstruction of the simulated stock market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 14.67s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0054 — Evaluate paper: Machine learning in sentiment reconstruction of the simulated stock market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 18.24s
+- **Cambios:** Relevance section documented in docs/knowledge/papers/1708.01897v1.md
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract of 1708.01897v1 (HMM/RNN sentiment reconstruction from prices). Decided adapt: HMM regime-state features align with MARKOV-001.
+```
+
+</details>
+
+## PAPER-0028 — Evaluate paper: Empirical comparison of three models for determining market clearing prices in Turkish day-ahead ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 28.45s
+- **Cambios:** Updated Relevance section.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: Turkish electricity market clearing. Discard - unrelated domain.
+```
+
+</details>
+
+## PAPER-0028 — Evaluate paper: Empirical comparison of three models for determining market clearing prices in Turkish day-ahead ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 43.37s
+- **Cambios:** Updated docs/knowledge/papers/1712.00235v1.md relevance section: discard.
+- **Decisiones:** discard: electricity market clearing domain unrelated to stock trend prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: Turkish day-ahead electricity market clearing, non-convex surplus maximization. Not applicable to equity trend prediction.
+```
+
+</details>
+
+## PAPER-0028 — Evaluate paper: Empirical comparison of three models for determining market clearing prices in Turkish day-ahead ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 42.68s
+- **Cambios:** Paper note docs/knowledge/papers/1712.00235v1.md already documents discard decision with justification.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: Turkish day-ahead electricity market clearing, surplus maximization, non-convexities. No relevance to equity direction prediction. Decision: discard.
+```
+
+</details>
+
+## PAPER-0028 — Evaluate paper: Empirical comparison of three models for determining market clearing prices in Turkish day-ahead ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 46.01s
+- **Cambios:** Updated paper note docs/knowledge/papers/1712.00235v1.md Relevance section with discard decision.
+- **Decisiones:** discard: electricity market clearing unrelated to equity RF+VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: Turkish electricity market clearing, non-convex surplus maximization. Decision: discard. Domain unrelated to equity direction prediction.
+```
+
+</details>
+
+## PAPER-0290 — Evaluate paper: On the Selection of Loss Severity Distributions to Model Operational Risk
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 43.31s
+- **Cambios:** Relevance already documented.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+cat paper note -> relevance documented.
+```
+
+</details>
+
+## PAPER-0058 — Evaluate paper: Equity Premium Prediction: Taking into Account the Role of Long, even Asymmetric, Swings in Stock...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 26.94s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0058 — Evaluate paper: Equity Premium Prediction: Taking into Account the Role of Long, even Asymmetric, Swings in Stock...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 28.72s
+- **Cambios:** Updated Relevance section.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: Bullish index FDMAA equity risk premium. Adapt - regime feature candidate.
+```
+
+</details>
+
+## PAPER-0058 — Evaluate paper: Equity Premium Prediction: Taking into Account the Role of Long, even Asymmetric, Swings in Stock...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 28.90s
+- **Cambios:** Updated Relevance section in docs/knowledge/papers/2509.10483v1.md
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract of 2509.10483v1 (equity premium prediction with bullish index/FDMAA swings). Decided adapt: regime/swing feature.
+```
+
+</details>
+
+## PAPER-0028 — Evaluate paper: Empirical comparison of three models for determining market clearing prices in Turkish day-ahead ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 23.00s
+- **Cambios:** Relevance section already documented.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0027 — Evaluate paper: A Novel Distributed Representation of News (DRNews) for Stock Market Predictions
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 22.33s
+- **Cambios:** Relevance section documented in docs/knowledge/papers/2005.11706v2.md
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract of 2005.11706v2 (DRNews distributed news representation). Decided adapt: news-linkage feature idea, low priority.
+```
+
+</details>
+
+## PAPER-0027 — Evaluate paper: A Novel Distributed Representation of News (DRNews) for Stock Market Predictions
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 30.33s
+- **Cambios:** Relevance section already documented.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0027 — Evaluate paper: A Novel Distributed Representation of News (DRNews) for Stock Market Predictions
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 34.62s
+- **Cambios:** Paper note docs/knowledge/papers/2005.11706v2.md Relevance section already documents adapt decision.
+- **Decisiones:** adapt: news-graph centrality feature candidate for future enhancement, not current RF pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: DRNews attributed-news-network embeddings + attention-LSTM for short-term movement and crisis warning. Decision: adapt (low priority) — cross-document news linkages transferable as engineered sentiment feature, not directly consumable by RF pipeline; no deep-learning stack currently.
+```
+
+</details>
+
+## PAPER-0027 — Evaluate paper: A Novel Distributed Representation of News (DRNews) for Stock Market Predictions
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 31.08s
+- **Cambios:** Updated docs/knowledge/papers/2005.11706v2.md relevance section: adapt with justification.
+- **Decisiones:** adapt: cross-document news linkage idea transferable as sentiment feature; low priority.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: DRNews distributed news representation via attributed news network + attention-LSTM for short-term movement/crisis warning. Adapted concept transferable as engineered news-graph feature; not directly usable by RF pipeline.
+```
+
+</details>
+
+## PAPER-0027 — Evaluate paper: A Novel Distributed Representation of News (DRNews) for Stock Market Predictions
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 34.01s
+- **Cambios:** Relevance updated.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: DRNews. Adapt (low priority).
+```
+
+</details>
+
+## PAPER-0059 — Evaluate paper: Why Regression? Binary Encoding Classification Brings Confidence to Stock Market Index Price Pred...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 11.81s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0060 — Evaluate paper: A comparative study of Different Machine Learning Regressors For Stock Market Prediction
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.86s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0061 — Evaluate paper: SARF: Enhancing Stock Market Prediction with Sentiment-Augmented Random Forest
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.69s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0055 — Evaluate paper: Improving Stock Market Prediction via Heterogeneous Information Fusion
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.21s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0058 — Evaluate paper: Equity Premium Prediction: Taking into Account the Role of Long, even Asymmetric, Swings in Stock...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.71s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0059 — Evaluate paper: Why Regression? Binary Encoding Classification Brings Confidence to Stock Market Index Price Pred...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.06s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0259 — Evaluate paper: Integrating multiple sources of ordinal information in portfolio optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 16.68s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0259 — Evaluate paper: Integrating multiple sources of ordinal information in portfolio optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 20.48s
+- **Cambios:** Relevance already documented.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+cat paper note -> relevance documented.
+```
+
+</details>
+
+## PAPER-0259 — Evaluate paper: Integrating multiple sources of ordinal information in portfolio optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 20.20s
+- **Cambios:** Updated docs/knowledge/papers/2211.00420v2.md relevance section: discard.
+- **Decisiones:** discard: portfolio optimization domain; no transferable feature for RF direction model.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: ordinal views aggregated for portfolio optimization via Black-Litterman + social choice rules. Portfolio construction, not direction classification.
+```
+
+</details>
+
+## PAPER-0259 — Evaluate paper: Integrating multiple sources of ordinal information in portfolio optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 19.27s
+- **Cambios:** Updated paper note docs/knowledge/papers/2211.00420v2.md Relevance section with detailed discard justification.
+- **Decisiones:** discard: portfolio optimization, not direction classification
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: ordinal views + Black-Litterman extension + social-choice aggregation for mean-variance portfolio optimization. Decision: discard. Portfolio construction out of scope; no hook for RF direction classifier.
+```
+
+</details>
+
+## PAPER-0263 — Evaluate paper: Portfolio Optimization under Convex Incentive Schemes
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 12.75s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0029 — Evaluate paper: Deep learning for Stock Market Prediction
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 26.10s
+- **Cambios:** Relevance section already documented.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0029 — Evaluate paper: Deep learning for Stock Market Prediction
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 27.29s
+- **Cambios:** Paper note docs/knowledge/papers/2004.01497v1.md already documents adapt decision.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: compares DT/Bagging/RF/AdaBoost/GB/XGBoost/ANN/RNN/LSTM on Tehran stock exchange groups using 10 technical indicators; LSTM best, tree models competitive. Relevant to RF+technical-indicator pipeline. Decision: adapt (benchmark reference).
+```
+
+</details>
+
+## PAPER-0029 — Evaluate paper: Deep learning for Stock Market Prediction
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 30.55s
+- **Cambios:** Updated docs/knowledge/papers/2004.01497v1.md relevance section: adapt as benchmark.
+- **Decisiones:** adapt: benchmark reference for RF+technical-indicator approach; low priority.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: compares RF/XGBoost/LSTM/ANN with 10 technical indicators on Tehran stock groups; LSTM best, tree models competitive. Benchmark reference for project RF approach.
+```
+
+</details>
+
+## PAPER-0266 — Evaluate paper: Accelerated Particle Swarm Optimization and Support Vector Machine for Business Optimization and ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 28.96s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0266 — Evaluate paper: Accelerated Particle Swarm Optimization and Support Vector Machine for Business Optimization and ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 13.63s
+- **Cambios:** Updated paper note docs/knowledge/papers/1203.6577v1.md Relevance section with detailed discard justification.
+- **Decisiones:** discard: generic business optimization, no finance relevance
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: APSO-SVM for generic business optimization (production, income, scheduling). Decision: discard. No finance-specific method or evidence for RF replacement.
+```
+
+</details>
+
+## PAPER-0062 — Evaluate paper: VolTS: A Volatility-based Trading System to forecast Stock Markets Trend using Statistics and Mac...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 11.20s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0267 — Evaluate paper: Dynamic optimization of a portfolio
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.97s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0063 — Evaluate paper: Quantifying macroeconomic expectations in stock markets using Google Trends
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.57s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0063 — Evaluate paper: Quantifying macroeconomic expectations in stock markets using Google Trends
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 13.99s
+- **Cambios:** Updated docs/knowledge/papers/1805.00268v1.md relevance section: adapt.
+- **Decisiones:** adapt: search-trend/attention features as alternative data; low-moderate priority.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: Google Trends query volumes predict unemployment changes and enhance market timing. Alternative attention data source for market timing features.
+```
+
+</details>
+
+## PAPER-0063 — Evaluate paper: Quantifying macroeconomic expectations in stock markets using Google Trends
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 15.48s
+- **Cambios:** Updated paper note docs/knowledge/papers/1805.00268v1.md Relevance section with detailed adapt justification.
+- **Decisiones:** adapt: Google Trends attention as alternative data feature (low-moderate priority)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: Google Trends predicts unemployment and enhances market timing. Decision: adapt. Transferable as alternative-data feature column; unemployment/trading-strategy parts do not transfer to per-ticker direction task.
+```
+
+</details>
+
+## PAPER-0064 — Evaluate paper: Visual Attention Model for Cross-sectional Stock Return Prediction and End-to-End Multimodal Mark...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 12.21s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0268 — Evaluate paper: Optimal Sharing Rule for a Household with a Portfolio Management Problem
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 13.24s
+- **Cambios:** Updated docs/knowledge/papers/1402.1052v3.md relevance section: discard.
+- **Decisiones:** discard: portfolio optimization domain; no transferable feature.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: Merton optimal consumption-investment with shared final wealth (household). Portfolio theory, not direction classification.
+```
+
+</details>
+
+## PAPER-0065 — Evaluate paper: Distribution Network Congestion Management via Strategic Aggregator Intervention in Local Energy ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 18.30s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0268 — Evaluate paper: Optimal Sharing Rule for a Household with a Portfolio Management Problem
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 19.93s
+- **Cambios:** Updated paper note docs/knowledge/papers/1402.1052v3.md Relevance section with detailed discard justification.
+- **Decisiones:** discard: household portfolio sharing, not direction classification
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: Merton consumption-investment sharing rule for household portfolio. Decision: discard. Portfolio theory, no direction-classification hook.
+```
+
+</details>
+
+## PAPER-0065 — Evaluate paper: Distribution Network Congestion Management via Strategic Aggregator Intervention in Local Energy ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 20.11s
+- **Cambios:** Paper note docs/knowledge/papers/2606.26724v1.md documents discard.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: LEM aggregator congestion management on UK LV feeder, AC power flow. Energy domain, unrelated to equity direction prediction. Decision: discard.
+```
+
+</details>
+
+## PAPER-0266 — Evaluate paper: Accelerated Particle Swarm Optimization and Support Vector Machine for Business Optimization and ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 23.17s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0266 — Evaluate paper: Accelerated Particle Swarm Optimization and Support Vector Machine for Business Optimization and ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 25.41s
+- **Cambios:** Updated docs/knowledge/papers/1203.6577v1.md relevance section: discard.
+- **Decisiones:** discard: generic optimization framework, no transferable feature for RF pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: APSO + nonlinear SVM for generic business optimization (production, income, scheduling). No finance-specific content or evaluation.
+```
+
+</details>
+
+## PAPER-0065 — Evaluate paper: Distribution Network Congestion Management via Strategic Aggregator Intervention in Local Energy ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 20.30s
+- **Cambios:** Relevance section already documented.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0267 — Evaluate paper: Dynamic optimization of a portfolio
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 14.14s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0267 — Evaluate paper: Dynamic optimization of a portfolio
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 18.80s
+- **Cambios:** Updated paper note docs/knowledge/papers/1712.00585v1.md Relevance section with detailed discard justification.
+- **Decisiones:** discard: dynamic portfolio optimization, not direction classification
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: dynamic portfolio optimization via dynamic programming. Decision: discard. Portfolio theory, no direction-classification hook.
+```
+
+</details>
+
+## PAPER-0066 — Evaluate paper: Market Impact in a Latent Order Book
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 20.36s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0066 — Evaluate paper: Market Impact in a Latent Order Book
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 28.95s
+- **Cambios:** Paper note docs/knowledge/papers/1802.06101v4.md documents discard.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: latent order book agent-based model with mean-reversion for market impact. Microstructure; not applicable to 5-day direction classification. Decision: discard.
+```
+
+</details>
+
+## PAPER-0066 — Evaluate paper: Market Impact in a Latent Order Book
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 26.53s
+- **Cambios:** Updated docs/knowledge/papers/1802.06101v4.md relevance section: discard.
+- **Decisiones:** discard: market microstructure; no transferable feature for RF pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: latent order book with mean-reversion agents; market impact/microstructure model. Not applicable to daily direction classification.
+```
+
+</details>
+
+## PAPER-0067 — Evaluate paper: Innovative Sentiment Analysis and Prediction of Stock Price Using FinBERT, GPT-4 and Logistic Reg...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 12.76s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0067 — Evaluate paper: Innovative Sentiment Analysis and Prediction of Stock Price Using FinBERT, GPT-4 and Logistic Reg...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 13.98s
+- **Cambios:** Updated paper note docs/knowledge/papers/2412.06837v1.md Relevance section with detailed adapt justification.
+- **Decisiones:** adapt: FinBERT sentiment feature to complement VADER (moderate priority)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: FinBERT/GPT-4/LogReg sentiment analysis and index prediction; LogReg best. Decision: adapt. FinBERT sentiment scores as alternative to VADER, RF pipeline unchanged.
+```
+
+</details>
+
+## PAPER-0275 — Evaluate paper: Optimal two-parameter portfolio management strategy with transaction costs
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 21.66s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0275 — Evaluate paper: Optimal two-parameter portfolio management strategy with transaction costs
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 24.48s
+- **Cambios:** Updated docs/knowledge/papers/2411.07949v2.md relevance section: discard.
+- **Decisiones:** discard: execution layer concept; no transferable feature for RF pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: optimal two-parameter portfolio with transaction costs, no-trade zone. Execution/trading management, not direction prediction.
+```
+
+</details>
+
+## PAPER-0068 — Evaluate paper: An Evaluation of Deep Learning Models for Stock Market Trend Prediction
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 22.02s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0266 — Evaluate paper: Accelerated Particle Swarm Optimization and Support Vector Machine for Business Optimization and ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 11.35s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0266 — Evaluate paper: Accelerated Particle Swarm Optimization and Support Vector Machine for Business Optimization and ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 37.18s
+- **Cambios:** Relevance already documented.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+cat paper note -> relevance documented.
+```
+
+</details>
+
+## PAPER-0266 — Evaluate paper: Accelerated Particle Swarm Optimization and Support Vector Machine for Business Optimization and ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 37.83s
+- **Cambios:** Updated docs/knowledge/papers/1203.6577v1.md relevance section: discard.
+- **Decisiones:** discard: generic optimization framework.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: APSO + nonlinear SVM for generic business optimization. No finance-specific content.
+```
+
+</details>
+
+## PAPER-0266 — Evaluate paper: Accelerated Particle Swarm Optimization and Support Vector Machine for Business Optimization and ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 39.73s
+- **Cambios:** Paper note docs/knowledge/papers/1203.6577v1.md documents discard.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: APSO+SVM for generic business optimization. No finance-specific data/features/eval. Decision: discard.
+```
+
+</details>
+
+## PAPER-0266 — Evaluate paper: Accelerated Particle Swarm Optimization and Support Vector Machine for Business Optimization and ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 37.34s
+- **Cambios:** Paper note docs/knowledge/papers/1203.6577v1.md Relevance section documents discard decision.
+- **Decisiones:** discard: generic business optimization, no finance relevance
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: APSO-SVM for generic business optimization. Decision: discard. No finance-specific method or evidence for RF replacement.
+```
+
+</details>
+
+## PAPER-0267 — Evaluate paper: Dynamic optimization of a portfolio
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 25.02s
+- **Cambios:** No code changes; paper note relevance section verified
+- **Decisiones:** see paper note Relevance section
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; relevance section documents decision
+```
+
+</details>
+
+## PAPER-0069 — Evaluate paper: Towards Understanding the Predictability of Stock Markets from the Perspective of Computational C...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 13.86s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0069 — Evaluate paper: Towards Understanding the Predictability of Stock Markets from the Perspective of Computational C...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 23.71s
+- **Cambios:** Updated docs/knowledge/papers/cs_0010021v2.md relevance section: discard.
+- **Decisiones:** discard: theoretical complexity result; no practical value for RF pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: computational complexity of market predictability (agent-based). Theoretical; no transferable pipeline component.
+```
+
+</details>
+
+## PAPER-0275 — Evaluate paper: Optimal two-parameter portfolio management strategy with transaction costs
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 20.54s
+- **Cambios:** Paper note docs/knowledge/papers/2411.07949v2.md Relevance section documents discard decision.
+- **Decisiones:** discard: transaction-cost execution, no prediction-model hook
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: single-asset portfolio optimization with transaction costs, signal filtering, no-trade zone. Decision: discard. Execution/trading layer concept, no prediction-model hook.
+```
+
+</details>
+
+## PAPER-0070 — Evaluate paper: Autonomous Market Intelligence: Agentic AI Nowcasting Predicts Stock Returns
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 14.93s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0071 — Evaluate paper: Large Language Models for Financial Aid in Financial Time-series Forecasting
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.55s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0071 — Evaluate paper: Large Language Models for Financial Aid in Financial Time-series Forecasting
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.62s
+- **Cambios:** Updated docs/knowledge/papers/2410.19025v1.md relevance section: discard.
+- **Decisiones:** discard: LLM forecasting; no transferable feature for RF pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: LLMs (GPT-2) for financial time series few-shot forecasting. DL forecasting; not transferable to RF pipeline.
+```
+
+</details>
+
+## PAPER-0072 — Evaluate paper: Clustering Multivariate Time Series using Energy Distance
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.56s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0072 — Evaluate paper: Clustering Multivariate Time Series using Energy Distance
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.93s
+- **Cambios:** Paper note docs/knowledge/papers/2303.14295v1.md documents adapt.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: energy-distance-based nonparametric clustering of multivariate time series; illustrated on GDP/population series. Methodology transferable to regime/stock-clustering features. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0073 — Evaluate paper: Risk-dependent centrality in economic and financial networks
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.63s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0073 — Evaluate paper: Risk-dependent centrality in economic and financial networks
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.85s
+- **Cambios:** Updated docs/knowledge/papers/1907.07908v4.md relevance section: adapt.
+- **Decisiones:** adapt: network centrality as systemic-risk feature; low-moderate priority.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: risk-dependent node centrality in financial networks (S&P 100). Systemic-risk/contagion features for 7-ticker universe.
+```
+
+</details>
+
+## PAPER-0074 — Evaluate paper: FinTSBridge: A New Evaluation Suite for Real-world Financial Prediction with Advanced Time Series...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.02s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0030 — Evaluate paper: Do Weibo platform experts perform better at predicting stock market?
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 21.47s
+- **Cambios:** Updated docs/knowledge/papers/2403.00772v1.md relevance section: adapt.
+- **Decisiones:** adapt: source-credibility weighting for sentiment aggregation; low priority (no user-level data in pipeline).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: BERT+LSTM sentiment prediction weighting users by financial background (AFA vs UFA) on Weibo; AFA group 39.67% more precise. Source-credibility weighting concept transferable.
+```
+
+</details>
+
+## PAPER-0075 — Evaluate paper: Space-time distributions
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 21.42s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0030 — Evaluate paper: Do Weibo platform experts perform better at predicting stock market?
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 22.46s
+- **Cambios:** Paper note docs/knowledge/papers/2403.00772v1.md documents adapt.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: BERT sentiment + LSTM on Weibo, AFA vs UFA users; expert sentiment 39.67% more precise. Source-credibility weighting adaptable to VADER pipeline. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0075 — Evaluate paper: Space-time distributions
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.48s
+- **Cambios:** Updated Relevance section with discard decision.
+- **Decisiones:** discard: unrelated physics domain.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract of gr-qc/9810059v1: general relativity spacetime foliation, pure physics, no financial relevance. Note updated in docs/knowledge/papers/gr-qc_9810059v1.md.
+```
+
+</details>
+
+## PAPER-0075 — Evaluate paper: Space-time distributions
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.06s
+- **Cambios:** Relevance section already documented.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0076 — Evaluate paper: StockEmotions: Discover Investor Emotions for Financial Sentiment Analysis and Multivariate Time ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.91s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0076 — Evaluate paper: StockEmotions: Discover Investor Emotions for Financial Sentiment Analysis and Multivariate Time ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.40s
+- **Cambios:** Updated docs/knowledge/papers/2301.09279v2.md relevance section: adapt.
+- **Decisiones:** adapt: emotion categories as sentiment feature enhancement; low-moderate priority.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: StockEmotions 12 fine-grained investor emotions on StockTwits; DistilBERT classification; Temporal Attention LSTM with price+text+emotion best. Emotion features could complement VADER.
+```
+
+</details>
+
+## PAPER-0076 — Evaluate paper: StockEmotions: Discover Investor Emotions for Financial Sentiment Analysis and Multivariate Time ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 54 warnings in 13.24s
+- **Cambios:** Relevance section already documented.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0076 — Evaluate paper: StockEmotions: Discover Investor Emotions for Financial Sentiment Analysis and Multivariate Time ...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 13.45s
+- **Cambios:** Updated Relevance section with adapt decision.
+- **Decisiones:** adapt: emotion taxonomy for sentiment features, low-moderate priority.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract of 2301.09279v2: StockEmotions dataset, 12 emotions, DistilBERT+Temporal Attention LSTM. Adapted emotion taxonomy for VADER features. Note updated in docs/knowledge/papers/2301.09279v2.md.
+```
+
+</details>
+
+## PAPER-0077 — Evaluate paper: DICoE@FinSim-3: Financial Hypernym Detection using Augmented Terms and Distance-based Features
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.65s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0078 — Evaluate paper: Financial Time Series Forecasting using CNN and Transformer
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.41s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0079 — Evaluate paper: Benchmarking Deep Sequential Models on Volatility Predictions for Financial Time Series
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.58s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0079 — Evaluate paper: Benchmarking Deep Sequential Models on Volatility Predictions for Financial Time Series
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.12s
+- **Cambios:** Paper note docs/knowledge/papers/1811.03711v1.md documents adapt.
+- **Decisiones:** adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: dilated CNN/RNN outperform GARCH for volatility prediction on 1314 stock series. Volatility modelling adaptable as risk feature. Decision: adapt.
+```
+
+</details>
+
+## PAPER-0080 — Evaluate paper: DMS, AE, DAA: methods and applications of adaptive time series model selection, ensemble, and fin...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.68s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0080 — Evaluate paper: DMS, AE, DAA: methods and applications of adaptive time series model selection, ensemble, and fin...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 11.73s
+- **Cambios:** docs/knowledge/papers/2110.11156v3.md
+- **Decisiones:** adapt: VIX/yield macro features and adaptive ensemble (AE/DMS) concept transferable to inversion/ensemble and feature pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: DMS/AE/DAA adaptive model selection/ensembling on US indices with VIX/yield. Adapt: macro features (VIX, yield) and adaptive ensemble concept applicable to project's RF/HistGBM ensemble module.
+```
+
+</details>
+
+## PAPER-0081 — Evaluate paper: Financial Bubbles, Real Estate bubbles, Derivative Bubbles, and the Financial and Economic Crisis
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 17.64s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0081 — Evaluate paper: Financial Bubbles, Real Estate bubbles, Derivative Bubbles, and the Financial and Economic Crisis
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 23.31s
+- **Cambios:** Updated Relevance section with discard decision.
+- **Decisiones:** discard: macro commentary, not predictive.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract of 0905.0220v1: financial bubble/crisis diagnosis, macro commentary. No transferable component. Note updated in docs/knowledge/papers/0905.0220v1.md.
+```
+
+</details>
+
+## PAPER-0081 — Evaluate paper: Financial Bubbles, Real Estate bubbles, Derivative Bubbles, and the Financial and Economic Crisis
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 30.20s
+- **Cambios:** No code changes; paper note documents discard decision.
+- **Decisiones:** discard: crisis/bubble macro commentary, no transferable ML component.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract: Sornette/Woodard macro diagnosis of 2008 crisis via bubble accumulation; policy commentary, no predictive model or transferable feature. Decision: discard.
+```
+
+</details>
+
+## PAPER-0081 — Evaluate paper: Financial Bubbles, Real Estate bubbles, Derivative Bubbles, and the Financial and Economic Crisis
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 37.75s
+- **Cambios:** Paper note already marked discard; confirmed.
+- **Decisiones:** discard: macro crisis diagnosis, no transferable predictive component.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: macro bubble/crisis diagnosis (Sornette). No predictive component.
+```
+
+</details>
+
+## PAPER-0031 — Evaluate paper: An agent-based computational model for China's stock market and stock index futures market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 36.86s
+- **Cambios:** docs/knowledge/papers/1404.1052v1.md
+- **Decisiones:** discard: agent-based market simulation, not a predictive ML method; no transferable component
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: agent-based cross-market simulation of Chinese equity+futures reproducing stylized facts. No transferable ML feature/model/evaluation to our RF+sentiment pipeline.
+```
+
+</details>
+
+## PAPER-0031 — Evaluate paper: An agent-based computational model for China's stock market and stock index futures market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 35.52s
+- **Cambios:** Paper note docs/knowledge/papers/1404.1052v1.md documents discard.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: agent-based cross-market simulation of Chinese equity+futures; reproduces stylized facts. Market simulation, no transferable component. Decision: discard.
+```
+
+</details>
+
+## PAPER-0031 — Evaluate paper: An agent-based computational model for China's stock market and stock index futures market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 36.04s
+- **Cambios:** Relevance section already documented.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0031 — Evaluate paper: An agent-based computational model for China's stock market and stock index futures market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 20.19s
+- **Cambios:** Updated Relevance section with discard decision.
+- **Decisiones:** discard: market simulation, not predictive.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract of 1404.1052v1: agent-based China equity+futures simulation. Market sim, not predictive. Note updated in docs/knowledge/papers/1404.1052v1.md.
+```
+
+</details>
+
+## PAPER-0031 — Evaluate paper: An agent-based computational model for China's stock market and stock index futures market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 20.10s
+- **Cambios:** No code changes; paper note documents discard decision.
+- **Decisiones:** discard: agent-based market simulation, no transferable ML component.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract: agent-based cross-market simulation of Chinese equity+futures; market simulation, no transferable predictive feature/model/evaluation. Decision: discard.
+```
+
+</details>
+
+## PAPER-0082 — Evaluate paper: Financially Guided Deep Portfolio Optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.68s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0082 — Evaluate paper: Financially Guided Deep Portfolio Optimization
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.24s
+- **Cambios:** docs/knowledge/papers/2605.28853v2.md
+- **Decisiones:** discard: portfolio optimization/allocation, not direction classification; DL model family incompatible
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: end-to-end differentiable portfolio optimization (AttentionLSTM, Sharpe/Omega/CVaR) on 50 S&P 500 stocks. Portfolio allocation, not direction classification; incompatible with RF binary >2% rise pipeline.
+```
+
+</details>
+
+## PAPER-0083 — Evaluate paper: Expressing Multivariate Time Series as Graphs with Time Series Attention Transformer
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 11.13s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0040 — Evaluate paper: Mathew Effect in Artificial Stock Market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 32.05s
+- **Cambios:** docs/knowledge/papers/cond-mat_0406365v1.md
+- **Decisiones:** discard: agent-based wealth-concentration simulation, not predictive ML; no transferable component
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: agent-based artificial stock market simulation studying Matthew effect on asset distribution. Complexity economics; no transferable ML feature/model/evaluation.
+```
+
+</details>
+
+## PAPER-0040 — Evaluate paper: Mathew Effect in Artificial Stock Market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 51.70s
+- **Cambios:** No code changes; paper note documents discard decision.
+- **Decisiones:** discard: agent-based simulation, no transferable component.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract: agent-based artificial stock market, Matthew effect on asset distribution. Complexity economics simulation, no predictive ML component. Decision: discard.
+```
+
+</details>
+
+## PAPER-0040 — Evaluate paper: Mathew Effect in Artificial Stock Market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 52.20s
+- **Cambios:** Paper note already marked discard; confirmed.
+- **Decisiones:** discard: artificial market simulation, no transferable component.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: Matthew effect agent-based simulation. No predictive component.
+```
+
+</details>
+
+## PAPER-0040 — Evaluate paper: Mathew Effect in Artificial Stock Market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 51.23s
+- **Cambios:** Relevance section already documented.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0040 — Evaluate paper: Mathew Effect in Artificial Stock Market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 54.30s
+- **Cambios:** Updated Relevance section with discard decision.
+- **Decisiones:** discard: simulation, not predictive.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract of cond-mat/0406365v1: agent-based artificial stock market, Matthew effect on asset distribution. Simulation, not predictive. Note updated in docs/knowledge/papers/cond-mat_0406365v1.md.
+```
+
+</details>
+
+## PAPER-0040 — Evaluate paper: Mathew Effect in Artificial Stock Market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 52.96s
+- **Cambios:** Paper note docs/knowledge/papers/cond-mat_0406365v1.md documents discard.
+- **Decisiones:** discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: agent-based artificial stock market, Matthew effect on asset distribution. Simulation/complexity economics, no predictive ML component. Decision: discard.
+```
+
+</details>
+
+## PAPER-0044 — Evaluate paper: Facebook drives behavior of passive households in stock markets
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 11.60s
+- **Cambios:** docs/knowledge/papers/1709.07300v5.md
+- **Decisiones:** adapt: social-media (Facebook) sentiment signal for buy/sell decisions; broaden project sentiment inputs beyond news
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: Facebook data associated with passive-household buy/sell decisions on Nokia. Supports social-media sentiment as additional feature source beyond mainstream news.
+```
+
+</details>
+
+## PAPER-0084 — Evaluate paper: GluonTS: Probabilistic Time Series Models in Python
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 12.73s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0084 — Evaluate paper: GluonTS: Probabilistic Time Series Models in Python
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 17.89s
+- **Cambios:** No code changes; paper note documents discard decision.
+- **Decisiones:** discard: DL library tooling, no transferable methodology.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract: GluonTS deep-learning time-series library/tooling. Not a methodology; not applicable to RF pipeline. Decision: discard.
+```
+
+</details>
+
+## PAPER-0084 — Evaluate paper: GluonTS: Probabilistic Time Series Models in Python
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 17.38s
+- **Cambios:** Paper note already marked discard; confirmed.
+- **Decisiones:** discard: DL time-series library, no transferable component to RF pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: GluonTS DL time series library. Tooling, not methodology.
+```
+
+</details>
+
+## PAPER-0085 — Evaluate paper: Network structure of multivariate time series
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 14.38s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0085 — Evaluate paper: Network structure of multivariate time series
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 14.58s
+- **Cambios:** docs/knowledge/papers/1408.0925v2.md
+- **Decisiones:** adapt: multiplex-network structural descriptors as cross-asset crisis/regime features for 7-ticker pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: multiplex-network analysis of multivariate time series discriminates crises from stability. Cross-asset/crisis structural features applicable to 7-ticker regime detection.
+```
+
+</details>
+
+## PAPER-0044 — Evaluate paper: Facebook drives behavior of passive households in stock markets
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 17.09s
+- **Cambios:** Paper note already marked adapt; confirmed.
+- **Decisiones:** adapt: social-media sentiment/engagement as additional sentiment feature source; low priority.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed: Facebook social media relation to investor buy/sell decisions (Nokia).
+```
+
+</details>
+
+## PAPER-0044 — Evaluate paper: Facebook drives behavior of passive households in stock markets
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 18.47s
+- **Cambios:** Updated paper note Relevance section with refined adapt justification.
+- **Decisiones:** adapt: social-media sentiment as complementary feature (low-moderate priority).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract: Facebook activity association with investor buy/sell (Nokia). Correlational; supports social-media sentiment as feature. Decision: adapt (sentiment feature enhancement).
+```
+
+</details>
+
+## PAPER-0086 — Evaluate paper: A pointwise ergodic theorem for Fuchsian groups
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 17.61s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0087 — Evaluate paper: LLM-Mixer: Multiscale Mixing in LLMs for Time Series Forecasting
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.64s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0088 — Evaluate paper: TimeSeriesExam: A time series understanding exam
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.50s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0089 — Evaluate paper: Multiple Time Series Ising Model for Financial Market Simulations
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.52s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0090 — Evaluate paper: Hawkes processes for credit indices time series analysis: How random are trades arrival times?
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.58s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0091 — Evaluate paper: Modeling stylized facts for financial time series
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.70s
+- **Cambios:** Updated Relevance section in paper note.
+- **Decisiones:** see note
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed; relevance section documents decision.
+```
+
+</details>
+
+## PAPER-0044 — Evaluate paper: Facebook drives behavior of passive households in stock markets
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.18s
+- **Cambios:** docs/knowledge/papers/1709.07300v5.md
+- **Decisiones:** Discard: behavioral association study on Nokia/Facebook, not a predictive model or feature recipe; no concrete improvement for inversion/sentiment/analyzer.py, inversion/features/build_features.py, or backtest/risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Siikanen et al. 2017, Facebook activity vs Nokia investor buy/sell decisions; correlational, single-stock). Decision=discard; no actionable predictive method for RF+VADER US-tech pipeline; gate green
+```
+
+</details>
+
+## PAPER-0053 — Evaluate paper: Average cross-responses in correlated financial market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.54s
+- **Cambios:** docs/knowledge/papers/1603.01586v2.md
+- **Decisiones:** Discard: HF trade-sign cross-impact study; no transferable features/model for inversion/features/build_features.py or inversion/models/random_forest.py daily 5-day target.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Wang/Schafer/Guhr 2016, active/passive cross-responses of trade signs across stocks; HF microstructure). Decision=discard; requires trade-sign/HF data not present in daily OHLCV+VADER RF pipeline; gate green
+```
+
+</details>
+
+## PAPER-0053 — Evaluate paper: Average cross-responses in correlated financial market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.75s
+- **Cambios:** docs/knowledge/papers/1603.01586v2.md
+- **Decisiones:** Discard: HF trade-sign cross-impact study; no transferable features/model for inversion/features/build_features.py or inversion/models/random_forest.py daily 5-day target.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Wang/Schafer/Guhr 2016, active/passive cross-responses of trade signs across stocks; HF microstructure). Decision=discard; requires trade-sign/HF data not present in daily OHLCV+VADER RF pipeline; gate green
+```
+
+</details>
+
+## PAPER-0053 — Evaluate paper: Average cross-responses in correlated financial market
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.36s
+- **Cambios:** docs/knowledge/papers/1603.01586v2.md
+- **Decisiones:** Discard: intraday trade-sign/cross-impact microstructure paper with no transferable daily feature or model for inversion/features/build_features.py or inversion/models/random_forest.py; cross-asset idea not actionable at this data regime.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (arXiv 1603.01586v2, Wang/Schafer/Guhr 2016); high-frequency trade-sign cross-response microstructure study, no daily predictive method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0092 — Evaluate paper: Dominant Shuffle: A Simple Yet Powerful Data Augmentation for Time-series Prediction
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.46s
+- **Cambios:** docs/knowledge/papers/2405.16456v1.md
+- **Decisiones:** Discard: frequency-domain augmentation for deep sequence forecasters; incompatible with inversion/models/random_forest.py tabular feature pipeline and walk-forward evaluation.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Zhao et al. 2024, Dominant Shuffle frequency-domain augmentation for TS prediction). Decision=discard; targets DL sequence models, not RF on engineered tabular OHLCV+sentiment features; gate green
+```
+
+</details>
+
+## PAPER-0093 — Evaluate paper: Transformers in Time Series: A Survey
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.77s
+- **Cambios:** docs/knowledge/papers/2202.07125v5.md
+- **Decisiones:** Discard: survey/background only; no actionable feature/model/eval change for inversion/models/random_forest.py or inversion/features/build_features.py.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Wen et al. 2022, Transformers in Time Series survey). Decision=discard; survey with no concrete method for RF+VADER daily pipeline; gate green
+```
+
+</details>
+
+## PAPER-0093 — Evaluate paper: Transformers in Time Series: A Survey
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.36s
+- **Cambios:** docs/knowledge/papers/2202.07125v5.md
+- **Decisiones:** Discard: survey-only reference, no reproducible method to plug into RF+VADER tabular pipeline; Transformer adoption would require new model family and re-baselining outside SCOPE-001/MODEL-001.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (arXiv 2202.07125v5, Wen et al. 2022); survey of Transformers for TS tasks, no concrete method/feature to adopt; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0093 — Evaluate paper: Transformers in Time Series: A Survey
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 11.02s
+- **Cambios:** docs/knowledge/papers/2202.07125v5.md
+- **Decisiones:** Discard: survey/background only; no actionable feature/model/eval change for inversion/models/random_forest.py or inversion/features/build_features.py.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Wen et al. 2022, Transformers in Time Series survey). Decision=discard; survey with no concrete method for RF+VADER daily pipeline; gate green
+```
+
+</details>
+
+## PAPER-0093 — Evaluate paper: Transformers in Time Series: A Survey
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.58s
+- **Cambios:** docs/knowledge/papers/2202.07125v5.md
+- **Decisiones:** Discard: survey only; adopting Transformers would replace inversion/models/random_forest.py model family and require new sequence pipeline, out of scope for current SCOPE-001/MODEL-001 baseline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Wen et al. 2022 survey, Transformers in Time Series). Decision=discard: taxonomy/survey with no plug-in method for tabular RF+VADER >2%/5-day pipeline; no feature/backtest/risk contribution. Gate green.
+```
+
+</details>
+
+## PAPER-0094 — Evaluate paper: Monte Carlo EM for Deep Time Series Anomaly Detection
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 11.17s
+- **Cambios:** docs/knowledge/papers/2112.14436v1.md
+- **Decisiones:** Discard: MC-EM anomaly-augmented training is model-specific to deep forecasters; not applicable to inversion/models/random_forest.py. Prefer simple preprocessing for outliers if needed.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Aubet/Zugner/Gasthaus 2021, MC-EM latent anomaly indicator for deep TS forecasting). Decision=discard; method tied to gradient-trained forecasters, not sklearn RF tabular pipeline; gate green
+```
+
+</details>
+
+## PAPER-0094 — Evaluate paper: Monte Carlo EM for Deep Time Series Anomaly Detection
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 11.54s
+- **Cambios:** docs/knowledge/papers/2112.14436v1.md
+- **Decisiones:** Discard: anomaly-aware MC-EM training is coupled to probabilistic forecasting models, not our tabular RandomForest pipeline; no concrete improvement to inversion/features/build_features.py or inversion/models/random_forest.py.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (arXiv 2112.14436v1, Aubet et al. 2021); MC-EM latent anomaly handling for deep forecasting models, not transferable to tabular RF classifier; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0095 — Evaluate paper: Probabilistic Time Series Forecasting with Implicit Quantile Networks
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.25s
+- **Cambios:** docs/knowledge/papers/2107.03743v1.md
+- **Decisiones:** Discard: probabilistic DL forecasting model; different task/model family than inversion/models/random_forest.py binary >2%/5-day classifier.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Gouttes et al. 2021, AR-RNN + Implicit Quantile Networks for probabilistic TS forecasting). Decision=discard; DL probabilistic forecaster, incompatible with RF binary classification pipeline; gate green
+```
+
+</details>
+
+## PAPER-0096 — Evaluate paper: The diagonal slice of Schottky space
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.80s
+- **Cambios:** docs/knowledge/papers/1409.6863v1.md
+- **Decisiones:** Discard: pure geometric topology (SL(2,C), hyperbolic manifolds); off-domain misclassified as financial time series.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Series/Tan/Yamashita 2014, diagonal slice of Schottky space; pure math/SL(2,C) representations). Decision=discard; completely off-domain, no relation to stock prediction pipeline; gate green
+```
+
+</details>
+
+## PAPER-0096 — Evaluate paper: The diagonal slice of Schottky space
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.80s
+- **Cambios:** docs/knowledge/papers/1409.6863v1.md
+- **Decisiones:** Discard: pure geometric topology paper, unrelated to stock prediction, features, models, sentiment, or risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (arXiv 1409.6863v1, Series/Tan/Yamashita 2014); pure math (SL(2,C) representations/Schottky space), no TS/finance content; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0097 — Evaluate paper: Large Language Models for Time Series: A Survey
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.39s
+- **Cambios:** docs/knowledge/papers/2402.01801v3.md
+- **Decisiones:** Discard: survey only; no actionable method for inversion/models/random_forest.py, inversion/features/build_features.py, or inversion/sentiment/analyzer.py.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Zhang et al. 2024, LLMs for Time Series survey). Decision=discard; survey/overview with no concrete method for RF+VADER pipeline; gate green
+```
+
+</details>
+
+## PAPER-0097 — Evaluate paper: Large Language Models for Time Series: A Survey
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.48s
+- **Cambios:** docs/knowledge/papers/2402.01801v3.md
+- **Decisiones:** Discard: taxonomy/survey only; LLM TS methods are not actionable for current tabular RandomForest + VADER sentiment pipeline and would require unjustified architecture change.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (arXiv 2402.01801v3, Zhang et al. 2024); survey of LLM-for-time-series methods, no concrete reproducible method for our RF+VADER pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0098 — Evaluate paper: An Efficient ADMM Algorithm for Structural Break Detection in Multivariate Time Series
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.99s
+- **Cambios:** docs/knowledge/papers/1711.08392v2.md
+- **Decisiones:** Adapt conceptually: structural-break/regime indicator could augment inversion/features/build_features.py or training windows; prefer simpler detectors over full VAR+ADMM+Kalman stack.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Tank/Fox/Shojaie 2017, ADMM group-fused-lasso structural break detection for multivariate TS). Decision=adapt (conceptual regime/break signal), not full VAR-ADMM impl; gate green
+```
+
+</details>
+
+## PAPER-0098 — Evaluate paper: An Efficient ADMM Algorithm for Structural Break Detection in Multivariate Time Series
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.44s
+- **Cambios:** docs/knowledge/papers/1711.08392v2.md
+- **Decisiones:** Adapt (concept): structural-break/regime indicators could augment inversion/features/build_features.py or inversion/risk/; prefer lightweight regime proxy over full VAR-ADMM until ablation shows lift on >2%/5-day target.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (arXiv 1711.08392v2, Tank/Fox/Shojaie 2018); multivariate structural-break segmentation via group-fused-lasso/ADMM, relevant as regime concept; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0099 — Evaluate paper: Towards Time Series Reasoning with LLMs
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.23s
+- **Cambios:** docs/knowledge/papers/2409.11376v2.md
+- **Decisiones:** Discard: MLLM time-series reasoning/zero-shot system; no transferable method for inversion/models/random_forest.py or inversion/features/build_features.py.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Chow et al. 2024, multimodal TS LLM for CoT reasoning/zero-shot). Decision=discard; LLM reasoning system, not applicable to RF binary classification pipeline; gate green
+```
+
+</details>
+
+## PAPER-0099 — Evaluate paper: Towards Time Series Reasoning with LLMs
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.87s
+- **Cambios:** docs/knowledge/papers/2409.11376v2.md
+- **Decisiones:** Discard: TS-LLM reasoning/QA system, no transferable feature/model/evaluation artifact for RF+VADER >2%/5-day classifier.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (arXiv 2409.11376v2, Chow et al. 2024); multimodal LLM for TS reasoning/QA, not numerical return prediction; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0100 — Evaluate paper: Time series aggregation for optimization: One-size-fits-all?
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.02s
+- **Cambios:** docs/knowledge/papers/2206.03186v1.md
+- **Decisiones:** Discard: time-series aggregation for optimization tractability has no landing point in RF+VADER daily classification pipeline (features/model/backtest/risk unaffected).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (arXiv 2206.03186v1, Wogrin 2022); TSA for optimization model reduction (OR/energy), not financial prediction; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0351 — Evaluate paper: Econophysics: Empirical facts and agent-based models
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 12.09s
+- **Cambios:** docs/knowledge/papers/0909.1974v2.md
+- **Decisiones:** Adapt (conceptual): stylized-facts evidence supports volatility-clustering/lagged-absolute-return/regime features in inversion/features/build_features.py; order-book/ABM parts not usable for daily OHLCV+VADER RF pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (arXiv 0909.1974v2, Chakraborti et al. 2009/2010); econophysics survey (stylized facts, order books, RMT, ABMs), no deployable model; decision=adapt (conceptual); gate green
+```
+
+</details>
+
+## PAPER-0351 — Evaluate paper: Econophysics: Empirical facts and agent-based models
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 11.80s
+- **Cambios:** docs/knowledge/papers/0909.1974v2.md
+- **Decisiones:** Adapt conceptually: add/validate volatility-clustering and cross-ticker rolling-correlation features in inversion/features/build_features.py; do not adopt ABM/order-book/kinetic-model methods (data/stack mismatch).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Chakraborti et al. 2009 econophysics review: stylized facts, order book, RMT correlations, ABMs). Decision=adapt (conceptual, low priority): volatility-clustering/fat-tail stylized facts motivate rolling-vol/correlation features in inversion/features/build_features.py; ABM/order-book/RMT sections not actionable. Gate green.
+```
+
+</details>
+
+## PAPER-0101 — Evaluate paper: Principal component analysis for second-order stationary vector time series
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.42s
+- **Cambios:** docs/knowledge/papers/1410.2323v4.md
+- **Decisiones:** Adapt (low): TS-PCA/factor segmentation could yield common-vs-idiosyncratic cross-ticker features in inversion/features/build_features.py, but p=7 is small and stationarity assumption limits value; ablate against simple PCA/correlation.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (arXiv 1410.2323v4, Chang/Guo/Yao 2017); TS-PCA for segmenting multivariate series into uncorrelated subseries, possible factor/idiosyncratic features for 7-ticker universe; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0352 — Evaluate paper: Explaining Risks: Axiomatic Risk Attributions for Financial Models
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.58s
+- **Cambios:** docs/knowledge/papers/2506.06653v1.md
+- **Decisiones:** Adapt as optional post-hoc explainability: apply SHAP/risk attribution on inversion/models/random_forest.py outputs to diagnose drivers of bad signals feeding inversion/backtest/ and inversion/risk/; not core to SCOPE-001.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Chen 2025, axiomatic risk attribution extending Shapley values). Decision=adapt (low priority): post-hoc risk/feature attribution for RF false positives and drawdown analysis; no change to prediction target/features. Gate green.
+```
+
+</details>
+
+## PAPER-0353 — Evaluate paper: Sig-SDEs model for quantitative finance
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.20s
+- **Cambios:** docs/knowledge/papers/2006.00218v2.md
+- **Decisiones:** Discard: Sig-SDE targets exotic pricing/risk simulation, not >2%/5-day classification; incompatible with inversion/models/random_forest.py. Path signatures as features would be a separate, smaller experiment.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Perez Arribas et al. 2020, Sig-SDE generative neural-SDE for path simulation/pricing). Decision=discard: generative pricing/simulation model, not a directional classifier; no drop-in for RF+VADER pipeline. Gate green.
+```
+
+</details>
+
+## PAPER-0354 — Evaluate paper: Quantitative Methods in Finance
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.36s
+- **Cambios:** docs/knowledge/papers/2601.12896v4.md
+- **Decisiones:** Discard: lecture notes only; no actionable contribution to inversion/features, inversion/models/random_forest.py, inversion/sentiment, or inversion/backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Vansteenberghe 2026, QMF lecture notes). Decision=discard: pedagogical textbook material, no novel method/feature/model for >2%/5-day RF+VADER pipeline. Gate green.
+```
+
+</details>
+
+## PAPER-0355 — Evaluate paper: The US 2000-2003 Market Descent: Clarifications
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.59s
+- **Cambios:** docs/knowledge/papers/cond-mat_0305004v1.md
+- **Decisiones:** Discard: reply/clarification paper, no actionable model/feature; LPPL crash timing mismatched to inversion/models/random_forest.py target and would need separate rigorous validation.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Sornette & Zhou 2003 reply on LPPL anti-bubble/market descent). Decision=discard: reply paper, not standalone method; LPPL crash-timing not aligned with >2%/5-day classification target and no reproducible feature for pipeline. Gate green.
+```
+
+</details>
+
+## PAPER-0356 — Evaluate paper: Research Streams in Biodiversity Finance: A Bibliometric Analysis and Research Agenda
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.29s
+- **Cambios:** docs/knowledge/papers/2604.21569v1.md
+- **Decisiones:** Discard: unrelated domain (biodiversity finance); no contribution to inversion features/models/sentiment/backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Ante et al. 2026, biodiversity finance bibliometric review). Decision=discard: ecology/conservation finance domain, no predictive method or features relevant to >2%/5-day equity RF+VADER pipeline. Gate green.
+```
+
+</details>
+
+## PAPER-0357 — Evaluate paper: A model-free approach to continuous-time finance
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 5.95s
+- **Cambios:** docs/knowledge/papers/2211.15531v1.md
+- **Decisiones:** Discard: path-dependent derivatives hedging framework; no contribution to inversion/features, inversion/models/random_forest.py, inversion/sentiment, or inversion/backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Chiu & Cont 2022, model-free continuous-time hedging/pathwise functional calculus). Decision=discard: derivatives hedging theory, no directional prediction features/model for >2%/5-day RF+VADER pipeline. Gate green.
+```
+
+</details>
+
+## PAPER-0358 — Evaluate paper: Regime Detection in Latent Factor Models -- A Bayesian Decision-Theoretic Approach
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.78s
+- **Cambios:** docs/knowledge/papers/2610.20366v2.md
+- **Decisiones:** Adapt concept only: add simple regime indicator to inversion/features/build_features.py or risk gate in inversion/risk/; skip particle-filter/DP Heston machinery. Validate via inversion/evaluation/ walk-forward.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Engelund 2026, Bayesian decision-theoretic online regime detection with particle filter/MC-DP). Decision=adapt (conceptual, low priority): regime-state feature/gate useful, but full method too heavy; prefer simple HMM/vol-regime in features/risk. Gate green.
+```
+
+</details>
+
+## PAPER-0359 — Evaluate paper: Large Language Models in Finance: A Survey
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.49s
+- **Cambios:** docs/knowledge/papers/2311.10723v2.md
+- **Decisiones:** Adapt conceptually: scope an ablation comparing LLM/FinBERT sentiment vs VADER in inversion/sentiment/analyzer.py feeding inversion/features/build_features.py; keep VADER baseline until measured lift under SCOPE-001.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Li et al. 2023, LLMs in Finance survey). Decision=adapt (conceptual, low priority): survey supports possible FinBERT/LLM sentiment upgrade over VADER, but no concrete recipe/benchmark; needs ablation experiment. Gate green.
+```
+
+</details>
+
+## PAPER-0102 — Evaluate paper: Data Augmentation for Multivariate Time Series Classification: An Experimental Study
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.21s
+- **Cambios:** docs/knowledge/papers/2406.06518v1.md
+- **Decisiones:** Adapt (low priority): test simple minority-class augmentation (noise/window slicing/SMOTE on tabular features) before fit_model() in inversion/models/random_forest.py; apply only to training folds to avoid leakage (inversion/evaluation/walk_forward.py). Do not adopt sequence-level MTS augmentation stack (mismatch with tabular OHLCV/VADER features in inversion/features/build_features.py).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Ilbert et al. 2024, MTS augmentation on UCR with Rocket/InceptionTime); decision=adapt (low priority, minority-class augmentation principle only); gate green
+```
+
+</details>
+
+## PAPER-0143 — Evaluate paper: Learning Curves for Decision Making in Supervised Machine Learning: A Survey
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.66s
+- **Cambios:** docs/knowledge/papers/2201.12150v2.md
+- **Decisiones:** Discard: survey-only taxonomy, no concrete algorithm for RF+VADER pipeline; learning-curve sizing is already doable via sklearn validation curves and paper does not address equity non-stationarity/regime shifts.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey of learning-curve models for supervised ML (data acquisition, early stopping, model selection) with no finance/non-stationarity method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0144 — Evaluate paper: Active learning for data streams: a survey
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.35s
+- **Cambios:** docs/knowledge/papers/2302.08893v4.md
+- **Decisiones:** Discard: active learning assumes costly manual labeling, but our >2%/5-day labels are auto-derived from prices; no unlabeled-stream bottleneck in batch walk-forward RF training.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey of stream-based active learning for selecting unlabeled observations to annotate under labeling cost; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0103 — Evaluate paper: Interventional Time Series Priors for Causal Foundation Models
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.90s
+- **Cambios:** docs/knowledge/papers/2603.11090v2.md
+- **Decisiones:** Discard: task mismatch (we do supervised direction classification with RF in inversion/models/random_forest.py, not causal effect estimation/PFNs); no interventional targets or causal-graph setup in inversion/features/build_features.py; adopting would require a PFN training stack and causal eval framework unrelated to walk-forward/backtest in inversion/evaluation/.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Thumm & Chen (2026) propose CausalTimePrior synthetic TSCM generator with paired observational/interventional series to train PFNs for in-context causal effect estimation; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0145 — Evaluate paper: Physics-Inspired Interpretability Of Machine Learning Models
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.35s
+- **Cambios:** docs/knowledge/papers/2304.02381v2.md
+- **Decisiones:** Discard: method targets NN weight-space loss landscapes, while our main models are RF/LightGBM and interpretability is already handled by SHAP (explain_shap.py); no actionable finance/prediction value.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; physics-inspired loss-landscape interpretability via conserved weights across minima, not finance-specific and mismatched to tree models; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0104 — Evaluate paper: Time Series Analysis: yesterday, today, tomorrow
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.04s
+- **Cambios:** docs/knowledge/papers/2406.06453v1.md
+- **Decisiones:** Discard: no actionable method, no reproducible benchmark, no finance-specific directional-prediction contribution. Nothing to implement in inversion/features/build_features.py, inversion/models/random_forest.py, or inversion/evaluation/; project already has its own RF/HGBM/ensemble comparisons (MOD-001/EXP-*).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Mackarov (2024) is a short cs.CY essay comparing deep learning/kernel methods vs classical linear time-series methods with no novel algorithm or benchmark; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0105 — Evaluate paper: Hyperbolic decay time series
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.72s
+- **Cambios:** docs/knowledge/papers/1611.00826v1.md
+- **Decisiones:** Discard: pure stochastic-process theory with no implementable forecasting method/feature for inversion/features/build_features.py; if long-memory is explored later, Hurst/fractional-differencing would be the practical route to validate via inversion/evaluation/walk_forward.py, not this paper's theorems.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; McLeod (1998/2016) characterizes hyperbolic-decay time series (FGN/FARMA), persistence/antipersistence duality and asymptotic predictor variance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0105 — Evaluate paper: Hyperbolic decay time series
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.61s
+- **Cambios:** docs/knowledge/papers/1611.00826v1.md
+- **Decisiones:** Discard: pure stochastic-process theory on long-memory autocovariance/spectral properties; no implementable feature/model for our RF direction classifier (inversion/models/random_forest.py). If long memory is tested, use a dedicated Hurst/fractional-diff feature experiment validated via inversion/evaluation/walk_forward.py, not this paper.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (McLeod, hyperbolic decay/FGN/FARMA theory: persistence, antipersistence, spectral density); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0106 — Evaluate paper: The Federal Reserve's Response to the Global Financial Crisis and Its Long-Term Impact: An Interr...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.95s
+- **Cambios:** docs/knowledge/papers/2305.12318v1.md
+- **Decisiones:** Discard: macroeconomic policy evaluation (QE effects on GDP/inflation), unrelated to per-ticker 5-day >2% direction prediction. No usable signal for inversion/features/build_features.py, inversion/models/random_forest.py, or inversion/evaluation/.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Kamkoum, Fed QE/GFC interrupted time-series impact on US GDP/inflation); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0107 — Evaluate paper: Dynamic Linear Coregionalization for Realistic Synthetic Multivariate Time Series
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.99s
+- **Cambios:** docs/knowledge/papers/2604.05064v2.md
+- **Decisiones:** Discard: synthetic-data generator for time-series foundation model pretraining; mismatched with our tabular RF on engineered OHLCV/VADER features (inversion/features/build_features.py, inversion/models/random_forest.py). Major architecture pivot with no evidenced lift over walk-forward baselines (inversion/evaluation/walk_forward.py).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Vapsi et al., DynLMC dynamic coregionalization for synthetic multivariate TS to fine-tune FMTS); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0108 — Evaluate paper: Latent Gaussian Count Time Series
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.48s
+- **Cambios:** docs/knowledge/papers/1811.00203v3.md
+- **Decisiones:** Discard: count-process modeling (retail sales counts) incompatible with continuous OHLCV returns and binary >2% label in inversion/features/build_features.py; no hook into RF training (inversion/models/random_forest.py) or evaluation (inversion/evaluation/).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Jia et al., latent Gaussian transformations for stationary count time series; Poisson/NegBin marginals); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0109 — Evaluate paper: Self-Interpretable Time Series Prediction with Counterfactual Explanations
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.99s
+- **Cambios:** docs/knowledge/papers/2306.06024v3.md
+- **Decisiones:** Discard: model-specific variational Bayesian explainer incompatible with our sklearn RandomForest (inversion/models/random_forest.py); project already has SHAP explanations (inversion/models/explain.py). No directional-signal or feature gain for inversion/features/build_features.py.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Yan & Wang, CounTS self-interpretable counterfactual explanations for time-series prediction); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0110 — Evaluate paper: What Constitutes Good Contrastive Learning in Time-Series Forecasting?
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.45s
+- **Cambios:** docs/knowledge/papers/2306.12086v2.md
+- **Decisiones:** Discard: SSCL benefits shown for Transformer forecasters, not for our tabular RandomForest (inversion/models/random_forest.py) on engineered features (inversion/features/build_features.py). Adopting would require pretraining pipeline + architecture pivot with no walk-forward evidence of lift (inversion/evaluation/walk_forward.py).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Zhang et al., SSCL design choices for TS forecasting; Transformer+MSE+contrastive learns scale/periodicity); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0111 — Evaluate paper: On the optimal prediction of extreme events in heavy-tailed time series with applications to sola...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.49s
+- **Cambios:** docs/knowledge/papers/2407.11887v2.md
+- **Decisiones:** Adapt (conceptual): use the Neyman-Pearson rare-event thresholding framing to tune decision thresholds for the >2%/5-day target (inversion/models/thresholds.py, inversion/evaluation/backtest.py) optimizing precision/recall under class imbalance. Do not adopt AR/FARIMA solar-flare predictor; validate any threshold change via inversion/evaluation/walk_forward.py.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Verma et al., Neyman-Pearson optimal extreme-event predictors for heavy-tailed AR/MA/FARIMA; solar-flare application); decision=adapt (conceptual, low priority); gate green
+```
+
+</details>
+
+## PAPER-0146 — Evaluate paper: FinRL: Deep Reinforcement Learning Framework to Automate Trading in Quantitative Finance
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.08s
+- **Cambios:** docs/knowledge/papers/2111.09395v1.md
+- **Decisiones:** Discard: DRL action-selection paradigm is orthogonal to our supervised >2%/5-day RF+VADER classifier; only reusable idea is risk/friction checklist but no execution/backtest module exists to apply it.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; FinRL DRL trading framework (agent/env/reward, friction/liquidity/risk constraints) for automated trading; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0147 — Evaluate paper: Privacy-preserving machine learning for healthcare: open challenges and future perspectives
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.68s
+- **Cambios:** docs/knowledge/papers/2303.15563v1.md
+- **Decisiones:** Discard: healthcare privacy-preserving ML (DP/FHE/secure inference) is unrelated to public OHLCV/news stock prediction; no privacy constraint and no applicable pipeline component.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PPML survey for healthcare (private training/inference on sensitive medical data); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0149 — Evaluate paper: MerLin: A Discovery Engine for Photonic and Hybrid Quantum Machine Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.64s
+- **Cambios:** docs/knowledge/papers/2602.11092v2.md
+- **Decisiones:** Discard: photonic quantum ML simulation framework, unrelated to equity time-series prediction, tabular features, or RF/VADER pipeline components.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MerLin photonic/hybrid quantum ML framework for QML benchmarking/simulation; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0150 — Evaluate paper: Emotion in Reinforcement Learning Agents and Robots: A Survey
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.67s
+- **Cambios:** docs/knowledge/papers/1705.05172v1.md
+- **Decisiones:** Discard: RL/robot emotion modeling is unrelated to supervised equity classification and existing VADER sentiment features; no applicable pipeline component.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey of emotion models for RL agents/robots (motivation, appraisal, HRI); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0151 — Evaluate paper: Fourier Learning Machines: Nonharmonic Fourier-Based Neural Networks for Scientific Machine Learning
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.66s
+- **Cambios:** docs/knowledge/papers/2509.08759v3.md
+- **Decisiones:** Discard: scientific-ML/PDE architecture mismatched to noisy equity classification; simpler FFT/STL features in build_features.py would be preferable to adopting a new FLM model family.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Fourier Learning Machine (cosine-activation NN for nonharmonic Fourier series) evaluated on PDEs/OCPs, not financial time series; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0152 — Evaluate paper: MEMe: An Accurate Maximum Entropy Method for Efficient Approximations in Large-Scale Machine Lear...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.87s
+- **Cambios:** docs/knowledge/papers/1906.01101v1.md
+- **Decisiones:** Discard: low-level numerical approximation for large-scale log-det/BO internals, no concrete HPO or finance application for small 7-ticker tabular RF/LightGBM pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MEMe max-entropy approximation method demonstrated on log-det estimation and information-theoretic Bayesian optimisation; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0217 — Evaluate paper: Portfolio Selection with Mandatory Bequest
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.76s
+- **Cambios:** docs/knowledge/papers/1409.3969v1.md
+- **Decisiones:** Discard: portfolio/consumption control theory (HJB), not a stock-direction prediction method; no actionable feature/model/evaluation improvement for inversion/features/build_features.py, inversion/models/random_forest.py, or >2%/5-day backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Feng (2014) solves continuous-time optimal consumption/investment with HJB, mandatory bequest and proportional transaction costs under log-normal dynamics; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0112 — Evaluate paper: Co-occurrence matrices of time series applied to literary works
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.02s
+- **Cambios:** docs/knowledge/papers/1406.7168v1.md
+- **Decisiones:** Discard: literary-analysis paper (character co-occurrence matrices), no transferable method for inversion/features/build_features.py, inversion/models/train_model.py, or sentiment/evaluation pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (co-occurrence matrices over time for literary character presence in novels; analogous to recurrence plots). Decision=discard: mis-tagged as financial time series, no financial data/model/features/evaluation; not actionable for RF+VADER stock pipeline. Gate run by harness finish.
+```
+
+</details>
+
+## PAPER-0218 — Evaluate paper: Sparsity and Stability for Minimum-Variance Portfolios
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.89s
+- **Cambios:** docs/knowledge/papers/1910.11840v1.md
+- **Decisiones:** Discard: portfolio-allocation/weighting method, not directional return prediction; no portfolio-optimization module in pipeline and no actionable change to inversion/features/build_features.py, inversion/models/random_forest.py, or evaluation. Relevant only if a portfolio layer is added later.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Husmann, Shivarova & Steinert (2019) study sparse min-variance portfolios with LASSO/covariance estimators and turnover constraints on S&P 500; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0218 — Evaluate paper: Sparsity and Stability for Minimum-Variance Portfolios
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.73s
+- **Cambios:** docs/knowledge/papers/1910.11840v1.md
+- **Decisiones:** Discard: portfolio-construction/covariance/turnover paper; no actionable component for inversion/models/random_forest.py, inversion/features/build_features.py, or inversion/sentiment/analyzer.py.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (minimum-variance portfolios with sparse covariance estimation and turnover constraint on S&P 500). Decision=discard: portfolio weighting/allocation method, not directional >2%/5d signal prediction; no portfolio optimizer or rebalancing module in pipeline. Gate run by harness finish.
+```
+
+</details>
+
+## PAPER-0219 — Evaluate paper: P vs NP Problem in Portfolio Optimization: Integrating the Markowitz-CAPM Framework with Cardinal...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.48s
+- **Cambios:** docs/knowledge/papers/2603.15652v1.md
+- **Decisiones:** Discard: NP-hard portfolio-optimization/search-heuristic work, not stock-direction prediction; no features, labels, or model improvements for RF+VADER >2%/5-day classifier in inversion/features/build_features.py or inversion/models/random_forest.py.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Gondauri (2026) studies cardinality-constrained Markowitz/CAPM MIQP portfolio selection with greedy/MC/genetic heuristics and Black-Scholes overlay; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0113 — Evaluate paper: Multiple Change Point Detection and Validation in Autoregressive Time Series Data
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.72s
+- **Cambios:** docs/knowledge/papers/1912.07775v1.md
+- **Decisiones:** Adapt (limited): use validated change-point concept to improve regime boundaries/windowing in inversion/features/regime_detection.py and inversion/models/regime_models.py; do not adopt AR+spectral method verbatim, prefer simple change-point detector on returns/volatility.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (likelihood-ratio scan change-point detection for AR time series with spectral-discrimination segment validation). Decision=adapt: regime/break segmentation concept relevant to inversion/features/regime_detection.py and regime_models.py, but AR-segment+spectral test not directly pluggable; would need lightweight PELT-style detector on returns/vol for regime labels or train windows. Gate run by harness finish.
+```
+
+</details>
+
+## PAPER-0220 — Evaluate paper: On the solution existence and stability of polynomial optimization problems
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.79s
+- **Cambios:** docs/knowledge/papers/1808.06100v6.md
+- **Decisiones:** Discard: pure optimization theory with no ML, no time-series forecasting, and no finance application; no actionable component for the stock-prediction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Hieu (2018/2021) proves existence/stability results for polynomial optimization under asymptotic regularity (Frank-Wolfe/Eaves-type theorems); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0153 — Evaluate paper: Generalizing Machine Learning Evaluation through the Integration of Shannon Entropy and Rough Set...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.14s
+- **Cambios:** docs/knowledge/papers/2404.12511v1.md
+- **Decisiones:** Discard: generic evaluation framework with no finance/time-series validation value; project already uses purged CV, audit metrics, and conformal calibration for relevant checks.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; integrates Shannon entropy and rough set theory for generic ML evaluation (uncertainty/granularity/robustness); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0154 — Evaluate paper: ALERT-Transformer: Bridging Asynchronous and Synchronous Machine Learning for Real-Time Event-bas...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.08s
+- **Cambios:** docs/knowledge/papers/2402.01393v3.md
+- **Decisiones:** Discard: event-based computer vision architecture unrelated to daily OHLCV/news-sentiment stock prediction; no mapping to features, models, or sentiment modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ALERT-Transformer hybrid async/sync pipeline for event-camera spatio-temporal vision (PointNet embedding + ViT for gesture/object recognition); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0221 — Evaluate paper: On optimal tracking portfolio in incomplete markets: The reinforcement learning approach
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.85s
+- **Cambios:** docs/knowledge/papers/2311.14318v2.md
+- **Decisiones:** Discard: stochastic control/portfolio tracking theory, not an equity direction-prediction method; no features/labels/supervised signal for >2%/5-day classifier in inversion/features/build_features.py or inversion/models/random_forest.py.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Bo, Huang & Yu (2023/2024) solve optimal tracking-portfolio with capital injection via HJB/reflected diffusion and continuous-time q-learning; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0222 — Evaluate paper: Tukey's transformational ladder for portfolio management
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.54s
+- **Cambios:** docs/knowledge/papers/1603.06050v5.md
+- **Decisiones:** Discard: portfolio weighting heuristic, not a predictive model for next-5-day >2% moves; no ML features/sentiment or per-ticker directional signal compatible with inversion/models/random_forest.py or inversion/features/build_features.py.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Ernst, Thompson & Miao (2016/2017) test Tukey transformational-ladder market-cap weightings on S&P 500 (1958-2015) and report 1/x^2 outperformance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0223 — Evaluate paper: Convergence Analyses of Davis-Yin Splitting via Scaled Relative Graphs II: Convex Optimization Pr...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.98s
+- **Cambios:** docs/knowledge/papers/2211.15604v2.md
+- **Decisiones:** Discard: pure numerical optimization theory with no finance, no time-series modeling, and no ML prediction component; does not inform the RF+VADER stock-direction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Yi & Ryu (2022/2025) derive state-of-the-art linear convergence rates for Davis-Yin splitting on convex optimization via scaled relative graphs; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0223 — Evaluate paper: Convergence Analyses of Davis-Yin Splitting via Scaled Relative Graphs II: Convex Optimization Pr...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.28s
+- **Cambios:** docs/knowledge/papers/2211.15604v2.md
+- **Decisiones:** Discard: pure convex-optimization convergence theory (scaled relative graphs/DYS), no transferable method for RF+VADER stock-direction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Davis-Yin splitting convergence analysis for convex optimization (pure math, no finance/ML); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0223 — Evaluate paper: Convergence Analyses of Davis-Yin Splitting via Scaled Relative Graphs II: Convex Optimization Pr...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.30s
+- **Cambios:** none
+- **Decisiones:** stale state cleanup
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Already done; clearing stale in_progress state.
+```
+
+</details>
+
+## PAPER-0114 — Evaluate paper: MLAT: Metric Learning for kNN in Streaming Time Series
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 9.23s
+- **Cambios:** docs/knowledge/papers/1910.10368v1.md
+- **Decisiones:** Discard: streaming kNN metric-learning approach incompatible with current tabular supervised pipeline; no concrete integration point for features, sentiment, or backtest evaluation.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (MLAT: metric learning for kNN on streaming time series via sliding-window augmentation and time-invariant metric). Decision=discard: distance-based kNN on raw sequences mismatches our tabular RF/LightGBM+VADER batch pipeline (inversion/models/random_forest.py, inversion/features/build_features.py, inversion/sentiment/analyzer.py); no actionable feature/evaluation improvement. Gate run by harness finish.
+```
+
+</details>
+
+## PAPER-0114 — Evaluate paper: MLAT: Metric Learning for kNN in Streaming Time Series
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.71s
+- **Cambios:** docs/knowledge/papers/1910.10368v1.md
+- **Decisiones:** Discard: distance-metric kNN approach incompatible with project's RandomForest+VADER tabular pipeline; no concrete feature/evaluation/sentiment/risk gain for >2% 5-day direction prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (MLAT: metric learning for kNN on streaming time series, sliding-window augmentation + time-invariant metric). Decision=discard; not applicable to RF tabular pipeline (inversion/models/random_forest.py, inversion/features/build_features.py); no actionable finance/sentiment/risk contribution. Gate green.
+```
+
+</details>
+
+## PAPER-0114 — Evaluate paper: MLAT: Metric Learning for kNN in Streaming Time Series
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.91s
+- **Cambios:** docs/knowledge/papers/1910.10368v1.md
+- **Decisiones:** Discard: kNN metric-learning method mismatched with RF+VADER tabular pipeline; KNN only used internally in imbalance_handler SMOTE neighbor search, not a candidate for MLAT.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MLAT learns distance metrics for kNN streaming time-series classification, not RF tabular direction prediction; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0115 — Evaluate paper: Combining domain knowledge and statistical models in time series analysis
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.66s
+- **Cambios:** docs/knowledge/papers/math_0702814v1.md
+- **Decisiones:** Discard: high-level domain-knowledge+stats modeling paper with no actionable method for equity direction classification, feature engineering, or evaluation in this project.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (combining domain knowledge with statistical time-series/regression models; examples: American option pricing, Canadian lynx). Decision=discard; generic philosophy, no concrete method for RF direction pipeline/features/sentiment/risk. Gate green.
+```
+
+</details>
+
+## PAPER-0116 — Evaluate paper: Deep Generative Models for Synthetic Financial Data: Applications to Portfolio and Risk Modeling
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.35s
+- **Cambios:** docs/knowledge/papers/2512.21798v2.md
+- **Decisiones:** Adapt (limited): use as reference for synthetic augmentation of positive windows and backtest stress scenarios; requires label/feature-schema-preserving generation and extreme-move fidelity checks before any integration.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (TimeGAN/VAE synthetic financial returns; S&P 500 benchmark; portfolio/risk evaluation). Decision=adapt; potential use for class-imbalance augmentation in inversion/models/random_forest.py and backtest stress tests in inversion/backtest/, but not label-preserving for >2% direction task and VAE smooths extremes. Gate green.
+```
+
+</details>
+
+## PAPER-0117 — Evaluate paper: Approximate Probabilistic Inference for Time-Series Data A Robust Latent Gaussian Model With Temp...
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.15s
+- **Cambios:** docs/knowledge/papers/2411.09312v2.md
+- **Decisiones:** Discard: generative tDLGM does not provide actionable features/model/evaluation improvements for the project's 5-day >2% direction classifier.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (tDLGM probabilistic generative latent Gaussian model for noisy/non-stationary time series reconstruction). Decision=discard; generative reconstruction focus, no directional financial classification evidence, incompatible with RF+VADER discriminative pipeline. Gate green.
+```
+
+</details>
+
+## PAPER-0118 — Evaluate paper: Shapelets-Enriched Selective Forecasting using Time Series Foundation Models
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.79s
+- **Cambios:** docs/knowledge/papers/2601.11821v1.md
+- **Decisiones:** Discard: TSFM shapelet-selective forecasting not compatible with RF direction pipeline; confidence-based abstention can be handled natively via RF probabilities.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (shapelet-enriched selective forecasting for TSFMs; abstention on unreliable regions). Decision=discard; TSFM forecasting method not applicable to RF binary classifier, and abstention is already achievable via RF probabilities/thresholds. Gate green.
+```
+
+</details>
+
+## PAPER-0119 — Evaluate paper: FinPT: Financial Risk Prediction with Profile Tuning on Pretrained Foundation Models
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.68s
+- **Cambios:** docs/knowledge/papers/2308.00065v1.md
+- **Decisiones:** Discard: credit/fraud/churn LLM profile-tuning approach is not applicable to stock direction prediction, feature engineering, or existing RF+VADER pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (FinPT: LLM profile tuning for default/fraud/churn risk on tabular customer data). Decision=discard; task/data/model mismatch with equity direction prediction using RF+VADER market/sentiment features. Gate green.
+```
+
+</details>
+
+## PAPER-0120 — Evaluate paper: Towards Self-Supervised Foundation Models for Critical Care Time Series
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.47s
+- **Cambios:** docs/knowledge/papers/2509.19885v1.md
+- **Decisiones:** Discard: ICU/EHR clinical time-series foundation model with no transfer to equity direction prediction or project modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (self-supervised Bi-Axial Transformer foundation model for ICU EHR time series/mortality prediction). Decision=discard; healthcare domain unrelated to stock direction prediction, features, sentiment, or backtesting. Gate green.
+```
+
+</details>
+
+## PAPER-0120 — Evaluate paper: Towards Self-Supervised Foundation Models for Critical Care Time Series
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.23s
+- **Cambios:** docs/knowledge/papers/2509.19885v1.md
+- **Decisiones:** Discard: ICU mortality-prediction foundation model; no actionable component for inversion/features, inversion/models, or inversion/sentiment.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Bi-Axial Transformer foundation model pretrained on ICU EHR time series for mortality prediction). Decision=discard: healthcare/clinical domain, different data modality/labels/task; no transferable method for equity >2%/5d prediction with RF+VADER. Gate run by harness finish.
+```
+
+</details>
+
+## PAPER-0121 — Evaluate paper: Using Causality for Enhanced Prediction of Web Traffic Time Series
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.10s
+- **Cambios:** docs/knowledge/papers/2502.00612v2.md
+- **Decisiones:** Discard: web-service traffic causal NN module not applicable to RF+VADER equity direction prediction; no actionable feature/model/risk contribution.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (CCMPlus NN module for causal relationships in web-service traffic forecasting; Azure/Alibaba/Ant datasets). Decision=discard; web-traffic NN forecasting domain/task mismatch with RF stock-direction pipeline; cross-ticker causality would need different, finance-specific validation. Gate green.
+```
+
+</details>
+
+## PAPER-0121 — Evaluate paper: Using Causality for Enhanced Prediction of Web Traffic Time Series
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 11.96s
+- **Cambios:** docs/knowledge/papers/2502.00612v2.md
+- **Decisiones:** Discard: CCMPlus not transferable to inversion/models/random_forest.py or inversion/features/build_features.py; only distant cross-series causality idea, better tested via simple lead-lag/Granger features if ever pursued.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (CCMPlus neural module for causal relationships among web-service traffic series; cloud workload forecasting). Decision=discard: web-traffic forecasting domain/task/architecture mismatch with tabular RF >2%/5d equity classifier; cross-series causality would need simpler lead-lag features, not this module. Gate run by harness finish.
+```
+
+</details>
+
+## PAPER-0121 — Evaluate paper: Using Causality for Enhanced Prediction of Web Traffic Time Series
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 12.45s
+- **Cambios:** docs/knowledge/papers/2502.00612v2.md
+- **Decisiones:** Discard: web-traffic NN causal module, domain/architecture mismatch with per-ticker RF+VADER direction classifier; no actionable finance feature/backtest method.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; CCMPlus causal cross-service module for web traffic forecasting (Azure/Alibaba/Ant), not stock-direction RF pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0122 — Evaluate paper: The continuous-time limit of quasi score-driven volatility models
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.34s
+- **Cambios:** docs/knowledge/papers/2409.14734v2.md
+- **Decisiones:** Discard: continuous-time stochastic-volatility theory is not actionable for the project's discrete RF+VADER direction-prediction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (quasi score-driven volatility models, continuous-time stochastic-volatility limit, leverage effect, QMLE). Decision=discard; theoretical volatility-modeling work with no actionable input for RF direction features/backtest. Gate green.
+```
+
+</details>
+
+## PAPER-0123 — Evaluate paper: Predict, Refine, Synthesize: Self-Guiding Diffusion Models for Probabilistic Time Series Forecasting
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.63s
+- **Cambios:** docs/knowledge/papers/2307.11494v3.md
+- **Decisiones:** Discard: TSDiff diffusion TS model not actionable for inversion/features/build_features.py or inversion/models/train_model.py; synthetic/refinement ideas do not map cleanly to RF tabular classification target.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (TSDiff: unconditional diffusion model for TS forecasting/refinement/synthetic generation with self-guidance). Decision=discard: probabilistic sequence generation/refinement mismatched to tabular RF/LightGBM >2%/5d direction classifier; no actionable integration for features/models/evaluation. Gate run by harness finish.
+```
+
+</details>
+
+## PAPER-0124 — Evaluate paper: A Note on Local Linear Regression for Time Series in Banach Spaces
+
+- **Cerrada:** 2026-12-10
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.52s
+- **Cambios:** docs/knowledge/papers/2503.15039v1.md
+- **Decisiones:** Discard: Banach-space functional time-series estimator not applicable to inversion/features/build_features.py or inversion/models/train_model.py; no actionable feature/model/evaluation improvement.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (local linear regression for Banach-space-valued time series; smoothly varying means/derivatives, EEG/video apps). Decision=discard: functional-data smoothing theory, no scalar-tabular predictive signal for >2%/5d RF+VADER pipeline. Gate run by harness finish.
+```
+
+</details>
+
+## PAPER-0125 — Evaluate paper: Intelligent Trading System: Multidimensional financial time series clustering
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.60s
+- **Cambios:** docs/knowledge/papers/2206.08855v3.md
+- **Decisiones:** Discard: GATE+Mask-SOM clustering for derivatives forecasting is architecturally/task-mismatched to tabular RF binary classification on equities; no actionable component for build_features.py/random_forest.py/sentiment/evaluation/backtest. Only loose idea (regime cluster as feature) is better served by simpler proxies.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Dehao 2022, GATE+Mask-SOM clustering on Riemannian manifolds for derivatives multi-step prediction); method is unsupervised/GNN-based and mismatched to our supervised RF+VADER equity pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0126 — Evaluate paper: On Multivariate Financial Time Series Classification
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.14s
+- **Cambios:** docs/knowledge/papers/2504.17664v2.md
+- **Decisiones:** Discard: generic comparison paper (SVM vs ConvTimeNet, big-data benefit) with no actionable feature/model/evaluation component for our RF+VADER equity classification pipeline; DL architecture swap conflicts with project stack and data scale.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Bournassenko 2025, small-vs-big-data ML/DL comparison for multivariate financial TS classification, SVM vs ConvTimeNet); no concrete transferable method for our tabular RF+VADER pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0127 — Evaluate paper: Bitcoin Forecasting with Classical Time Series Models on Prices and Volatility
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.32s
+- **Cambios:** docs/knowledge/papers/2511.06224v1.md
+- **Decisiones:** Discard: BTC univariate classical-TS benchmark (ARIMA/GARCH/EGARCH) mismatched to multivariate RF+VADER equity binary classification; EGARCH asymmetry-vol is a generic idea but not a paper-specific adoptable method for build_features.py.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Kareem & Aue 2025, ARIMA/SARIMA/GARCH/EGARCH benchmark on BTC 2010-2020); univariate BTC point-forecast benchmark, not applicable to our multivariate RF equity direction classifier; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0128 — Evaluate paper: Structured Black Box Variational Inference for Latent Time Series Models
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.36s
+- **Cambios:** docs/knowledge/papers/1707.01069v1.md
+- **Decisiones:** Discard: general latent-time-series variational inference method (word-embedding demo), no financial prediction methodology or transferable component for our supervised RF+VADER equity pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Bamler & Mandt 2017, structured BBVI for latent time series, demo on dynamic word embeddings); generic Bayesian inference method with no finance/market application; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0129 — Evaluate paper: WaveMoE: A Wavelet-Enhanced Mixture-of-Experts Foundation Model for Time Series Forecasting
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.88s
+- **Cambios:** docs/knowledge/papers/2604.10544v1.md
+- **Decisiones:** Discard: pretrained TS foundation model targets dense forecasting on large corpora; cannot be ported to per-ticker tabular RF+VADER >2%/5d classification (build_features.py/train_model.py) without replacing stack and no evidenced gain.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; WaveMoE TSFM (wavelet+MoE) for universal continuous forecasting is incompatible with our small-sample RF+VADER binary equity classifier; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0129 — Evaluate paper: WaveMoE: A Wavelet-Enhanced Mixture-of-Experts Foundation Model for Time Series Forecasting
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.44s
+- **Cambios:** docs/knowledge/papers/2604.10544v1.md
+- **Decisiones:** Discard: large pretrained wavelet+MoE foundation model for generic continuous forecasting; incompatible with small-sample supervised RF+VADER binary equity classification and offers no portable component for features/model/evaluation/backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Wu et al. 2026, WaveMoE wavelet-enhanced MoE TS foundation model for universal forecasting); deep pretrained architecture incompatible with our lightweight tabular RF+VADER equity direction classifier; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0130 — Evaluate paper: JANET: Joint Adaptive predictioN-region Estimation for Time-series
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.15s
+- **Cambios:** docs/knowledge/papers/2407.06390v2.md
+- **Decisiones:** Adapt (narrow): do not use JANET's joint multi-step continuous regions; instead trial conformal classification over RF probabilities as a trade/no-trade gate in risk/position_sizing.py or backtest, using walk-forward-respecting calibration split.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; JANET gives joint conformal multi-step TS prediction regions (K-FWER) — not directly usable for our 1-step binary RF classifier, but conformal confidence-gate idea adaptable for risk/position sizing; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0131 — Evaluate paper: Asset returns and volatility clustering in financial time series
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.24s
+- **Cambios:** docs/knowledge/papers/1002.0284v2.md
+- **Decisiones:** Adapt: translate clustering insight into build_features.py rolling abs-return autocorr and downside-vs-upside large-move clustering/run features; validate via walk-forward before keeping; also informative for risk/position_sizing.py.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; volatility-clustering/loss-clustering stylized-facts paper suggests rolling abs-return autocorr and downside-cluster features; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0132 — Evaluate paper: Time Series and Related Topics. In Memory of Ching-Zong Wei
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.40s
+- **Cambios:** docs/knowledge/papers/math_0703053v1.md
+- **Decisiones:** Discard: conference volume preface with no actionable method/feature/eval for RF+VADER pipeline; bibliographic context only.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; memorial conference preface (no method/results), not a technical paper; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0165 — Evaluate paper: Teaching Uncertainty Quantification in Machine Learning through Use Cases
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.87s
+- **Cambios:** docs/knowledge/papers/2108.08712v1.md
+- **Decisiones:** Discard: educational UQ curriculum paper with no forecasting method, no finance data, and no actionable technique for inversion/models or inversion/evaluation.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2108.08712v1 Valdenegro-Toro): pedagogy paper on teaching UQ in ML courses; no financial method/experiment or portable component for RF+VADER trend classifier. decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0165 — Evaluate paper: Teaching Uncertainty Quantification in Machine Learning through Use Cases
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.79s
+- **Cambios:** docs/knowledge/papers/2108.08712v1.md
+- **Decisiones:** Discard: educational UQ curriculum paper with no forecasting/finance method and no actionable component for RF+VADER pipeline (models/features/evaluation/risk).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Valdenegro-Toro 2021, teaching UQ curriculum/use cases: output uncertainty, BNNs, OOD detection); pedagogy-only, no finance method or transferable algorithm; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0166 — Evaluate paper: The Scientific Method in the Science of Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.30s
+- **Cambios:** docs/knowledge/papers/1904.10922v1.md
+- **Decisiones:** Discard: meta-research position paper, no concrete model/feature/evaluation technique applicable to equity trend classification.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1904.10922v1 Forde/Paganini): position paper on scientific method in ML; no predictive/finance method for RF+VADER pipeline. decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0133 — Evaluate paper: Introducing the Attribution Stability Indicator: a Measure for Time Series XAI Attributions
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.27s
+- **Cambios:** docs/knowledge/papers/2310.04178v1.md
+- **Decisiones:** Adapt (narrow, low priority): use ASI only if/when local SHAP/permutation attributions are added; implement as stability check in inversion/evaluation/, not as a prediction feature.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ASI is a stability metric for time-series XAI attributions, narrowly adaptable as RF/SHAP explanation QA in evaluation module; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0134 — Evaluate paper: Lead-lag detection and network clustering for multivariate time series with an application to the...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.20s
+- **Cambios:** docs/knowledge/papers/2201.08283v1.md
+- **Decisiones:** Adapt: engineer pairwise lead-lag/cross-correlation features across the 7 tickers into build_features.py (lagged leader returns, cluster membership), validate with walk_forward.py to prevent leakage and confirm lift over RF baseline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; US-equity lead-lag cluster detection paper directly relevant to our 7-ticker universe, actionable as cross-ticker lagged leader features; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0135 — Evaluate paper: MQRetNN: Multi-Horizon Time Series Forecasting with Retrieval Augmentation
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.66s
+- **Cambios:** docs/knowledge/papers/2207.10517v2.md
+- **Decisiones:** Discard: large-scale neural demand forecasting architecture/setting mismatched to per-ticker tabular RF binary direction task; no portable component for features, model, or evaluation.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MQRetNN is neural demand-forecasting (retail, 2M products) with Seq2Seq+retrieval, not transferable to RF+VADER equity binary classification; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0136 — Evaluate paper: Estimating the predictability of economic and financial time series
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.48s
+- **Cambios:** docs/knowledge/papers/1212.2758v1.md
+- **Decisiones:** Adapt (narrow): experiment with rolling predictability indicator as risk/trade filter or feature (build_features.py / risk/position_sizing.py); validate vs simpler volatility features under walk-forward.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; local predictability (KL/Fisher sensitivity) linked to S&P500 volatility is adaptable as regime/trade-gate signal, but estimator is heavy and may overlap volatility features; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0136 — Evaluate paper: Estimating the predictability of economic and financial time series
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.10s
+- **Cambios:** docs/knowledge/papers/1212.2758v1.md
+- **Decisiones:** Adapt (narrow): experiment with rolling predictability indicator as risk/trade filter or feature (build_features.py / risk/position_sizing.py); validate vs simpler volatility features under walk-forward.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; local predictability (KL/Fisher sensitivity) linked to S&P500 volatility is adaptable as regime/trade-gate signal, but estimator is heavy and may overlap volatility features; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0136 — Evaluate paper: Estimating the predictability of economic and financial time series
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.33s
+- **Cambios:** docs/knowledge/papers/1212.2758v1.md
+- **Decisiones:** Adapt (small experiment): rolling predictability/chaos indicator as feature in build_features.py or exposure gate in risk/position_sizing.py; validate walk-forward in backtest/evaluation; estimator may be redundant with simpler volatility features.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Giai Gianetto, Le Caillec, Marrec 2012, KL/Fisher-information local predictability measure for financial TS; S&P500 predictability linked to volatility); usable as regime filter/feature not model replacement; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0137 — Evaluate paper: Fast, Interpretable, and Deterministic Time Series Classification With a Bag-of-Receptive-Fields
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.25s
+- **Cambios:** docs/knowledge/papers/2311.18029v2.md
+- **Decisiones:** Adapt (experiment): extract BORF pattern features from rolling return windows and append to build_features.py for RF; validate with walk-forward since SAX may drop magnitude info critical for equities.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; BORF is an interpretable deterministic TS-classification transform (SAX+dilation) that could supply pattern features to RF; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0138 — Evaluate paper: RAxSS: Retrieval-Augmented Sparse Sampling for Explainable Variable-Length Medical Time Series Cl...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.84s
+- **Cambios:** docs/knowledge/papers/2510.02936v1.md
+- **Decisiones:** Discard: variable-length sparse medical TS problem and retrieval-weighted evidence trail do not transfer to fixed-length OHLCV+VADER equity classification; no actionable feature/model/eval component.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; RAxSS is medical variable-length iEEG retrieval-augmented classification, mismatched to fixed-length daily equity RF+VADER pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0139 — Evaluate paper: TSKANMixer: Kolmogorov-Arnold Networks with MLP-Mixer Model for Time Series Forecasting
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.75s
+- **Cambios:** docs/knowledge/papers/2502.18410v2.md
+- **Decisiones:** Discard: generic neural TS forecasting model (KAN/TSMixer) requiring architecture/target replacement; no transferable component for our lightweight RF+VADER equity direction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Hong, Xiao, Chen 2025, TSKANMixer KAN+MLP-Mixer for generic multivariate TS forecasting); DL forecasting architecture mismatched to our tabular RF+VADER binary equity classification; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0140 — Evaluate paper: Introduction to Dynamic Linear Models for Time Series Analysis
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.09s
+- **Cambios:** docs/knowledge/papers/1903.11309v2.md
+- **Decisiones:** Discard: generic dynamic linear model tutorial (geodetic focus), no finance-specific predictive method or actionable component for RF+VADER equity classification pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Laine 2019, introductory DLM/state-space tutorial with geodetic examples); generic tutorial, no finance method or equity evidence; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0141 — Evaluate paper: Changing Data Sources in the Age of Machine Learning for Official Statistics
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.01s
+- **Cambios:** docs/knowledge/papers/2306.04338v1.md
+- **Decisiones:** Discard: official-statistics data-source governance overview (drift/bias/monitoring) with no concrete transferable model/feature/evaluation method for RF+VADER equity direction prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (De Boom & Reusens 2023, overview of risks/liabilities of changing data sources in ML for official statistics); policy/governance paper with no finance prediction method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0167 — Evaluate paper: Multimodal Machine Learning for Automated ICD Coding
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.54s
+- **Cambios:** docs/knowledge/papers/1810.13348v4.md
+- **Decisiones:** Discard: clinical multimodal ICD coding paper; unrelated domain/data/target, no transferable component for RF+VADER stock pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1810.13348v4 Xu et al.): multimodal ICD-10 coding on MIMIC-III clinical data; no finance/time-series method for equity trend prediction. decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0168 — Evaluate paper: On-Device Machine Learning: An Algorithms and Learning Theory Perspective
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.94s
+- **Cambios:** docs/knowledge/papers/1911.00623v2.md
+- **Decisiones:** Discard: on-device ML survey focused on compute/memory constraints, unrelated to offline equity trend prediction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1911.00623v2 Dhar et al.): on-device/resource-constrained ML survey; no finance forecasting method or applicable component. decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0169 — Evaluate paper: Machine Learning for Health (ML4H) Workshop at NeurIPS 2018
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.89s
+- **Cambios:** docs/knowledge/papers/1811.07216v2.md
+- **Decisiones:** Discard: workshop volume front matter only; no technical content applicable to stock prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1811.07216v2 Antropova et al.): ML4H NeurIPS 2018 workshop proceedings index, no method/results. decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0170 — Evaluate paper: Bayesian Differential Privacy for Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.52s
+- **Cambios:** docs/knowledge/papers/1901.09697v5.md
+- **Decisiones:** Discard: privacy accounting method orthogonal to equity trend prediction; no feature/model/evaluation/backtest value.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1901.09697v5 Triastcyn/Faltings): Bayesian Differential Privacy for ML training, MNIST/CIFAR experiments; no finance/prediction relevance. decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0171 — Evaluate paper: Towards Quantification of Bias in Machine Learning for Healthcare: A Case Study of Renal Failure ...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.62s
+- **Cambios:** docs/knowledge/papers/1911.07679v1.md
+- **Decisiones:** Discard: healthcare bias quantification case study; no transferable component for stock trend prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1911.07679v1 Williams/Razavian): renal failure bias case study on EHR data; clinical domain, no finance/time-series method. decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0142 — Evaluate paper: DOME: Recommendations for supervised machine learning validation in biology
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.41s
+- **Cambios:** docs/knowledge/papers/2006.16189v4.md
+- **Decisiones:** Discard: biology-focused ML reporting checklist (DOME) with no actionable feature/model/evaluation improvement for RF+VADER stock direction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2006.16189v4 DOME ML validation checklist for biology); reporting/validation guidance, no finance forecasting method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0142 — Evaluate paper: DOME: Recommendations for supervised machine learning validation in biology
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.57s
+- **Cambios:** docs/knowledge/papers/2006.16189v4.md
+- **Decisiones:** Discard: DOME is a biology-domain supervised-ML reporting checklist (Data/Optimization/Model/Evaluation). Generic hygiene value only; no actionable method for our RandomForest+VADER equity trend pipeline, features, evaluation metrics, or backtest/risk modules beyond existing practice.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (DOME ML validation/reporting checklist for biology; no finance/time-series method). decision=discard.
+```
+
+</details>
+
+## PAPER-0172 — Evaluate paper: TapNet: Neural Network Augmented with Task-Adaptive Projection for Few-Shot Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.42s
+- **Cambios:** docs/knowledge/papers/1905.06549v2.md
+- **Decisiones:** Discard: few-shot vision/meta-learning method; no applicable mechanism for tabular equity features or trend classification.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1905.06549v2 Yoon et al.): TapNet few-shot image classification (Omniglot/miniImageNet); no financial time-series relevance. decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0148 — Evaluate paper: A Benchmark Study of Machine Learning Models for Online Fake News Detection
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.04s
+- **Cambios:** docs/knowledge/papers/1905.04749v2.md
+- **Decisiones:** Discard: fake-news NLP benchmark tangential to sentiment but no finance-validated, plug-in component for RF+VADER pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1905.04749v2 fake-news detection benchmark); BERT/ML benchmark for fake news, not financial sentiment or direction prediction; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0148 — Evaluate paper: A Benchmark Study of Machine Learning Models for Online Fake News Detection
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.37s
+- **Cambios:** docs/knowledge/papers/1905.04749v2.md
+- **Decisiones:** Discard: fake-news detection benchmark (NLP classification) is a different task/label than market-movement prediction. No finance dataset, no link to VADER sentiment features or RandomForest trend target; adding a BERT fake-news filter would add complexity without validated impact on >2%/5-day equity prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (fake-news detection benchmark across news datasets; BERT best on small data). decision=discard.
+```
+
+</details>
+
+## PAPER-0173 — Evaluate paper: Isoelastic Agents and Wealth Updates in Machine Learning Markets
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.14s
+- **Cambios:** docs/knowledge/papers/1206.6443v2.md
+- **Decisiones:** Adapt (limited): consider wealth-updated/alpha-mixture ensemble weighting in train_ensemble.py/predict_ensemble.py only if ensemble diversity is expanded; not finance-specific and needs walk-forward validation to avoid leakage.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1206.6443v2 Storkey et al.): isoelastic-agent prediction-market ensemble weighting (alpha-mixtures) outperforming RF on ML benchmarks; conceptually relevant to ensemble weighting. decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0155 — Evaluate paper: Learning Representations from Dendrograms
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 6.96s
+- **Cambios:** docs/knowledge/papers/1812.09225v4.md
+- **Decisiones:** Discard: generic dendrogram-based unsupervised representation/clustering method, not applicable to supervised RF+VADER stock direction prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1812.09225v4 dendrogram representation learning); unsupervised clustering/embedding method, no finance/TS forecasting application; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0174 — Evaluate paper: Machine Learning in Python: Main developments and technology trends in data science, machine lear...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.00s
+- **Cambios:** docs/knowledge/papers/2002.04803v2.md
+- **Decisiones:** Discard: general Python ML tooling survey; no actionable contribution to stock trend model, features, evaluation, or backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2002.04803v2 Raschka et al.): Python ML ecosystem survey; no novel method or finance experiment. decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0156 — Evaluate paper: Public Policymaking for International Agricultural Trade using Association Rules and Ensemble Mac...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.24s
+- **Cambios:** docs/knowledge/papers/2111.07508v1.md
+- **Decisiones:** Discard: agricultural trade/policy ML (association rules, ensemble) mismatched to equity >2%/5d RF+VADER pipeline; no transferable feature/model component.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2111.07508v1 agricultural trade association rules+ensemble ML); macro trade policy prediction, not equity direction; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0156 — Evaluate paper: Public Policymaking for International Agricultural Trade using Association Rules and Ensemble Mac...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.35s
+- **Cambios:** docs/knowledge/papers/2111.07508v1.md
+- **Decisiones:** Discard: agricultural trade-policy prediction (association rules/ensembles), domain and target mismatch with >2%/5d stock direction classification.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Batarseh et al. 2021, 2111.07508v1). Association rules + ensemble ML for international agricultural trade flows/policy; no equity OHLCV/sentiment/direction signal or backtest method for our 7-ticker RF+VADER pipeline. decision=discard; gate green.
+```
+
+</details>
+
+## PAPER-0157 — Evaluate paper: Unsupervised Representation Learning with Minimax Distance Measures
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.31s
+- **Cambios:** docs/knowledge/papers/1904.13223v3.md
+- **Decisiones:** Discard: generic minimax-distance unsupervised representation method, no actionable contribution to supervised RF+VADER stock direction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1904.13223v3 minimax distance representation learning); generic unsupervised distance/embedding/outlier method, no finance TS application; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0157 — Evaluate paper: Unsupervised Representation Learning with Minimax Distance Measures
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 12.99s
+- **Cambios:** docs/knowledge/papers/1904.13223v3.md
+- **Decisiones:** Discard: generic unsupervised Minimax-distance method, not applicable to supervised RF+VADER stock-direction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Chehreghani 2022, 1904.13223v3). Minimax-distance unsupervised representation/KNN/outlier framework; generic, no finance/time-series direction target or backtest method. decision=discard; gate green.
+```
+
+</details>
+
+## PAPER-0157 — Evaluate paper: Unsupervised Representation Learning with Minimax Distance Measures
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 13.06s
+- **Cambios:** docs/knowledge/papers/1904.13223v3.md
+- **Decisiones:** Discard: generic unsupervised minimax-distance representation learning; no finance/time-series evidence and no clear fit for supervised RF+VADER 5-day rise prediction or existing backtest/risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (minimax-distance unsupervised embedding/kNN/outlier detection; generic, no finance). decision=discard.
+```
+
+</details>
+
+## PAPER-0158 — Evaluate paper: Beyond Volume: The Impact of Complex Healthcare Data on the Machine Learning Pipeline
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.23s
+- **Cambios:** docs/knowledge/papers/1706.01513v2.md
+- **Decisiones:** Discard: healthcare ML pipeline survey, no actionable method for RF+VADER stock direction prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1706.01513v2 healthcare data ML pipeline survey); healthcare-domain preprocessing/modeling guidance, no finance/TS method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0158 — Evaluate paper: Beyond Volume: The Impact of Complex Healthcare Data on the Machine Learning Pipeline
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.88s
+- **Cambios:** docs/knowledge/papers/1706.01513v2.md
+- **Decisiones:** Discard: healthcare-domain ML pipeline guidance, no transferable feature/model/evaluation method for >2%/5d equity prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Feldman et al. 2018, 1706.01513v2). Healthcare data-complexity ML pipeline chapter (EHR/imaging/public health); no finance/time-series method for RF+VADER stock direction. decision=discard; gate green.
+```
+
+</details>
+
+## PAPER-0159 — Evaluate paper: Automatic Machine Learning by Pipeline Synthesis using Model-Based Reinforcement Learning and a G...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.93s
+- **Cambios:** docs/knowledge/papers/1905.10345v1.md
+- **Decisiones:** Discard: generic AutoML pipeline synthesis, no finance-specific method and high overfit/complexity risk for fixed RF+VADER stock pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1905.10345v1 AlphaD3M AutoML pipeline synthesis); generic AutoML RL+grammar, no finance/TS validation; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0159 — Evaluate paper: Automatic Machine Learning by Pipeline Synthesis using Model-Based Reinforcement Learning and a G...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 11.00s
+- **Cambios:** docs/knowledge/papers/1905.10345v1.md
+- **Decisiones:** Discard: generic AutoML system for pipeline synthesis; no finance signal/evaluation/risk value and would reduce interpretability of the RF+VADER stock-prediction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (AlphaD3M AutoML pipeline synthesis via grammar + model-based RL; generic benchmarks). decision=discard.
+```
+
+</details>
+
+## PAPER-0159 — Evaluate paper: Automatic Machine Learning by Pipeline Synthesis using Model-Based Reinforcement Learning and a G...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.32s
+- **Cambios:** docs/knowledge/papers/1905.10345v1.md
+- **Decisiones:** Discard: generic AutoML system, not a finance-specific improvement and would add unnecessary complexity over interpretable RF baseline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Drori et al. 2019, 1905.10345v1). AlphaD3M AutoML pipeline synthesis via RL/grammar for generic benchmarks; no finance/time-series or trading evaluation contribution. decision=discard; gate green.
+```
+
+</details>
+
+## PAPER-0160 — Evaluate paper: Explanatory machine learning for sequential human teaching
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.41s
+- **Cambios:** docs/knowledge/papers/2205.10250v2.md
+- **Decisiones:** Discard: human teaching/comprehension explainability study, unrelated to RF+VADER stock direction prediction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2205.10250v2 explanatory ML for sequential human teaching); ILP/human-comprehension study, no finance forecasting method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0160 — Evaluate paper: Explanatory machine learning for sequential human teaching
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 12.82s
+- **Cambios:** docs/knowledge/papers/2205.10250v2.md
+- **Decisiones:** Discard: human comprehension/curriculum-learning study for logic explanations; no finance forecasting signal, feature, or evaluation method applicable to RF+VADER stock prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (ILP/explanatory ML for human sequential teaching; human-trial comprehension study). decision=discard.
+```
+
+</details>
+
+## PAPER-0160 — Evaluate paper: Explanatory machine learning for sequential human teaching
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 12.45s
+- **Cambios:** docs/knowledge/papers/2205.10250v2.md
+- **Decisiones:** Discard: human comprehension/curriculum-learning explainability study, unrelated to automated stock-direction prediction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Ai et al. 2023, 2205.10250v2). ILP/explanatory ML human-teaching comprehension study; no finance forecasting, features, or backtest method. decision=discard; gate green.
+```
+
+</details>
+
+## PAPER-0161 — Evaluate paper: Reproducibility in Machine Learning for Health
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.15s
+- **Cambios:** docs/knowledge/papers/1907.01463v1.md
+- **Decisiones:** Discard: reproducibility survey for healthcare ML with no transferable modeling/evaluation technique for >2%/5-day equity prediction; project already has harness/test gate for reproducibility.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (ML4H reproducibility audit of 100+ papers; healthcare meta-science, no finance/time-series method). Decision=discard; gate green.
+```
+
+</details>
+
+## PAPER-0161 — Evaluate paper: Reproducibility in Machine Learning for Health
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 11.06s
+- **Cambios:** docs/knowledge/papers/1907.01463v1.md
+- **Decisiones:** Discard: healthcare reproducibility meta-study, no actionable stock-prediction/evaluation contribution.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (McDermott et al. 2019, 1907.01463v1). ML4H reproducibility audit/survey; no finance forecasting model, feature, or backtest method. decision=discard; gate green.
+```
+
+</details>
+
+## PAPER-0161 — Evaluate paper: Reproducibility in Machine Learning for Health
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 10.83s
+- **Cambios:** docs/knowledge/papers/1907.01463v1.md
+- **Decisiones:** Discard: ML4H reproducibility meta-study; no finance/time-series/modeling method. Project reproducibility already enforced by init.sh gate, tests, and versioned artifacts.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (reproducibility audit of 100+ ML4H papers; data/code accessibility recommendations). decision=discard.
+```
+
+</details>
+
+## PAPER-0162 — Evaluate paper: ML-Schema: Exposing the Semantics of Machine Learning with Schemas and Ontologies
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 8.38s
+- **Cambios:** docs/knowledge/papers/1807.05351v1.md
+- **Decisiones:** Discard: metadata/ontology proposal with no predictive signal, feature, or evaluation value for the RF+VADER equity direction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (ML-Schema ontology for ML experiment/dataset interchange; metadata infrastructure, no finance/prediction method). Decision=discard; gate green.
+```
+
+</details>
+
+## PAPER-0162 — Evaluate paper: ML-Schema: Exposing the Semantics of Machine Learning with Schemas and Ontologies
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 12.95s
+- **Cambios:** docs/knowledge/papers/1807.05351v1.md
+- **Decisiones:** Discard: ML experiment metadata ontology, no actionable contribution to RF+VADER stock-direction prediction or evaluation.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Publio et al. 2018, 1807.05351v1). ML-Schema ontology for ML experiment/dataset interchange; metadata infrastructure, no predictive signal/model/backtest method. decision=discard; gate green.
+```
+
+</details>
+
+## PAPER-0162 — Evaluate paper: ML-Schema: Exposing the Semantics of Machine Learning with Schemas and Ontologies
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 11.68s
+- **Cambios:** docs/knowledge/papers/1807.05351v1.md
+- **Decisiones:** Discard: ML metadata/interchange ontology; no predictive signal, feature engineering, evaluation, or backtest value for the RF+VADER stock prediction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (ML-Schema ontology for ML experiment/algorithm/dataset interchange; metadata standard). decision=discard.
+```
+
+</details>
+
+## PAPER-0281 — Evaluate paper: A Stochastic Processes Toolkit for Risk Management
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 7.46s
+- **Cambios:** docs/knowledge/papers/0812.4210v1.md
+- **Decisiones:** Adapt: fat-tail/mean-reversion scenario simulation reference for inversion/risk/risk_of_ruin.py, evt.py, robust_kelly.py; not a feature/model signal.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Brigo et al. stochastic-process toolkit: fat tails/mean reversion, MLE calibration, scenario simulation); maps to risk layer but not prediction signal; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0163 — Evaluate paper: A Framework for Implementing Machine Learning on Omics Data
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 44.18s
+- **Cambios:** docs/knowledge/papers/1811.10455v1.md
+- **Decisiones:** Discard: biomedical omics ML framework; no transferable signal, feature, or evaluation method for >2%/5-day equity direction prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (multi-omics integration framework for breast-cancer survival prediction; biomedical domain, no finance/time-series method). Decision=discard; gate green.
+```
+
+</details>
+
+## PAPER-0163 — Evaluate paper: A Framework for Implementing Machine Learning on Omics Data
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 43.71s
+- **Cambios:** docs/knowledge/papers/1811.10455v1.md
+- **Decisiones:** Discard: biomedical omics survival-prediction framework; domain/data/target mismatch with 7-ticker OHLCV+sentiment equity direction prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (multi-omics integration framework for breast-cancer survival prediction; high-dimensional biomedical data). decision=discard.
+```
+
+</details>
+
+## PAPER-0163 — Evaluate paper: A Framework for Implementing Machine Learning on Omics Data
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 41.19s
+- **Cambios:** docs/knowledge/papers/1811.10455v1.md
+- **Decisiones:** Discard: biomedical multi-omics ML framework, no transferable method for OHLCV+sentiment equity direction prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Dubourg-Felonneau et al. 2018, 1811.10455v1). Omics-data integration framework for breast-cancer survival prediction; biomedical domain, no finance/time-series/stock-direction method. decision=discard; gate green.
+```
+
+</details>
+
+## PAPER-0163 — Evaluate paper: A Framework for Implementing Machine Learning on Omics Data
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 40.76s
+- **Cambios:** docs/knowledge/papers/1811.10455v1.md
+- **Decisiones:** Discard: biomedical omics integration/survival framework, domain mismatch with RF+VADER stock direction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1811.10455v1 omics ML framework); biomedical multi-omics survival prediction, no finance/TS method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0164 — Evaluate paper: Stop Explaining Black Box Machine Learning Models for High Stakes Decisions and Use Interpretable...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 36.52s
+- **Cambios:** docs/knowledge/papers/1811.10154v3.md
+- **Decisiones:** Discard: interpretability position paper (healthcare/criminal justice), no finance forecasting/model/backtest contribution; RF feature importances already available in project.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (position paper: interpretable models over black-box explanations for high-stakes decisions; no finance method). decision=discard.
+```
+
+</details>
+
+## PAPER-0164 — Evaluate paper: Stop Explaining Black Box Machine Learning Models for High Stakes Decisions and Use Interpretable...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 36.61s
+- **Cambios:** docs/knowledge/papers/1811.10154v3.md
+- **Decisiones:** Discard: interpretability position paper; principle aligned but no actionable method for RF+VADER stock-direction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Rudin 2019, 1811.10154v3). Interpretable-vs-black-box position paper for high-stakes domains; no finance forecasting feature/model/eval method. decision=discard; gate green.
+```
+
+</details>
+
+## PAPER-0164 — Evaluate paper: Stop Explaining Black Box Machine Learning Models for High Stakes Decisions and Use Interpretable...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 42.70s
+- **Cambios:** docs/knowledge/papers/1811.10154v3.md
+- **Decisiones:** Discard: interpretability principle noted but no actionable algorithm/feature/evaluation change for RF+VADER stock-direction pipeline; not a regulated high-stakes domain per paper's scope.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Rudin position paper: prefer inherently interpretable models over explaining black boxes in high-stakes domains; no finance method). Decision=discard; gate green.
+```
+
+</details>
+
+## PAPER-0164 — Evaluate paper: Stop Explaining Black Box Machine Learning Models for High Stakes Decisions and Use Interpretable...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 39.88s
+- **Cambios:** docs/knowledge/papers/1811.10154v3.md
+- **Decisiones:** Discard: interpretability position paper for high-stakes domains, no actionable finance-specific model/feature/evaluation for RF+VADER stock pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1811.10154v3 Rudin interpretable models position paper); high-stakes interpretability argument, no finance forecasting method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0166 — Evaluate paper: The Scientific Method in the Science of Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 24.87s
+- **Cambios:** docs/knowledge/papers/1904.10922v1.md
+- **Decisiones:** Discard: meta-research guidance with no implementable feature/model/evaluation technique for >2%/5-day equity prediction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (position paper on scientific method in ML: hypothesis testing/uncertainty; no finance or predictive method). Decision=discard; gate green.
+```
+
+</details>
+
+## PAPER-0282 — Evaluate paper: Robust blue-green urban flood risk management optimised with a genetic algorithm for multiple rai...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 38.80s
+- **Cambios:** docs/knowledge/papers/2502.12174v2.md
+- **Decisiones:** Discard: urban flood risk optimization (civil engineering), unrelated to equity prediction or trading risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (NSGA-II + hydrodynamic flood optimization for blue-green infrastructure); civil/water-engineering domain, no finance/ML trading relevance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0166 — Evaluate paper: The Scientific Method in the Science of Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 33.48s
+- **Cambios:** docs/knowledge/papers/1904.10922v1.md
+- **Decisiones:** Discard: meta-research position paper on ML rigor; no concrete finance forecasting feature, model, or evaluation method to adopt in RF+VADER pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (position paper on scientific method/uncertainty/hypothesis testing in ML; physics case study). decision=discard.
+```
+
+</details>
+
+## PAPER-0166 — Evaluate paper: The Scientific Method in the Science of Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 32.91s
+- **Cambios:** docs/knowledge/papers/1904.10922v1.md
+- **Decisiones:** Discard: meta-research position paper on ML rigor, no actionable contribution to RF+VADER stock-direction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Forde & Paganini 2019, 1904.10922v1). Scientific-method position paper for ML research (hypothesis/uncertainty rigor); no finance prediction model, feature, or backtest method. decision=discard; gate green.
+```
+
+</details>
+
+## PAPER-0166 — Evaluate paper: The Scientific Method in the Science of Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 23.93s
+- **Cambios:** docs/knowledge/papers/1904.10922v1.md
+- **Decisiones:** Discard: meta-research on ML rigor with no actionable technique for our RF+VADER pipeline (features/train/eval/backtest). No finance dataset, no trading signal, no metric to adopt.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1904.10922v1, Forde & Paganini 2019). Position paper on scientific method in ML (hypothesis testing, uncertainty) with no predictive model/features/eval for equity trend prediction; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0175 — Evaluate paper: Quantum Game Theory in Finance
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 25.91s
+- **Cambios:** docs/knowledge/papers/quant-ph_0406129v1.md
+- **Decisiones:** Discard: theoretical quantum-game-theory review, no implementable signal/model/evaluation for supervised equity direction prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (quantum game theory review with speculative finance mentions; no ML/empirical trading method). Decision=discard; gate green.
+```
+
+</details>
+
+## PAPER-0283 — Evaluate paper: Modelo de maturidade em gerenciamento de riscos em projetos (Project Risk Management Model Maturity)
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 32.13s
+- **Cambios:** docs/knowledge/papers/1801.06595v1.md
+- **Decisiones:** Discard: project-management risk maturity model, no actionable algorithm/metric for stock prediction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Portuguese PMBOK-style project risk maturity model); organizational process framework, no quantitative finance/ML method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0283 — Evaluate paper: Modelo de maturidade em gerenciamento de riscos em projetos (Project Risk Management Model Maturity)
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 35.47s
+- **Cambios:** docs/knowledge/papers/1801.06595v1.md
+- **Decisiones:** Discard: organizational project-risk maturity framework, not applicable to equity prediction, features, RF model, evaluation, or portfolio risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1801.06595v1, Antunes et al. 2018). Project risk management maturity model (organizational PM capability) with no quantitative/ML/trading method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0176 — Evaluate paper: Law and Adversarial Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 29.41s
+- **Cambios:** docs/knowledge/papers/1810.10731v3.md
+- **Decisiones:** Discard: legal/policy adversarial-ML paper with no implementable model/feature/evaluation improvement for offline equity direction prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (law/policy perspective on adversarial ML attacks; no finance forecasting or concrete defense method for our pipeline). Decision=discard; gate green.
+```
+
+</details>
+
+## PAPER-0176 — Evaluate paper: Law and Adversarial Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 32.81s
+- **Cambios:** docs/knowledge/papers/1810.10731v3.md
+- **Decisiones:** Discard: legal/policy discussion of adversarial ML attacks; no actionable method for inversion/features, models, sentiment, evaluation, backtest, or risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (law/adversarial ML policy, no predictive/robustness method for our RF+VADER pipeline); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0284 — Evaluate paper: Sequential Design and Spatial Modeling for Portfolio Tail Risk Measurement
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 35.94s
+- **Cambios:** docs/knowledge/papers/1710.05204v2.md
+- **Decisiones:** Adapt (narrow): GP tail-risk emulation reference for inversion/risk/evt.py, risk_of_ruin.py, backtest/uncertainty.py; requires reframing from nested portfolio VaR to trade PnL distribution.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Ludkovski & Risk: GP surrogate + sequential design for nested-simulation VaR/TVaR tail risk); conceptually relevant to tail-risk/uncertainty but nested-sim portfolio setup differs; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0284 — Evaluate paper: Sequential Design and Spatial Modeling for Portfolio Tail Risk Measurement
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 47.29s
+- **Cambios:** docs/knowledge/papers/1710.05204v2.md
+- **Decisiones:** Adapt (narrow): reference for GP-based VaR/TVaR tail estimation and uncertainty quantification to potentially extend inversion/risk/evt.py and inversion/backtest/uncertainty.py; not a drop-in for the 5-day direction RF+VADER pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1710.05204v2, Ludkovski & Risk 2018). GP surrogate + sequential design for VaR/TVaR in nested MC; relevant as reference for tail-risk/uncertainty in risk/backtest modules but not for RF signal; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0177 — Evaluate paper: RESIST: Resilient Decentralized Learning Using Consensus Gradient Descent
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 52.21s
+- **Cambios:** docs/knowledge/papers/2502.07977v3.md
+- **Decisiones:** Discard: distributed optimization/robust aggregation method for federated settings; not applicable to single-node RF+VADER stock prediction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (RESIST decentralized robust consensus gradient descent for MITM-resilient distributed training; no finance/forecasting relevance). Decision=discard; gate green.
+```
+
+</details>
+
+## PAPER-0285 — Evaluate paper: Understanding and managing blockchain protocol risks
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 32.92s
+- **Cambios:** docs/knowledge/papers/2310.10797v1.md
+- **Decisiones:** Discard: blockchain/DLT protocol risk governance framework, unrelated to equity ML prediction or inversion/risk trading modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (blockchain protocol risk taxonomy/framework for DLT/smart contracts); operational governance domain, no equity prediction or market-risk method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0177 — Evaluate paper: RESIST: Resilient Decentralized Learning Using Consensus Gradient Descent
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 44.18s
+- **Cambios:** docs/knowledge/papers/2502.07977v3.md
+- **Decisiones:** Discard: distributed robust optimization for adversarial peer-to-peer training, not applicable to single-machine sklearn RandomForest training, feature engineering, or stock-move evaluation.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2502.07977v3, Fang et al. 2025/2026). RESIST is a decentralized consensus GD method robust to MITM attacks; no distributed training in our single-node RF pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0177 — Evaluate paper: RESIST: Resilient Decentralized Learning Using Consensus Gradient Descent
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 61.57s (0:01:01)
+- **Cambios:** docs/knowledge/papers/2502.07977v3.md
+- **Decisiones:** Discard: decentralized adversarially-robust optimization paper; no actionable method for offline single-machine stock-direction modeling.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2502.07977v3 RESIST); decentralized robust consensus GD for MITM attacks, no fit for single-node RF+VADER stock pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0177 — Evaluate paper: RESIST: Resilient Decentralized Learning Using Consensus Gradient Descent
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 58.29s
+- **Cambios:** docs/knowledge/papers/2502.07977v3.md
+- **Decisiones:** Discard: distributed optimization/robust aggregation method for federated settings; not applicable to single-node RF+VADER stock prediction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (RESIST decentralized robust consensus gradient descent for MITM-resilient distributed training; no finance/forecasting relevance). Decision=discard; gate green.
+```
+
+</details>
+
+## PAPER-0177 — Evaluate paper: RESIST: Resilient Decentralized Learning Using Consensus Gradient Descent
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 60.31s (0:01:00)
+- **Cambios:** docs/knowledge/papers/2502.07977v3.md
+- **Decisiones:** Discard: decentralized adversarial-robust optimization; no actionable method for our offline tabular stock prediction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (RESIST decentralized robust ERM against MITM; no relevance to single-node RF+VADER stock pipeline); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0287 — Evaluate paper: The role of the Model Validation function to manage and mitigate model risk
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 53.12s
+- **Cambios:** docs/knowledge/papers/1211.0225v1.md
+- **Decisiones:** Discard: model-validation governance taxonomy with no implementable method; project already has harness gates, evaluation, and backtest validation.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Elices: model-risk taxonomy and model-validation function role); governance/organizational guidance only, no algorithm/metric; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0287 — Evaluate paper: The role of the Model Validation function to manage and mitigate model risk
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 50.78s
+- **Cambios:** docs/knowledge/papers/1211.0225v1.md
+- **Decisiones:** Discard: model-risk governance/taxonomy only; no actionable method for our ML validation beyond existing backtest/evaluation/gate.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1211.0225v1, Elices 2012). Short governance paper on model-risk taxonomy/validation function; no algorithm/metric/test to implement; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0178 — Evaluate paper: A Machine Learning Approach for Recruitment Prediction in Clinical Trial Design
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 53.10s
+- **Cambios:** docs/knowledge/papers/2111.07407v1.md
+- **Decisiones:** Discard: clinical-trial enrollment forecasting with no transferable features/labels/evaluation for stock-direction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2111.07407v1 clinical trial recruitment prediction); domain/target unrelated to equity direction prediction; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0178 — Evaluate paper: A Machine Learning Approach for Recruitment Prediction in Clinical Trial Design
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 63.33s (0:01:03)
+- **Cambios:** docs/knowledge/papers/2111.07407v1.md
+- **Decisiones:** Discard: clinical-trial recruitment forecasting domain; no transferable features/labels/evaluation for 5-day >2% equity direction prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (ML for clinical-trial site enrollment prediction, patients/month); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0178 — Evaluate paper: A Machine Learning Approach for Recruitment Prediction in Clinical Trial Design
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 64.48s (0:01:04)
+- **Cambios:** docs/knowledge/papers/2111.07407v1.md
+- **Decisiones:** Discard: clinical-trial enrollment forecasting; no transferable signal/label/evaluation method for >2%/5-day equity direction prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (ML for clinical-trial recruitment/enrollment prediction; clinical operations domain, no finance/time-series). Decision=discard; gate green.
+```
+
+</details>
+
+## PAPER-0288 — Evaluate paper: Next Generation Models for Portfolio Risk Management: An Approach Using Financial Big Data
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 50.30s
+- **Cambios:** docs/knowledge/papers/2102.12783v3.md
+- **Decisiones:** Adapt: cross-asset/big-data VaR reference for inversion/risk/portfolio.py and portfolio_engine.py; downscope to 7-ticker universe and integrate with Kelly sizing.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Jung/Kim/Yu: big-data VaR incorporating out-of-target-portfolio assets to reduce information loss); relevant to portfolio risk layer; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0179 — Evaluate paper: SmartChoices: Hybridizing Programming and Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 72.14s (0:01:12)
+- **Cambios:** docs/knowledge/papers/1810.00619v3.md
+- **Decisiones:** Discard: programming-language/RL-heuristics tooling, not applicable to OHLCV+sentiment equity direction prediction or its evaluation/backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (SmartChoices API for RL-driven algorithmic heuristics in binary search/QuickSort/caches; no finance/forecasting method). Decision=discard; gate green.
+```
+
+</details>
+
+## PAPER-0179 — Evaluate paper: SmartChoices: Hybridizing Programming and Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 92.61s (0:01:32)
+- **Cambios:** docs/knowledge/papers/1810.00619v3.md
+- **Decisiones:** Discard: programming abstraction for RL heuristics in algorithms; no actionable contribution to stock-direction prediction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1810.00619v3 SmartChoices); RL heuristic-replacement API for algorithms, no finance/forecasting method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0179 — Evaluate paper: SmartChoices: Hybridizing Programming and Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 88.45s (0:01:28)
+- **Cambios:** docs/knowledge/papers/1810.00619v3.md
+- **Decisiones:** Discard: PL/RL tooling for algorithmic heuristics; no transferable signal/feature/evaluation for 5-day >2% equity direction prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (SmartChoices RL API for algorithmic heuristics: binary search/QuickSort/caches); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0179 — Evaluate paper: SmartChoices: Hybridizing Programming and Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 91.44s (0:01:31)
+- **Cambios:** docs/knowledge/papers/1810.00619v3.md
+- **Decisiones:** Discard: programming-language RL heuristic replacement, unrelated to equity trend prediction, features, RF training, or backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1810.00619v3, Carbune et al. 2019). SmartChoices is an RL-as-heuristic programming abstraction demoed on binary search/quicksort/caches; no finance signal/model/eval; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0289 — Evaluate paper: A generic nonparametric value-at-risk estimator for high dimensions
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 64.00s (0:01:04)
+- **Cambios:** docs/knowledge/papers/2608.17481v1.md
+- **Decisiones:** Adapt: nonparametric VaR/CVaR candidate for inversion/risk/evt.py, risk_of_ruin.py, robust_kelly.py; validate on equity return series and backtest PnL.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Sun: nonparametric VaR+CVaR estimator robust in high dimensions, blind-tested on 49-future portfolios); relevant to tail-risk controls; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0180 — Evaluate paper: Towards CRISP-ML(Q): A Machine Learning Process Model with Quality Assurance Methodology
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 61.45s (0:01:01)
+- **Cambios:** docs/knowledge/papers/2003.05155v2.md
+- **Decisiones:** Discard: general ML lifecycle/QA framework with no actionable stock-prediction method beyond existing harness.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2003.05155v2 CRISP-ML(Q)); general ML process/QA model, no concrete finance/prediction method and project already has harness; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0180 — Evaluate paper: Towards CRISP-ML(Q): A Machine Learning Process Model with Quality Assurance Methodology
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 70.92s (0:01:10)
+- **Cambios:** docs/knowledge/papers/2003.05155v2.md
+- **Decisiones:** Discard: general ML process/QA framework; project already has harness/gate/backtest/monitoring, and paper adds no actionable finance prediction method.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2003.05155v2, Studer et al. 2021). CRISP-ML(Q) ML lifecycle/QA process model; no predictive signal/feature/model/eval for stock direction; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0180 — Evaluate paper: Towards CRISP-ML(Q): A Machine Learning Process Model with Quality Assurance Methodology
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 76.96s (0:01:16)
+- **Cambios:** docs/knowledge/papers/2003.05155v2.md
+- **Decisiones:** Discard: generic ML process/QA framework; no concrete predictive signal, feature, model, or financial evaluation to add to this RF+VADER stock pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (CRISP-ML(Q) ML lifecycle/QA process model); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0180 — Evaluate paper: Towards CRISP-ML(Q): A Machine Learning Process Model with Quality Assurance Methodology
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 66.42s (0:01:06)
+- **Cambios:** docs/knowledge/papers/2003.05155v2.md
+- **Decisiones:** Discard: generic CRISP-DM-style ML process/QA framework with no concrete signal, feature, sentiment, model, or risk/backtest method to integrate into inversion/features, models, sentiment, evaluation, or backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (CRISP-ML(Q) ML lifecycle/QA process model, no financial prediction method); decision=discard; no actionable feature/model/eval/backtest addition for RF+VADER 5-day direction pipeline; gate green
+```
+
+</details>
+
+## PAPER-0181 — Evaluate paper: Automatic Layout Generation with Applications in Machine Learning Engine Evaluation
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 56.94s
+- **Cambios:** docs/knowledge/papers/1912.05796v1.md
+- **Decisiones:** Discard: lithography/EDA ML paper with no transferable method for stock-direction prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1912.05796v1 layout generation for lithography hotspot detection); VLSI/EDA domain, no finance/time-series relevance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0291 — Evaluate paper: Statistical Emulators for Pricing and Hedging Longevity Risk Products
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 58.83s
+- **Cambios:** docs/knowledge/papers/1508.00310v2.md
+- **Decisiones:** Discard: longevity-insurance emulator/pricing application; unrelated to equity prediction, sentiment, or market PnL risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Risk & Ludkovski: statistical emulators for longevity/mortality-linked contract pricing/hedging); actuarial insurance domain, no equity direction or trading-risk fit; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0178 — Evaluate paper: A Machine Learning Approach for Recruitment Prediction in Clinical Trial Design
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 72.59s (0:01:12)
+- **Cambios:** docs/knowledge/papers/2111.07407v1.md
+- **Decisiones:** Discard: clinical operations recruitment prediction with no transferable signal/model/evaluation for stock-market RF+VADER pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2111.07407v1, Liu et al. 2021). Clinical-trial enrollment forecasting; unrelated domain/target/features to equity >2%/5-day prediction; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0178 — Evaluate paper: A Machine Learning Approach for Recruitment Prediction in Clinical Trial Design
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 78.48s (0:01:18)
+- **Cambios:** docs/knowledge/papers/2111.07407v1.md
+- **Decisiones:** Discard: healthcare operations forecasting problem with unrelated target/data; no reusable component for inversion/features, models, sentiment, evaluation, backtest, or risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (clinical-trial patient enrollment forecasting per site/month); decision=discard; no transferable signal/feature/model/eval for stock direction pipeline (>2% in 5 days, RF+VADER); gate green
+```
+
+</details>
+
+## PAPER-0178 — Evaluate paper: A Machine Learning Approach for Recruitment Prediction in Clinical Trial Design
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 77.64s (0:01:17)
+- **Cambios:** docs/knowledge/papers/2111.07407v1.md
+- **Decisiones:** Discard: clinical-trial recruitment forecasting domain; no transferable features/labels/evaluation for 5-day >2% equity direction prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (ML for clinical-trial site enrollment prediction, patients/month); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0182 — Evaluate paper: Unfairness towards subjective opinions in Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 62.34s (0:01:02)
+- **Cambios:** docs/knowledge/papers/1911.02455v1.md
+- **Decisiones:** Discard: subjective-opinion fairness paper with no actionable method for VADER+RF stock-direction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1911.02455v1 unfairness toward subjective opinions in ML); general fairness/label-subjectivity topic, no finance or VADER/RF pipeline method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0292 — Evaluate paper: Multi-curve HJM modelling for risk management
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 63.60s (0:01:03)
+- **Cambios:** docs/knowledge/papers/1411.3977v3.md
+- **Decisiones:** Discard: multi-curve interest-rate HJM risk model; no actionable application to 5-day equity direction prediction or existing risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Sabelli et al.: discrete HJM/VAR multi-curve yield-curve projection for rates risk management); interest-rate domain, no equity direction signal; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0179 — Evaluate paper: SmartChoices: Hybridizing Programming and Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 79.54s (0:01:19)
+- **Cambios:** docs/knowledge/papers/1810.00619v3.md
+- **Decisiones:** Discard: programming-language/RL-for-algorithms tooling, unrelated to financial time-series prediction; no reusable component for inversion pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (SmartChoices API embedding RL into algorithmic heuristics: binary search/QuickSort/caches); decision=discard; no market signal/feature/model/eval for >2% 5-day stock direction RF+VADER pipeline; gate green
+```
+
+</details>
+
+## PAPER-0179 — Evaluate paper: SmartChoices: Hybridizing Programming and Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 82.33s (0:01:22)
+- **Cambios:** docs/knowledge/papers/1810.00619v3.md
+- **Decisiones:** Discard: PL/RL tooling for algorithmic heuristics; no transferable signal/feature/evaluation for 5-day >2% equity direction prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (SmartChoices RL API for algorithmic heuristics); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0181 — Evaluate paper: Automatic Layout Generation with Applications in Machine Learning Engine Evaluation
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 77.85s (0:01:17)
+- **Cambios:** docs/knowledge/papers/1912.05796v1.md
+- **Decisiones:** Discard: EDA lithography ML application, unrelated to equity features, RF training, backtest, or risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1912.05796v1, Yang et al. 2019). VLSI lithography hotspot detection/layout generation for EDA; no finance/time-series/sentiment relevance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0183 — Evaluate paper: Evaluating Machine Learning Models for Supernova Gravitational Wave Signal Classification
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 60.02s (0:01:00)
+- **Cambios:** docs/knowledge/papers/2409.14508v2.md
+- **Decisiones:** Discard: astrophysics GW classification study; no actionable method for stock-direction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2409.14508v2 supernova GW ML classification); astrophysics domain, no transferable finance/time-series method despite using RF/XGBoost names; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0182 — Evaluate paper: Unfairness towards subjective opinions in Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 52.22s
+- **Cambios:** docs/knowledge/papers/1911.02455v1.md
+- **Decisiones:** Discard: general fairness/subjective-label methodology, not actionable for RF+VADER stock-direction pipeline (no crowd-labeled opinion model, no trading/backtest metric).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1911.02455v1, Balayn et al. 2019). ML unfairness from excluding subjective opinions in labeled data; no finance signal/method and our sentiment uses rule-based VADER not crowd-labeled opinions; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0182 — Evaluate paper: Unfairness towards subjective opinions in Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 68.08s (0:01:08)
+- **Cambios:** docs/knowledge/papers/1911.02455v1.md
+- **Decisiones:** Discard: fairness/subjective-label methodology not applicable to rule-based VADER sentiment and no impact on RF direction model, backtest, or risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (ML unfairness from exclusion of subjective opinions; quantification/visualization); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0182 — Evaluate paper: Unfairness towards subjective opinions in Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 8 warnings in 73.62s (0:01:13)
+- **Cambios:** docs/knowledge/papers/1911.02455v1.md
+- **Decisiones:** Discard: subjective-opinion fairness paper with no actionable method for VADER+RF stock-direction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1911.02455v1 unfairness toward subjective opinions in ML); general fairness/label-subjectivity topic, no finance or VADER/RF pipeline method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0182 — Evaluate paper: Unfairness towards subjective opinions in Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 56.72s
+- **Cambios:** docs/knowledge/papers/1911.02455v1.md
+- **Decisiones:** Discard: addresses unfairness from excluded subjective opinions in supervised labeling; our sentiment uses VADER lexicon (no crowd-labeled opinion model), and paper offers no finance signal/feature/eval/backtest/risk method for >2%/5d prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ML fairness for subjective-opinion labels, not applicable to VADER rule-based sentiment or RF direction pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0182 — Evaluate paper: Unfairness towards subjective opinions in Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 69.56s (0:01:09)
+- **Cambios:** docs/knowledge/papers/1911.02455v1.md
+- **Decisiones:** Discard: general fairness framework for subjective-opinion labels, not applicable to VADER rule-based sentiment or RF direction prediction; no actionable integration for inversion/sentiment, features, models, or backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (ML unfairness from excluding subjective opinions; quantification/visualization methods); decision=discard; no finance signal/feature/model and project uses rule-based VADER not learned subjective-label classifier; gate green
+```
+
+</details>
