@@ -28310,3 +28310,211 @@ Reviewed abstract (ChainerRL DRL library: DQN/PPO/SAC benchmarks/visualization o
 ```
 
 </details>
+
+## PAPER-0208 — Evaluate paper: Estimation of Corporate Greenhouse Gas Emissions via Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 76.23s (0:01:16)
+- **Cambios:** docs/knowledge/papers/2109.04318v1.md
+- **Decisiones:** Discard: corporate emissions estimation for ESG compliance; no data/target/method transfer to >2%/5-day stock direction RF pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (ML estimation of undisclosed corporate GHG emissions for ESG investing). Decision=discard; ESG imputation task, no OHLCV/VADER signal or direction-label relevance.
+```
+
+</details>
+
+## PAPER-0208 — Evaluate paper: Estimation of Corporate Greenhouse Gas Emissions via Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 67.13s (0:01:07)
+- **Cambios:** docs/knowledge/papers/2109.04318v1.md
+- **Decisiones:** Discard: ESG emissions-imputation task with no OHLCV/VADER feature, direction label, or backtest relevance to the project's >2%/5d RF pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ML estimation of corporate GHG emissions for ESG disclosure, not price direction; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0208 — Evaluate paper: Estimation of Corporate Greenhouse Gas Emissions via Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 69.24s (0:01:09)
+- **Cambios:** docs/knowledge/papers/2109.04318v1.md
+- **Decisiones:** Discard: ESG emissions-imputation task with no OHLCV/sentiment/label/backtest reuse for the supervised stock direction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (ML estimation of undisclosed corporate GHG emissions for ESG/net-zero alignment); unrelated to 5-day >2% OHLCV+VADER direction prediction; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0208 — Evaluate paper: Estimation of Corporate Greenhouse Gas Emissions via Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 71.03s (0:01:11)
+- **Cambios:** docs/knowledge/papers/2109.04318v1.md
+- **Decisiones:** Discard: ESG emissions imputation task with no OHLCV/sentiment signal, no direction label, and no fit to RF+VADER stock prediction or backtest pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ML model estimates undisclosed corporate GHG emissions for ESG investing, not price-direction forecasting; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0208 — Evaluate paper: Estimation of Corporate Greenhouse Gas Emissions via Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 61.66s (0:01:01)
+- **Cambios:** docs/knowledge/papers/2109.04318v1.md
+- **Decisiones:** Discard: ESG emissions-imputation task with no OHLCV/sentiment/direction-label mapping to inversion/features/build_features.py, inversion/models/train_model.py, or inversion/evaluation/*; no reusable component for >2%/5-day move prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ML model estimates undisclosed corporate GHG emissions for ESG investing (not price prediction); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0209 — Evaluate paper: Hidden Stratification Causes Clinically Meaningful Failures in Machine Learning for Medical Imaging
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 64.61s (0:01:04)
+- **Cambios:** docs/knowledge/papers/1909.12475v2.md
+- **Decisiones:** Adapt (evaluation only): add subgroup metric slicing by ticker/volatility/sentiment regime in inversion/evaluation/* to detect hidden stratification in pooled RF >2%/5-day classifier; no model/feature change.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (hidden stratification causes subgroup failures in medical ML). Decision=adapt; transfer as subgroup evaluation audit for per-ticker/regime/sentiment slices in inversion/evaluation.
+```
+
+</details>
+
+## PAPER-0209 — Evaluate paper: Hidden Stratification Causes Clinically Meaningful Failures in Machine Learning for Medical Imaging
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 71.43s (0:01:11)
+- **Cambios:** docs/knowledge/papers/1909.12475v2.md
+- **Decisiones:** Adapt (evaluation practice): add explicit per-ticker/per-regime/time-slice metric audits in evaluation/strategy reports to avoid hidden failures masked by aggregate AUC/backtest; no model/feature change.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; hidden stratification warns aggregate metrics hide subgroup failures, applicable as slice-audit practice; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0209 — Evaluate paper: Hidden Stratification Causes Clinically Meaningful Failures in Machine Learning for Medical Imaging
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 62.07s (0:01:02)
+- **Cambios:** docs/knowledge/papers/1909.12475v2.md
+- **Decisiones:** Adapt evaluation discipline: add slice-audit mindset for per-ticker/per-regime/time-window metrics in inversion/evaluation and backtest reports to avoid trusting aggregate AUC/accuracy when subgroups fail.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; hidden stratification shows aggregate ML metrics can hide subset failures in medical imaging; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0209 — Evaluate paper: Hidden Stratification Causes Clinically Meaningful Failures in Machine Learning for Medical Imaging
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 57.72s
+- **Cambios:** docs/knowledge/papers/1909.12475v2.md
+- **Decisiones:** Adapt as evaluation slice-audit only: require per-ticker/regime/time-window metrics in inversion/evaluation/* and strategy/backtest reports to avoid hidden failures masked by aggregate AUC/accuracy; no feature/model change.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; medical-imaging hidden-stratification paper showing aggregate metrics hide subgroup failures; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0210 — Evaluate paper: Deep Reinforcement Learning for Asset Allocation in US Equities
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 80.53s (0:01:20)
+- **Cambios:** docs/knowledge/papers/2010.04404v1.md
+- **Decisiones:** Discard: RL portfolio-weight allocation is a different problem formulation than per-ticker 5-day direction classification; no transferable feature/model/evaluation component for inversion RF+VADER pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (deep RL LSTM/CNN/RNN for daily US equity asset allocation with transaction costs). Decision=discard; allocation/control problem mismatched to supervised >2%/5-day direction RF classifier.
+```
+
+</details>
+
+## PAPER-0210 — Evaluate paper: Deep Reinforcement Learning for Asset Allocation in US Equities
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 71.97s (0:01:11)
+- **Cambios:** docs/knowledge/papers/2010.04404v1.md
+- **Decisiones:** Discard: RL portfolio allocation formulation mismatched with supervised per-ticker >2%/5-day RF+VADER classifier; no drop-in feature/label/model improvement.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; deep RL learns daily portfolio weights for top 24 US equities (allocation/control problem), not supervised 5-day direction prediction; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0210 — Evaluate paper: Deep Reinforcement Learning for Asset Allocation in US Equities
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 82.05s (0:01:22)
+- **Cambios:** docs/knowledge/papers/2010.04404v1.md
+- **Decisiones:** Discard: RL asset-allocation/control problem mismatched to supervised >2%/5d RF+VADER direction prediction; no portable feature/model/eval component.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; deep RL portfolio allocation (LSTM/CNN/RNN policies) for US equities, not supervised direction classification; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0210 — Evaluate paper: Deep Reinforcement Learning for Asset Allocation in US Equities
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 66.32s (0:01:06)
+- **Cambios:** docs/knowledge/papers/2010.04404v1.md
+- **Decisiones:** Discard: RL portfolio-weight optimization (LSTM/CNN/RNN policies, reward with risk/transaction costs) is a different problem than binary >2%/5-day classification in inversion/models/random_forest.py; no reusable feature/label/model component for the RF+VADER pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; deep RL learns daily portfolio weights for top 24 US equities (allocation/control), not supervised direction prediction; decision=discard; gate green
+```
+
+</details>
