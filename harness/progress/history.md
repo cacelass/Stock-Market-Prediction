@@ -26966,3 +26966,403 @@ Reviewed abstract; InfoGram/admissible-ML is a regulatory fairness/transparency 
 ```
 
 </details>
+
+## PAPER-0190 — Evaluate paper: ReSet: Learning Recurrent Dynamic Routing in ResNet-like Neural Networks
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 62.04s (0:01:02)
+- **Cambios:** docs/knowledge/papers/1811.04380v1.md
+- **Decisiones:** Discard: CV ResNet routing architecture for images; project is tabular time-series classification with RandomForest. No transferable feature/model/eval/backtest/risk method.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ReSet is a dynamic-routing ResNet for CIFAR image classification, no relevance to tabular OHLCV+VADER RF pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0190 — Evaluate paper: ReSet: Learning Recurrent Dynamic Routing in ResNet-like Neural Networks
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 57.02s
+- **Cambios:** docs/knowledge/papers/1811.04380v1.md
+- **Decisiones:** Discard: CV dynamic-routing architecture for images; no transferable method for tabular financial features, time-series validation, backtest, or RF direction model.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (ReSet: dynamic routing in ResNet-like CNNs for CIFAR image classification). decision=discard; no fit with tabular OHLCV+VADER RF pipeline; review-only.
+```
+
+</details>
+
+## PAPER-0190 — Evaluate paper: ReSet: Learning Recurrent Dynamic Routing in ResNet-like Neural Networks
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 53.60s
+- **Cambios:** docs/knowledge/papers/1811.04380v1.md
+- **Decisiones:** discard: CV dynamic-routing ResNet paper evaluated on CIFAR; no mapping to tabular OHLCV+VADER features, RandomForest training, evaluation, backtest, or risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (ReSet: dynamic routing in ResNet-like CNNs for image classification on CIFAR-10.1); no tabular finance/time-series/sentiment relevance to RF+VADER >2%/5d pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0190 — Evaluate paper: ReSet: Learning Recurrent Dynamic Routing in ResNet-like Neural Networks
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 52.77s
+- **Cambios:** docs/knowledge/papers/1811.04380v1.md
+- **Decisiones:** Discard: CV dynamic-routing ResNet for image classification; no transferable method for tabular stock-direction features, RF training, backtest, or risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (ReSet dynamic routing ResNet, CIFAR-10.1 CV). No financial/time-series/trading relevance to OHLCV+VADER RF pipeline; decision=discard; gate green.
+```
+
+</details>
+
+## PAPER-0191 — Evaluate paper: On Hyperparameter Optimization of Machine Learning Algorithms: Theory and Practice
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 51.67s
+- **Cambios:** docs/knowledge/papers/2007.15745v3.md
+- **Decisiones:** Adapt (guidance): use HPO methods to tune RandomForest in inversion/models/train_model.py, but only under walk-forward/temporal validation to prevent leakage; paper is generic survey, not finance-specific.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; HPO survey (Bayesian/random search) applicable to RF tuning but generic and lacks time-series CV caveats; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0191 — Evaluate paper: On Hyperparameter Optimization of Machine Learning Algorithms: Theory and Practice
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 69.46s (0:01:09)
+- **Cambios:** docs/knowledge/papers/2007.15745v3.md
+- **Decisiones:** Adapt as reference for RF hyperparameter search in inversion/models/train_model.py (n_estimators/max_depth/min_samples_leaf/class weights); must use walk-forward/temporal validation, not random k-fold, to avoid leakage.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (HPO survey: grid/random/Bayesian/PSO/GA for ML models incl. RF). decision=adapt; linked to inversion/models/train_model.py RF tuning with time-series-safe validation caveat; review-only.
+```
+
+</details>
+
+## PAPER-0189 — Evaluate paper: InfoGram and Admissible Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 67.34s (0:01:07)
+- **Cambios:** docs/knowledge/papers/2108.07380v2.md
+- **Decisiones:** discard: regulatory admissibility/governance framework for deployed ML; project is internal research classifier with no compliance constraint and no transferable method for features, labels, evaluation, or risk in inversion/*.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (InfoGram/admissible ML: fairness/transparency/regulatory compliance framework with L-features and ALFA-testing); no signal/feature/validation/backtest relevance to RF+VADER >2%/5d stock pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0189 — Evaluate paper: InfoGram and Admissible Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 71.69s (0:01:11)
+- **Cambios:** docs/knowledge/papers/2108.07380v2.md
+- **Decisiones:** Discard: fairness/regulatory-admissibility framework, no transferable signal/feature/evaluation for RF+VADER >2%/5-day stock prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (InfoGram/ALFA-testing for regulatory-admissible ML; financial examples are governance/compliance, not prediction). Decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0192 — Evaluate paper: AutoML-Zero: Evolving Machine Learning Algorithms From Scratch
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 41.46s
+- **Cambios:** docs/knowledge/papers/2003.03384v2.md
+- **Decisiones:** Discard: evolutionary AutoML algorithm discovery (toy/CIFAR) with no actionable value for stable RandomForest OHLCV+VADER direction prediction, evaluation, backtest, or risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; AutoML-Zero evolves ML algorithms from scratch on toy/CIFAR tasks, impractical and irrelevant to tabular RF stock pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0189 — Evaluate paper: InfoGram and Admissible Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 30.70s
+- **Cambios:** docs/knowledge/papers/2108.07380v2.md
+- **Decisiones:** Discard: compliance/admissibility framework (InfoGram, L-features, ALFA-testing), not a stock-prediction method; no actionable OHLCV/sentiment/validation/backtest improvement for this project.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (InfoGram/admissible ML: regulatory fairness/transparency framework with financial examples). decision=discard; no return-signal/feature/backtest contribution to RF+VADER pipeline; review-only.
+```
+
+</details>
+
+## PAPER-0188 — Evaluate paper: Model-Agnostic Interpretability of Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 51.81s
+- **Cambios:** docs/knowledge/papers/1606.05386v1.md
+- **Decisiones:** Adapt (diagnostic only): use LIME-style local explanations to audit RandomForest >2%/5-day signals and detect sentiment/feature dominance; defer unless interpretability is required.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (LIME model-agnostic explanations). Decision=adapt: optional post-hoc RF signal explainability for OHLCV+VADER buy-signal auditing in evaluation/notebook; not a core accuracy change. Gate green.
+```
+
+</details>
+
+## PAPER-0188 — Evaluate paper: Model-Agnostic Interpretability of Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 56.86s
+- **Cambios:** docs/knowledge/papers/1606.05386v1.md
+- **Decisiones:** Adapt (optional): use LIME-style local explanations as a diagnostic in inversion/evaluation/ to audit RF >2%/5d signals and feature influence; not a core model/backtest/risk improvement.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; LIME model-agnostic interpretability can optionally explain RF feature contributions (sentiment vs technicals) but no core predictive gain; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0194 — Evaluate paper: Learning Generative Models across Incomparable Spaces
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 74.48s (0:01:14)
+- **Cambios:** docs/knowledge/papers/1905.05461v2.md
+- **Decisiones:** Discard: Gromov-Wasserstein generative modeling paper, no transferable component for RF+VADER >2%/5-day stock prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (GW-GAN for generative modeling across incomparable spaces; no finance/time-series/sentiment/trading content). Decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0194 — Evaluate paper: Learning Generative Models across Incomparable Spaces
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 81.42s (0:01:21)
+- **Cambios:** docs/knowledge/papers/1905.05461v2.md
+- **Decisiones:** Discard: Gromov-Wasserstein generative-model paper for cross-domain/manifold learning; no actionable feature, label, validation, or backtest contribution for tabular stock-direction prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (GW-GAN for generative modeling across incomparable spaces; manifold/cross-domain representation learning). decision=discard; no finance/time-series/signal relevance to RF+VADER pipeline; review-only.
+```
+
+</details>
+
+## PAPER-0194 — Evaluate paper: Learning Generative Models across Incomparable Spaces
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 92.18s (0:01:32)
+- **Cambios:** docs/knowledge/papers/1905.05461v2.md
+- **Decisiones:** discard: generative/representation learning paper (Gromov-Wasserstein) with no transferable method for tabular OHLCV+VADER features, directional labels, walk-forward eval, backtest, or risk in inversion/*.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (GW-GAN: Gromov-Wasserstein generative models across incomparable spaces for manifold/style/domain transfer); no finance time-series/sentiment relevance to RF+VADER >2%/5d pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0191 — Evaluate paper: On Hyperparameter Optimization of Machine Learning Algorithms: Theory and Practice
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 73.85s (0:01:13)
+- **Cambios:** docs/knowledge/papers/2007.15745v3.md
+- **Decisiones:** Adapt as reference only: use HPO search-strategy guidance for RandomForest tuning under walk-forward/temporal validation; no random k-fold; no direct finance-specific method.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (HPO survey: random/Bayesian search etc.). Decision=adapt: reference for time-series-safe RF hyperparameter tuning in inversion/models/train_model.py, but only with walk-forward splits to avoid leakage. Gate green.
+```
+
+</details>
+
+## PAPER-0191 — Evaluate paper: On Hyperparameter Optimization of Machine Learning Algorithms: Theory and Practice
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 72.73s (0:01:12)
+- **Cambios:** docs/knowledge/papers/2007.15745v3.md
+- **Decisiones:** Adapt (guidance): RF hyperparameter tuning in inversion/models/train_model.py only with walk-forward/temporal validation; generic survey.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; HPO survey applicable as guidance for RF tuning under time-series-safe validation; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0196 — Evaluate paper: Is machine learning good or bad for the natural sciences?
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 49.42s
+- **Cambios:** docs/knowledge/papers/2405.18095v2.md
+- **Decisiones:** Discard: epistemology/philosophy commentary, no actionable feature/model/evaluation contribution for RF+VADER stock prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (philosophy-of-ML essay for natural sciences; no finance/prediction method). Decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0198 — Evaluate paper: The No Free Lunch Theorem, Kolmogorov Complexity, and the Role of Inductive Biases in Machine Lea...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 325 passed, 1 skipped, 4 warnings in 56.92s
+- **Cambios:** docs/knowledge/papers/2304.05366v3.md
+- **Decisiones:** Discard: theoretical ML paper with no transferable feature/model/evaluation/backtest contribution for RF+VADER stock prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (NFL/Kolmogorov complexity/inductive bias theory for deep learning; no finance signal or actionable pipeline method). Decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0192 — Evaluate paper: AutoML-Zero: Evolving Machine Learning Algorithms From Scratch
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 325 passed, 1 skipped, 4 warnings in 59.65s
+- **Cambios:** docs/knowledge/papers/2003.03384v2.md
+- **Decisiones:** Discard: impractical AutoML research prototype, no value for RF+VADER stock prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; AutoML-Zero evolutionary algorithm discovery on toy tasks, irrelevant to RF tabular pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0192 — Evaluate paper: AutoML-Zero: Evolving Machine Learning Algorithms From Scratch
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 325 passed, 1 skipped, 4 warnings in 65.01s (0:01:05)
+- **Cambios:** docs/knowledge/papers/2003.03384v2.md
+- **Decisiones:** Discard: AutoML-Zero algorithm-evolution research is not transferable to this small tabular stock-direction RF pipeline (no evaluation/backtest/risk/feature method).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (AutoML-Zero evolutionary algorithm discovery on CIFAR/binary tasks). Decision=discard: no finance/time-series/sentiment relevance; incompatible with tabular RF OHLCV+VADER pipeline. Gate green.
+```
+
+</details>
+
+## PAPER-0181 — Evaluate paper: Automatic Layout Generation with Applications in Machine Learning Engine Evaluation
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 325 passed, 1 skipped, 4 warnings in 83.55s (0:01:23)
+- **Cambios:** docs/knowledge/papers/1912.05796v1.md
+- **Decisiones:** discard: chip-manufacturing (DFM/lithography) ML application; no transferable method for OHLCV+VADER features, directional labels, evaluation, backtest, or risk in inversion/*.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (automatic VLSI layout generation for lithography hotspot detection on metal/via layers); no financial/TS/sentiment relevance to RF+VADER >2%/5d pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0199 — Evaluate paper: Migration through Machine Learning Lens -- Predicting Sexual and Reproductive Health Vulnerabilit...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 325 passed, 1 skipped, 4 warnings in 65.55s (0:01:05)
+- **Cambios:** docs/knowledge/papers/1910.02390v4.md
+- **Decisiones:** Discard: unrelated public-health application, no transferable component for RF+VADER stock prediction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (ML for migrant sexual/reproductive health vulnerability prediction; unrelated public-health domain). Decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0198 — Evaluate paper: The No Free Lunch Theorem, Kolmogorov Complexity, and the Role of Inductive Biases in Machine Lea...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 325 passed, 1 skipped, 4 warnings in 48.86s
+- **Cambios:** docs/knowledge/papers/2304.05366v3.md
+- **Decisiones:** Discard: theoretical inductive-bias paper; no concrete, implementable contribution to OHLCV+VADER feature engineering, RF training, walk-forward evaluation, backtest, or risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (No Free Lunch/Kolmogorov complexity/inductive bias theory for DL/CV/LLMs). decision=discard; no actionable finance signal/feature/validation/backtest method for RF+VADER pipeline; review-only.
+```
+
+</details>
+
+## PAPER-0188 — Evaluate paper: Model-Agnostic Interpretability of Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 325 passed, 1 skipped, 4 warnings in 47.33s
+- **Cambios:** docs/knowledge/papers/1606.05386v1.md
+- **Decisiones:** adapt: use LIME-style local surrogate explanations as optional post-hoc audit for RandomForest buy signals (OHLCV+VADER features) to diagnose feature drivers/leakage; diagnostic only, no impact on training/validation/backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (LIME model-agnostic local explanations for black-box classifiers); maps to RF+VADER tabular signal audit in inversion/models/random_forest.py and inversion/evaluation/; decision=adapt; gate green
+```
+
+</details>
