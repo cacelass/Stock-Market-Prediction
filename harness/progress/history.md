@@ -29958,3 +29958,275 @@ Reviewed abstract (second-order regular variation/subexponential risk concentrat
 ```
 
 </details>
+
+## PAPER-0305 — Evaluate paper: Measuring and Managing Carbon Risk in Investment Portfolios
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 59.07s
+- **Cambios:** docs/knowledge/papers/2008.13198v1.md
+- **Decisiones:** Discard: carbon-risk/ESG factor pricing and portfolio construction (min-variance, enhanced index, factor investing) unrelated to short-horizon >2% direction prediction on 7 tech tickers.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Roncalli et al. 2020, carbon beta/BMG factor for stock pricing and carbon-aware portfolio construction); no 5-day direction signal, no feature/model/evaluation fit for OHLCV+VADER RF pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0305 — Evaluate paper: Measuring and Managing Carbon Risk in Investment Portfolios
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 55.71s
+- **Cambios:** docs/knowledge/papers/2008.13198v1.md
+- **Decisiones:** Discard: carbon/ESG factor risk and portfolio construction; no transferable signal/feature/model for 5-day stock direction prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Roncalli/Le Guenedal/Lepetit/Roncalli/Sekine 2020, 2008.13198v1, carbon risk BMG factor/carbon beta for portfolio construction); decision=discard; ESG factor portfolio method, no 5-day direction signal or fit with OHLCV+VADER RF pipeline; gate green
+```
+
+</details>
+
+## PAPER-0305 — Evaluate paper: Measuring and Managing Carbon Risk in Investment Portfolios
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 47.53s
+- **Cambios:** docs/knowledge/papers/2008.13198v1.md
+- **Decisiones:** Discard: ESG/carbon factor portfolio construction; no actionable feature/model/evaluation input for RF+VADER 5-day >2% direction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (BMG carbon-risk factor, time-varying carbon betas, low-carbon portfolio construction); no 5-day directional signal for mega-cap tech tickers; decision=discard; gate green (pytest 346 passed, 1 skipped)
+```
+
+</details>
+
+## PAPER-0306 — Evaluate paper: Cyber Risk Assessment for Capital Management
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 54.33s
+- **Cambios:** docs/knowledge/papers/2205.08435v4.md
+- **Decisiones:** Discard: operational cyber-risk/insurance capital-management framework; no transferable component for the stock-market-prediction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Chong/Feng/Hu/Zhang 2022, cyber risk assessment + capital allocation via frequency-severity/cascade models); no relation to equity direction prediction, OHLCV/VADER features, RF modeling, or backtesting; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0306 — Evaluate paper: Cyber Risk Assessment for Capital Management
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 53.95s
+- **Cambios:** docs/knowledge/papers/2205.08435v4.md
+- **Decisiones:** Discard: corporate cyber-risk capital management; unrelated to inversion/features, models, sentiment, evaluation, or backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Chong/Feng/Hu/Zhang 2022/2025, 2205.08435v4, cyber risk assessment and capital management framework); decision=discard; operational cyber/insurance risk, no equity prediction signal or ML/backtest relevance; gate green
+```
+
+</details>
+
+## PAPER-0306 — Evaluate paper: Cyber Risk Assessment for Capital Management
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 45.41s
+- **Cambios:** docs/knowledge/papers/2205.08435v4.md
+- **Decisiones:** Discard: corporate cyber-risk capital management; no transferable method for inversion prediction, features, evaluation, or backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (cyber risk frequency-severity/cascade + capital allocation for cybersecurity/insurance/reserves); enterprise cyber risk, not equity prediction; decision=discard; gate green (pytest 346 passed, 1 skipped)
+```
+
+</details>
+
+## PAPER-0307 — Evaluate paper: Building a Dynamic System of Advanced Risk Management and Risk Assessment of the Company
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 44.95s
+- **Cambios:** docs/knowledge/papers/2202.00556v1.md
+- **Decisiones:** Discard: generic industrial enterprise risk-management framework; no transferable method for inversion prediction/evaluation/risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Gusev/Demidova/Novikova 2022, 2202.00556v1, dynamic enterprise risk management/assessment system for industrial companies); decision=discard; no market prediction, ML, or trading/backtest method; gate green
+```
+
+</details>
+
+## PAPER-0307 — Evaluate paper: Building a Dynamic System of Advanced Risk Management and Risk Assessment of the Company
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 57.45s
+- **Cambios:** docs/knowledge/papers/2202.00556v1.md
+- **Decisiones:** Discard: generic industrial-enterprise risk-management framework; no transferable method for equity direction prediction, feature engineering, or model evaluation.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Gusev/Demidova/Novikova 2022, dynamic enterprise risk management/assessment system for industrial companies); qualitative/organizational framework with no ML, market data, or trading signal relevance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0307 — Evaluate paper: Building a Dynamic System of Advanced Risk Management and Risk Assessment of the Company
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 54.74s
+- **Cambios:** docs/knowledge/papers/2202.00556v1.md
+- **Decisiones:** Discard: generic enterprise risk-management framework; no transferable method for inversion prediction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (generic industrial-enterprise dynamic risk assessment/classification framework); no market prediction, ML, or portfolio method; decision=discard; gate green (pytest 346 passed, 1 skipped)
+```
+
+</details>
+
+## PAPER-0308 — Evaluate paper: Conditional value-at-risk under reward-penalty mechanism with applications to robust portfolio ma...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 50.30s
+- **Cambios:** docs/knowledge/papers/2610.09246v1.md
+- **Decisiones:** Adapt (research reference): consider worst-case CVaR/reward-penalty objective as an alternative allocator in inversion/risk/; not adoptable as-is and not useful for RF+VADER prediction or feature engineering.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Cai/Mao/Song 2026, worst-case CVaR robust portfolio allocation under reward-penalty mechanism and mean-covariance uncertainty); no direction-prediction/feature signal, but relevant as downside-risk allocation objective for inversion/risk/portfolio.py, portfolio_engine.py, Kelly sizing modules; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0308 — Evaluate paper: Conditional value-at-risk under reward-penalty mechanism with applications to robust portfolio ma...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 69.72s (0:01:09)
+- **Cambios:** docs/knowledge/papers/2610.09246v1.md
+- **Decisiones:** Adapt: reference for worst-case CVaR/reward-penalty allocation objective in inversion/risk (portfolio/portfolio_engine/kelly comparisons); no direct use for features, RF model, or sentiment.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Cai/Mao/Song 2026, 2610.09246v1, robust portfolio selection minimizing worst-case CVaR under reward-penalty and distribution uncertainty); decision=adapt; relevant as downside-risk allocation reference for inversion/risk portfolio/kelly modules, not a prediction signal; gate green
+```
+
+</details>
+
+## PAPER-0308 — Evaluate paper: Conditional value-at-risk under reward-penalty mechanism with applications to robust portfolio ma...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 57.62s
+- **Cambios:** docs/knowledge/papers/2610.09246v1.md
+- **Decisiones:** Adapt: reference for worst-case CVaR / reward-penalty downside-risk objective in inversion/risk portfolio sizing (portfolio.py, portfolio_engine.py, Kelly modules); not adoptable as-is and no value for features/RF/sentiment.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (worst-case CVaR under reward-penalty mechanism, mean/covariance uncertainty sets, robust portfolio allocation); no prediction signal but relevant to downside-risk sizing; decision=adapt; gate green (pytest 346 passed, 1 skipped)
+```
+
+</details>
+
+## PAPER-0309 — Evaluate paper: On Fairness of Systemic Risk Measures
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 40.71s
+- **Cambios:** docs/knowledge/papers/1803.09898v4.md
+- **Decisiones:** Discard: systemic banking capital-allocation/risk-measure theory; not transferable to per-ticker RF+VADER 5-day direction prediction or project risk sizing.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Biagini/Fouque/Frittelli/Meyer-Brandis 2018/2019, systemic risk measures and fair capital allocation for banks); no equity direction signal, no ML/feature/backtest relevance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0309 — Evaluate paper: On Fairness of Systemic Risk Measures
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 44.97s
+- **Cambios:** docs/knowledge/papers/1803.09898v4.md
+- **Decisiones:** Discard: systemic bank capital-allocation theory; no transferable method for inversion features/models/evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (systemic risk measures for banks, dual representation, fair capital allocation, exponential utility case); interbank systemic-risk theory, no equity prediction signal or sizing method for 7-ticker pipeline; decision=discard; gate green (pytest 346 passed, 1 skipped)
+```
+
+</details>
+
+## PAPER-0309 — Evaluate paper: On Fairness of Systemic Risk Measures
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 44.35s
+- **Cambios:** docs/knowledge/papers/1803.09898v4.md
+- **Decisiones:** Discard: systemic banking risk-allocation theory; not transferable to inversion 5-day direction prediction or risk-sizing modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Biagini/Fouque/Frittelli/Meyer-Brandis 2018/2019, 1803.09898v4, systemic risk measures and fair capital allocation for banks); decision=discard; interbank systemic risk theory, no equity direction signal/model/evaluation relevance; gate green
+```
+
+</details>
+
+## PAPER-0310 — Evaluate paper: Portfolio Optimization and Tail-Risk Analytics of Actively Managed ETFs
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 32.09s
+- **Cambios:** docs/knowledge/papers/2607.03082v1.md
+- **Decisiones:** Adapt (narrow): tail-risk diagnostic checklist (ES/drawdown/POT-GPD/Hill) and CVaR allocation benchmark reference for inversion/risk/ and backtest evaluation; not a predictive signal for the RF+VADER pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Lamptey et al. 2026, portfolio optimization + tail-risk analytics on actively managed ETFs; VaR/ES/drawdown/Hill/POT-GPD diagnostics); no direction-prediction signal but relevant as tail-risk evaluation/allocation reference for inversion/evaluation/, inversion/backtest/, inversion/risk/evt.py, portfolio.py; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0310 — Evaluate paper: Portfolio Optimization and Tail-Risk Analytics of Actively Managed ETFs
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 40.31s
+- **Cambios:** docs/knowledge/papers/2607.03082v1.md
+- **Decisiones:** Adapt (narrow): tail-risk diagnostics checklist (ES/drawdown/POT-GPD) for inversion/evaluation/ and inversion/backtest/, and CVaR-vs-mean-variance benchmark for inversion/risk/portfolio.py/portfolio_engine.py; consistent with existing inversion/risk/evt.py; not adoptable as-is, no feature/RF/sentiment value.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (ETF portfolio optimization/tail-risk: mean-variance, CVaR-min, tangency; VaR/ES/drawdown/Hill/POT-GPD diagnostics); no prediction signal but useful tail-risk/allocator reference; decision=adapt; gate green (pytest 346 passed, 1 skipped)
+```
+
+</details>
