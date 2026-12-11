@@ -30678,3 +30678,35 @@ Reviewed abstract (duality/doubly-infinite-LP for robust risk aggregation under 
 ```
 
 </details>
+
+## PAPER-0320 — Evaluate paper: A General Duality Relation with Applications in Quantitative Risk Management
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 52.62s
+- **Cambios:** docs/knowledge/papers/1410.0852v1.md
+- **Decisiones:** Discard: dependence-uncertainty risk-aggregation duality is not actionable for RF+VADER 5-day >2% prediction or existing risk/backtest implementation.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1410.0852v1, duality for robust risk aggregation under dependence uncertainty); optimization/risk-bound theory, no predictive signal; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0321 — Evaluate paper: Determining Insolvency Regions in Banks: A Stochastic Dynamic Approach Integrating Liquidity and ...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 46.49s
+- **Cambios:** docs/knowledge/papers/2607.17381v1.md
+- **Decisiones:** Discard: supervisory bank-solvency model (HJB/LCR/NSFR) with no transferable method for OHLCV+sentiment RF direction classification or backtest/risk pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2607.17381v1, Karimi/Ahmadian); bank insolvency HJB model for liquidity/credit risk under Basel III, calibrated to Iranian banks — not equity direction prediction; decision=discard; gate green
+```
+
+</details>
