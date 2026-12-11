@@ -27702,3 +27702,67 @@ Reviewed abstract (FinRL-Podracer DRL/RLOps framework for minute-level trading o
 ```
 
 </details>
+
+## PAPER-0193 — Evaluate paper: FinRL-Podracer: High Performance and Scalable Deep Reinforcement Learning for Quantitative Finance
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 46.21s
+- **Cambios:** docs/knowledge/papers/2111.05188v1.md
+- **Decisiones:** Discard: domain overlap only (equities) but wrong paradigm (DRL trading agent vs supervised RF classifier), wrong data granularity/infra, and no portable component for features/labels/evaluation in current pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; FinRL-Podracer is a cloud DRL trading-agent/RLOps framework (minute-level NASDAQ-100, GPU scaling, RL policy training) incompatible with this project's daily supervised RF binary classifier (>2%/5d) on OHLCV+VADER; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0195 — Evaluate paper: Transfer Learning with Pre-trained Conditional Generative Models
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 45.69s
+- **Cambios:** docs/knowledge/papers/2204.12833v3.md
+- **Decisiones:** discard: DL transfer/generative method for mismatched source-target domains; project has fixed supervised tabular OHLCV+VADER classification with no generative source model or unlabeled domain to transfer.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (transfer learning via conditional generative models for mismatched label/domain/architecture settings); no fit for fixed tabular RF+VADER >2%/5d pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0188 — Evaluate paper: Model-Agnostic Interpretability of Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 72.57s (0:01:12)
+- **Cambios:** docs/knowledge/papers/1606.05386v1.md
+- **Decisiones:** Adapt (diagnostic only): use LIME/post-hoc local explanations on walk-forward RF predictions to audit which OHLCV/VADER features drive >2%/5d buy signals; do not treat as model or validation improvement.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; LIME is model-agnostic local explanation (local surrogate on perturbed inputs) applicable as diagnostic for RF OHLCV+VADER buy-signal drivers but not improving prediction/backtest; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0188 — Evaluate paper: Model-Agnostic Interpretability of Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 72.16s (0:01:12)
+- **Cambios:** docs/knowledge/papers/1606.05386v1.md
+- **Decisiones:** Discard for implementation: project already uses SHAP TreeExplainer in inversion/models/explain_shap.py which is better suited for RF than LIME local surrogates; no predictive/backtest/risk gain.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; LIME model-agnostic local explanations for black-box models; decision=discard; gate green
+```
+
+</details>
