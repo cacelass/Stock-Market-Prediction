@@ -26854,3 +26854,115 @@ Reviewed abstract (network embedding asymptotics/node2vec theory); decision=disc
 ```
 
 </details>
+
+## PAPER-0188 — Evaluate paper: Model-Agnostic Interpretability of Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 36.00s
+- **Cambios:** docs/knowledge/papers/1606.05386v1.md
+- **Decisiones:** Adapt (limited): use model-agnostic local explanations (LIME-style) as optional post-hoc audit of RandomForest signals in inversion/evaluation to inspect VADER vs technical feature contributions; no core model/backtest change.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (model-agnostic interpretability/LIME overview); decision=adapt; applicable as optional post-hoc local explanations for RF buy-signal auditing (sentiment vs technical features) in evaluation/debugging, not core pipeline; gate green
+```
+
+</details>
+
+## PAPER-0179 — Evaluate paper: SmartChoices: Hybridizing Programming and Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 50.14s
+- **Cambios:** docs/knowledge/papers/1810.00619v3.md
+- **Decisiones:** Discard: no finance/forecasting method; unrelated to OHLCV features, sentiment, RF training, evaluation, backtest, or risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; SmartChoices RL/programming API for algorithmic heuristics, not applicable to RF+VADER stock pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0179 — Evaluate paper: SmartChoices: Hybridizing Programming and Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 66.28s (0:01:06)
+- **Cambios:** docs/knowledge/papers/1810.00619v3.md
+- **Decisiones:** Discard: programming-language API for RL algorithmic heuristics, not applicable to RF+VADER >2%/5-day equity prediction pipeline (no features, labels, backtest, or sentiment relevance).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (SmartChoices: RL-based learned heuristics embedded in algorithms like binary search/QuickSort/caches; no finance/time-series/sentiment content). Decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0181 — Evaluate paper: Automatic Layout Generation with Applications in Machine Learning Engine Evaluation
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 84.19s (0:01:24)
+- **Cambios:** docs/knowledge/papers/1912.05796v1.md
+- **Decisiones:** Discard: EDA/lithography ML domain (layout synthesis + hotspot detection); no applicable feature, model, sentiment, evaluation, or backtest method for stock-market prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (automatic VLSI/EDA layout generation for lithography hotspot detection, metal/via layers); decision=discard; unrelated to financial time series/sentiment/trading, no transferable method for RF+VADER stock pipeline; gate green
+```
+
+</details>
+
+## PAPER-0179 — Evaluate paper: SmartChoices: Hybridizing Programming and Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 67.62s (0:01:07)
+- **Cambios:** docs/knowledge/papers/1810.00619v3.md
+- **Decisiones:** discard: PL/RL paper for embedding learned heuristics into general algorithms; no mapping to inversion/features/build_features.py, inversion/models/random_forest.py, inversion/sentiment/analyzer.py, or evaluation/backtest/risk; supervised directional equity target is unrelated.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (SmartChoices: RL-based API for replacing heuristics in algorithms like binary search/QuickSort/caches); no finance/TS/sentiment relevance to RF+VADER >2%/5d pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0181 — Evaluate paper: Automatic Layout Generation with Applications in Machine Learning Engine Evaluation
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 69.25s (0:01:09)
+- **Cambios:** docs/knowledge/papers/1912.05796v1.md
+- **Decisiones:** Discard: EDA/lithography ML paper (synthetic via/metal layout generation for hotspot detection). No relation to OHLCV time series, sentiment, RandomForest direction prediction, evaluation/backtest/risk. Not adoptable or adaptable.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (VLSI lithography hotspot detection/layout generation, not finance); decision=discard; no pipeline fit; gate not rerun (review-only change).
+```
+
+</details>
+
+## PAPER-0189 — Evaluate paper: InfoGram and Admissible Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 44.40s
+- **Cambios:** docs/knowledge/papers/2108.07380v2.md
+- **Decisiones:** Discard: regulatory admissibility/fairness tooling (InfoGram, L-features, ALFA-testing) aimed at regulated deployments; no actionable signal/feature/eval/backtest/risk contribution for internal OHLCV+VADER RF >2%/5d research pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; InfoGram/admissible-ML is a regulatory fairness/transparency framework for regulated domains, not a stock-prediction method; decision=discard; gate green
+```
+
+</details>
