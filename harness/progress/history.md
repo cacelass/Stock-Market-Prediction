@@ -28518,3 +28518,275 @@ Reviewed abstract; deep RL learns daily portfolio weights for top 24 US equities
 ```
 
 </details>
+
+## PAPER-0211 — Evaluate paper: Optimal Portfolio with Power Utility of Absolute and Relative Wealth
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 48.70s
+- **Cambios:** docs/knowledge/papers/2105.08139v2.md
+- **Decisiones:** Discard: stochastic portfolio-optimization theory with no transferable signal/feature/model for >2%/5-day RF+VADER classifier.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Merton-style power-utility portfolio optimization for absolute/relative wealth; CAPM explicit solution). Decision=discard; portfolio theory, not ML direction prediction.
+```
+
+</details>
+
+## PAPER-0211 — Evaluate paper: Optimal Portfolio with Power Utility of Absolute and Relative Wealth
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 59.95s
+- **Cambios:** docs/knowledge/papers/2105.08139v2.md
+- **Decisiones:** Discard: continuous-time utility/portfolio-weight optimization with no predictive signal or ML component reusable in inversion/features, inversion/models/random_forest.py, or inversion/evaluation/backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Merton/CAPM power-utility portfolio optimization (absolute+relative wealth) is stochastic control theory, not ML direction prediction; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0211 — Evaluate paper: Optimal Portfolio with Power Utility of Absolute and Relative Wealth
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 59.24s
+- **Cambios:** docs/knowledge/papers/2105.08139v2.md
+- **Decisiones:** Discard: continuous-time portfolio-control theory with no predictive signal, feature, label, or supervised-model contribution to the RF+VADER 5-day direction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Merton-style power-utility portfolio optimization over absolute/relative wealth vs benchmark (CAPM), not a predictive ML method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0211 — Evaluate paper: Optimal Portfolio with Power Utility of Absolute and Relative Wealth
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 67.33s (0:01:07)
+- **Cambios:** docs/knowledge/papers/2105.08139v2.md
+- **Decisiones:** Discard: stochastic-control portfolio allocation theory, not transferable to RF >2%/5d direction prediction, OHLCV+VADER features, or project evaluation/backtest modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Merton-style power-utility portfolio optimization (absolute+relative wealth) with explicit CAPM solution, no predictive ML component; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0275 — Evaluate paper: Optimal two-parameter portfolio management strategy with transaction costs
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 45.23s
+- **Cambios:** docs/knowledge/papers/2411.07949v2.md
+- **Decisiones:** Discard: no-trade-zone portfolio execution/control has no transferable feature, label, model, or evaluation component for the supervised direction-prediction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (optimal two-parameter single-asset portfolio control with transaction costs/no-trade zone); execution/control method, not predictive signal for 5-day >2% RF+VADER classifier; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0212 — Evaluate paper: Portfolio Optimization
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 50.44s
+- **Cambios:** docs/knowledge/papers/1505.05491v2.md
+- **Decisiones:** Discard: introductory Markowitz efficient-frontier/tangency portfolio exercise; no predictive signal, features, or ML method reusable in the RF+VADER >2%/5-day direction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; classical Markowitz mean-variance portfolio construction on 3 stocks (no ML/prediction); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0212 — Evaluate paper: Portfolio Optimization
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 68.16s (0:01:08)
+- **Cambios:** docs/knowledge/papers/1505.05491v2.md
+- **Decisiones:** Discard: introductory efficient-frontier/tangency portfolio construction, not applicable to RF-based >2%/5d direction prediction or project feature/model/evaluation modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; classic Markowitz mean-variance portfolio optimization on 3 stocks (MSFT/Dior/Chevron), no predictive ML; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0212 — Evaluate paper: Portfolio Optimization
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 60.39s (0:01:00)
+- **Cambios:** docs/knowledge/papers/1505.05491v2.md
+- **Decisiones:** Discard: introductory 3-asset Markowitz exercise; no transferable method for supervised direction prediction or existing risk/backtest modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (basic Markowitz mean-variance optimization on 3 stocks: efficient frontier/min-variance/tangency). Decision=discard; textbook portfolio construction, no ML signal/feature/model for >2%/5-day prediction.
+```
+
+</details>
+
+## PAPER-0212 — Evaluate paper: Portfolio Optimization
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 60.72s (0:01:00)
+- **Cambios:** docs/knowledge/papers/1505.05491v2.md
+- **Decisiones:** Discard: introductory mean-variance portfolio construction with no predictive signal, features, labels, or ML evaluation relevant to RF+VADER 5-day direction classifier.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; basic Markowitz mean-variance portfolio on 3 stocks (MSFT/Dior/Chevron), no ML prediction or features; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0277 — Evaluate paper: Random matrix approach for primal-dual portfolio optimization problems
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 30.35s
+- **Cambios:** docs/knowledge/papers/1709.04620v2.md
+- **Decisiones:** Discard: RMT primal-dual portfolio optimization under restrictive assumptions offers no actionable feature/model/evaluation transfer to the per-ticker RF+VADER direction classifier.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (random-matrix/replica analysis of primal-dual portfolio optimization under identical-variance assumption); theoretical portfolio construction, not 5-day direction prediction; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0213 — Evaluate paper: Cross-validated covariance estimators for high-dimensional minimum-variance portfolios
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 26.71s
+- **Cambios:** docs/knowledge/papers/1910.13960v5.md
+- **Decisiones:** Adapt (risk layer only): use CV-selected covariance shrinkage for multi-ticker weight/risk estimation in inversion/risk/* and inversion/backtest/* when allocating across tickers; not applicable to RF+VADER direction signal or feature/label design.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; cross-validated covariance estimators for high-dim minimum-variance portfolios (S&P 500); decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0213 — Evaluate paper: Cross-validated covariance estimators for high-dimensional minimum-variance portfolios
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 33.25s
+- **Cambios:** docs/knowledge/papers/1910.13960v5.md
+- **Decisiones:** Adapt (narrow): not useful for RF direction signal, but CV-based covariance-shrinkage tuning is applicable to inversion/risk/ and portfolio weighting in inversion/backtest/* if/when allocating across the 7 tickers; selection by out-of-sample risk/turnover.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; high-dimensional covariance estimators + multi-fold CV for min-variance portfolio tuning on S&P 500 data; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0213 — Evaluate paper: Cross-validated covariance estimators for high-dimensional minimum-variance portfolios
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 35.93s
+- **Cambios:** docs/knowledge/papers/1910.13960v5.md
+- **Decisiones:** Adapt (narrow, risk layer only): CV-based covariance/shrinkage tuning could inform multi-ticker weight construction in inversion/risk/ and inversion/backtest/*; no contribution to RF+VADER signal, features, or labels.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; cross-validated covariance estimator selection for high-dimensional minimum-variance portfolios on S&P 500; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0214 — Evaluate paper: Optimal Tracking Portfolio with A Ratcheting Capital Benchmark
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 32.27s
+- **Cambios:** docs/knowledge/papers/2006.13661v5.md
+- **Decisiones:** Discard: math finance benchmark-tracking/HJB control problem; no transferable method for RF+VADER >2%/5-day direction classifier or current risk/backtest modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (HJB stochastic control for ratcheting capital benchmark tracking with capital injection; GBM index tracking example). Decision=discard; continuous-time portfolio control, not ML direction prediction.
+```
+
+</details>
+
+## PAPER-0214 — Evaluate paper: Optimal Tracking Portfolio with A Ratcheting Capital Benchmark
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 41.57s
+- **Cambios:** docs/knowledge/papers/2006.13661v5.md
+- **Decisiones:** Discard: continuous-time benchmark-tracking control (HJB/feedback portfolio) unrelated to supervised >2%/5-day direction prediction and not reusable in inversion/features, inversion/models, or inversion/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; stochastic-control/HJB paper on tracking a ratcheting capital benchmark with capital injection, no ML prediction; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0214 — Evaluate paper: Optimal Tracking Portfolio with A Ratcheting Capital Benchmark
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 39.45s
+- **Cambios:** docs/knowledge/papers/2006.13661v5.md
+- **Decisiones:** Discard: continuous-time portfolio-control/HJB theory, not transferable to RF >2%/5d direction prediction, OHLCV+VADER features, or project backtest/risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; finite-horizon stochastic control for ratcheting benchmark tracking with capital injection, HJB/feedback portfolio solution; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0214 — Evaluate paper: Optimal Tracking Portfolio with A Ratcheting Capital Benchmark
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 41.25s
+- **Cambios:** docs/knowledge/papers/2006.13661v5.md
+- **Decisiones:** Discard: continuous-time benchmark-tracking control theory (HJB/capital injection) with no transferable signal, feature, or supervised-model component for RF+VADER 5-day direction prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; finite-horizon stochastic control for tracking a ratcheting capital benchmark via HJB/feedback portfolio, not ML direction prediction; decision=discard; gate green
+```
+
+</details>
