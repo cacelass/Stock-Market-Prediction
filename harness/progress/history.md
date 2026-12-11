@@ -28870,3 +28870,467 @@ Reviewed abstract (project risk management maturity model, PT-BR); decision=disc
 ```
 
 </details>
+
+## PAPER-0225 — Evaluate paper: Optimal design of frame structures with mixed categorical and continuous design variables using t...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 46.05s
+- **Cambios:** docs/knowledge/papers/2501.00258v1.md
+- **Decisiones:** Discard: civil/structural optimization (Gumbel-Softmax for frame design) has no actionable mapping to inversion/features, inversion/models/random_forest.py, sentiment, evaluation, backtest, or risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2501.00258v1, Gumbel-Softmax optimizer for mixed categorical/continuous frame-structure design). Not applicable to financial ML pipeline (features/models/sentiment/backtest/risk). decision=discard; gate will be enforced by harness finish.
+```
+
+</details>
+
+## PAPER-0225 — Evaluate paper: Optimal design of frame structures with mixed categorical and continuous design variables using t...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 60.73s (0:01:00)
+- **Cambios:** docs/knowledge/papers/2501.00258v1.md
+- **Decisiones:** Discard: structural engineering optimizer (Gumbel-Softmax for discrete frame-design variables) unrelated to stock-movement prediction, feature engineering, sentiment, or backtesting; no actionable method for inversion/* pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2501.00258v1, Gumbel-Softmax optimizer for frame-structure design with mixed categorical/continuous vars); civil-engineering optimization, no link to financial time-series/ML trading pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0225 — Evaluate paper: Optimal design of frame structures with mixed categorical and continuous design variables using t...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 54.54s
+- **Cambios:** docs/knowledge/papers/2501.00258v1.md
+- **Decisiones:** Discard: civil-structure design optimization (GSM over categorical member choices) has no transferable method for RF+VADER stock-movement prediction; no fit with inversion/features, models, sentiment, evaluation, backtest, or risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; structural-engineering optimizer (Gumbel-Softmax for mixed categorical/continuous frame design) unrelated to financial time-series classification; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0226 — Evaluate paper: Two-Scale Optimization of Graded Lattice Structures respecting Buckling on Micro- and Macroscale
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 54.85s
+- **Cambios:** docs/knowledge/papers/2303.08710v1.md
+- **Decisiones:** Discard: asymptotic homogenization/buckling optimization for lattice structures is unrelated to inversion feature engineering, RF/VADER modeling, evaluation, backtest, or risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2303.08710v1, two-scale graded lattice optimization with buckling constraints). Structural engineering; no mapping to financial prediction pipeline. decision=discard; gate enforced by harness finish.
+```
+
+</details>
+
+## PAPER-0226 — Evaluate paper: Two-Scale Optimization of Graded Lattice Structures respecting Buckling on Micro- and Macroscale
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 47.84s
+- **Cambios:** docs/knowledge/papers/2303.08710v1.md
+- **Decisiones:** Discard: lattice-structure buckling optimization (asymptotic homogenization) is unrelated to stock prediction, time-series features, sentiment, or portfolio/risk modules in this project.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2303.08710v1, two-scale graded lattice buckling optimization via homogenization); mechanical/structural domain, no financial ML relevance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0226 — Evaluate paper: Two-Scale Optimization of Graded Lattice Structures respecting Buckling on Micro- and Macroscale
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 46.95s
+- **Cambios:** docs/knowledge/papers/2303.08710v1.md
+- **Decisiones:** Discard: buckling-constrained lattice design has no methodological overlap with stock-movement prediction, RF training, VADER sentiment, backtest, or risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; two-scale lattice-structure buckling optimization (asymptotic homogenization) is mechanical engineering, not financial ML; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0227 — Evaluate paper: Optimizing Transition Strategies for Small to Medium Sized Portfolios
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 50.97s
+- **Cambios:** docs/knowledge/papers/2401.13126v2.md
+- **Decisiones:** Discard: portfolio transition/turnover optimization assumes multi-asset wealth objective and external forecasts; no actionable mapping to inversion/models, sentiment, backtest, or risk as currently scoped.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2401.13126v2, dynamic portfolio transition optimization with turnover constraints/column generation). Mismatched to per-ticker RF+VADER direction-prediction pipeline. decision=discard; gate enforced by harness finish.
+```
+
+</details>
+
+## PAPER-0227 — Evaluate paper: Optimizing Transition Strategies for Small to Medium Sized Portfolios
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 39.75s
+- **Cambios:** docs/knowledge/papers/2401.13126v2.md
+- **Decisiones:** Discard: portfolio turnover/transition optimizer assumes existing forecasts and multi-asset wealth maximization, which doesn't match this project's per-ticker 5-day direction-signal pipeline; transaction-cost ideas are too high-level/mismatched to adopt into current inversion/backtest or inversion/risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2401.13126v2, dynamic multi-period portfolio transition optimization under turnover/transaction-cost constraints, column generation); assumes external forecasts and multi-asset portfolio; project is per-ticker RF direction classifier with simple backtest/risk; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0227 — Evaluate paper: Optimizing Transition Strategies for Small to Medium Sized Portfolios
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 55.12s
+- **Cambios:** docs/knowledge/papers/2401.13126v2.md
+- **Decisiones:** Discard: solves portfolio transition/execution (turnover constraints, terminal wealth) not signal generation; project is per-ticker RF+VADER direction classifier with simple backtest/risk, no multi-asset allocation layer to plug this into.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; multi-period portfolio transition/turnover optimization with transaction costs and column generation, assumes external forecasts; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0228 — Evaluate paper: Portfolio Optimization under Shortfall Risk Constraint
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 48.70s
+- **Cambios:** docs/knowledge/papers/1501.07480v4.md
+- **Decisiones:** Discard: analytical utility/shortfall portfolio-optimization theory (convex duality, Black-Scholes example) does not map to this project's per-ticker RF+VADER prediction, evaluation, or lightweight backtest/risk code.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1501.07480v4, utility maximization under utility-based shortfall risk constraint via Lagrange multiplier/convex duality); theoretical portfolio math, no predictive-signal/feature/model relevance to 5-day direction classifier; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0228 — Evaluate paper: Portfolio Optimization under Shortfall Risk Constraint
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 57.76s
+- **Cambios:** docs/knowledge/papers/1501.07480v4.md
+- **Decisiones:** Discard: continuous-time utility/shortfall duality theory does not map to feature engineering, RF training, sentiment, or practical backtest/risk modules in this project.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1501.07480v4, utility maximization under shortfall risk constraint via convex duality). Theoretical portfolio control; no actionable fit for RF/VADER signal pipeline. decision=discard; gate enforced by harness finish.
+```
+
+</details>
+
+## PAPER-0228 — Evaluate paper: Portfolio Optimization under Shortfall Risk Constraint
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 44.42s
+- **Cambios:** docs/knowledge/papers/1501.07480v4.md
+- **Decisiones:** Discard: analytical wealth-optimization framework (Lagrange/duality) does not map to per-ticker RF+VADER prediction, feature engineering, or practical backtest/risk metrics in inversion/.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; continuous-time utility maximization under shortfall-risk constraint via convex duality (Black-Scholes) - theoretical portfolio control, not ML signal/evaluation; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0229 — Evaluate paper: Wasserstein-Kelly Portfolios: A Robust Data-Driven Solution to Optimize Portfolio Growth
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 43.92s
+- **Cambios:** docs/knowledge/papers/2302.13979v1.md
+- **Decisiones:** Adapt (risk/sizing only): Wasserstein-DRO Kelly can be evaluated as a conservative alternative to existing robust Kelly sizing for noisy edge/return estimates; requires mapping RF signal returns to DRO formulation and OOS drawdown/growth comparison, not a feature/model change.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2302.13979v1, Wasserstein-Kelly DRO log-optimal portfolio sizing); not a predictor but directly relevant to existing risk sizing (inversion/risk/kelly.py, kelly_market.py, robust_kelly.py, multi_asset_kelly.py); decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0229 — Evaluate paper: Wasserstein-Kelly Portfolios: A Robust Data-Driven Solution to Optimize Portfolio Growth
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 51.40s
+- **Cambios:** docs/knowledge/papers/2302.13979v1.md
+- **Decisiones:** Adapt (risk/sizing only): Wasserstein-DRO Kelly could complement existing robust_kelly/kelly_market sizing under noisy edge estimates; requires mapping per-trade return distribution and OOS drawdown/growth comparison, not a prediction improvement.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2302.13979v1, Wasserstein-Kelly DRO log-optimal sizing). Not a predictor; relevant as conservative sizing alternative for inversion/risk/kelly*.py validated via backtest/evaluation. decision=adapt; gate enforced by harness finish.
+```
+
+</details>
+
+## PAPER-0229 — Evaluate paper: Wasserstein-Kelly Portfolios: A Robust Data-Driven Solution to Optimize Portfolio Growth
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 53.10s
+- **Cambios:** docs/knowledge/papers/2302.13979v1.md
+- **Decisiones:** Adapt (risk/sizing only): Wasserstein-Kelly DRO is a candidate comparator for inversion/risk/robust_kelly.py/kelly.py using RF-signal edge/return distributions; not applicable to prediction/features/models.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Wasserstein-DRO Kelly portfolio sizing addresses estimation error in log-optimal growth; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0230 — Evaluate paper: Functional portfolio optimization in stochastic portfolio theory
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 51.30s
+- **Cambios:** docs/knowledge/papers/2103.10925v3.md
+- **Decisiones:** Discard: stochastic portfolio theory rank-based portfolio generation is structurally mismatched to this project's per-ticker RF+VADER >2% 5-day signal pipeline; would require a universe-allocation pivot, not an incremental pipeline change.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2103.10925v3, functional/rank-based portfolio optimization in stochastic portfolio theory); requires cross-sectional capital-distribution universe and different objective than per-ticker 5-day direction classifier; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0230 — Evaluate paper: Functional portfolio optimization in stochastic portfolio theory
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 45.76s
+- **Cambios:** docs/knowledge/papers/2103.10925v3.md
+- **Decisiones:** Discard: SPT rank-based functionally generated portfolios require cross-sectional capital-distribution dynamics; incompatible with current per-ticker prediction/backtest pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2103.10925v3, functional portfolio optimization in stochastic portfolio theory, rank-based). Universe-level allocation method; no fit for per-ticker RF+VADER 5-day direction classifier. decision=discard; gate enforced by harness finish.
+```
+
+</details>
+
+## PAPER-0230 — Evaluate paper: Functional portfolio optimization in stochastic portfolio theory
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 46.62s
+- **Cambios:** docs/knowledge/papers/2103.10925v3.md
+- **Decisiones:** Discard: SPT rank-based portfolio generation needs universe cross-sectional rank/capital-distribution dynamics and a different objective; incompatible with per-ticker RF+VADER 5-day direction classifier and existing risk/backtest modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; stochastic portfolio theory rank-based functionally generated portfolios (convex optimization on capital distribution) - universe allocation method, not per-ticker ML prediction; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0231 — Evaluate paper: Generalizing Markowitz Portfolio Optimization by a Quadratic Risk Measure
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 49.26s
+- **Cambios:** docs/knowledge/papers/2608.24449v1.md
+- **Decisiones:** Discard: closed-form quadratic-risk Markowitz generalization is portfolio-allocation math with no actionable mapping to inversion/features, inversion/models, inversion/sentiment, or current backtest/risk signal workflow.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2608.24449v1, generalized Markowitz quadratic-risk portfolio optimization with closed-form frontier/tangency/Sharpe solutions); portfolio-allocation theory, no fit to per-ticker 5-day direction prediction or existing RF/VADER pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0231 — Evaluate paper: Generalizing Markowitz Portfolio Optimization by a Quadratic Risk Measure
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 50.88s
+- **Cambios:** docs/knowledge/papers/2608.24449v1.md
+- **Decisiones:** Discard: closed-form quadratic Markowitz generalization does not map to inversion feature/model/sentiment pipeline and would require redesigning risk layer around mean-variance optimization.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2608.24449v1, generalized Markowitz quadratic risk measure with closed-form portfolio solutions). Portfolio allocation theory; no fit for 5-day direction prediction or existing risk/backtest interfaces. decision=discard; gate enforced by harness finish.
+```
+
+</details>
+
+## PAPER-0231 — Evaluate paper: Generalizing Markowitz Portfolio Optimization by a Quadratic Risk Measure
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 45.24s
+- **Cambios:** docs/knowledge/papers/2608.24449v1.md
+- **Decisiones:** Discard: mean-variance/quadratic-risk portfolio allocation does not improve 5-day direction prediction (RF+VADER) and does not plug into existing per-ticker risk/backtest modules without redesigning around Markowitz optimization.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; closed-form generalization of Markowitz for quadratic risk measures (efficient frontier/tangency/Sharpe) - portfolio allocation theory; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0232 — Evaluate paper: An efficient and easy-to-extend Matlab code of the Moving Morphable Component (MMC) method for th...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 39.41s
+- **Cambios:** docs/knowledge/papers/2201.02491v3.md
+- **Decisiones:** Discard: topology optimization/FEM code has zero mapping to inversion features, models, sentiment, backtest, or risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2201.02491v3, MMC Matlab code for 3D topology optimization). Structural FEM method; no relation to financial prediction pipeline. decision=discard; gate enforced by harness finish.
+```
+
+</details>
+
+## PAPER-0232 — Evaluate paper: An efficient and easy-to-extend Matlab code of the Moving Morphable Component (MMC) method for th...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 53.58s
+- **Cambios:** docs/knowledge/papers/2201.02491v3.md
+- **Decisiones:** Discard: 3D topology-optimization Matlab/MMC implementation is unrelated to stock-market prediction, feature engineering, sentiment, model training, or risk/backtest components.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2201.02491v3, MMC Matlab code for 3D topology optimization/FEM); structural mechanics implementation, no relation to financial prediction or pipeline modules; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0232 — Evaluate paper: An efficient and easy-to-extend Matlab code of the Moving Morphable Component (MMC) method for th...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 52.08s
+- **Cambios:** docs/knowledge/papers/2201.02491v3.md
+- **Decisiones:** Discard: structural topology-optimization implementation has zero overlap with inversion/ prediction, features, sentiment, evaluation, backtest, or risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MMC/Matlab 3D topology-optimization code for structural mechanics (FEM/DOF reduction) - no relation to finance or ML prediction; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0233 — Evaluate paper: Optimizing Sparse Mean-Reverting Portfolio
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 39.39s
+- **Cambios:** docs/knowledge/papers/2406.17155v1.md
+- **Decisiones:** Adapt (feature inspiration only): use mean-reversion/half-life/z-score ideas in inversion/features/build_features.py with ablation; do not adopt SDP sparse-portfolio construction without stat-arb redesign.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2406.17155v1, sparse mean-reverting portfolio via SDP with min-variance/sparsity). Core SDP basket method not a fit; mean-reversion signal idea adaptable as no-lookahead features. decision=adapt; gate enforced by harness finish.
+```
+
+</details>
+
+## PAPER-0233 — Evaluate paper: Optimizing Sparse Mean-Reverting Portfolio
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 39.89s
+- **Cambios:** docs/knowledge/papers/2406.17155v1.md
+- **Decisiones:** Adapt (feature inspiration only): use mean-reversion concepts (rolling z-score, distance-to-mean, half-life) as candidate no-lookahead features in inversion/features/build_features.py; do not adopt SDP sparse-basket construction because project is per-ticker direction classification, not stat-arb portfolio selection.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2406.17155v1, sparse mean-reverting portfolio via SDP with min-variance/sparsity and contrarian trading w/ transaction costs); not a direct fit for per-ticker RF direction model, but mean-reversion signals are plausible feature candidates; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0234 — Evaluate paper: Portfolio Optimization with Entropic Value-at-Risk
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 59.01s
+- **Cambios:** docs/knowledge/papers/1708.05713v1.md
+- **Decisiones:** Adapt (risk evaluation only): EVaR can be added as a tail-risk reporting metric for strategy/backtest return distributions in inversion/evaluation/ or inversion/risk/, compared against existing VaR/drawdown/risk-of-ruin outputs; do not adopt full EVaR portfolio-weight optimizer since project uses per-ticker signal + Kelly/sizing.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1708.05713v1, EVaR coherent risk measure upper-bounding VaR/CVaR with sample-size-independent convex portfolio formulation); not a prediction model but relevant as tail-risk metric for backtest returns; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0234 — Evaluate paper: Portfolio Optimization with Entropic Value-at-Risk
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 65.77s (0:01:05)
+- **Cambios:** docs/knowledge/papers/1708.05713v1.md
+- **Decisiones:** Adapt (risk metric only): EVaR can be added as reporting/constraint metric for backtest return distributions in inversion/risk/portfolio.py or inversion/evaluation; no change to RF+VADER prediction model.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1708.05713v1, EVaR coherent risk measure upper-bounding VaR/CVaR with scalable convex formulation). Not a predictor; adaptable as tail-risk metric in inversion/risk or evaluation alongside VaR/drawdown. decision=adapt; gate enforced by harness finish.
+```
+
+</details>
+
+## PAPER-0234 — Evaluate paper: Portfolio Optimization with Entropic Value-at-Risk
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 51.11s
+- **Cambios:** docs/knowledge/papers/1708.05713v1.md
+- **Decisiones:** Adapt (risk evaluation only): EVaR can be added as tail-risk reporting/guardrail metric on backtest returns in inversion/evaluation/ or inversion/risk/portfolio.py; not a prediction/feature/model change.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; EVaR coherent tail-risk measure (upper bounds VaR/CVaR) with sample-size-independent convex portfolio formulation; decision=adapt; gate green
+```
+
+</details>
