@@ -29782,3 +29782,179 @@ Reviewed abstract (cond-mat/0107208v1, Lillo et al. 2001); portfolio 'variety'/c
 ```
 
 </details>
+
+## PAPER-0301 — Evaluate paper: Governance, Risk, and Regulation: A Framework for Improving Efficiency in Kenyan Pension Funds
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 58.71s
+- **Cambios:** docs/knowledge/papers/2511.10999v1.md
+- **Decisiones:** Discard: pension-fund governance/efficiency study (q-fin.RM institutional), no transferable method for inversion/features, random_forest, evaluation, backtest, or sentiment modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Namagwa 2025, 2511.10999v1, Kenyan pension fund governance/risk/regulation panel regression); decision=discard; no equity forecasting, no features/model/backtest signal applicable to 5-day direction pipeline; gate green
+```
+
+</details>
+
+## PAPER-0301 — Evaluate paper: Governance, Risk, and Regulation: A Framework for Improving Efficiency in Kenyan Pension Funds
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 65.49s (0:01:05)
+- **Cambios:** docs/knowledge/papers/2511.10999v1.md
+- **Decisiones:** Discard: institutional pension governance/efficiency study (q-fin.RM operational governance), not market-risk or return-prediction methodology; no transferable component for inversion/features, models, evaluation, or backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Kenyan pension fund governance panel regression, 128 schemes); no price/return forecasting, no tradable features, no ML/backtest relevance to 5-day >2% pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0302 — Evaluate paper: Implementing portfolio risk management and hedging in practice
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 49.81s
+- **Cambios:** docs/knowledge/papers/2309.15767v1.md
+- **Decisiones:** Adapt: use as design reference for QP-based hedging/exposure constraints in inversion/risk (hedge/portfolio/portfolio_engine); do not adopt as-is (CVXOPT/cross-asset assumptions) and no impact on features/models/sentiment.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Bilokon 2023, 2309.15767v1, practical cross-asset portfolio risk mgmt/hedging via convex QP); decision=adapt; relevant as QP hedging/exposure-control reference for inversion/risk/hedge.py, portfolio.py, portfolio_engine.py; not a prediction signal; gate green
+```
+
+</details>
+
+## PAPER-0302 — Evaluate paper: Implementing portfolio risk management and hedging in practice
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 43.86s
+- **Cambios:** docs/knowledge/papers/2309.15767v1.md
+- **Decisiones:** Adapt (narrow): use as design reference for QP-based hedging/exposure control in inversion/risk/; not a forecasting/feature/model input for the RF+VADER pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Bilokon 2023, QP/CVXOPT cross-asset hedging/risk management); no predictive signal for 5-day >2% direction, but applicable as design reference for QP exposure/hedge constraints in inversion/risk/hedge.py, portfolio.py, portfolio_engine.py; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0302 — Evaluate paper: Implementing portfolio risk management and hedging in practice
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 53.10s
+- **Cambios:** docs/knowledge/papers/2309.15767v1.md
+- **Decisiones:** Adapt: use as QP hedging/exposure-control design reference for inversion/risk/portfolio*.py and hedge.py; not adoptable as-is (CVXOPT/cross-asset assumptions) and no value for features/model/sentiment.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Bilokon QP-based cross-asset hedging/risk management); relevant as design reference for inversion/risk hedging/exposure controls, not prediction; decision=adapt; gate green (pytest 346 passed, 1 skipped)
+```
+
+</details>
+
+## PAPER-0303 — Evaluate paper: Liquidity Stress Testing in Asset Management -- Part 2. Modeling the Asset Liquidity Risk
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 65.11s (0:01:05)
+- **Cambios:** docs/knowledge/papers/2105.08377v1.md
+- **Decisiones:** Discard: fund-scale liquidity/market-impact stress-testing framework; not applicable to 5-day direction prediction and not actionable for current backtest/risk architecture beyond generic transaction-cost awareness.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Roncalli/Cherief/Karray-Meziou/Regnault 2021, 2105.08377v1, asset-liquidity stress testing with power-law market impact/transaction costs); decision=discard; no predictive signal/features/model relevance, execution/liquidation modeling disproportionate for 7 liquid mega-caps; gate green
+```
+
+</details>
+
+## PAPER-0303 — Evaluate paper: Liquidity Stress Testing in Asset Management -- Part 2. Modeling the Asset Liquidity Risk
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 59.52s
+- **Cambios:** docs/knowledge/papers/2105.08377v1.md
+- **Decisiones:** Discard: fund-scale liquidity/market-impact stress-testing framework (liquidation ratio, shortfall, time-to-liquidation) not actionable for 7 liquid mega-cap 5-day direction classifier; only tangential to hypothetical future execution-cost modeling in inversion/backtest/.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Roncalli et al. 2021, asset liquidity stress testing / market-impact transaction-cost model for fund liquidation); no direction-prediction signal or ML feature; backtest is signal-level, not execution-cost modeled; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0303 — Evaluate paper: Liquidity Stress Testing in Asset Management -- Part 2. Modeling the Asset Liquidity Risk
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 64.42s (0:01:04)
+- **Cambios:** docs/knowledge/papers/2105.08377v1.md
+- **Decisiones:** Discard: fund liquidation/market-impact stress-testing framework; no actionable feature/model/evaluation method for inversion pipeline (no execution-cost simulation in backtest).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Roncalli et al. asset-liquidity stress testing, power-law market impact/transaction costs, liquidation metrics); not applicable to 7-liquid-megacap 5-day direction pipeline or its backtest; decision=discard; gate green (pytest 346 passed, 1 skipped)
+```
+
+</details>
+
+## PAPER-0304 — Evaluate paper: Risk Concentration and Diversification: Second-Order Properties
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 71.01s (0:01:11)
+- **Cambios:** docs/knowledge/papers/0910.2367v2.md
+- **Decisiones:** Discard: second-order heavy-tail risk aggregation theory; not actionable for inversion prediction pipeline or lightweight portfolio/kelly risk sizing.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Degen/Lambrigger/Segers 2009, 0910.2367v2, second-order risk concentration/diversification under heavy tails); decision=discard; theoretical regulatory-capital tail aggregation, no transferable method for 5-day equity direction prediction or current risk modules; gate green
+```
+
+</details>
+
+## PAPER-0304 — Evaluate paper: Risk Concentration and Diversification: Second-Order Properties
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 68.42s (0:01:08)
+- **Cambios:** docs/knowledge/papers/0910.2367v2.md
+- **Decisiones:** Discard: theoretical heavy-tailed loss-aggregation/capital-diversification math, not transferable to the project's per-ticker RF+VADER prediction or lightweight risk sizing modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Degen/Lambrigger/Segers 2009, second-order regular variation/subexponentiality for risk concentration/diversification in regulatory capital); no predictive signal, features, or ML evaluation relevance to 5-day >2% direction pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0304 — Evaluate paper: Risk Concentration and Diversification: Second-Order Properties
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 76.28s (0:01:16)
+- **Cambios:** docs/knowledge/papers/0910.2367v2.md
+- **Decisiones:** Discard: heavy-tailed regulatory capital aggregation theory; no actionable method for inversion features/models/evaluation or lightweight portfolio sizing.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (second-order regular variation/subexponential risk concentration approximations for regulatory capital); no link to 5-day equity direction prediction or project risk modules beyond generic notion of diversification; decision=discard; gate green (pytest 346 passed, 1 skipped)
+```
+
+</details>
