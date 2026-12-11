@@ -26598,3 +26598,259 @@ Reviewed abstract (ML unfairness from excluding subjective opinions; quantificat
 ```
 
 </details>
+
+## PAPER-0184 — Evaluate paper: An Inertial Newton Algorithm for Deep Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 50.37s
+- **Cambios:** docs/knowledge/papers/1905.12278v6.md
+- **Decisiones:** Discard: deep-learning optimizer with no applicability to tree-based RF stock-direction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1905.12278v6 INNA optimizer); second-order DNN optimizer, not applicable to sklearn RandomForest pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0184 — Evaluate paper: An Inertial Newton Algorithm for Deep Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 61.83s (0:01:01)
+- **Cambios:** docs/knowledge/papers/1905.12278v6.md
+- **Decisiones:** Discard: optimizer for gradient-trained deep nets; project uses RandomForestClassifier in inversion/models/train_model.py with no DNN training loop, and paper adds no signal/feature/eval/backtest/risk for >2%/5d direction task.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; INNA is a 2nd-order inertial optimizer for DNN training, not applicable to sklearn RandomForest pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0184 — Evaluate paper: An Inertial Newton Algorithm for Deep Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 65.80s (0:01:05)
+- **Cambios:** docs/knowledge/papers/1905.12278v6.md
+- **Decisiones:** Discard: DNN optimizer inapplicable to sklearn RF pipeline; no actionable stock-prediction, sentiment, backtest, or risk method.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (INNA second-order inertial optimizer for DNN training); decision=discard; project uses sklearn RandomForest (no DNN/optimizer loop), no finance signal/feature/eval/backtest contribution; gate green
+```
+
+</details>
+
+## PAPER-0184 — Evaluate paper: An Inertial Newton Algorithm for Deep Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 55.27s
+- **Cambios:** docs/knowledge/papers/1905.12278v6.md
+- **Decisiones:** Discard: DNN optimizer irrelevant to sklearn RandomForest training path; no feature/backtest/risk value for 5-day >2% direction task.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (INNA second-order inertial optimizer for DNN training); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0185 — Evaluate paper: U-Fair: Uncertainty-based Multimodal Multitask Learning for Fairer Depression Detection
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 56.69s
+- **Cambios:** docs/knowledge/papers/2501.09687v1.md
+- **Decisiones:** Discard: mental-health fairness/multitask paper with no actionable method for stock-direction prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2501.09687v1 U-Fair depression detection); healthcare multimodal fairness/multitask, no transfer to tabular stock-direction pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0179 — Evaluate paper: SmartChoices: Hybridizing Programming and Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 50.13s
+- **Cambios:** docs/knowledge/papers/1810.00619v3.md
+- **Decisiones:** Discard: programming/ML tooling for algorithmic heuristics, not a market prediction method; no actionable contribution to features, RF training, VADER sentiment, evaluation, backtest, or risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; SmartChoices is an RL/programming-language API for replacing algorithmic heuristics (binary search/quicksort/caches), no finance signal or pipeline fit; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0185 — Evaluate paper: U-Fair: Uncertainty-based Multimodal Multitask Learning for Fairer Depression Detection
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 60.34s (0:01:00)
+- **Cambios:** docs/knowledge/papers/2501.09687v1.md
+- **Decisiones:** Discard: mental-health multimodal fairness method; no transferable component for tabular equity direction prediction, backtest, or risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (U-Fair uncertainty-based multitask/fairness for depression detection, PHQ-8); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0185 — Evaluate paper: U-Fair: Uncertainty-based Multimodal Multitask Learning for Fairer Depression Detection
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 42.74s
+- **Cambios:** docs/knowledge/papers/2501.09687v1.md
+- **Decisiones:** Discard: healthcare fairness/multitask method for depression detection; no demographic/multimodal task structure or finance relevance for inversion pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (U-Fair multitask/uncertainty reweighting for fair depression detection on PHQ-8); decision=discard; unrelated mental-health multimodal task, no equity signal/feature/model/eval/backtest transfer to RF+VADER 5-day direction pipeline; gate green
+```
+
+</details>
+
+## PAPER-0186 — Evaluate paper: Alpha MAML: Adaptive Model-Agnostic Meta-Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 78.52s (0:01:18)
+- **Cambios:** docs/knowledge/papers/1905.07435v1.md
+- **Decisiones:** Discard: few-shot meta-learning method; no transfer to per-ticker tabular RF training, walk-forward evaluation, or risk/backtest modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Alpha MAML online hyperparameter adaptation for few-shot MAML); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0186 — Evaluate paper: Alpha MAML: Adaptive Model-Agnostic Meta-Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 75.16s (0:01:15)
+- **Cambios:** docs/knowledge/papers/1905.07435v1.md
+- **Decisiones:** Discard: few-shot meta-learning method with no actionable transfer to stock-direction RF pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1905.07435v1 Alpha MAML); few-shot meta-learning adaptation, not applicable to supervised tabular RF stock pipeline with ample history; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0186 — Evaluate paper: Alpha MAML: Adaptive Model-Agnostic Meta-Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 82.29s (0:01:22)
+- **Cambios:** docs/knowledge/papers/1905.07435v1.md
+- **Decisiones:** Discard: few-shot meta-learning (MAML) for rapid task adaptation; project trains per-ticker RandomForest on historical OHLCV+VADER features, not few-shot tasks. No actionable contribution to features/model/eval/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Alpha MAML is few-shot meta-learning hyperparameter adaptation, not applicable to tabular RF stock-direction training on multi-year data; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0186 — Evaluate paper: Alpha MAML: Adaptive Model-Agnostic Meta-Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 80.15s (0:01:20)
+- **Cambios:** docs/knowledge/papers/1905.07435v1.md
+- **Decisiones:** Discard: few-shot meta-learning method irrelevant to per-ticker supervised RF training on abundant historical data; no actionable integration for inversion models/features/backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Alpha MAML online hyperparameter adaptation for few-shot MAML); decision=discard; project is not few-shot (years of OHLCV+sentiment per ticker, RF supervised), no market feature/eval/backtest/risk contribution; gate green
+```
+
+</details>
+
+## PAPER-0187 — Evaluate paper: Asymptotics of Network Embeddings Learned via Subsampling
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 52.18s
+- **Cambios:** docs/knowledge/papers/2107.02363v4.md
+- **Decisiones:** Discard: graph-embedding asymptotics for node/link tasks; no transferable component for tabular OHLCV+VADER RF direction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (theory of network-embedding subsampling/node2vec asymptotics on exchangeable graphs); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0187 — Evaluate paper: Asymptotics of Network Embeddings Learned via Subsampling
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 55.81s
+- **Cambios:** docs/knowledge/papers/2107.02363v4.md
+- **Decisiones:** Discard: graph-embedding theory with no transferable feature/model/eval method for tabular per-ticker stock-direction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (asymptotics of network embeddings via subsampling/node2vec on exchangeable graphs); decision=discard; project is tabular OHLCV+VADER RF, no graph/embedding structure; gate green
+```
+
+</details>
+
+## PAPER-0187 — Evaluate paper: Asymptotics of Network Embeddings Learned via Subsampling
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 57.65s
+- **Cambios:** docs/knowledge/papers/2107.02363v4.md
+- **Decisiones:** Discard: network-embedding theory (node2vec/subsampling, Fisher consistency) with no graph structure in our per-ticker tabular RF pipeline; no actionable feature/model/eval/backtest/risk contribution for >2%/5d prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; theoretical asymptotics for node2vec-style graph embeddings on exchangeable graphs, no graph/tabular-transfer method for OHLCV+VADER RF pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0187 — Evaluate paper: Asymptotics of Network Embeddings Learned via Subsampling
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 315 passed, 1 skipped, 4 warnings in 54.19s
+- **Cambios:** docs/knowledge/papers/2107.02363v4.md
+- **Decisiones:** Discard: graph-embedding theory, no transferable component for 5-day direction prediction
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (network embedding asymptotics/node2vec theory); decision=discard; no fit for tabular OHLCV+VADER RF pipeline; gate green
+```
+
+</details>
