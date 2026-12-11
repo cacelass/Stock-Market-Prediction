@@ -29334,3 +29334,451 @@ Reviewed abstract; EVaR coherent tail-risk measure (upper bounds VaR/CVaR) with 
 ```
 
 </details>
+
+## PAPER-0275 — Evaluate paper: Optimal two-parameter portfolio management strategy with transaction costs
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 48.33s
+- **Cambios:** docs/knowledge/papers/2411.07949v2.md
+- **Decisiones:** Discard: execution/portfolio-control method (no-trade zone/hysteresis) with no transferable feature, label, or model component for RF+VADER 5-day >2% prediction pipeline; no trade-execution layer in project.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2411.07949v2, Ma & Smith 2024). Portfolio control with signal filtering + no-trade zone for transaction costs; not a predictive model. decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0275 — Evaluate paper: Optimal two-parameter portfolio management strategy with transaction costs
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 54.89s
+- **Cambios:** docs/knowledge/papers/2411.07949v2.md
+- **Decisiones:** Discard: theoretical execution/hysteresis policy for stylized ±1 single-asset trading; no transferable feature, label, model, or evaluation metric for inversion/features/build_features.py, inversion/models/train_model.py, inversion/sentiment/analyzer.py, or inversion/evaluation/backtest/risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2411.07949v2, Ma & Smith 2024); single-asset no-trade-zone execution control under transaction costs, not a predictive feature/model for RF+VADER pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0275 — Evaluate paper: Optimal two-parameter portfolio management strategy with transaction costs
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 46.86s
+- **Cambios:** docs/knowledge/papers/2411.07949v2.md
+- **Decisiones:** Discard: theoretical execution/hysteresis policy for a filtered signal under transaction costs; no transferable feature, label, or model for RF+VADER 5-day >2% prediction pipeline (build_features/train_model/sentiment/evaluation/backtest/risk).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2411.07949v2, Ma & Smith 2024); single-asset no-trade-zone/transaction-cost execution control, not a predictive signal/model; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0291 — Evaluate paper: Statistical Emulators for Pricing and Hedging Longevity Risk Products
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 39.36s
+- **Cambios:** docs/knowledge/papers/1508.00310v2.md
+- **Decisiones:** Discard: actuarial longevity-pricing emulation (Lee-Carter/CBD mortality) with no transferable component for RF+VADER 5-day stock-move prediction or market-risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1508.00310v2, Risk & Ludkovski 2015). ML emulators for longevity/mortality contract pricing; actuarial domain, no equity prediction signal. decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0291 — Evaluate paper: Statistical Emulators for Pricing and Hedging Longevity Risk Products
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 51.25s
+- **Cambios:** docs/knowledge/papers/1508.00310v2.md
+- **Decisiones:** Discard: actuarial longevity-pricing surrogate modeling, no transferable feature/model/evaluation component for 5-day stock-move RF+VADER pipeline (features/train_model/sentiment/evaluation/backtest/risk).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1508.00310v2, Risk & Ludkovski 2015); ML emulators for nested Monte Carlo valuation of longevity/mortality contracts (Lee-Carter/CBD), actuarial domain; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0291 — Evaluate paper: Statistical Emulators for Pricing and Hedging Longevity Risk Products
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 46.10s
+- **Cambios:** docs/knowledge/papers/1508.00310v2.md
+- **Decisiones:** Discard: actuarial longevity-risk surrogate modeling (Lee-Carter/CBD), no nested valuation target or transferable feature/model for RF+VADER 5-day >2% equity prediction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1508.00310v2, Risk & Ludkovski 2015); ML emulators for nested Monte Carlo pricing of longevity/mortality contracts, actuarial domain; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0293 — Evaluate paper: Evaluating Range Value at Risk Forecasts
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 38.11s
+- **Cambios:** docs/knowledge/papers/1902.04489v3.md
+- **Decisiones:** Discard: RVaR scoring-function/backtesting theory targets tail-risk forecasts; no VaR/RVaR forecasting component in RF+VADER binary-move pipeline (evaluation uses classification metrics/backtest PnL).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1902.04489v3, Fissler & Ziegel 2020). RVaR forecast elicitation/scoring for tail-risk backtesting; project has no VaR/RVaR forecast output. decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0293 — Evaluate paper: Evaluating Range Value at Risk Forecasts
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 40.35s
+- **Cambios:** docs/knowledge/papers/1902.04489v3.md
+- **Decisiones:** Discard: tail-risk (RVaR/VaR) forecast scoring/backtesting theory; project outputs binary >2% move classifications, not VaR/RVaR forecasts, so no actionable metric/model/feature transfer.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1902.04489v3, Fissler & Ziegel 2019); RVaR elicitability/strictly consistent scoring functions for tail-risk forecast backtesting; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0293 — Evaluate paper: Evaluating Range Value at Risk Forecasts
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 55.18s
+- **Cambios:** docs/knowledge/papers/1902.04489v3.md
+- **Decisiones:** Discard: RVaR forecast scoring/backtesting theory; project has no VaR/RVaR forecast target (risk/ has EVT/sizing but not elicitable risk-measure forecasts). No transferable feature/model/metric for RF+VADER pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1902.04489v3, Fissler & Ziegel 2020); elicitability/consistent scoring for RVaR+VaR triplet tail-risk forecasts, not applicable to binary >2% move classifier; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0294 — Evaluate paper: Physical Climate Risk in Asset Management
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 34.94s
+- **Cambios:** docs/knowledge/papers/2504.19307v2.md
+- **Decisiones:** Discard: physical-climate credit-risk model (asset intensity/geographic exposure) with no transferable signal/feature/model for RF+VADER 5-day direction prediction on 7 tech tickers.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2504.19307v2, Azzone et al. 2025). Vasicek+jumps for physical climate credit/portfolio loss; unrelated to 5-day equity direction prediction. decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0294 — Evaluate paper: Physical Climate Risk in Asset Management
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 41.91s
+- **Cambios:** docs/knowledge/papers/2504.19307v2.md
+- **Decisiones:** Discard: climate-credit portfolio loss model (asset intensity/geographic exposure) with no fit to 5-day >2% direction prediction on 7 tech tickers using OHLCV+VADER features.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2504.19307v2, Azzone et al. 2025); Vasicek firm-value jump model for physical-climate portfolio credit losses; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0295 — Evaluate paper: On the role of Föllmer-Schweizer minimal martingale measure in Risk Sensitive control Asset Manag...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 40.07s
+- **Cambios:** docs/knowledge/papers/1407.6649v2.md
+- **Decisiones:** Discard: continuous-time risk-sensitive stochastic control/martingale-measure theory with no transferable feature, label, or model component for 5-day stock-move classification pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1407.6649v2, Deshpande 2015). RSCAM/Föllmer-Schweizer minimal martingale measure stochastic control; no link to discrete RF+VADER direction prediction. decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0295 — Evaluate paper: On the role of Föllmer-Schweizer minimal martingale measure in Risk Sensitive control Asset Manag...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 46.62s
+- **Cambios:** docs/knowledge/papers/1407.6649v2.md
+- **Decisiones:** Discard: continuous-time stochastic control/portfolio theory (minimal martingale measure, RSCAM); no transferable signal, feature, or model for discrete RF+VADER 5-day direction classification.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1407.6649v2, Deshpande 2014); risk-sensitive control asset management under Föllmer-Schweizer minimal martingale measure, stochastic differential game; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0295 — Evaluate paper: On the role of Föllmer-Schweizer minimal martingale measure in Risk Sensitive control Asset Manag...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 53.63s
+- **Cambios:** docs/knowledge/papers/1407.6649v2.md
+- **Decisiones:** Discard: continuous-time stochastic control/martingale-measure portfolio theory; no transferable feature, label, model, or metric for discrete RF+VADER 5-day direction classifier.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1407.6649v2, Deshpande 2015); Föllmer-Schweizer minimal martingale measure in RSCAM stochastic control, no-regret allocation conditions; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0296 — Evaluate paper: Liquidity Stress Testing in Asset Management -- Part 3. Managing the Asset-Liability Liquidity Risk
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 34.58s
+- **Cambios:** docs/knowledge/papers/2110.01302v1.md
+- **Decisiones:** Discard: fund asset-liability liquidity management (redemptions/RCR/buffers) unrelated to 5-day equity direction prediction and existing backtest/risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2110.01302v1, Roncalli 2021). Fund ALM liquidity stress testing (RCR, gates, swing pricing); no fit for per-ticker RF+VADER direction prediction. decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0296 — Evaluate paper: Liquidity Stress Testing in Asset Management -- Part 3. Managing the Asset-Liability Liquidity Risk
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 51.80s
+- **Cambios:** docs/knowledge/papers/2110.01302v1.md
+- **Decisiones:** Discard: asset-liability/fund-liquidity management framework; no interface with 5-day >2% direction prediction or existing backtest/risk modules for liquid mega-cap tickers.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2110.01302v1, Roncalli 2021); fund ALM liquidity stress-testing tools (RCR, gates, swing pricing, buffers); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0296 — Evaluate paper: Liquidity Stress Testing in Asset Management -- Part 3. Managing the Asset-Liability Liquidity Risk
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 56.67s
+- **Cambios:** docs/knowledge/papers/2110.01302v1.md
+- **Decisiones:** Discard: asset-liability liquidity management for funds; no transferable feature/model/metric for 5-day RF+VADER stock-direction prediction or existing backtest/risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2110.01302v1, Roncalli 2021); fund ALM liquidity stress-testing (RCR, redemption policy, buffers, gates/swing pricing), liability-management domain; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0297 — Evaluate paper: Innovative Application of Artificial Intelligence Technology in Bank Credit Risk Management
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 42.94s
+- **Cambios:** docs/knowledge/papers/2404.18183v1.md
+- **Decisiones:** Discard: bank credit-risk AI (borrower default) with no transferable features/model/evaluation for 5-day >2% equity direction prediction using RF+VADER.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2404.18183v1, Bi & Bao 2024). AI for bank credit/default risk management; different domain/label, no concrete transferable method. decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0297 — Evaluate paper: Innovative Application of Artificial Intelligence Technology in Bank Credit Risk Management
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 41.12s
+- **Cambios:** docs/knowledge/papers/2404.18183v1.md
+- **Decisiones:** Discard: generic bank credit/default-risk AI overview (no concrete model/features); unrelated to 5-day >2% equity direction prediction with RF+VADER.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2404.18183v1, Bi & Bao 2024); high-level AI application to bank credit/default risk management; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0298 — Evaluate paper: Enhancing Efficiency of Pension Schemes through Effective Risk Governance: A Kenyan Perspective
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 54.84s
+- **Cambios:** docs/knowledge/papers/2511.11416v1.md
+- **Decisiones:** Discard: pension-scheme governance/efficiency study with no transferable feature, model, or evaluation for RF+VADER 5-day equity direction prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2511.11416v1, Namagwa 2025). Pension governance/risk-management panel study in Kenya; no market signal or ML method. decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0298 — Evaluate paper: Enhancing Efficiency of Pension Schemes through Effective Risk Governance: A Kenyan Perspective
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 53.36s
+- **Cambios:** docs/knowledge/papers/2511.11416v1.md
+- **Decisiones:** Discard: pension governance/efficiency panel regression (Kenya), no transferable signal, feature, model, or metric for 5-day RF+VADER equity direction prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2511.11416v1, Namagwa 2025); Kenyan pension-scheme governance/risk-management panel study, no market prediction method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0298 — Evaluate paper: Enhancing Efficiency of Pension Schemes through Effective Risk Governance: A Kenyan Perspective
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 57.17s
+- **Cambios:** docs/knowledge/papers/2511.11416v1.md
+- **Decisiones:** Discard: pension governance/policy empirical study; no transferable signal, feature, model, or evaluation for 5-day >2% US equity direction prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2511.11416v1, Namagwa 2025); Kenyan pension-scheme governance/risk-management panel study; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0299 — Evaluate paper: Marking Systemic Portfolio Risk with Application to the Correlation Skew of Equity Baskets
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 43.76s
+- **Cambios:** docs/knowledge/papers/1012.4674v4.md
+- **Decisiones:** Discard: common-jump option/basket risk model has no transferable feature or evaluation for RF+VADER per-ticker 5-day >2% direction prediction; would require new derivatives subsystem.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1012.4674v4, Langnau & Cangemi 2011). Multi-asset Merton jump model for equity-basket systemic risk/correlation skew; options pricing, not ML direction prediction. decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0299 — Evaluate paper: Marking Systemic Portfolio Risk with Application to the Correlation Skew of Equity Baskets
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 45.16s
+- **Cambios:** docs/knowledge/papers/1012.4674v4.md
+- **Decisiones:** Discard: option/basket systemic-risk jump model, not a predictive signal or ML feature; no actionable transfer to RF+VADER 5-day direction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1012.4674v4, Langnau & Cangemi 2010); multi-asset Merton jump-diffusion for equity-basket systemic downside/correlation skew; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0299 — Evaluate paper: Marking Systemic Portfolio Risk with Application to the Correlation Skew of Equity Baskets
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 48.07s
+- **Cambios:** docs/knowledge/papers/1012.4674v4.md
+- **Decisiones:** Discard: basket-option common-jump systemic-risk pricing; no transferable feature/model/metric for per-ticker 5-day RF+VADER classifier or current risk modules (portfolio/multi_asset_kelly/evt).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1012.4674v4, Langnau & Cangemi 2011); multi-asset Merton jump-diffusion for equity-basket correlation skew/systemic downside, derivatives pricing domain; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0300 — Evaluate paper: Introducing Variety in Risk Management
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 56.90s
+- **Cambios:** docs/knowledge/papers/cond-mat_0107208v1.md
+- **Decisiones:** Discard: portfolio variety/diversification diagnostic with no concrete predictive signal for RF+VADER per-ticker 5-day move model; cross-ticker regime angle speculative and unvalidated.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (cond-mat/0107208v1, Lillo et al. 2001). Portfolio variety/correlation/exceedance-correlation diagnostic for risk control; descriptive, not predictive. decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0300 — Evaluate paper: Introducing Variety in Risk Management
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 56.33s
+- **Cambios:** docs/knowledge/papers/cond-mat_0107208v1.md
+- **Decisiones:** Discard: descriptive portfolio-diversification diagnostic; no concrete predictive signal/feature for per-ticker 5-day >2% RF+VADER classification (cross-ticker variety would need separate validation).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (cond-mat/0107208v1, Lillo et al. 2001); portfolio 'variety' diversification/risk-control diagnostic (correlation, exceedance correlation, return asymmetry) vs one-factor model; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0300 — Evaluate paper: Introducing Variety in Risk Management
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 45.61s
+- **Cambios:** docs/knowledge/papers/cond-mat_0107208v1.md
+- **Decisiones:** Discard: descriptive portfolio diversification/risk diagnostic; no concrete predictive formulation or transferable feature/model/metric for 5-day RF+VADER direction pipeline (cross-ticker regime idea would be speculative).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (cond-mat/0107208v1, Lillo et al. 2001); portfolio 'variety'/correlation/exceedance-correlation diagnostic vs one-factor model, descriptive risk-control; decision=discard; gate green
+```
+
+</details>
