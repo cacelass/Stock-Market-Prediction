@@ -14,7 +14,7 @@ from math import log
 import numpy as np
 from scipy.stats import genpareto
 
-__all__ = ["EVTFit", "fit_evt"]
+__all__ = ["EVTFit", "fit_evt", "empirical_var_es"]
 
 
 @dataclass(frozen=True)
@@ -64,3 +64,25 @@ def fit_evt(losses: np.ndarray, *, q: float = 0.95, threshold_q: float = 0.90) -
         return None
     return EVTFit(xi=float(xi), beta=float(beta), threshold=u, n=n, n_exceedances=nu,
                   q=q, var_q=float(var), es_q=float(es))
+
+
+def empirical_var_es(losses: np.ndarray, *, q: float = 0.95) -> dict | None:
+    """VaR/ES históricos (no paramétricos) como baseline robusto.
+
+    Complementa al ajuste EVT: útil para comparar medidas de riesgo estándar
+    (VaR vs ES) y como fallback cuando hay pocas excedencias para POT/GPD.
+    ``losses`` son pérdidas positivas; valores no finitos/<=0 se ignoran.
+    """
+    x = np.asarray(losses, dtype=float)
+    x = x[np.isfinite(x)]
+    if len(x) < 20:
+        return None
+    # Interpretamos pérdidas como cola derecha; si vienen como retornos (negativos),
+    # el llamador debe pasar -returns. Aquí asumimos pérdidas >=0.
+    losses_pos = x[x >= 0]
+    if len(losses_pos) < 20:
+        return None
+    var = float(np.quantile(losses_pos, q))
+    tail = losses_pos[losses_pos >= var]
+    es = float(np.mean(tail)) if len(tail) else float(var)
+    return {"q": float(q), "n": int(len(losses_pos)), "var_q": var, "es_q": es}

@@ -91,3 +91,73 @@ def summarize_by_phase(returns_by_strategy: Dict[str, pd.Series], phases: pd.Ser
                 }
             )
     return pd.DataFrame(rows)
+
+def slice_metrics(
+    y_true: pd.Series,
+    predictions: Dict[str, pd.Series],
+    slices: pd.Series,
+    *,
+    min_n: int = 1,
+) -> pd.DataFrame:
+    """Métricas por slice para detectar hidden stratification (p. ej. por ticker/régimen).
+
+    Cada slice se evalúa por separado además del agregado ``all``. Esto evita que un
+    modelo "bueno" en promedio oculte fallos clínicamente/operativamente relevantes en
+    un subgrupo (idea adaptada de hidden-stratification audits).
+    """
+    rows = []
+    for name, pred in predictions.items():
+        signal = (pred >= 0.5).astype(int) if pred.dtype.kind == "f" else pred.astype(int)
+        aligned = pd.concat([y_true, signal, slices], axis=1).dropna()
+        aligned.columns = ["y", "sig", "slice"]
+        for sl, sub in aligned.groupby("slice"):
+            if len(sub) < min_n:
+                continue
+            tp = int(((sub["sig"] == 1) & (sub["y"] == 1)).sum())
+            fp = int(((sub["sig"] == 1) & (sub["y"] == 0)).sum())
+            fn = int(((sub["sig"] == 0) & (sub["y"] == 1)).sum())
+            precision = tp / (tp + fp) if (tp + fp) else float("nan")
+            recall = tp / (tp + fn) if (tp + fn) else float("nan")
+            rows.append(
+                {
+                    "strategy": name,
+                    "slice": str(sl),
+                    "accuracy": float((sub["sig"] == sub["y"]).mean()),
+                    "precision": float(precision),
+                    "recall": float(recall),
+                    "support_pos": int((sub["y"] == 1).sum()),
+                    "n": int(len(sub)),
+                }
+            )
+        if len(aligned) >= min_n:
+            rows.append(
+                {
+                    "strategy": name,
+                    "slice": "all",
+                    "accuracy": float((aligned["sig"] == aligned["y"]).mean()),
+                    "precision": float("nan"),
+                    "recall": float("nan"),
+                    "support_pos": int((aligned["y"] == 1).sum()),
+                    "n": int(len(aligned)),
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+def cost_adjusted_returns(
+    prices: pd.Series,
+    signals: pd.Series,
+    *,
+    cost_bps: float = 0.0,
+) -> pd.Series:
+    """Retorno long/flat neto de costes de transacción por cambio de posición.
+
+    ``cost_bps`` se aplica sobre el turnover absoluto (|pos_t - pos_{t-1}|). Esto
+    hace comparable el rendimiento bruto vs neto (idea de evaluación ajustada a costes).
+    """
+    gross = trading_returns(prices, signals)
+    pos = signals.shift(1).fillna(0.0)
+    turnover = pos.diff().abs().fillna(pos.abs())
+    cost = turnover * (float(cost_bps) / 10000.0)
+    return gross - cost
+
