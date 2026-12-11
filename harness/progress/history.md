@@ -30278,3 +30278,403 @@ Reviewed abstract (2306.07013v1, Li/Huang/Tam, RL+barrier functions for portfoli
 ```
 
 </details>
+
+## PAPER-0311 — Evaluate paper: Combining Reinforcement Learning and Barrier Functions for Adaptive Risk Management in Portfolio ...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 43.96s
+- **Cambios:** docs/knowledge/papers/2306.07013v1.md
+- **Decisiones:** Discard: RL policy with barrier-function risk controller requires continuous action space and RL training loop, incompatible with inversion/models/random_forest.py supervised classifier and discrete signal flow; no transferable contribution to features, VADER sentiment, RF training, or evaluation.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (RL+barrier functions for portfolio optimization, Li/Huang/Tam 2023); RL continuous-allocation + BF safety controller is architecturally incompatible with supervised RF >2%/5d signal pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0312 — Evaluate paper: Risk Measures for the Climate Transition Age: Why Symmetric Risk Budgets are unlikely to mitigate...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 48.59s
+- **Cambios:** docs/knowledge/papers/2610.18387v1.md
+- **Decisiones:** Discard: climate-transition risk-budgeting paper (semi-variance/trailing error vs tracking error) has no actionable method for the project's supervised signal, sentiment, or backtest modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2610.18387v1, Dijkstra et al., downside risk measures for climate-transition portfolios); decision=discard; climate/ESG benchmark-tracking policy argument, no concrete signal/feature/model method for RF >2%/5d pipeline; gate green
+```
+
+</details>
+
+## PAPER-0312 — Evaluate paper: Risk Measures for the Climate Transition Age: Why Symmetric Risk Budgets are unlikely to mitigate...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 40.68s
+- **Cambios:** docs/knowledge/papers/2610.18387v1.md
+- **Decisiones:** Discard: conceptual fiduciary-risk-budgeting paper for climate-transition portfolios; project is short-horizon RF signal classifier for 7 tech tickers with no ESG benchmark or tracking-error constraints. Downside-risk idea is generic and not a paper-specific actionable method for inversion/features, inversion/models, inversion/sentiment, or inversion/evaluation.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (climate-transition risk budgeting; argues semi-variance/trailing-error over variance/tracking-error for ESG benchmarks); no ML/signal method, no climate data in pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0312 — Evaluate paper: Risk Measures for the Climate Transition Age: Why Symmetric Risk Budgets are unlikely to mitigate...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 54.48s
+- **Cambios:** docs/knowledge/papers/2610.18387v1.md
+- **Decisiones:** Discard: climate-transition downside-risk budgeting (semi-variance/trailing error) is not applicable to RF+VADER 5-day >2% signal pipeline; no benchmark/ESG mandate layer in backtest/risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2610.18387v1, climate-transition risk budgeting); conceptual mandate-design paper, no predictive/ML method for 5-day equity signal; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0313 — Evaluate paper: Optimal risk sharing, equilibria, and welfare with empirically realistic risk attitudes
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 44.71s
+- **Cambios:** docs/knowledge/papers/2401.03328v6.md
+- **Decisiones:** Discard: pure risk-sharing/utility-theory paper; no actionable contribution to signal generation, features, sentiment, training, evaluation, or backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2401.03328v6, Lauzier/Lin/Wakker/Wang, optimal risk sharing with mixed risk attitudes); decision=discard; theoretical welfare/utility economics with no predictive signal, feature, or implementable risk method for RF pipeline; gate green
+```
+
+</details>
+
+## PAPER-0313 — Evaluate paper: Optimal risk sharing, equilibria, and welfare with empirically realistic risk attitudes
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 50.92s
+- **Cambios:** docs/knowledge/papers/2401.03328v6.md
+- **Decisiones:** Discard: microeconomic theory on risk sharing and welfare theorems with no actionable signal, feature, or model for >2%/5d equity prediction; no concrete adaptation path for inversion/risk, inversion/backtest, or RF+VADER pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Pareto-optimal risk sharing/equilibria/welfare under mixed risk attitudes, Lauzier et al. 2024); theoretical economics, no predictive/ML method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0313 — Evaluate paper: Optimal risk sharing, equilibria, and welfare with empirically realistic risk attitudes
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 52.04s
+- **Cambios:** docs/knowledge/papers/2401.03328v6.md
+- **Decisiones:** Discard: abstract utility/risk-sharing theory with no actionable signal, feature, or risk/backtest implementation for the RF+VADER 5-day >2% pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2401.03328v6, optimal risk sharing/welfare under mixed risk attitudes); theoretical economics, no ML/prediction method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0314 — Evaluate paper: Beyond probability-impact matrices in project risk management: A quantitative methodology for ris...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 45.99s
+- **Cambios:** docs/knowledge/papers/2405.20679v1.md
+- **Decisiones:** Discard: project-schedule/cost risk prioritisation (MCSimulRisk) is unrelated to stock-move prediction, sentiment, or portfolio risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2405.20679v1, Acebes et al., Monte Carlo project-risk prioritisation by cost/duration impact); decision=discard; project-management domain, no signal/feature/model/risk metric applicable to equity prediction pipeline; gate green
+```
+
+</details>
+
+## PAPER-0314 — Evaluate paper: Beyond probability-impact matrices in project risk management: A quantitative methodology for ris...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 45.96s
+- **Cambios:** docs/knowledge/papers/2405.20679v1.md
+- **Decisiones:** Discard: project-controls methodology (MCSimulRisk) for ranking project schedule/cost risks; unrelated to equity signal prediction, features, sentiment, RF modeling, or portfolio risk in inversion/*.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Monte Carlo project-risk prioritisation by cost/duration impact, Acebes et al. 2024); project-management domain, no financial ML/signal; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0314 — Evaluate paper: Beyond probability-impact matrices in project risk management: A quantitative methodology for ris...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 45.84s
+- **Cambios:** docs/knowledge/papers/2405.20679v1.md
+- **Decisiones:** Discard: Monte Carlo project-risk prioritization for cost/duration is unrelated to 7-ticker 5-day >2% RF+VADER prediction pipeline; no transferable feature/model/evaluation component.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2405.20679v1, MCSimulRisk project risk prioritization); project-management cost/schedule domain, no equity prediction method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0315 — Evaluate paper: Tail models and the statistical limit of accuracy in risk assessment
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 43.50s
+- **Cambios:** docs/knowledge/papers/1904.12113v1.md
+- **Decisiones:** Discard: GPD tail-quantile accuracy analysis is generic EVT risk theory; no actionable integration point in current RF+VADER signal/backtest pipeline without building a new VaR/ES module.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1904.12113v1, Hoffmann/Börner, GPD tail-model quantile estimator finite-sample bias/variance); decision=discard; EVT tail-quantile theory not connected to RF signal pipeline and no existing VaR/ES/GPD component in inversion/risk/ or backtest/; gate green
+```
+
+</details>
+
+## PAPER-0315 — Evaluate paper: Tail models and the statistical limit of accuracy in risk assessment
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 45.18s
+- **Cambios:** docs/knowledge/papers/1904.12113v1.md
+- **Decisiones:** Discard: GPD/EVT tail-quantile estimator accuracy study for regulatory VaR-style risk measurement; project has no EVT tail-risk module and targets >2%/5d RF classification, so no actionable link to inversion/features, models, sentiment, or evaluation.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (finite-sample bias/variance of GPD tail-quantile estimators, Hoffmann & Börner 2019); EVT risk-measurement theory, no predictive signal/model contribution; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0315 — Evaluate paper: Tail models and the statistical limit of accuracy in risk assessment
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 38.06s
+- **Cambios:** docs/knowledge/papers/1904.12113v1.md
+- **Decisiones:** Discard: GPD tail-quantile bias/variance analysis is EVT risk-measurement theory with no actionable fit for RF+VADER 5-day >2% prediction or existing backtest/risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1904.12113v1, GPD tail-quantile estimator accuracy); EVT/VaR statistical theory, not predictive ML for equity signals; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0316 — Evaluate paper: Risk Management with Tail Quasi-Linear Means
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 39.88s
+- **Cambios:** docs/knowledge/papers/1902.06941v3.md
+- **Decisiones:** Discard: unified VaR/TVaR/ERM risk-measure theory; no actionable feature/model/evaluation change for >2%/5d RF+VADER pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1902.06941v3, Bäuerle/Shushi, tail quasi-linear means unifying VaR/TVaR/entropic risk); decision=discard; axiomatic tail-risk measure theory with no implementable hook in RF signal/backtest pipeline; gate green
+```
+
+</details>
+
+## PAPER-0316 — Evaluate paper: Risk Management with Tail Quasi-Linear Means
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 56.78s
+- **Cambios:** docs/knowledge/papers/1902.06941v3.md
+- **Decisiones:** Discard: theoretical risk-measure unification (VaR/TVaR/ERM) with no concrete hook into RF+VADER signal pipeline; inversion/risk uses Kelly/drawdown/MonteCarlo, not tail-risk capital allocation requiring this abstraction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (tail quasi-linear means unifying VaR/TVaR/ERM; axiomatic/elliptical-loss formulas, Bäuerle & Shushi 2019); no predictive signal or ML method for 5-day directional classifier; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0316 — Evaluate paper: Risk Management with Tail Quasi-Linear Means
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 63.54s (0:01:03)
+- **Cambios:** docs/knowledge/papers/1902.06941v3.md
+- **Decisiones:** Discard: tail risk-measure unification (VaR/TVaR/entropic) is not actionable for RF+VADER 5-day >2% prediction or current backtest/risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1902.06941v3, tail quasi-linear means unifying VaR/TVaR/entropic risk); axiomatic risk-measure theory, no predictive ML signal; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0317 — Evaluate paper: Project Risk Management from the bottom-up: Activity Risk Index
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 43.25s
+- **Cambios:** docs/knowledge/papers/2406.00078v1.md
+- **Decisiones:** Discard: project Activity Risk Index is schedule-management domain; no actionable contribution to stock prediction or trading-risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2406.00078v1, Acebes et al., Activity Risk Index for project schedule risk); decision=discard; project-scheduling control metric with no mapping to equity signal features/models/evaluation; gate green
+```
+
+</details>
+
+## PAPER-0317 — Evaluate paper: Project Risk Management from the bottom-up: Activity Risk Index
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 38.95s
+- **Cambios:** docs/knowledge/papers/2406.00078v1.md
+- **Decisiones:** Discard: project-scheduling risk indicator (ARI) based on Schedule Risk Baseline; no mapping to equity prediction, features, sentiment, RF model, or trading risk/backtest modules in inversion/*.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (Activity Risk Index for project schedule risk contribution, Acebes et al. 2024); project-management scheduling metric, no financial ML relevance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0318 — Evaluate paper: What is the best risk measure in practice? A comparison of standard measures
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 40.57s
+- **Cambios:** docs/knowledge/papers/1312.1645v4.md
+- **Decisiones:** Adapt (narrow): use as design reference for inversion/risk/evt.py to keep ES primary, retain VaR for backtesting, and consider quantile-set ES backtest; no signal/feature/model changes.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1312.1645v4, Emmer/Kratz/Tasche, VaR vs ES vs Expectiles; coherence/elicitability/backtesting); decision=adapt; maps to existing inversion/risk/evt.py VaR/ES implementation and risk/backtest validation (prefer ES, backtest via quantile proxy); gate green
+```
+
+</details>
+
+## PAPER-0318 — Evaluate paper: What is the best risk measure in practice? A comparison of standard measures
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 33.97s
+- **Cambios:** docs/knowledge/papers/1312.1645v4.md
+- **Decisiones:** Adapt: use as design reference for inversion/risk/evt.py - keep ES primary, validate via VaR-quantile proxy (elicitability workaround); no change to prediction features/model.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1312.1645v4, VaR/ES/Expectiles comparison); relevant to inversion/risk/evt.py tail-risk reporting/validation; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0319 — Evaluate paper: Climate Risk Stress Testing in California: A Geospatial Framework for Banking and Climate-Exposed...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 41.23s
+- **Cambios:** docs/knowledge/papers/2604.16716v1.md
+- **Decisiones:** Discard: California climate stress-testing framework (geospatial hazards/exposure) has no actionable contribution to price/sentiment features, RF model, or trading risk evaluation.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2604.16716v1, Panda/Saha, geospatial climate stress testing for California banking/sectors); decision=discard; climate/geospatial stress framework unrelated to tech-ticker >2%/5d signal prediction and existing data sources; gate green
+```
+
+</details>
+
+## PAPER-0319 — Evaluate paper: Climate Risk Stress Testing in California: A Geospatial Framework for Banking and Climate-Exposed...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 50.20s
+- **Cambios:** docs/knowledge/papers/2604.16716v1.md
+- **Decisiones:** Discard: climate hazard stress-testing framework for CA sectors; outside project scope (short-horizon tech-ticker direction prediction) and provides no usable feature, sentiment, model, or backtest/risk component for inversion/*.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (CA geospatial climate stress-testing for banking/agriculture/real estate; wildfire/drought/flood hazards); no equity-signal/ML method for 7 tech tickers; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0319 — Evaluate paper: Climate Risk Stress Testing in California: A Geospatial Framework for Banking and Climate-Exposed...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 50.86s
+- **Cambios:** docs/knowledge/papers/2604.16716v1.md
+- **Decisiones:** Discard: California climate stress-testing framework is unrelated to 7-ticker 5-day >2% RF+VADER prediction; no transferable feature/model/risk component.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2604.16716v1, California geospatial climate stress testing); climate/banking sector framework, no equity signal or ML method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0320 — Evaluate paper: A General Duality Relation with Applications in Quantitative Risk Management
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 33.65s
+- **Cambios:** docs/knowledge/papers/1410.0852v1.md
+- **Decisiones:** Discard: robust dependence-uncertainty risk aggregation duality is mismatched with project's empirical correlation/EVT risk stack and offers no signal/model/evaluation contribution.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (1410.0852v1, Hauser/Shahverdyan/Embrechts, duality for robust risk aggregation under dependence uncertainty); decision=discard; dependence-uncertainty LP dual not implementable/actionable for current RF signal + empirical risk modules; gate green
+```
+
+</details>
+
+## PAPER-0320 — Evaluate paper: A General Duality Relation with Applications in Quantitative Risk Management
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 54.68s
+- **Cambios:** docs/knowledge/papers/1410.0852v1.md
+- **Decisiones:** Discard: robust aggregation/duality framework for worst-case dependence bounds; not applicable to >2%/5d RF+VADER signal prediction and would require new optimization infrastructure unrelated to existing inversion/risk implementation.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (duality/doubly-infinite-LP for robust risk aggregation under dependence uncertainty, Hauser et al. 2014); theoretical risk-aggregation math, no predictive ML signal; decision=discard; gate green
+```
+
+</details>
