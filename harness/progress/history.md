@@ -27622,3 +27622,35 @@ Reviewed abstract (distributed detection/data-fusion theory for interpretable vs
 ```
 
 </details>
+
+## PAPER-0181 — Evaluate paper: Automatic Layout Generation with Applications in Machine Learning Engine Evaluation
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 325 passed, 1 skipped, 4 warnings in 101.12s (0:01:41)
+- **Cambios:** docs/knowledge/papers/1912.05796v1.md
+- **Decisiones:** discard: chip-manufacturing ML application; no transferable method for inversion/*.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (automatic VLSI layout generation for lithography hotspot detection); no financial relevance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0181 — Evaluate paper: Automatic Layout Generation with Applications in Machine Learning Engine Evaluation
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 325 passed, 1 skipped, 4 warnings in 101.67s (0:01:41)
+- **Cambios:** docs/knowledge/papers/1912.05796v1.md
+- **Decisiones:** Discard: semiconductor DFM/layout ML problem with no financial time-series, sentiment, or trading-evaluation relevance to the OHLCV+VADER RF pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; VLSI layout generation and lithography hotspot detection ML benchmark; decision=discard; gate green
+```
+
+</details>
