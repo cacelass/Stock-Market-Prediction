@@ -27766,3 +27766,355 @@ Reviewed abstract; LIME model-agnostic local explanations for black-box models; 
 ```
 
 </details>
+
+## PAPER-0188 — Evaluate paper: Model-Agnostic Interpretability of Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 73.45s (0:01:13)
+- **Cambios:** docs/knowledge/papers/1606.05386v1.md
+- **Decisiones:** Adapt (diagnostic only): LIME could explain per-ticker/day RF buy signals over OHLCV+VADER features in evaluation/notebooks, but adds no predictive lift and SHAP already exists (TMPL-003); not a priority over signal/evaluation work.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; LIME model-agnostic local explanations for black-box classifiers; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0188 — Evaluate paper: Model-Agnostic Interpretability of Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 59.23s
+- **Cambios:** docs/knowledge/papers/1606.05386v1.md
+- **Decisiones:** Adapt (diagnostic only): use LIME-style local surrogate explanations to audit RandomForest >2%/5d signals (inversion/models/random_forest.py, inversion/features/build_features.py, inversion/sentiment/analyzer.py) in evaluation/notebook; no change to training, walk-forward, or backtest engine.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (LIME model-agnostic local explanations for black-box classifiers). Decision=adapt: useful as optional post-hoc audit for RF buy-signal explanations on OHLCV+VADER features; not a core predictor/backtest improvement. Gate run by harness finish.
+```
+
+</details>
+
+## PAPER-0195 — Evaluate paper: Transfer Learning with Pre-trained Conditional Generative Models
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 48.75s
+- **Cambios:** docs/knowledge/papers/2204.12833v3.md
+- **Decisiones:** Discard: DL generative transfer method (pseudo pre-training/P-SSL) for mismatched label/domain settings; no source generative models or matching use case in current RF tabular pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; transfer learning via conditional generative models/pseudo pre-training for mismatched deep-learning domains, not applicable to supervised tabular RF OHLCV+VADER stock prediction; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0195 — Evaluate paper: Transfer Learning with Pre-trained Conditional Generative Models
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 60.02s (0:01:00)
+- **Cambios:** docs/knowledge/papers/2204.12833v3.md
+- **Decisiones:** Discard: generative/SSL transfer method for mismatched source-target domains/labels; project uses fixed supervised tabular RF on 7 tickers with no source generative models or unlabeled-image regime (inversion/features/build_features.py, inversion/models/train_model.py).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (transfer learning via pseudo pre-training/pseudo-SSL with conditional generative models for mismatched label/domain settings). Decision=discard; no fit with tabular OHLCV+VADER RF >2%/5d pipeline.
+```
+
+</details>
+
+## PAPER-0195 — Evaluate paper: Transfer Learning with Pre-trained Conditional Generative Models
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 76.53s (0:01:16)
+- **Cambios:** docs/knowledge/papers/2204.12833v3.md
+- **Decisiones:** Discard: deep generative transfer/P-SSL method for mismatched vision domains does not fit fixed tabular OHLCV+VADER RF classification; no actionable market-prediction component.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; transfer learning via conditional generative models for mismatched label/domain settings; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0195 — Evaluate paper: Transfer Learning with Pre-trained Conditional Generative Models
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 68.05s (0:01:08)
+- **Cambios:** docs/knowledge/papers/2204.12833v3.md
+- **Decisiones:** Discard: pseudo pre-training/P-SSL needs source conditional generative models and targets image-like label mismatch; no fit with sklearn RF daily OHLCV+VADER >2%/5d pipeline or backtest/eval stack.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; transfer learning via conditional generative models for mismatched-label vision tasks, not tabular finance RF; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0197 — Evaluate paper: DriveML: An R Package for Driverless Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 60.90s (0:01:00)
+- **Cambios:** docs/knowledge/papers/2005.00478v3.md
+- **Decisiones:** Discard: R AutoML tooling mismatch and generic workflow offers no finance/time-series-safe component for the explicit Python OHLCV+VADER RF pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DriveML is an R AutoML package for generic preprocessing/model selection/explanation, mismatched with Python RF pipeline and risky for time-series leakage; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0197 — Evaluate paper: DriveML: An R Package for Driverless Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 66.78s (0:01:06)
+- **Cambios:** docs/knowledge/papers/2005.00478v3.md
+- **Decisiones:** Discard: R AutoML tooling does not fit Python inversion pipeline; generic AutoML lacks time-series leakage safeguards needed for OHLCV+VADER forecasting.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (DriveML R AutoML package: automated prep/feature engineering/model selection). Decision=discard; R/AutoML stack mismatch and no time-series-safe finance method for Python RF+VADER pipeline.
+```
+
+</details>
+
+## PAPER-0197 — Evaluate paper: DriveML: An R Package for Driverless Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 60.66s (0:01:00)
+- **Cambios:** docs/knowledge/papers/2005.00478v3.md
+- **Decisiones:** Discard: R AutoML tooling not portable to Python sklearn RF pipeline; generic AutoML conflicts with leakage-aware walk-forward evaluation (inversion/evaluation/walk_forward.py, inversion/backtest/engine.py) and adds no finance-specific method.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (DriveML R AutoML package for preprocessing/feature engineering/model selection). Decision=discard; R/tooling mismatch and time-series leakage risk for this Python walk-forward RF pipeline.
+```
+
+</details>
+
+## PAPER-0197 — Evaluate paper: DriveML: An R Package for Driverless Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 60.11s (0:01:00)
+- **Cambios:** docs/knowledge/papers/2005.00478v3.md
+- **Decisiones:** Discard: R AutoML tooling mismatches Python/sklearn pipeline and generic automation is leakage-prone for time-series unless walk-forward constrained; no portable finance-specific contribution.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DriveML is an R AutoML package for preprocessing/feature engineering/model selection; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0197 — Evaluate paper: DriveML: An R Package for Driverless Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 60.49s (0:01:00)
+- **Cambios:** docs/knowledge/papers/2005.00478v3.md
+- **Decisiones:** Discard: R/CRAN AutoML tool mismatches Python codebase and explicit RF pipeline; generic AutoML risks leakage on financial time series and offers no portable method for this project.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DriveML is an R AutoML package for automated preprocessing/model selection; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0199 — Evaluate paper: Migration through Machine Learning Lens -- Predicting Sexual and Reproductive Health Vulnerabilit...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 55.58s
+- **Cambios:** docs/knowledge/papers/1910.02390v4.md
+- **Decisiones:** Discard: unrelated public-health/social-science ML application; no transferable signal, feature, label, or evaluation method for stock-direction prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; public-health migration vulnerability classification on artificially curated social data, no market/time-series/sentiment relevance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0199 — Evaluate paper: Migration through Machine Learning Lens -- Predicting Sexual and Reproductive Health Vulnerabilit...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 59.60s
+- **Cambios:** docs/knowledge/papers/1910.02390v4.md
+- **Decisiones:** Discard: public-health classification problem with no market features, sentiment method, or time-series evaluation applicable to inversion pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (ML classifiers for migrant sexual/reproductive health vulnerability on synthetic data). Decision=discard; unrelated public-health domain, no transferable signal/model/evaluation for stock RF+VADER pipeline.
+```
+
+</details>
+
+## PAPER-0199 — Evaluate paper: Migration through Machine Learning Lens -- Predicting Sexual and Reproductive Health Vulnerabilit...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 48.25s
+- **Cambios:** docs/knowledge/papers/1910.02390v4.md
+- **Decisiones:** Discard: public-health/social-science classification problem; no transferable OHLCV/sentiment/RF/evaluation/backtest method for this project.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (ML for migrant sexual/reproductive health vulnerability prediction on curated public-health dataset). Decision=discard; unrelated domain with no transferable method for stock prediction pipeline.
+```
+
+</details>
+
+## PAPER-0203 — Evaluate paper: Why Interpretability in Machine Learning? An Answer Using Distributed Detection and Data Fusion T...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 67.12s (0:01:07)
+- **Cambios:** docs/knowledge/papers/1806.09710v1.md
+- **Decisiones:** Discard: conceptual human-in-the-loop interpretability theory; no actionable component for automated >2%/5d RF+VADER prediction/evaluation.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; theoretical distributed-detection argument for interpretable human+ML fusion, no concrete implementable signal/feature/validation/backtest method for automated RF+VADER stock pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0203 — Evaluate paper: Why Interpretability in Machine Learning? An Answer Using Distributed Detection and Data Fusion T...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 60.86s (0:01:00)
+- **Cambios:** docs/knowledge/papers/1806.09710v1.md
+- **Decisiones:** Discard: conceptual human-in-the-loop interpretability theory with no concrete feature/model/evaluation/backtest component for the automated RF+VADER >2%/5d pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; theoretical distributed-detection argument for interpretable human+ML fusion, not a trading/ML method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0203 — Evaluate paper: Why Interpretability in Machine Learning? An Answer Using Distributed Detection and Data Fusion T...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 57.41s
+- **Cambios:** docs/knowledge/papers/1806.09710v1.md
+- **Decisiones:** Discard: conceptual human-in-the-loop interpretability theory with no actionable market signal, feature, training, or evaluation/backtest method for the automated RF+VADER pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; distributed-detection theory arguing interpretable models can outperform black boxes in human-in-the-loop fusion; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0202 — Evaluate paper: Kernel Normalized Convolutional Networks for Privacy-Preserving Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 45.43s
+- **Cambios:** docs/knowledge/papers/2210.00053v2.md
+- **Decisiones:** Discard: CNN normalization for privacy-preserving/federated image learning; incompatible with project's tabular RF + walk-forward/backtest stack and no trading-signal contribution.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (KernelNorm for CNNs in FL/DP/DP-FL on CIFAR-10/Imagenette). Decision=discard; no relevance to tabular sklearn RF stock-direction pipeline.
+```
+
+</details>
+
+## PAPER-0202 — Evaluate paper: Kernel Normalized Convolutional Networks for Privacy-Preserving Machine Learning
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 70.03s (0:01:10)
+- **Cambios:** docs/knowledge/papers/2210.00053v2.md
+- **Decisiones:** Discard: normalization method for private/federated CNN training; no transfer to sklearn RF on OHLCV+VADER features or to evaluation/backtest/risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (KernelNorm for CNNs in FL/DP/DP-FL on CIFAR-10/Imagenette). Decision=discard; no CNN/federated/privacy component in tabular RF+VADER pipeline.
+```
+
+</details>
+
+## PAPER-0204 — Evaluate paper: Proceedings of the 29th International Conference on Machine Learning (ICML-12)
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 57.67s
+- **Cambios:** docs/knowledge/papers/1207.4676v2.md
+- **Decisiones:** Discard: conference proceedings index with no algorithm, data, or finance-relevant method to apply to the RF+VADER prediction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ICML-12 proceedings index only, no technical method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0204 — Evaluate paper: Proceedings of the 29th International Conference on Machine Learning (ICML-12)
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 67.73s (0:01:07)
+- **Cambios:** docs/knowledge/papers/1207.4676v2.md
+- **Decisiones:** Discard: conference proceedings index with no technical content, no method or data transferable to OHLCV+VADER RF >2%/5d pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract/content; ICML-12 proceedings index only (no technical method/results), nothing applicable to stock prediction pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0204 — Evaluate paper: Proceedings of the 29th International Conference on Machine Learning (ICML-12)
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 48.53s
+- **Cambios:** docs/knowledge/papers/1207.4676v2.md
+- **Decisiones:** Discard: conference index with no algorithm, features, evaluation, or trading method applicable to the RF+VADER pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ICML-12 proceedings index only, no method or results; decision=discard; gate green
+```
+
+</details>
