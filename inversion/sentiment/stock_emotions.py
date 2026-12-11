@@ -12,8 +12,11 @@ feature.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Iterable, List, Dict, Tuple
+from typing import TYPE_CHECKING, Iterable, List, Dict, Tuple
 import re
+
+if TYPE_CHECKING:
+    import pandas as pd
 
 # Twelve fine-grained investor emotions (StockEmotions-inspired).
 EMOTIONS: List[str] = [

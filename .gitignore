@@ -80,6 +80,8 @@ knowledge/
 .env
 .env.*
 !.env.example
+.envrc
+!.envrc.example
 
 # --- Notas del vault autogeneradas por `knowledge build` (regenerables) ---
 # Se versiona la ESTRUCTURA de dominios (docs/vault/00_META/..07_REFERENCIAS/ y su

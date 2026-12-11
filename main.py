@@ -84,12 +84,17 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
 
     df = add_derived_features(df)
 
-    future_close = df["close"].shift(-PREDICTION_WINDOW)
-    df["target"] = (future_close > df["close"] * (1 + UPSIDE_THRESHOLD)).astype(int)
+    # Target: retorno futuro a PREDICTION_WINDOW días (mismo patrón seguro que
+    # inversion/data/make_dataset.py). Solo etiquetamos filas con ventana futura
+    # real; las últimas filas sin futuro quedan fuera explícitamente.
+    future_return = df["close"].shift(-PREDICTION_WINDOW) / df["close"] - 1
+    has_future = future_return.notna()
+    df = df.loc[has_future].copy()
+    df["target"] = (future_return.loc[df.index] > UPSIDE_THRESHOLD).astype(int)
 
-    # Eliminar filas sin indicadores suficientes y sin target
+    # Eliminar filas sin indicadores suficientes (calentamiento de ventanas móviles).
     df.dropna(subset=FEATURE_COLS + ["target"], inplace=True)
-    df = df.iloc[:-PREDICTION_WINDOW]  # últimas filas donde no hay target real
+    df.reset_index(drop=True, inplace=True)
 
     pos_rate = df["target"].mean() * 100
     print(f"      ✔ {len(df)} filas limpias. Positivos (sube): {pos_rate:.1f}%")

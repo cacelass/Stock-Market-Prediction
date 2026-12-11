@@ -1,3 +1,5 @@
+# DEPRECATED: Sports-specific feature. Use inversion.features.market_features instead.
+
 """
 Efecto campo dinámico y granular.
 
@@ -103,7 +105,6 @@ STADIUM_CAPACITY: dict[str, int] = {
     "Racing":            5500,
     "Elche":             33732,
     "Numancia":          10000,
-    "Alcorcon":           5800,
     "Real Oviedo":       10000,
     "Sporting":          29029,
     "Cordoba":           20989,
@@ -114,8 +115,6 @@ STADIUM_CAPACITY: dict[str, int] = {
     "Villarreal B":       8000,
     "Racing Santander":   5500,
     "Santander":          5500,
-    "Leganes":           11454,   # ya en LaLiga, puede fluctuar
-    "Getafe":            17700,
     "Rayo":              14708,
     "Sd Huesca":         10200,
     # Aliases canónicos (nombres normalizados por _normalize_team)

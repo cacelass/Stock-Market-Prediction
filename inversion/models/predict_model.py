@@ -65,8 +65,13 @@ def predict_future(
     if use_ensemble:
         try:
             from inversion.models.predict_ensemble import predict_ensemble as predict_ens
+
+            preds, probas = predict_ens(df, ticker=ticker)
+            if len(preds) > 0:
+                return int(preds[0]), float(1 - probas[0]), float(probas[0]), float(df.iloc[-1]["close"])
         except ImportError:
-            use_ensemble = False
+            pass
+        # If ensemble was requested but unavailable/empty, fall back to single model.
 
     try:
         route = pooled.resolve_route(ticker)
@@ -91,11 +96,6 @@ def predict_future(
 
     # Coger la última fila que no tenga NaN en las features
     last = df_feat.dropna(subset=feature_cols).iloc[[-1]][feature_cols]
-
-    if use_ensemble:
-        preds, probas = predict_ens(df, ticker=ticker)
-        if len(preds) > 0:
-            return int(preds[0]), float(1 - probas[0]), float(probas[0]), float(df.iloc[-1]["close"])
 
     last_scaled = scaler.transform(last)
     pred_class = model.predict(last_scaled)[0]

@@ -1,3 +1,6 @@
+# DEPRECATED: market_monitor.py reads sports parquet columns (home_team, away_team, goals_home, goals_away).
+# These column names come from the edgebet data pipeline. For stock market data,
+# the pipeline needs to produce parquet files with stock-specific column names.
 # DEPRECATED: market_monitor.py uses sports column names (home_team, away_team).
 # Adapt for stock data: replace with asset_name, counterparty_name.
 """MODEL-054 — Monitor de CLV y de-vig para el pipeline AH de Edgebet.
@@ -129,27 +132,55 @@ def _log_loss(probs: np.ndarray, y: np.ndarray) -> float:
     return float(-np.mean(np.log(p[np.arange(len(y)), y])))
 
 
+# Mapeo de columnas edgebet → stock market:
+# home_team → asset_name, away_team → counterparty_name
+# goals_home → return_actual, goals_away → return_expected
+# result → signal (H/D/A → 1/0/-1)
+# mkt_open_h/d/a → price_open_long/flat/short
+# mkt_close_h/d/a → price_close_long/flat/short
+# mkt_pinn_h/d/a → price_reference_long/flat/short
+
 def _load_sector_df(sector: str) -> pd.DataFrame:
-    """Carga data/processed/metrics_{sector}_features.parquet con columnas mínimas."""
+    """Carga data/processed/metrics_{sector}_features.parquet con columnas mínimas.
+    
+    Para datos de mercado accionarial, las columnas esperadas son:
+    - date, asset_name, return_actual, return_expected
+    - price_open_long, price_open_flat, price_open_short
+    - price_close_long, price_close_flat, price_close_short
+    - price_reference_long, price_reference_flat, price_reference_short
+    """
     path = DATA_PROCESSED / f"metrics_{sector}_features.parquet"
     if not path.exists():
         raise FileNotFoundError(f"no existe data/processed para sector '{sector}': {path}")
     df = pd.read_parquet(path)
+    # Soporte para columnas edgebet (legacy) y stock market (nuevas)
+        # Edgebet: home_team, away_team, result, goals_home, goals_away
+        # Stock: asset_name, counterparty, signal, return_actual, return_expected
+    sports_cols = ("home_team", "away_team", "result", "goals_home", "goals_away")
+    stock_cols = ("asset_name", "counterparty", "signal", "return_actual", "return_expected")
+    
     keep = [
         c for c in (
-            "date", "home_team", "away_team", "result", "goals_home", "goals_away",
+            "date",
+            *sports_cols,  # edgebet legacy
+            *stock_cols,   # stock market
             "mkt_open_h", "mkt_open_d", "mkt_open_a",
             "mkt_close_h", "mkt_close_d", "mkt_close_a",
             "mkt_pinn_h", "mkt_pinn_d", "mkt_pinn_a",
         ) if c in df.columns
     ]
     df = df[keep].copy()
+    # Mapear resultado: edgebet (H/D/A) o stock (signal 1/0/-1)
     if "result" in df.columns:
         df["y"] = df["result"].map({"H": 0, "D": 1, "A": 2}).astype(int)
-    else:
+    elif "signal" in df.columns:
+        df["y"] = df["signal"].map({1: 0, 0: 1, -1: 2}).astype(int)
+    elif "return_actual" in df.columns and "return_expected" in df.columns:
         df["y"] = np.select(
-            [df.goals_home > df.goals_away, df.goals_home == df.goals_away], [0, 1], 2
+            [df.return_actual > df.return_expected, df.return_actual == df.return_expected], [0, 1], 2
         ).astype(int)
+    else:
+        df["y"] = 1  # default: draw
     odds_cols = ("mkt_open_h", "mkt_open_d", "mkt_open_a",
                  "mkt_close_h", "mkt_close_d", "mkt_close_a")
     missing = [c for c in odds_cols if c not in df.columns]
@@ -500,7 +531,10 @@ def anomalous_line_alerts(
     alerts: list[dict] = []
     for i in range(len(df)):
         day = str(df["date"].iloc[i])[:10]
-        teams = f"{df['home_team'].iloc[i]} vs {df['away_team'].iloc[i]}"
+        # Soporte para edgebet (home_team/away_team) y stock (asset_name)
+        team_col = 'asset_name' if 'asset_name' in df.columns else 'home_team'
+        counter_col = 'counterparty' if 'counterparty' in df.columns else 'away_team'
+        teams = f"{df[team_col].iloc[i]} vs {df[counter_col].iloc[i]}"
         if margin[i] > max_overround:
             alerts.append({
                 "type": "high_margin", "date": day, "teams": teams,
@@ -597,7 +631,7 @@ def main(argv: list[str] | None = None) -> int:
         help="ligas separadas por coma (default: premier,laliga,seriea)",
     )
     args = parser.parse_args(argv)
-    sectors = [st.strip() for lg in args.sectors.split(",") if lg.strip()]
+    sectors = [lg.strip() for lg in args.sectors.split(",") if lg.strip()]
     build_report(sectors)
     return 0
 

@@ -70,7 +70,8 @@ def test_enforce_acyclic():
     q = [i for i in range(3) if indeg[i] == 0]
     cnt = 0
     while q:
-        u = q.pop(); cnt += 1
+        u = q.pop()
+        cnt += 1
         for v in range(3):
             if out[u, v] == 1:
                 indeg[v] -= 1

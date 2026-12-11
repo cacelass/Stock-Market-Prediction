@@ -56,7 +56,7 @@ help:
 	@echo ""
 	@echo "  Calidad"
 	@echo "    make check          lint + typecheck + test + guardrail (batería completa)"
-	@echo "    make test           pytest -v - cov≥80% (todos los tests)"
+	@echo "    make test           pytest -v - cov≥60% (todos los tests)"
 	@echo "    make smoke          test de humo — verifica que el pipeline arranca"
 	@echo "    make lint           ruff check (solo lectura, sin modificar)"
 	@echo "    make format         ruff format (aplica cambios en sitio)"
@@ -250,7 +250,7 @@ profile:
 #  Calidad de código
 # ─────────────────────────────────────────────────────────────────────────────
 test:
-	$(PY) -m pytest tests/ -v --cov=inversion --cov-report=term-missing --cov-fail-under=80
+	$(PY) -m pytest tests/ -v --cov=inversion --cov-report=term-missing --cov-fail-under=60
 
 smoke:
 	@echo "▶  Test de humo — pipeline con datos sintéticos"

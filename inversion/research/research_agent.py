@@ -115,7 +115,8 @@ def _extract_month(pred: dict) -> Optional[int]:
             if 1 <= mi <= 12:
                 return mi
     except Exception:
-        import logging; logging.getLogger(__name__).debug('silenced: edgebet/research/research_agent.py:117')
+        import logging
+        logging.getLogger(__name__).debug('silenced: edgebet/research/research_agent.py:117')
         pass
     return None
 
@@ -151,7 +152,8 @@ def _extract_predicted(pred: dict) -> tuple[Any, Optional[str]]:
             idx = int(max(range(3), key=lambda i: float(probs[i])))
             return idx, ("home", "draw", "away")[idx]
         except Exception:
-            import logging; logging.getLogger(__name__).debug('silenced: edgebet/research/research_agent.py:153')
+            import logging
+            logging.getLogger(__name__).debug('silenced: edgebet/research/research_agent.py:153')
             pass
     ph = _to_float(_get(pred, "prob_home", "p_home", "p_h"))
     pd_ = _to_float(_get(pred, "prob_draw", "p_draw", "p_d"))

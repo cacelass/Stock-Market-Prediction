@@ -12,6 +12,7 @@ MODELS_DIR = PROJECT_DIR / "models"
 ARTIFACTS_DIR = MODELS_DIR / "artifacts"
 REPORTS_DIR = PROJECT_DIR / "reports"
 FIGURES_DIR = REPORTS_DIR / "figures"
+SCALER_FILE = MODELS_DIR / "scaler.pkl"
 
 
 

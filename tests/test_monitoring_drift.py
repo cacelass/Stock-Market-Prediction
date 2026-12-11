@@ -1,6 +1,8 @@
-import pytest
-pytestmark = pytest.mark.skip(reason="pre-existing: imports non-existent functions")
 from __future__ import annotations
+
+import pytest
+
+pytestmark = pytest.mark.skip(reason="pre-existing: imports non-existent functions")
 import numpy as np
 import pandas as pd
 

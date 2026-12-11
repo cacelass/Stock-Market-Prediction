@@ -181,7 +181,7 @@ def task_auto_improve(
     for lg in sector_list:
         # Paso 1: Auditoría actual
         try:
-            _audit_mod.task_audit(sectors=sg)
+            _audit_mod.task_audit(sectors=lg)
             results.append(f"✅ {lg}: audit OK")
         except Exception as e:
             results.append(f"❌ {lg}: audit falló ({e})")
@@ -196,14 +196,14 @@ def task_auto_improve(
 
         # Paso 3: Re-entrenamiento
         try:
-            _train_mod.task_train(sectors=sg, fast=False)
+            _train_mod.task_train(sectors=lg, fast=False)
             results.append(f"   {lg}: re-train OK")
         except Exception as e:
             results.append(f"   {lg}: re-train falló ({e})")
 
         # Paso 4: Post-audit
         try:
-            _audit_mod.task_audit(sectors=sg)
+            _audit_mod.task_audit(sectors=lg)
             results.append(f"   {lg}: post-audit OK")
         except Exception as e:
             results.append(f"   {lg}: post-audit falló ({e})")

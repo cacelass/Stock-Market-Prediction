@@ -986,3 +986,119 @@ def test_feature_pipeline_reproducible(patch_paths):
     r2 = build_features_pipeline()
     content2 = pd.read_csv(r2[0]).to_csv(index=False)
     assert content1 == content2
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  predict_ensemble  — regression: per-model scaling + averaging (bugfix)
+# ─────────────────────────────────────────────────────────────────────────────
+
+def test_predict_ensemble_averages_per_model_probabilities(monkeypatch):
+    """Each model must be predicted with its own output and averaged (no stale model)."""
+    import numpy as np
+    import pandas as pd
+    from inversion.utils import paths as real_paths
+    import sys
+    pe_mod = sys.modules['inversion.models.predict_ensemble']
+
+    cols = ["return", "volatility", "rsi", "momentum_10", "ma_50"]
+    df = pd.DataFrame({c: [0.1, 0.2, 0.3] for c in cols})
+    df["close"] = [100.0, 101.0, 102.0]
+
+    class FakeScaler:
+        def transform(self, X):
+            return np.asarray(X, dtype=float)
+
+    class ModelUp:
+        def predict_proba(self, X):
+            return np.array([[0.2, 0.8]])
+
+    class ModelDown:
+        def predict_proba(self, X):
+            return np.array([[0.7, 0.3]])
+
+    for name in ["ensemble_rf_TST.pkl", "ensemble_hgb_TST.pkl", "scaler_TST.pkl"]:
+        (real_paths.MODELS_DIR / name).write_bytes(b"x")
+
+    def fake_load(path):
+        p = str(path)
+        if p.endswith("scaler_TST.pkl"):
+            return FakeScaler()
+        if p.endswith("ensemble_rf_TST.pkl"):
+            return ModelUp()      # P(up)=0.8
+        if p.endswith("ensemble_hgb_TST.pkl"):
+            return ModelDown()    # P(up)=0.3
+        raise AssertionError(f"unexpected load: {path}")
+
+    monkeypatch.setattr(pe_mod.joblib, "load", fake_load)
+    monkeypatch.setattr(pe_mod, "available_feature_cols", lambda _df: cols)
+    monkeypatch.setattr(pe_mod, "add_derived_features", lambda x: x)
+
+    preds, probas = pe_mod.predict_ensemble(df, "TST")
+
+    assert len(preds) == 1
+    assert len(probas) == 1
+    assert preds[0] == 1  # avg(0.8, 0.3) = 0.55
+    assert np.isclose(probas[0], 0.55)
+
+
+def test_predict_ensemble_rf_sent_uses_sentiment_scaler(monkeypatch):
+    """rf_sent must use sentiment scaler/cols; tech models use tech scaler."""
+    import numpy as np
+    import pandas as pd
+    from inversion.utils import paths as real_paths
+    import sys
+    pe_mod = sys.modules['inversion.models.predict_ensemble']
+
+    tech_cols = ["return", "volatility"]
+    sent_cols = ["sentiment_score", "sentiment_ma5", "sentiment_vol"]
+    all_cols = tech_cols + sent_cols
+    df = pd.DataFrame({c: [1.0, 2.0, 3.0] for c in all_cols})
+    df["close"] = [100.0, 101.0, 102.0]
+
+    class TechScaler:
+        def transform(self, X):
+            assert list(X.columns) == all_cols
+            return np.asarray(X, dtype=float)
+
+    class SentScaler:
+        def transform(self, X):
+            assert list(X.columns) == sent_cols
+            return np.asarray(X, dtype=float)
+
+    class TechModel:
+        def predict_proba(self, X):
+            assert X.shape[1] == len(all_cols)
+            return np.array([[0.4, 0.6]])
+
+    class SentModel:
+        def predict_proba(self, X):
+            assert X.shape[1] == len(sent_cols)
+            return np.array([[0.8, 0.2]])
+
+    for name in [
+        "ensemble_rf_TST2.pkl",
+        "ensemble_rf_sent_TST2.pkl",
+        "scaler_TST2.pkl",
+        "scaler_sent_TST2.pkl",
+    ]:
+        (real_paths.MODELS_DIR / name).write_bytes(b"x")
+
+    def fake_load(path):
+        p = str(path)
+        if p.endswith("scaler_TST2.pkl"):
+            return TechScaler()
+        if p.endswith("scaler_sent_TST2.pkl"):
+            return SentScaler()
+        if p.endswith("ensemble_rf_TST2.pkl"):
+            return TechModel()
+        if p.endswith("ensemble_rf_sent_TST2.pkl"):
+            return SentModel()
+        raise AssertionError(f"unexpected load: {path}")
+
+    monkeypatch.setattr(pe_mod.joblib, "load", fake_load)
+    monkeypatch.setattr(pe_mod, "available_feature_cols", lambda _df: all_cols)
+    monkeypatch.setattr(pe_mod, "add_derived_features", lambda x: x)
+
+    preds, probas = pe_mod.predict_ensemble(df, "TST2")
+
+    assert np.isclose(probas[0], 0.4)  # mean(0.6, 0.2)
+    assert preds[0] == 0
