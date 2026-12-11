@@ -9,6 +9,7 @@ If a model file doesn't exist, it is skipped gracefully.
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -91,7 +92,7 @@ def predict_ensemble(
     last_scaled = scaler_tech.transform(last)
 
     # Compute P(up) per model using its own scaler/features
-    probas: List[float] = []
+    model_probas: Dict[str, float] = {}
     for name, model in loaded.items():
         try:
             if name == "rf_sent":
@@ -105,16 +106,65 @@ def predict_ensemble(
                 X_model = last_scaled
 
             proba_up = float(model.predict_proba(X_model)[0, 1])
-            probas.append(proba_up)
+            model_probas[name] = proba_up
         except Exception:
             continue
 
-    if not probas:
+    if not model_probas:
         return np.array([]), np.array([])
 
-    avg_proba = float(np.mean(probas))
+    # Adaptive Ensemble (AE, Yang & Lucas 2110.11156): use saved optimized
+    # weights from ensemble_config when available; fall back to equal average.
+    weights = _load_ensemble_weights(ticker, list(model_probas.keys()))
+    weighted_sum = 0.0
+    weight_total = 0.0
+    for name, p in model_probas.items():
+        w = float(weights.get(name, 1.0))
+        weighted_sum += w * p
+        weight_total += w
+    avg_proba = weighted_sum / weight_total if weight_total > 0 else float(np.mean(list(model_probas.values())))
     predictions = np.array([1 if avg_proba >= 0.5 else 0])
     return predictions, np.array([avg_proba])
+
+
+def _load_ensemble_weights(ticker: str, available: List[str]) -> Dict[str, float]:
+    """Load optimized ensemble weights from config; equal weights on fallback.
+
+    Supports config formats:
+    - {"weights": {"rf_tech": 0.5, ...}} (dict)
+    - {"weights": [0.5, 0.3, 0.2]} with model labels inferred from available
+    Missing/invalid configs fall back to uniform weights.
+    """
+    config_path = paths.MODELS_DIR / f"ensemble_config_{ticker.upper()}.json"
+    if not config_path.exists():
+        return {name: 1.0 for name in available}
+    try:
+        config = json.loads(config_path.read_text())
+    except Exception:
+        return {name: 1.0 for name in available}
+
+    raw = config.get("weights")
+    if isinstance(raw, dict):
+        weights = {k: float(v) for k, v in raw.items() if k in available}
+    elif isinstance(raw, list) and raw:
+        # If list length matches available, assume same order; else ignore.
+        if len(raw) == len(available):
+            weights = {name: float(w) for name, w in zip(available, raw)}
+        else:
+            weights = {}
+    else:
+        weights = {}
+
+    # Keep only positive weights for models we actually have
+    weights = {k: v for k, v in weights.items() if k in available and np.isfinite(v) and v > 0}
+    if not weights:
+        return {name: 1.0 for name in available}
+
+    # Renormalize over available models
+    total = sum(weights.values())
+    if total <= 0:
+        return {name: 1.0 for name in available}
+    return {k: v / total for k, v in weights.items()}
 
 
 def main(argv: Optional[List[str]] = None) -> int:

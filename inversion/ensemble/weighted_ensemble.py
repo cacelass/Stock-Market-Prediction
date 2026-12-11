@@ -121,14 +121,15 @@ def train_weighted_ensemble(
 
     # Ensemble metric on validation
     ens_proba = np.zeros(len(y_val))
-    ens_count = 0
+    weight_sum = 0.0
     for label, w in zip(weight_labels, weights):
-        model = models[label]
-        ens_proba += w * model.predict_proba(X_val)[:, 1]
-        ens_count += 1
+        if label not in models:
+            continue
+        ens_proba += w * models[label].predict_proba(X_val)[:, 1]
+        weight_sum += float(w)
 
-    if ens_count > 0:
-        ens_proba /= ens_count
+    if weight_sum > 0:
+        ens_proba /= weight_sum
 
     ens_pred = (ens_proba >= 0.5).astype(int)
 
@@ -136,8 +137,8 @@ def train_weighted_ensemble(
         "models": weight_labels,
         "weights": weights,
         "metrics": metrics,
-        "ensemble_auc": float(roc_auc_score(y_val, ens_proba)) if ens_count > 0 else 0.0,
-        "ensemble_accuracy": float(accuracy_score(y_val, ens_pred)) if ens_count > 0 else 0.0,
+        "ensemble_auc": float(roc_auc_score(y_val, ens_proba)) if weight_sum > 0 else 0.0,
+        "ensemble_accuracy": float(accuracy_score(y_val, ens_pred)) if weight_sum > 0 else 0.0,
     }
     return result
 
@@ -167,21 +168,22 @@ def predict_weighted_ensemble(
     w_map = dict(zip(labels, weights))
 
     proba = np.zeros(len(X))
-    n_used = 0
+    weight_sum = 0.0
     for label in labels:
         if label not in models:
             continue
         model = models[label]
+        w = float(w_map.get(label, 1.0))
         try:
-            proba += w_map.get(label, 1.0) * model.predict_proba(X)[:, 1]
+            proba += w * model.predict_proba(X)[:, 1]
         except Exception:
             continue
-        n_used += 1
+        weight_sum += w
 
-    if n_used == 0:
+    if weight_sum <= 0:
         return np.zeros(len(X), dtype=int), np.zeros(len(X))
 
-    proba /= n_used
+    proba /= weight_sum
     predictions = (proba >= 0.5).astype(int)
     return predictions, proba
 
@@ -224,6 +226,9 @@ def optimize_weights(
         if weights[-1] < -1e-9:
             continue
         weights = [max(w, 0.0) for w in weights]
+        w_sum = float(sum(weights))
+        if w_sum <= 0:
+            continue
 
         proba = np.zeros(len(X_val))
         for i, label in enumerate(available):
@@ -231,7 +236,7 @@ def optimize_weights(
                 proba += weights[i] * models[label].predict_proba(X_val)[:, 1]
             except Exception:
                 continue
-        proba /= n  # normalise
+        proba /= w_sum
 
         try:
             auc = roc_auc_score(y_val, proba)
@@ -316,3 +321,57 @@ def compute_dynamic_weights(
     weights = adjusted / total
 
     return labels, weights.tolist()
+
+
+def select_model_dms(
+    recent_performance: pd.DataFrame,
+    model_labels: List[str] | None = None,
+    window: int = 20,
+    alpha: float = 0.85,
+) -> Dict[str, Any]:
+    """Dynamic Model Selection (DMS): pick the best model by recent performance.
+
+    Adapts the DMS idea from Yang & Lucas (2110.11156): instead of committing to
+    a single static model, select the model whose *recent* rolling performance is
+    strongest. This is a small, non-parametric selection rule suited to
+    non-stationary markets where the best model can change over time.
+
+    Parameters
+    ----------
+    recent_performance : DataFrame with one column per model containing a
+        per-period score (e.g. rolling AUC or accuracy). Higher is better.
+    model_labels : models to consider (default: all columns).
+    window : number of recent rows to score.
+    alpha : exponential decay factor for recency weighting (0 < alpha <= 1).
+
+    Returns
+    -------
+    dict with keys:
+        selected: label of the best recent model
+        scores: {label: decayed recent score}
+        ranking: labels sorted best-to-worst
+    """
+    if recent_performance is None or len(recent_performance) == 0:
+        labels = list(model_labels or [])
+        return {"selected": labels[0] if labels else None, "scores": {}, "ranking": labels}
+
+    labels = model_labels or list(recent_performance.columns)
+    labels = [l for l in labels if l in recent_performance.columns]
+    if not labels:
+        return {"selected": None, "scores": {}, "ranking": []}
+
+    perf = recent_performance[labels].tail(window).to_numpy(dtype=float)
+    decay = np.array([alpha ** i for i in range(len(perf) - 1, -1, -1)], dtype=float)
+    decay = decay / decay.sum()
+
+    scores: Dict[str, float] = {}
+    for i, label in enumerate(labels):
+        col = perf[:, i]
+        valid = ~np.isnan(col)
+        if valid.sum() == 0:
+            scores[label] = 0.5
+        else:
+            scores[label] = float(np.average(col[valid], weights=decay[valid]))
+
+    ranking = sorted(labels, key=lambda l: scores[l], reverse=True)
+    return {"selected": ranking[0], "scores": scores, "ranking": ranking}
