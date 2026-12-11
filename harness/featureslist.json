@@ -5464,8 +5464,10 @@
         "Value-add decision (adopt/adapt/discard) documented in the paper note",
         "If adopted, methodology linked to a feature, model or evaluation in the project"
       ],
-      "status": "pending",
-      "depends_on": []
+      "status": "in_progress",
+      "depends_on": [],
+      "started": "2026-12-11",
+      "review_rounds": 0
     },
     {
       "id": "PAPER-0302",
