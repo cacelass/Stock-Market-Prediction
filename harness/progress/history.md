@@ -28790,3 +28790,67 @@ Reviewed abstract; finite-horizon stochastic control for tracking a ratcheting c
 ```
 
 </details>
+
+## PAPER-0282 — Evaluate paper: Robust blue-green urban flood risk management optimised with a genetic algorithm for multiple rai...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 336 passed, 1 skipped, 4 warnings in 32.59s
+- **Cambios:** docs/knowledge/papers/2502.12174v2.md
+- **Decisiones:** Discard: urban flood-risk/civil-engineering optimization problem; no transferable method for equity direction prediction, OHLCV/VADER features, RF modeling, or trading backtest/risk in this project.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; NSGA-II + hydrodynamic model for urban flood BGI optimization across rainstorm return periods (civil engineering); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0282 — Evaluate paper: Robust blue-green urban flood risk management optimised with a genetic algorithm for multiple rai...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 336 passed, 1 skipped, 4 warnings in 38.65s
+- **Cambios:** docs/knowledge/papers/2502.12174v2.md
+- **Decisiones:** Discard: urban flood-risk optimization has no transferable signal, feature, model, or evaluation method for the RF+VADER stock prediction pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (NSGA-II + hydrodynamic model for urban flood BGI optimization across rainstorm return periods); civil-engineering domain unrelated to equity direction prediction; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0215 — Evaluate paper: Optimal portfolio under ratio-type periodic evaluation in stochastic factor models under convex t...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 336 passed, 1 skipped, 4 warnings in 38.14s
+- **Cambios:** docs/knowledge/papers/2411.13579v2.md
+- **Decisiones:** Discard: continuous-time stochastic portfolio-control theory (martingale duality/convex constraints) with no predictive signal, features, labels, or ML evaluation applicable to RF+VADER 5-day direction classifier.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; infinite-horizon periodic ratio-utility portfolio control in stochastic factor models with convex constraints; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0215 — Evaluate paper: Optimal portfolio under ratio-type periodic evaluation in stochastic factor models under convex t...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 336 passed, 1 skipped, 4 warnings in 29.10s
+- **Cambios:** docs/knowledge/papers/2411.13579v2.md
+- **Decisiones:** Discard: continuous-time stochastic-control portfolio theory, no predictive signal/features/labels for RF+VADER >2%/5d direction classification or project evaluation/backtest modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; infinite-horizon periodic ratio-utility portfolio control in stochastic factor models with convex constraints (duality/HJB solution); decision=discard; gate green
+```
+
+</details>
