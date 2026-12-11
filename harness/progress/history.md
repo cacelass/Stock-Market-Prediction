@@ -27654,3 +27654,51 @@ Reviewed abstract; VLSI layout generation and lithography hotspot detection ML b
 ```
 
 </details>
+
+## PAPER-0193 — Evaluate paper: FinRL-Podracer: High Performance and Scalable Deep Reinforcement Learning for Quantitative Finance
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 75.43s (0:01:15)
+- **Cambios:** docs/knowledge/papers/2111.05188v1.md
+- **Decisiones:** discard: DRL RLOps framework (PPO agents, minute data, GPU cloud) not adaptable to tabular daily RF+VADER pipeline; only overlapping metric (Sharpe/return) already exists in inversion/backtest/ and inversion/evaluation/.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (FinRL-Podracer: DRL trading RLOps/GPU scaling on minute NASDAQ-100 data); domain overlap but paradigm/infra mismatch with supervised daily RF+VADER >2%/5d classifier; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0193 — Evaluate paper: FinRL-Podracer: High Performance and Scalable Deep Reinforcement Learning for Quantitative Finance
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 72.04s (0:01:12)
+- **Cambios:** docs/knowledge/papers/2111.05188v1.md
+- **Decisiones:** Discard: DRL RLOps/GPU-scaling framework for minute-level trading agents is incompatible with supervised daily RF+VADER >2%/5-day classifier; no portable component beyond metrics already in backtest/evaluation.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; FinRL-Podracer scales DRL trading agents on GPU cloud for minute-level equities; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0193 — Evaluate paper: FinRL-Podracer: High Performance and Scalable Deep Reinforcement Learning for Quantitative Finance
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 330 passed, 1 skipped, 4 warnings in 71.84s (0:01:11)
+- **Cambios:** docs/knowledge/papers/2111.05188v1.md
+- **Decisiones:** Discard: DRL trading-agent/RLOps paradigm on minute-level NASDAQ-100 data; incompatible with this project's supervised daily sklearn RF + OHLCV/VADER target and evaluation stack (inversion/models/train_model.py, inversion/features/build_features.py, inversion/backtest/*, inversion/evaluation/*).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (FinRL-Podracer DRL/RLOps framework for minute-level trading on GPU cloud); decision=discard; incompatible with supervised daily RF >2%/5d pipeline.
+```
+
+</details>
