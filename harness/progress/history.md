@@ -30246,3 +30246,35 @@ Reviewed abstract (Lamptey/Appiah/Shirvani/Ati-Tay/Rachev/Fabozzi 2026, 2607.030
 ```
 
 </details>
+
+## PAPER-0311 — Evaluate paper: Combining Reinforcement Learning and Barrier Functions for Adaptive Risk Management in Portfolio ...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 33.75s
+- **Cambios:** docs/knowledge/papers/2306.07013v1.md
+- **Decisiones:** Adapt (narrow, conceptual): barrier-function exposure cap idea for inversion/risk/portfolio_engine.py or hedge.py under adverse regimes; not adoptable as-is (RL architecture) and no value for features/RF/sentiment.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (RL portfolio optimization + barrier-function risk controller with adaptive up/downtrend switching); not RF-pipeline compatible but BF exposure-gating concept relevant to inversion/risk; decision=adapt; gate green (pytest 346 passed, 1 skipped)
+```
+
+</details>
+
+## PAPER-0311 — Evaluate paper: Combining Reinforcement Learning and Barrier Functions for Adaptive Risk Management in Portfolio ...
+
+- **Cerrada:** 2026-12-11
+- **Verificación:** ./init.sh en verde · 346 passed, 1 skipped, 4 warnings in 40.72s
+- **Cambios:** docs/knowledge/papers/2306.07013v1.md
+- **Decisiones:** Discard: RL+BF portfolio allocator is architecturally mismatched with RF >2%/5d signal pipeline; barrier exposure-gating is generic and not a paper-specific adoptable method for inversion/risk/.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract (2306.07013v1, Li/Huang/Tam, RL+barrier functions for portfolio risk control); decision=discard; RL continuous-allocation controller incompatible with supervised RF discrete-signal pipeline (inversion/models/random_forest.py, inversion/risk/*); no actionable feature/model/eval contribution; gate green
+```
+
+</details>
