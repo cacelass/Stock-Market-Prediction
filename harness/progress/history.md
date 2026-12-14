@@ -36518,3 +36518,19 @@ Reviewed abstract; field guide to explainable deep learning taxonomy/evaluation;
 ```
 
 </details>
+
+## PAPER-0448 — Evaluate paper: On the Importance of Strong Baselines in Bayesian Deep Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.66s
+- **Cambios:** docs/knowledge/papers/1811.09385v2.md
+- **Decisiones:** Discard: UCI Bayesian-DL experimental-design critique; fair model benchmarking already in evaluation/strategy_benchmark.py.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; strong baselines Bayesian DL UCI regression critique; decision=discard; gate green
+```
+
+</details>
