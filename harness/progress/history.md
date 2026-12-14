@@ -43094,3 +43094,387 @@ Reviewed abstract; CFA secondary-loadings constraints with buffered scales (psyc
 ```
 
 </details>
+
+## PAPER-0638 — Evaluate paper: Factor Investing: A Bayesian Hierarchical Approach
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.20s
+- **Cambios:** docs/knowledge/papers/1902.01015v3.md
+- **Decisiones:** Discard: requires fundamentals and joint return/covariance BH estimation + monthly allocation; project is per-ticker RF on technicals+VADER, risk/BlackLitterman is betting Kelly layer not BH forecasting
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Bayesian hierarchical market timing, joint return+covariance, fundamental-driven time-varying coefficients, sector allocation; decision=discard (corrected from adapt); gate green
+```
+
+</details>
+
+## PAPER-0573 — Evaluate paper: Short-term equity dynamics and endogenous market fluctuations
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.29s
+- **Cambios:** docs/knowledge/papers/math_0406067v2.md
+- **Decisiones:** Discard: endogenous-fluctuation/spin model for NYSE specialists requires tick microstructure, no feature/model/sentiment method applicable to build_features.py/train_model.py/analyzer.py
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; theoretical spin/phase-space + NYSE specialist optimal-control model, no predictive method for daily RF+VADER pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0595 — Evaluate paper: Market Impact of Small Orders
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.65s
+- **Cambios:** docs/knowledge/papers/2201.02983v1.md
+- **Decisiones:** Discard: needs tick/order-book/metaorder data absent here; daily equity backtest in trading/backtest.py already uses configurable flat cost+slippage, no execution/impact desk to adapt to.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; tick-data futures study of participation rate and small-order/metaorder impact curves; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0531 — Evaluate paper: Multi-task Maximum Entropy Inverse Reinforcement Learning
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.50s
+- **Cambios:** docs/knowledge/papers/1805.08882v2.md
+- **Decisiones:** Discard: no expert trajectories or IRL code in inversion/, objective is explicit binary label for RF+VADER and explicit Kelly/Black-Litterman risk, RL reward is hand-defined equity change
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; multi-task MaxEnt IRL inferring rewards from expert demos, gridworld/robotics; decision=discard verified; gate green
+```
+
+</details>
+
+## PAPER-0596 — Evaluate paper: Comparing Prediction Market Structures, With an Application to Market Making
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.03s
+- **Cambios:** docs/knowledge/papers/1009.1446v1.md
+- **Decisiones:** Discard: prediction-market design/LMSR-BMM market making with human traders; project has no prediction market or quoting MM, equity RF+VADER directional pipeline and RL DQN trader are unrelated mechanisms.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; live prediction-market experiment comparing LMSR vs Bayesian market maker on 2D random walk; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0553 — Evaluate paper: Learning as Reinforcement: Applying Principles of Neuroscience for More General Reinforcement Lea...
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.44s
+- **Cambios:** docs/knowledge/papers/2004.09043v1.md
+- **Decisiones:** Discard: STDP/curiosity architecture for MountainCar/Pendulum/video has no market state, reward, or feature mapping to RF/VADER pipeline or existing inversion/rl Q-learning/DQN; verified pre-existing discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; neuroscience Neurons-in-a-Box RL on Gym tasks, no market/portfolio method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0597 — Evaluate paper: SoK: Market Microstructure for Decentralized Prediction Markets (DePMs)
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.94s
+- **Cambios:** docs/knowledge/papers/2510.15612v5.md
+- **Decisiones:** Discard: DePM/blockchain event-wagering design survey; centralized listed-equity daily RF+VADER pipeline has no prediction-market shares, resolution or settlement to adapt.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; SoK of decentralized prediction markets (Polymarket/Augur) with 8-stage workflow; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0574 — Evaluate paper: Semi Markov model for market microstructure
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.96s
+- **Cambios:** docs/knowledge/papers/1305.0105v1.md
+- **Decisiones:** Discard: tick renewal/signature-plot model inapplicable to daily bars; daily regime persistence already covered by confirm_regimes
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; tick-by-tick semi-Markov renewal model needs jump timestamps/marks unavailable in daily pipeline, regime persistence already in regime_detection.confirm_regimes; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0575 — Evaluate paper: Market Microstructure During Financial Crisis: Dynamics of Informed and Heuristic-Driven Trading
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.82s
+- **Cambios:** docs/knowledge/papers/1606.03590v1.md
+- **Decisiones:** Discard: PIN/PH estimation requires tick order-flow classification and investor-type data absent from daily RF+VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PIN/PH informed-vs-heuristic microstructure model needs classified order flow, crisis effect already proxied by daily vol/VIX regime features; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0598 — Evaluate paper: Behind the price: on the role of agent's reflexivity in financial market microstructure
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.74s
+- **Cambios:** docs/knowledge/papers/1708.07047v1.md
+- **Decisiones:** Discard: discursive LOB/reflexivity review, no estimator; project daily OHLCV+VADER RF has only OFI proxy, no LOB/order-flow/manipulative agent data in features/sentiment/backtest/rl.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; review chapter on LOB price formation, impact/order-flow empirics and agent reflexivity vs EMH; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0639 — Evaluate paper: Deep Reinforcement Learning in Factor Investment
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.81s
+- **Cambios:** docs/knowledge/papers/2509.16206v1.md
+- **Decisiones:** Discard: inversion/rl is toy numpy linear-Q single-asset discrete DQN/DDQN educational code; no characteristics panel, universe churn, portfolio weights or PPO/DDPG stack; production is RF classifier
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; CAFPO conditional-autoencoder + PPO/DDPG continuous long-short weights, 94 characteristics, 20y US universe; decision=discard (corrected from adapt); gate green
+```
+
+</details>
+
+## PAPER-0640 — Evaluate paper: Investing for the Long Run
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.00s
+- **Cambios:** docs/knowledge/papers/1705.03929v1.md
+- **Decisiones:** Discard: long-horizon SDF/utility portfolio theory vs 5-day binary RF; no SDF/consumption estimation in project, Kelly sizing is discrete bet sizing not SDF dynamics
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; long-term utility maximization, generalized SDF, growth-optimal portfolio; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0599 — Evaluate paper: Simulating and analyzing a sparse order book: an application to intraday electricity markets
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.25s
+- **Cambios:** docs/knowledge/papers/2410.06839v1.md
+- **Decisiones:** Discard: illiquid electricity intraday LOB simulation; project liquid mega-cap equities daily RF, no LOB arrivals/cancellations data and RL env is price-window MDP not book simulator.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; inhomogeneous-Poisson sparse LOB simulator for European intraday electricity; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0554 — Evaluate paper: Characterizing Policy Divergence for Personalized Meta-Reinforcement Learning
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.45s
+- **Cambios:** docs/knowledge/papers/2010.04816v1.md
+- **Decisiones:** Discard: no market/portfolio/sentiment method; pooled RF over 7 tickers has no per-entity personalization and existing inversion/rl is single-agent Q/DQN, meta-RL rebuild unjustified; verified pre-existing discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; personalized meta-RL via inverse-RL policy divergence, navigation testbed only; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0555 — Evaluate paper: Reinforcement-Learning Portfolio Allocation with Dynamic Embedding of Market Information
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.08s
+- **Cambios:** docs/knowledge/papers/2501.17992v1.md
+- **Decisiones:** Adapt narrowly: test learned market-window embedding as features beside existing GMM regime, gated by purged walk-forward RF; do not adopt 500-asset deep RL allocator/meta-learning for 7-ticker RF+VADER binary task; verified rl/trading/regime code exists
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; dynamic-embedding RL portfolio on top-500 US stocks, volatility timing in stress; decision=adapt (embedding as regime features only, not RL allocator); gate green
+```
+
+</details>
+
+## PAPER-0576 — Evaluate paper: Market Impact: A Systematic Study of Limit Orders
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.09s
+- **Cambios:** docs/knowledge/papers/1802.08502v5.md
+- **Decisiones:** Discard: limit metaorder impact is an execution cost requiring metaorder/LOB calibration absent here; fixed-bps realistic backtest is fit for purpose
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; power-law metaorder impact/relaxation needs proprietary execution data, project backtest uses fixed-bps slippage at daily paper scale; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0605 — Evaluate paper: How markets slowly digest changes in supply and demand
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.57s
+- **Cambios:** docs/knowledge/papers/0809.0822v1.md
+- **Decisiones:** Discard: needs signed order flow/LOB/spread data; project has daily OHLCV only (FEATURE_COLS), 5-day directional target not execution; momentum/OBV/volume proxies already present
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Bouchaud et al. review slow supply/demand digestion, long-memory order flow and impact/spread dynamics; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0680 — Evaluate paper: Virtual photons in the pion form factors and the energy-momentum tensor
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.48s
+- **Cambios:** docs/knowledge/papers/hep-ph_9908261v2.md
+- **Decisiones:** Discard: particle physics form factors, no finance method/data applicable to RF/VADER pipeline; factor-investing tag is false keyword match
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; pion form factors chiral perturbation theory hep-ph; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0556 — Evaluate paper: Equivalence Between Wasserstein and Value-Aware Loss for Model-based Reinforcement Learning
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.80s
+- **Cambios:** docs/knowledge/papers/1806.01265v2.md
+- **Decisiones:** Discard: pure loss-equivalence theory, no market data/method; pipeline is RF classifier plus model-free educational Q/DQN with no generative model/planner; verified pre-existing discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Wasserstein=VAML loss equivalence theory for model-based RL planning; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0557 — Evaluate paper: Variational Policy Propagation for Multi-agent Reinforcement Learning
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.76s
+- **Cambios:** docs/knowledge/papers/2004.08883v4.md
+- **Decisiones:** Discard: MARL joint-policy method with no market application; project is single pooled RF plus signal voting ensemble and single-agent educational RL, no interacting agents; verified pre-existing discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; variational policy propagation multi-agent RL, joint MRF policy, no finance task; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0558 — Evaluate paper: A Bandit Framework for Optimal Selection of Reinforcement Learning Agents
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.75s
+- **Cambios:** docs/knowledge/papers/1902.03657v1.md
+- **Decisiones:** Discard: meta-bandit for choosing RL architectures, no finance method; production is single tuned RF evaluated offline in backtest, educational RL is not a pool of deployable agents; verified pre-existing discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; bandit selection among deep RL agents with surrogate rewards, Atari/standard envs; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0559 — Evaluate paper: Review of Deep Reinforcement Learning for Autonomous Driving
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.39s
+- **Cambios:** docs/knowledge/papers/2302.06370v1.md
+- **Decisiones:** Discard: unrelated driving domain mislabelled as RL portfolio; no market method for binary RF/VADER pipeline or walk-forward backtest; verified pre-existing discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; review of DRL for autonomous driving, continuous control and simulators; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0560 — Evaluate paper: Demonstration-efficient Inverse Reinforcement Learning in Procedurally Generated Environments
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.52s
+- **Cambios:** docs/knowledge/papers/2012.02527v1.md
+- **Decisiones:** Discard: reward-recovery from demonstrations in games; project reward/label is directly observed and no expert demonstrations exist; verified pre-existing discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; adversarial IRL from expert demos in MiniGrid/DeepCrawl procedural games; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0606 — Evaluate paper: Arbitrage Analysis in Polymarket NBA Markets
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.87s
+- **Cambios:** docs/knowledge/papers/2605.00864v1.md
+- **Decisiones:** Discard: binary prediction-market arbitrage at seconds/intraday scale; equity pipeline has no complementary contracts or LOB feed, 5-day daily target
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Polymarket NBA arbitrage from 75M LOB snapshots, 3.6s median episodes, depth-capped; decision=discard; gate green
+```
+
+</details>
