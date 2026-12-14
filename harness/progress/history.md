@@ -37238,3 +37238,147 @@ Reviewed abstract; PPO/DDPG vs evolutionary strategies on continuous control, no
 ```
 
 </details>
+
+## PAPER-0459 — Evaluate paper: Comparing Deep Reinforcement Learning and Evolutionary Methods in Continuous Control
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 38.03s
+- **Cambios:** docs/knowledge/papers/1712.00006v2.md
+- **Decisiones:** Discard: continuous-control policies do not map to supervised RF; rl uses discrete actions, production tuning already Optuna in tuning/tune_model.py
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PPO/DDPG vs evolutionary continuous control, no consistent winner, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0459 — Evaluate paper: Comparing Deep Reinforcement Learning and Evolutionary Methods in Continuous Control
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 35.42s
+- **Cambios:** docs/knowledge/papers/1712.00006v2.md
+- **Decisiones:** Discard: production is supervised RF classification in train_model.py, not continuous-control policy; experimental inversion/rl/ uses discrete hold/buy/sell; hyperparameter optimisation already via Optuna in inversion/tuning/tune_model.py (verified). No component for features/evaluation/backtest/risk. Pre-existing corrected discard verified against abstract.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PPO/DDPG vs evolutionary strategies on continuous control, no consistent winner, no finance method; decision=discard (corrects pre-filled adapt); gate green
+```
+
+</details>
+
+## PAPER-0459 — Evaluate paper: Comparing Deep Reinforcement Learning and Evolutionary Methods in Continuous Control
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 38.58s
+- **Cambios:** docs/knowledge/papers/1712.00006v2.md
+- **Decisiones:** Discard: continuous-control policy comparison does not map to supervised RF in train_model.py on build_features+VADER; experimental RL uses discrete hold/buy/sell; production tuning already via Optuna load_best_params in tuning/. Verified existing discard note.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; parallel PPO/DDPG vs evolutionary strategies in continuous control, no consistent winner, no finance/stock/trading result; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0459 — Evaluate paper: Comparing Deep Reinforcement Learning and Evolutionary Methods in Continuous Control
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 37.17s
+- **Cambios:** docs/knowledge/papers/1712.00006v2.md
+- **Decisiones:** Discard: continuous-control PPO/DDPG vs evolutionary does not map to supervised RandomForest in train_model.py predicting >2% in 5d; rl/ uses discrete hold/buy/sell; Optuna already handles tuning in tuning/tune_model.py. Verified pre-existing discard in note against abstract and code.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; RL vs evolution continuous control, no consistent winner, no markets; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0460 — Evaluate paper: Playing Atari with Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 36.01s
+- **Cambios:** docs/knowledge/papers/1312.5602v1.md
+- **Decisiones:** Discard: vision RL on raw pixels does not map to tabular RF in train_model.py on build_features+VADER; DQN already captured non-production in inversion/rl/drl_trading.py and advanced_dqn.py; nothing for evaluation/backtest/risk. Expanded terse pre-filled discard note in place.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; original DQN CNN on raw Atari 2600 pixels, 7 games, no finance/stock/feature/sentiment method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0460 — Evaluate paper: Playing Atari with Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 43.62s
+- **Cambios:** docs/knowledge/papers/1312.5602v1.md
+- **Decisiones:** Discard verified: no stock/OHLCV/label/sentiment methodology for RF in train_model.py + build_features.py + VADER analyzer.py pipeline (>2% in 5d on 7 tickers); DQN already realised non-production in inversion/rl/drl_trading.py and advanced_dqn.py (DDQN/Dueling). Pre-existing discard correct.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; original DQN CNN Q-learning on raw Atari pixels, 7 games, no financial data; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0460 — Evaluate paper: Playing Atari with Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 44.94s
+- **Cambios:** docs/knowledge/papers/1312.5602v1.md
+- **Decisiones:** Discard: no pixel/CNN surface in tabular RF+VADER production; DQN concept already in non-production inversion/rl/drl_trading.py (linear Q, returns+position state) and advanced_dqn.py
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; original DQN CNN on raw Atari pixels, 7 games, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0460 — Evaluate paper: Playing Atari with Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 40.32s
+- **Cambios:** docs/knowledge/papers/1312.5602v1.md
+- **Decisiones:** Discard: foundational DQN for Atari raw pixels has no OHLCV/sentiment/labelling method for RF in train_model.py; DQN concept already in non-production inversion/rl/ (drl_trading, advanced_dqn DDQN/Dueling). Verified note discard against abstract and rl code.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DQN on raw Atari pixels, no market data; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0460 — Evaluate paper: Playing Atari with Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 47.47s
+- **Cambios:** docs/knowledge/papers/1312.5602v1.md
+- **Decisiones:** Discard: Atari pixel Q-learning adds nothing implementable to tabular RF in train_model.py / add_derived_features or VADER analyzer.py; RL idea already captured non-production in inversion/rl/
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; original DQN CNN on raw Atari pixels, no finance/OHLCV/label/sentiment method; already scoped in inversion/rl/ (drl_trading.py, advanced_dqn.py); decision=discard; gate green
+```
+
+</details>
