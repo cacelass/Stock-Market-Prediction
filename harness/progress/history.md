@@ -31478,3 +31478,19 @@ Reviewed abstract; second-order asymptotics for VaR/expectile systemic risk meas
 ```
 
 </details>
+
+## PAPER-0335 — Evaluate paper: Impacts of National Cultures on Managerial Decisions of Engaging in Core Earnings Management
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.38s
+- **Cambios:** docs/knowledge/papers/2407.16854v1.md
+- **Decisiones:** Discard: country-constant cultural scores have zero variation in US-only 7-ticker universe, earnings-management target absent from pipeline (fundamentals are P/E,P/B), explanatory accounting OLS gives no point-in-time 5-day return forecast validation over price/VADER features.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; OLS Hofstede PDI/IDV/MAS/UAI vs abnormal core earnings management cross-country; decision=discard; gate green
+```
+
+</details>
