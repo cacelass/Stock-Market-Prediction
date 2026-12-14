@@ -35510,3 +35510,35 @@ Reviewed abstract; CFD deep surrogate for PDE parameter-to-observable map, MC/QM
 ```
 
 </details>
+
+## PAPER-0428 — Evaluate paper: Generalized Regularized Evidential Deep Learning Models: Theory and Comprehensive Evaluation
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.85s
+- **Cambios:** docs/knowledge/papers/2512.23753v1.md
+- **Decisiones:** discard corrected from adapt: DNN activation/gradient mechanism absent in RF; calibration/uncertainty already via isotonic CV, ensemble disagreement, bootstrap IC
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; generalized regularized evidential DL activations/regularizers validated on MNIST/CIFAR/TinyImageNet/few-shot/face restoration, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0428 — Evaluate paper: Generalized Regularized Evidential Deep Learning Models: Theory and Comprehensive Evaluation
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.17s
+- **Cambios:** docs/knowledge/papers/2512.23753v1.md
+- **Decisiones:** No activations/gradients/evidence head in RF pipeline; isotonic calibration, backtest/uncertainty.py and sizing_uncertainty.py already cover uncertainty need
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; generalized regularized evidential DL validated on MNIST/CIFAR/Tiny-ImageNet/face restoration only; decision=discard (corrected prefilled adapt); gate green
+```
+
+</details>
