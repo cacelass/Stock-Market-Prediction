@@ -36054,3 +36054,467 @@ Reviewed abstract; crude-oil ML vs classical strategies stratified by volatility
 ```
 
 </details>
+
+## PAPER-0439 — Evaluate paper: On ADMM in Deep Learning: Convergence and Saturation-Avoidance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 13.62s
+- **Cambios:** docs/knowledge/papers/1902.02060v3.md
+- **Decisiones:** Discard: ADMM optimizer for deep sigmoid nets (O(1/k) KKT convergence) does not apply to RandomForest+VADER pipeline in train_model.py/analyzer.py; no feature/evaluation method transferable.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ADMM deep sigmoid net training convergence; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0439 — Evaluate paper: On ADMM in Deep Learning: Convergence and Saturation-Avoidance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 19.16s
+- **Cambios:** docs/knowledge/papers/1902.02060v3.md
+- **Decisiones:** Discard stands: pure optimizer/convergence theory for DNN training; RF in train_model.py has no gradient/sigmoid saturation, no mapping to features/sentiment/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ADMM convergence for deep sigmoid nets vs ReLU-SGD; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0439 — Evaluate paper: On ADMM in Deep Learning: Convergence and Saturation-Avoidance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 21.77s
+- **Cambios:** docs/knowledge/papers/1902.02060v3.md
+- **Decisiones:** Discard: optimizer theory for sigmoid DNNs does not map to RF in train_model.py or VADER sentiment/features/evaluation/backtest/risk; no ADMM in codebase
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ADMM deep sigmoid net convergence theory, no trading method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0439 — Evaluate paper: On ADMM in Deep Learning: Convergence and Saturation-Avoidance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 19.66s
+- **Cambios:** docs/knowledge/papers/1902.02060v3.md
+- **Decisiones:** Discard verified: ADMM O(1/k) training for deep sigmoid nets does not map to RF+VADER pipeline in train_model.py/analyzer.py, no feature/sentiment/evaluation/backtest/risk method; note already contained matching expanded discard justification (concurrent edit), verified against abstract and code.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ADMM sigmoid-net optimizer theory, no market/features/RF fit; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0440 — Evaluate paper: Why & When Deep Learning Works: Looking Inside Deep Learnings
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 10.86s
+- **Cambios:** docs/knowledge/papers/1705.03921v1.md
+- **Decisiones:** Discard: meta-overview on DL expressiveness/interpretability, no financial method applicable to RF+VADER pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ICRI-CI why/when DL works overview; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0440 — Evaluate paper: Why & When Deep Learning Works: Looking Inside Deep Learnings
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 25.06s
+- **Cambios:** docs/knowledge/papers/1705.03921v1.md
+- **Decisiones:** Discard: Intel DL overview on expressiveness/interpretability proposes no feature/model/evaluation for RF+VADER >2%/5d pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; general DL why/when overview, no financial task; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0440 — Evaluate paper: Why & When Deep Learning Works: Looking Inside Deep Learnings
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 26.55s
+- **Cambios:** docs/knowledge/papers/1705.03921v1.md
+- **Decisiones:** Discard: pre-existing discard correct; general DL theory gives no testable feature/model/evaluation change for RF+VADER >2%/5d pipeline in train_model.py, build_features.py, analyzer.py, evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Intel ICRI-CI overview of why/when DL works, geometry/expressiveness and interpretability, no financial method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0440 — Evaluate paper: Why & When Deep Learning Works: Looking Inside Deep Learnings
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 27.17s
+- **Cambios:** docs/knowledge/papers/1705.03921v1.md
+- **Decisiones:** Discard confirmed: general DL theory overview with no finance/trading method; does not map to RF train_model.py, VADER analyzer.py, build_features.py, evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ICRI-CI overview of why/when DL works, geometry/interpretability; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0440 — Evaluate paper: Why & When Deep Learning Works: Looking Inside Deep Learnings
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 25.90s
+- **Cambios:** docs/knowledge/papers/1705.03921v1.md
+- **Decisiones:** Discard verified: general DL expressiveness/interpretability overview with no market data, feature, sentiment or backtest method for RF+VADER >2%/5d pipeline; note contained matching expanded discard justification, verified against abstract and train_model.py/analyzer.py.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Intel ICRI-CI overview on why/when DL works, geometry/interpretability, no finance task; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0441 — Evaluate paper: BDLOB: Bayesian Deep Convolutional Neural Networks for Limit Order Books
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.58s
+- **Cambios:** docs/knowledge/papers/1811.10041v1.md
+- **Decisiones:** Adapt (corrected from prefilled adopt): no LOB feed/intraday CNN for 5d RF+VADER pipeline, but MC-dropout uncertainty for position-sizing already implemented in inversion/confidence/bayesian_dropout.py citing this paper.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; BDLOB MC-dropout on LOB CNN; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0441 — Evaluate paper: BDLOB: Bayesian Deep Convolutional Neural Networks for Limit Order Books
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 10.56s
+- **Cambios:** docs/knowledge/papers/1811.10041v1.md
+- **Decisiones:** Adapt: LOB CNN not adoptable (daily >2%/5d RF+VADER, no tick feed); MC-dropout uncertainty gating already in inversion/confidence/bayesian_dropout.py citing 1811.10041
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; BDLOB LOB CNN + MC-dropout uncertainty for sizing; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0441 — Evaluate paper: BDLOB: Bayesian Deep Convolutional Neural Networks for Limit Order Books
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 13.43s
+- **Cambios:** docs/knowledge/papers/1811.10041v1.md
+- **Decisiones:** Adapt verified (corrected from adopt): LOB CNN discarded - project has daily features for >2%/5d on 7 tickers, no LOB/tick feed; transferable MC-dropout posterior uncertainty already implemented in inversion/confidence/bayesian_dropout.py citing this paper (MCDropoutPredictor), usable as uncertainty gating in confidence/risk, not main RF in train_model.py.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; BDLOB Bayesian CNN on LSE limit order books, MC-dropout uncertainty for sizing/skipping; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0441 — Evaluate paper: BDLOB: Bayesian Deep Convolutional Neural Networks for Limit Order Books
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 13.67s
+- **Cambios:** docs/knowledge/papers/1811.10041v1.md
+- **Decisiones:** Adapt stands: LOB CNN not adoptable (no tick/LOB feed, daily >2%/5d task), but MC-dropout uncertainty already implemented in inversion/confidence/bayesian_dropout.py citing this paper; complements RF predict_proba in train_model.py
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Bayesian CNN on LSE limit order books, MC-dropout uncertainty for position sizing; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0442 — Evaluate paper: Chord Label Personalization through Deep Learning of Integrated Harmonic Interval-based Represent...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.21s
+- **Cambios:** docs/knowledge/papers/1706.09552v1.md
+- **Decisiones:** Discard: music chord estimation personalization, unrelated to RF+VADER stock pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; chord label personalization from audio; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0442 — Evaluate paper: Chord Label Personalization through Deep Learning of Integrated Harmonic Interval-based Represent...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.58s
+- **Cambios:** docs/knowledge/papers/1706.09552v1.md
+- **Decisiones:** Discard: MIR chord estimation does not map to RF+VADER >2%/5d pipeline, features/evaluation/backtest/risk; note concurrently expanded to same justification
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; music chord personalization, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0443 — Evaluate paper: A Brief Survey of Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.58s
+- **Cambios:** docs/knowledge/papers/1708.05866v2.md
+- **Decisiones:** Discard (corrected from adapt): generic DRL survey with no trading MDP/reward/costs; core RF+VADER supervised pipeline has no RL execution layer, auxiliary rl/ already based on trading-specific papers.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; generic DRL survey visual/robotics; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0443 — Evaluate paper: A Brief Survey of Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 14.68s
+- **Cambios:** docs/knowledge/papers/1708.05866v2.md
+- **Decisiones:** Discard corrected from pre-filled adapt: no market state/reward/cost/backtest method for supervised RF+VADER >2%/5d pipeline; auxiliary inversion/rl educational modules cite trading-specific 1807.02787/2106.16088 not this survey; note contained matching corrected discard justification verified against abstract and code.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; generic DRL survey (DQN/TRPO/A3C, pixels/robotics), no trading MDP; decision=discard (corrected from adapt); gate green
+```
+
+</details>
+
+## PAPER-0443 — Evaluate paper: A Brief Survey of Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 16.51s
+- **Cambios:** docs/knowledge/papers/1708.05866v2.md
+- **Decisiones:** Discard correcting pre-filled adapt: supervised RF+VADER >2%/5d pipeline has no RL execution layer to adapt to; inversion/rl already cites trading-specific papers; generic visual DRL survey adds no actionable method for train_model.py, build_features.py, analyzer.py, evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; general DRL survey DQN/TRPO/A2C visual/video-games/robotics, no trading MDP/reward/results; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0443 — Evaluate paper: A Brief Survey of Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 16.61s
+- **Cambios:** docs/knowledge/papers/1708.05866v2.md
+- **Decisiones:** Discard (corrected from pre-filled adapt): no trading MDP/method; supervised RF pipeline has no RL layer; rl/drl_trading.py implements different paper 1807.02787
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; general DRL survey (DQN/TRPO/A3C, vision/games/robotics); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0444 — Evaluate paper: A physics-assisted deep neural network-based closure framework for velocity gradient dynamics in ...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 8.34s
+- **Cambios:** docs/knowledge/papers/2607.21152v1.md
+- **Decisiones:** Discard: fluid-dynamics turbulence closure, unrelated to RF+VADER stock pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; physics DNN closure compressible turbulence; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0444 — Evaluate paper: A physics-assisted deep neural network-based closure framework for velocity gradient dynamics in ...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 12.06s
+- **Cambios:** docs/knowledge/papers/2607.21152v1.md
+- **Decisiones:** Discard: fluid-dynamics H-EHEE closure does not map to RF+VADER >2%/5d pipeline or evaluation/backtest/risk; topic tag is keyword artefact
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; compressible turbulence DNN closure vs DNS, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0444 — Evaluate paper: A physics-assisted deep neural network-based closure framework for velocity gradient dynamics in ...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 12.32s
+- **Cambios:** docs/knowledge/papers/2607.21152v1.md
+- **Decisiones:** Discard verified: fluid-dynamics H-EHEE tensor closure (physics.flu-dyn), no financial data/features/sentiment/RF/backtest/risk mapping; topic tag is keyword artefact; note contained matching expanded discard justification.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; physics-assisted DNN closure for compressible turbulent velocity gradients vs DNS; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0445 — Evaluate paper: ScreenerNet: Learning Self-Paced Curriculum for Deep Neural Networks
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.20s
+- **Cambios:** docs/knowledge/papers/1801.00904v4.md
+- **Decisiones:** Discard (corrected from adapt): attachable DNN curriculum screener validated only on vision/CartPole; no transfer to RandomForest train_model.py or noisy 5d labels.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ScreenerNet self-paced curriculum DNN vision/CartPole; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0446 — Evaluate paper: Classifying Options for Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 10.80s
+- **Cambios:** docs/knowledge/papers/1604.08153v3.md
+- **Decisiones:** Discard (corrected from adapt): options+DQN transfer study with no trading MDP/evaluation; core is supervised RF, auxiliary rl/ uses no options.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; hierarchical options DQN subtask transfer; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0446 — Evaluate paper: Classifying Options for Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 15.75s
+- **Cambios:** docs/knowledge/papers/1604.08153v3.md
+- **Decisiones:** Discard corrected from pre-filled adapt: RL options (temporal abstraction, not financial options) with no market MDP/reward/costs/backtest for supervised RF+VADER >2%/5d pipeline; auxiliary inversion/rl cites trading-specific papers, no options/hierarchy; note contained matching corrected discard verified.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; hierarchical RL options framework with DQN option heads/supervisory network, transfer across subtasks, no trading task; decision=discard (corrected from adapt); gate green
+```
+
+</details>
+
+## PAPER-0446 — Evaluate paper: Classifying Options for Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 17.33s
+- **Cambios:** docs/knowledge/papers/1604.08153v3.md
+- **Decisiones:** Discard correcting pre-filled adapt: supervised RF+VADER >2%/5d in train_model.py/build_features.py/analyzer.py has no options/execution layer; inversion/rl has no options/hierarchy and does not cite 1604.08153; no mapping to evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; hierarchical RL options framework + DQN option heads/supervisory network, subtask positive/negative transfer and sample complexity, no trading task; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0446 — Evaluate paper: Classifying Options for Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 15.68s
+- **Cambios:** docs/knowledge/papers/1604.08153v3.md
+- **Decisiones:** Discard (corrected from pre-filled adapt): RL options != financial options; no trading MDP; supervised RF pipeline has no hierarchical execution layer; inversion/rl/ cites other papers, not 1604.08153
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; RL options framework + DQN option heads, subtask transfer study; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0447 — Evaluate paper: Explainable Deep Learning: A Field Guide for the Uninitiated
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.86s
+- **Cambios:** docs/knowledge/papers/2004.14545v2.md
+- **Decisiones:** Discard (corrected from adapt): generic DNN explainability guide; RF attribution already covered by SHAP TreeExplainer in explain_shap.py.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; XDL field guide taxonomy for DNNs; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0447 — Evaluate paper: Explainable Deep Learning: A Field Guide for the Uninitiated
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.35s
+- **Cambios:** docs/knowledge/papers/2004.14545v2.md
+- **Decisiones:** Discard (corrected from pre-filled adapt): DNN explanation taxonomy has no finance method; attribution need already met by SHAP TreeExplainer in inversion/models/explain_shap.py on RF from train_model.py
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; field guide to explainable deep learning taxonomy/evaluation; decision=discard; gate green
+```
+
+</details>
