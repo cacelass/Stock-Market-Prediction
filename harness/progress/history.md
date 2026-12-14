@@ -33910,3 +33910,483 @@ Reviewed abstract; biased roulette wheel (10980 Riga casino spins, OU pocket-fre
 ```
 
 </details>
+
+## PAPER-0397 — Evaluate paper: Biased Roulette Wheel: A Quantitative Trading Strategy Approach
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 17.62s
+- **Cambios:** docs/knowledge/papers/1609.09601v1.md
+- **Decisiones:** Discard verified: casino roulette pocket-frequency OU process does not map to OHLCV/VADER features or >2%/5d RF target in train_model.py; walk-forward/Kelly already in backtest/risk modules, no new methodology
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; roulette OU bias + flat vs Kelly short-term; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0397 — Evaluate paper: Biased Roulette Wheel: A Quantitative Trading Strategy Approach
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 14.56s
+- **Cambios:** docs/knowledge/papers/1609.09601v1.md
+- **Decisiones:** Discard confirmed (concurrent note edit matches my judgment): roulette pocket-frequency OU has no analogue in OHLCV/VADER features, Kelly+walk-forward already in inversion/risk and inversion/backtest
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; biased roulette OU/flat-vs-Kelly betting; decision=discard; note concurrently updated with matching discard (verified kelly/walk_forward files exist); gate green
+```
+
+</details>
+
+## PAPER-0398 — Evaluate paper: IT Strategic alignment in the decentralized finance (DeFi): CBDC and digital currencies
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 8.00s
+- **Cambios:** docs/knowledge/papers/2405.10678v1.md
+- **Decisiones:** Discard: organisational IT-alignment literature review, no predictive dataset/model/feature/evaluation applicable to RF+VADER equity pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; SLR on IT strategic alignment in DeFi/CBDC; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0398 — Evaluate paper: IT Strategic alignment in the decentralized finance (DeFi): CBDC and digital currencies
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 10.53s
+- **Cambios:** docs/knowledge/papers/2405.10678v1.md
+- **Decisiones:** Discard verified: SLR on Henderson/Luftman alignment in DeFi/CBDC, no predictive methodology/dataset; no hook in features/sentiment/evaluation/backtest/risk for 7 equity tickers RF+VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; SLR IT alignment DeFi/CBDC; decision=discard; gate green, note already updated concurrently verified
+```
+
+</details>
+
+## PAPER-0398 — Evaluate paper: IT Strategic alignment in the decentralized finance (DeFi): CBDC and digital currencies
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.20s
+- **Cambios:** docs/knowledge/papers/2405.10678v1.md
+- **Decisiones:** Discard: SLR on Henderson/Venkatraman IT alignment in DeFi has no feature/model/evaluation applicable to RF+VADER equity pipeline in build_features/train_model/analyzer/evaluation/backtest/risk; pre-existing/concurrent note justification verified correct
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; SLR on IT strategic alignment in DeFi/CBDC, no predictive ML methodology; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0399 — Evaluate paper: International Trade Finance from the Origins to the Present: Market Structures, Regulation and Go...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 10.96s
+- **Cambios:** docs/knowledge/papers/2009.08668v1.md
+- **Decisiones:** Discard: history/governance of trade finance (bills of exchange, London centre, Bretton Woods) offers no method applicable to RF+VADER >2%/5d pipeline for 7 US equities; pre-existing discard confirmed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; historical chapter on international trade finance Middle Ages-present, no predictive model/feature/backtest; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0399 — Evaluate paper: International Trade Finance from the Origins to the Present: Market Structures, Regulation and Go...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 20.16s
+- **Cambios:** docs/knowledge/papers/2009.08668v1.md
+- **Decisiones:** Discard confirmed (note updated concurrently, verified decision matches): history with no predictive dataset/feature/model/evaluation for RF+VADER equity pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; economic history of trade finance Middle Ages to present; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0399 — Evaluate paper: International Trade Finance from the Origins to the Present: Market Structures, Regulation and Go...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 22.02s
+- **Cambios:** docs/knowledge/papers/2009.08668v1.md
+- **Decisiones:** Discard verified: historical narrative on bills of exchange/centralisation, no predictive methodology/feature/eval for RF+VADER >2%/5d pipeline in features/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; history of trade finance Middle Ages-present; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0399 — Evaluate paper: International Trade Finance from the Origins to the Present: Market Structures, Regulation and Go...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 19.22s
+- **Cambios:** docs/knowledge/papers/2009.08668v1.md
+- **Decisiones:** Discard verified: historical narrative on bills of exchange/London centralisation has no feature/model/eval for RF+VADER 7-equity >2%/5d pipeline in build_features/train_model/analyzer/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; history of international trade finance Middle Ages to present, no predictive methodology; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0400 — Evaluate paper: Rational Finance Approach to Behavioral Option Pricing
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.48s
+- **Cambios:** docs/knowledge/papers/2005.05310v1.md
+- **Decisiones:** Discard: derivatives pricing under heterogeneous mean-return views, no options-chain/IV input or directional feature in RF+VADER pipeline; pre-existing discard confirmed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; behavioural option-pricing theory (Shefrin 2008 + transaction costs), no dataset/classifier/backtest for equities; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0400 — Evaluate paper: Rational Finance Approach to Behavioral Option Pricing
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.78s
+- **Cambios:** docs/knowledge/papers/2005.05310v1.md
+- **Decisiones:** Discard: rational-dynamics-consistent modification of Shefrin behavioural option pricing is derivative-pricing theory; project has no options chain/implied-vol ingestion in features/backtest/risk and no abstract-proposed feature testable on OHLCV+VADER RF pipeline. Pre-filled discard confirmed.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; theory correction to behavioural option pricing with transaction costs, no options data in pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0401 — Evaluate paper: The rise of digital finance: Financial inclusion or debt trap
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 15.60s
+- **Cambios:** docs/knowledge/papers/2201.09221v1.md
+- **Decisiones:** Discard: household consumer-finance channel not ingested by RF+VADER ticker pipeline; pre-existing discard confirmed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; household digital-finance/debt-trap study (credit participation, MPC), no equity prediction method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0401 — Evaluate paper: The rise of digital finance: Financial inclusion or debt trap
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 26.11s
+- **Cambios:** docs/knowledge/papers/2201.09221v1.md
+- **Decisiones:** Discard confirmed: unit is households/consumers, no equity OHLCV/sentiment/classifier/backtest transferable to RF+VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; household digital finance, credit participation and debt traps; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0401 — Evaluate paper: The rise of digital finance: Financial inclusion or debt trap
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 28.64s
+- **Cambios:** docs/knowledge/papers/2201.09221v1.md
+- **Decisiones:** Discard verified: household-finance channel (credit participation, MPC) with no OHLCV/sentiment/classifier/backtest for 7-ticker RF+VADER >2%/5d pipeline; no feature hook in features/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; digital finance household credit/debt trap; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0401 — Evaluate paper: The rise of digital finance: Financial inclusion or debt trap
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 26.63s
+- **Cambios:** docs/knowledge/papers/2201.09221v1.md
+- **Decisiones:** Discard verified: household credit/consumption unit of analysis, no OHLCV/sentiment/classifier/backtest transferable to RF+VADER features/train_model/analyzer/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; household digital finance/debt-trap study, no equity prediction methodology; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0401 — Evaluate paper: The rise of digital finance: Financial inclusion or debt trap
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 25.47s
+- **Cambios:** docs/knowledge/papers/2201.09221v1.md
+- **Decisiones:** Discard: unit of analysis is households (credit participation, consumption propensity, debt traps), not listed equities; no OHLCV feature, sentiment, classifier, backtest or risk-sizing method transferable to RF+VADER >2%/5d pipeline. Pre-filled discard confirmed.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; household digital-finance/debt-trap study, no equity prediction method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0402 — Evaluate paper: Bank Networks from Text: Interrelations, Centrality and Determinants
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.94s
+- **Cambios:** docs/knowledge/papers/1406.7752v2.md
+- **Decisiones:** Adapt narrowly: rolling co-mention centrality over 7 tickers from existing news corpus as candidate feature in build_features, subject to backtest lift; not adopt for systemic-risk ranking; 7-node sparsity caveat
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; text-to-network co-occurrence + information centrality for European banks 2007-2014, no directional predictive validation; decision=adapt (low priority); gate green
+```
+
+</details>
+
+## PAPER-0402 — Evaluate paper: Bank Networks from Text: Interrelations, Centrality and Determinants
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 10.90s
+- **Cambios:** docs/knowledge/papers/1406.7752v2.md
+- **Decisiones:** Adapt low-priority: not adoptable as systemic-risk ranking, but rolling 7-ticker co-mention centrality is computable from existing news corpus discarded by VADER analyzer.py; test as candidate feature in build_features gated by backtest, near-degenerate with 7 nodes
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; text-to-network bank co-occurrence centrality from 3M news; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0402 — Evaluate paper: Bank Networks from Text: Interrelations, Centrality and Determinants
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 11.23s
+- **Cambios:** docs/knowledge/papers/1406.7752v2.md
+- **Decisiones:** Adapt low-priority exploratory only: rolling co-mention centrality over 7 tickers could be candidate feature via build_features/market_features screened in evaluation before train_model; not adopt bank systemic-risk ranking as directional predictor, 7-node centrality near-degenerate
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; text-to-network co-occurrence + information centrality on 3M bank news articles; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0403 — Evaluate paper: A Scoping Review of ChatGPT Research in Accounting and Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.58s
+- **Cambios:** docs/knowledge/papers/2412.05731v1.md
+- **Decisiones:** Discard corrected: sentiment layer is deliberately VADER+LM lexicon with no LLM dependency; general LLM taxonomy specifies no incremental feature or lift over VADER for >2%/5d RF pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; scoping review of ChatGPT/LLM uses in accounting/finance, no dataset/model/backtest for equity direction; decision=discard (corrected from adapt); gate green
+```
+
+</details>
+
+## PAPER-0404 — Evaluate paper: Re(Visiting) Time Series Foundation Models in Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 11.61s
+- **Cambios:** docs/knowledge/papers/2511.18578v2.md
+- **Decisiones:** Discard: adopting TSFM contradicts paper's own findings (poor zero-shot/off-the-shelf, inconsistent vs strong benchmarks, mixed configs, gross-only gains from finance-native pretraining at huge scale); project is binary >2%/5d RF+VADER with temporal split and walk-forward/benchmark evaluation already; TSFM would need separate primary-model ticket. Pre-filled adopt corrected.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; TSFM empirical eval finds off-the-shelf models poor and not consistently beating benchmarks, warns against uncritical adoption; decision=discard (pre-filled adopt overturned); gate green
+```
+
+</details>
+
+## PAPER-0404 — Evaluate paper: Re(Visiting) Time Series Foundation Models in Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 20.14s
+- **Cambios:** docs/knowledge/papers/2511.18578v2.md
+- **Decisiones:** Discard correcting pre-existing adopt: abstract argues against TSFM adoption, positive path needs massive finance-native pretraining outside project scope, gross portfolio vs binary >2%/5d RF task, benchmark discipline already in evaluation/backtest
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; TSFM empirical evaluation, off-shelf poor, cautions against adoption; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0404 — Evaluate paper: Re(Visiting) Time Series Foundation Models in Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 19.47s
+- **Cambios:** docs/knowledge/papers/2511.18578v2.md
+- **Decisiones:** Discard model adoption: negative TSFM results vs strong benchmarks, excess-return forecasting vs binary >2%/5d RF task, gross vs net; tsfm_baseline surrogate already benchmark-only; concurrent note edit verified correct
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; TSFM empirical eval: off-the-shelf poor, no consistent outperformance vs strong benchmarks; decision=discard (corrected from adopt); gate green
+```
+
+</details>
+
+## PAPER-0404 — Evaluate paper: Re(Visiting) Time Series Foundation Models in Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 17.71s
+- **Cambios:** docs/knowledge/papers/2511.18578v2.md
+- **Decisiones:** Discard corrected from adopt: papers own results warn against adoption; TSFM return forecaster needs massive pretraining/long windows vs binary >2%/5d RF on 7 tickers OHLCV+VADER; gross-only selected gains, no feasible integration
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; TSFM empirical eval off-shelf poor, no consistent benchmark beat; decision=discard; gate green, note corrected concurrently verified
+```
+
+</details>
+
+## PAPER-0405 — Evaluate paper: The financial framework of the sustainability of health universal coverage in Italy. A quantitati...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 10.85s
+- **Cambios:** docs/knowledge/papers/1207.6278v1.md
+- **Decisiones:** Discard verified: health-budget/GDP sustainability model for Italy 2011-2014, no feature/model/eval for RF+VADER 7-equity >2%/5d pipeline in build_features/train_model/analyzer/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Italian public-health financing sustainability index sigma, no equity prediction methodology; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0405 — Evaluate paper: The financial framework of the sustainability of health universal coverage in Italy. A quantitati...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 21.43s
+- **Cambios:** docs/knowledge/papers/1207.6278v1.md
+- **Decisiones:** Discard: health-budget sustainability policy model, domain mismatch with RF+VADER >2%/5d pipeline for 7 US equities; note justification verified
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Italian public-health financing sustainability index sigma 2011-2014, no equity feature/classifier/backtest; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0405 — Evaluate paper: The financial framework of the sustainability of health universal coverage in Italy. A quantitati...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 24.05s
+- **Cambios:** docs/knowledge/papers/1207.6278v1.md
+- **Decisiones:** Discard confirmed: health-budget policy model, no equity feature/classifier/backtest for RF+VADER >2%/5d pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Italian public-health financing sustainability index sigma 2011-2014; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0405 — Evaluate paper: The financial framework of the sustainability of health universal coverage in Italy. A quantitati...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 25.90s
+- **Cambios:** docs/knowledge/papers/1207.6278v1.md
+- **Decisiones:** Discard: fiscal/health-policy sustainability index (differential equations over Italian Stability Program, GDP assumptions) provides no OHLCV feature/sentiment/classifier/backtest for RF+VADER >2%/5d on 7 US equities. Pre-filled discard confirmed, justification expanded (concurrent note verified correct).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; synthetic sigma sustainability index for Italian health financing 2011-2014, no equity method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0405 — Evaluate paper: The financial framework of the sustainability of health universal coverage in Italy. A quantitati...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 26.18s
+- **Cambios:** docs/knowledge/papers/1207.6278v1.md
+- **Decisiones:** Discard verified: public-health financing policy model, no OHLCV/sentiment/classifier/backtest hook in features/train_model/analyzer/evaluation/backtest/risk for 7-ticker >2%/5d RF+VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Italian health coverage sustainability index sigma 2011-2014; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0406 — Evaluate paper: Artificial Intelligence-based Analysis of Change in Public Finance between US and International M...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 8.68s
+- **Cambios:** docs/knowledge/papers/2403.18823v1.md
+- **Decisiones:** Discard verified: sovereign fiscal target mismatch vs 7-equity >2%/5d classification; no operational feature/backtest for build_features/RF train_model/VADER analyzer/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; NN predicts international public finances from US public finances, MSE=2.79 no baseline/feature protocol; decision=discard; gate green
+```
+
+</details>
