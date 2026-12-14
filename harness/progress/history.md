@@ -41526,3 +41526,227 @@ Reviewed abstract; offline RL REM on DQN replay of 60 Atari games, no market exp
 ```
 
 </details>
+
+## PAPER-0510 — Evaluate paper: Directed Policy Gradient for Safe Reinforcement Learning with Human Advice
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 38.77s
+- **Cambios:** docs/knowledge/papers/1808.04096v1.md
+- **Decisiones:** Discard (prefill verified): no finance experiment; project is supervised RF in train_model.py on build_features.py+VADER analyzer.py, no on-policy PG agent or human teacher in loop; checked inversion/rl (numpy DQN/DDQN only, no policy gradient) and inversion/trading (no teacher-override training), safeguards are risk/governor.py+circuit_breakers.py on predicted probabilities - different mechanism from training-time action override.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Directed Policy Gradient safe RL with human teacher override, on-policy, no market experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0510 — Evaluate paper: Directed Policy Gradient for Safe Reinforcement Learning with Human Advice
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 42.72s
+- **Cambios:** docs/knowledge/papers/1808.04096v1.md
+- **Decisiones:** Discard confirmed: no policy-gradient agent or human-in-loop training in project; supervised RF on historical data, risk safeguards are deployment-time on probabilities not training-time overrides. Pre-filled discard verified and expanded.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Directed Policy Gradient lets human teacher override RL agent actions during on-policy training, no market experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0510 — Evaluate paper: Directed Policy Gradient for Safe Reinforcement Learning with Human Advice
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 47.10s
+- **Cambios:** docs/knowledge/papers/1808.04096v1.md
+- **Decisiones:** Discard: no policy-gradient agent or human-in-loop training in inversion/rl (only numpy DQN/DDQN/Dueling); risk governor/circuit_breakers act on RF probabilities at execution, not training-time teacher override; supervised RF train_model.py has no action to override.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Directed Policy Gradient with human teacher override for safe on-policy RL, no finance experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0510 — Evaluate paper: Directed Policy Gradient for Safe Reinforcement Learning with Human Advice
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 47.22s
+- **Cambios:** docs/knowledge/papers/1808.04096v1.md
+- **Decisiones:** Discard: no PG agent or human-advice channel in project (grep policy-gradient/human-advice/teacher in inversion/: none); core supervised RF+VADER, inversion/rl is numpy Q-learning epsilon-greedy not PG, inversion/risk constrains sizing downstream not training-time action override. Note expanded and verified.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Directed Policy Gradient human-teacher override for safe on-policy PG, no finance experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0510 — Evaluate paper: Directed Policy Gradient for Safe Reinforcement Learning with Human Advice
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 52.15s
+- **Cambios:** docs/knowledge/papers/1808.04096v1.md
+- **Decisiones:** Discard: training-time human-directive override for policy-gradient agents; project has no PG agent/teacher loop (supervised RF, VADER is news sentiment). Runtime veto analogue already exists as RiskGovernor/circuit breakers in inversion/risk operating on probabilities, different mechanism.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Directed Policy Gradient with human override for safe on-policy RL, no finance experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0510 — Evaluate paper: Directed Policy Gradient for Safe Reinforcement Learning with Human Advice
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 49.38s
+- **Cambios:** docs/knowledge/papers/1808.04096v1.md
+- **Decisiones:** Discard: no PG agent or human-teacher loop in project (verified grep inversion/rl/, VADER is news sentiment not directives); runtime veto already exists differently in risk/governor.py+circuit_breakers.py on RF probabilities
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Directed Policy Gradient with human teacher override for safe on-policy RL, no finance experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0510 — Evaluate paper: Directed Policy Gradient for Safe Reinforcement Learning with Human Advice
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 39.52s
+- **Cambios:** docs/knowledge/papers/1808.04096v1.md
+- **Decisiones:** Discard: no policy-gradient agent or human teacher loop in inversion/rl/trading (verified grep), supervised RF offline; safety analogue already runtime governor/circuit_breakers on probabilities, not training-time override; VADER is news sentiment not directives
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Directed Policy Gradient human-override on-policy PG, no market experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0510 — Evaluate paper: Directed Policy Gradient for Safe Reinforcement Learning with Human Advice
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 45.01s
+- **Cambios:** docs/knowledge/papers/1808.04096v1.md
+- **Decisiones:** Discard: no on-policy PG agent or human teacher loop in supervised RF+VADER pipeline; runtime safeguards already in inversion/risk/governor.py and circuit_breakers.py on predicted probabilities
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Directed Policy Gradient for safe RL with human override, no market experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0520 — Evaluate paper: Comparison and Unification of Three Regularization Methods in Batch Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 24.55s
+- **Cambios:** docs/knowledge/papers/2109.08134v1.md
+- **Decisiones:** Discard (prefill verified/expanded): batch-RL transition-model regularization for poorly explored state-action pairs has no analogue in supervised RF (train_model.py already max_depth=5/min_samples_leaf=50/sqrt+calibration on build_features.py+VADER analyzer.py); checked inversion/rl (numpy educational DQN/DDQN, no batch dataset/transition matrix/policy) and inversion/trading+evaluation (consume RF probabilities) - nothing to apply weighted-transition regularization to.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; unification of 3 batch-RL regularization methods as weighted transition matrix across MDPs/data-collection policies, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0520 — Evaluate paper: Comparison and Unification of Three Regularization Methods in Batch Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 31.16s
+- **Cambios:** docs/knowledge/papers/2109.08134v1.md
+- **Decisiones:** Discard confirmed: poorly-explored state-action pairs/MDP transition regularization does not transfer to supervised RF (already shallow depth=5/min_leaf=50 in train_model.py); inversion/rl has no batch transition model. Note concurrently expanded to same discard; verified against abstract/code.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; unification of three batch-RL regularization methods via weighted transition matrix across generic MDPs, no markets; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0520 — Evaluate paper: Comparison and Unification of Three Regularization Methods in Batch Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 30.61s
+- **Cambios:** docs/knowledge/papers/2109.08134v1.md
+- **Decisiones:** Discard: batch/offline RL transition-matrix regularization inapplicable to supervised RF (depth5/leaf50/sqrt+calibration in train_model.py); rl/ is online toy DQN, no batch MDP
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; batch-RL regularization unification via weighted transition matrix, no market experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0520 — Evaluate paper: Comparison and Unification of Three Regularization Methods in Batch Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 33.06s
+- **Cambios:** docs/knowledge/papers/2109.08134v1.md
+- **Decisiones:** Discard: supervised RF regularization is max_depth/min_samples_leaf in train_model.py; inversion/rl has no batch dataset/transition policy; market_regime.py transition matrix is descriptive regime persistence without actions/rewards, not a regularized MDP policy.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; batch RL regularization unified as weighted-average transition matrix across MDPs, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0520 — Evaluate paper: Comparison and Unification of Three Regularization Methods in Batch Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 27.59s
+- **Cambios:** docs/knowledge/papers/2109.08134v1.md
+- **Decisiones:** Discard: presupposes batch MDP with poorly explored state-action pairs and learned transition model; project is supervised RF (verified max_depth=5,min_samples_leaf=50,max_features=sqrt). inversion/rl has no batch dataset/transition model; market_regime.py 5x5 transition matrix is descriptive GMM regime chain, not batch-RL MDP. Verified pre-existing discard correct.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; batch-RL regularization unified via weighted-average transition matrix across MDPs, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0522 — Evaluate paper: Language-Conditioned Reinforcement Learning to Solve Misunderstandings with Action Corrections
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 10.67s
+- **Cambios:** docs/knowledge/papers/2211.10168v1.md
+- **Decisiones:** Discard: robotics instruction-following with synthetic-instructor correction benchmarks; project text path is VADER news sentiment aggregated daily (sentiment/analyzer.py) into supervised RF features, no dialogue/instructor/correction loop or language-conditioned policy. Topic tag reinforcement learning portfolio unsupported by content.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; language-conditioned RL for robotic instruction-following/action repair with synthetic instructor, no finance; decision=discard; gate green
+```
+
+</details>
