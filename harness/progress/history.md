@@ -38566,3 +38566,195 @@ Reviewed abstract; layer-specific curvature-adaptive LR optimizer for deep nets 
 ```
 
 </details>
+
+## PAPER-0468 — Evaluate paper: Layer-Specific Adaptive Learning Rates for Deep Networks
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 366.76s (0:06:06)
+- **Cambios:** docs/knowledge/papers/1510.04609v1.md
+- **Decisiones:** Discard: RF in train_model.py has no layers/backprop/learning rate; no gradient-trained component in evaluation/backtest/risk to apply image-benchmark optimizer to
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; per-layer adaptive-LR deep-net optimizer validated on MNIST/CIFAR10/ImageNet only; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0469 — Evaluate paper: Convex Dominance in Deep Learning I: A Scaling Law of Loss and Learning Rate
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 245.83s (0:04:05)
+- **Cambios:** docs/knowledge/papers/2602.07145v1.md
+- **Decisiones:** Discard DL optimisation theory - RF/HGB in train_model.py has no gradient loss landscape, LR schedule or scaling law; Optuna over tree hyperparams is unrelated; no gradient-trained net in features/models/sentiment/evaluation/backtest/risk. Specific justification in note verified and kept.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; weakly-convex DL dynamics and LR/loss scaling laws (80x horizon, 70x model size), no financial experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0469 — Evaluate paper: Convex Dominance in Deep Learning I: A Scaling Law of Loss and Learning Rate
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 289.93s (0:04:49)
+- **Cambios:** docs/knowledge/papers/2602.07145v1.md
+- **Decisiones:** Discard: RF/HGB ensemble in train_model.py has no gradient loss landscape, LR schedule or deep model scaling; Optuna tunes tree hyperparameters, not SGD. No applicability to features/sentiment/evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; convex-dominance theory and LR/loss scaling laws (80x horizon, 70x size) for deep learning optimisation, no financial experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0469 — Evaluate paper: Convex Dominance in Deep Learning I: A Scaling Law of Loss and Learning Rate
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 326.64s (0:05:26)
+- **Cambios:** docs/knowledge/papers/2602.07145v1.md
+- **Decisiones:** Discard: RF/HGB ensemble has no gradient/LR schedule/loss landscape; Optuna tunes trees in train_model.py, no DL hook in evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; weakly-convex DL dynamics scaling laws for LR vs horizon/model-size, theory only; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0469 — Evaluate paper: Convex Dominance in Deep Learning I: A Scaling Law of Loss and Learning Rate
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 309.53s (0:05:09)
+- **Cambios:** docs/knowledge/papers/2602.07145v1.md
+- **Decisiones:** Discard: optimisation theory for gradient-trained deep nets; train_model.py RF/HGB tuned via Optuna tree hyperparams, no loss-landscape LR scaling law applies to features/sentiment/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; weakly-convex DL loss dynamics yielding LR scaling laws extrapolating 80x horizon/70x model size, no financial method, RF has no SGD LR schedule; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0469 — Evaluate paper: Convex Dominance in Deep Learning I: A Scaling Law of Loss and Learning Rate
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 326.93s (0:05:26)
+- **Cambios:** docs/knowledge/papers/2602.07145v1.md
+- **Decisiones:** Discard: theory for gradient-trained deep nets; RF Optuna tunes depth/leaf/estimators, no LR schedule/loss landscape; no financial experiment
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; convex-dominance scaling law of loss/LR for deep learning optimization; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0469 — Evaluate paper: Convex Dominance in Deep Learning I: A Scaling Law of Loss and Learning Rate
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 284.53s (0:04:44)
+- **Cambios:** docs/knowledge/papers/2602.07145v1.md
+- **Decisiones:** Discard: DL optimisation theory on weakly-convex loss/LR scaling across horizon/model size; production RF (Optuna over depth/leaf/estimators) has no gradient loss landscape or LR schedule to apply. Pre-existing discard note verified against abstract and code.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; convex dominance scaling law of loss and learning rate for deep learning theory, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0469 — Evaluate paper: Convex Dominance in Deep Learning I: A Scaling Law of Loss and Learning Rate
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 205.29s (0:03:25)
+- **Cambios:** docs/knowledge/papers/2602.07145v1.md
+- **Decisiones:** Discard: RF hyperparameters tuned via Optuna over tree params, no gradient loss landscape or LR schedule; no gradient-trained DL component in production/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; convex-dynamics scaling laws for DL learning rates (80x horizon, 70x model size), no financial experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0469 — Evaluate paper: Convex Dominance in Deep Learning I: A Scaling Law of Loss and Learning Rate
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 246.16s (0:04:06)
+- **Cambios:** docs/knowledge/papers/2602.07145v1.md
+- **Decisiones:** Discard: trees in train_model.py have no SGD loss landscape/LR schedule; Optuna tunes depth/estimators, HGB lr fixed 0.1; no DL in evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; convex-dominance LR scaling laws for gradient-trained deep nets, no finance method; decision=discard verified against train_model.py RF pipeline; gate green
+```
+
+</details>
+
+## PAPER-0469 — Evaluate paper: Convex Dominance in Deep Learning I: A Scaling Law of Loss and Learning Rate
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 272.42s (0:04:32)
+- **Cambios:** docs/knowledge/papers/2602.07145v1.md
+- **Decisiones:** Discard: RF in train_model.py has no loss landscape/LR schedule; theory for SGD deep nets does not transfer to tabular RF+VADER, features, evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; deep-learning convex dominance and LR scaling laws, no gradient-trained model in RF pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0469 — Evaluate paper: Convex Dominance in Deep Learning I: A Scaling Law of Loss and Learning Rate
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 303.01s (0:05:03)
+- **Cambios:** docs/knowledge/papers/2602.07145v1.md
+- **Decisiones:** Discard: DL optimisation theory with no financial experiment inapplicable to tabular RF/VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; convex-dominance LR/loss scaling laws for gradient-trained deep nets, RF has no gradient loss landscape/LR schedule (Optuna over trees); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0470 — Evaluate paper: Multi-annotator Deep Learning: A Probabilistic Framework for Classification
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 101.93s (0:01:41)
+- **Cambios:** docs/knowledge/papers/2304.02539v2.md
+- **Decisiones:** Discard - project target is single deterministic market-derived label (>2%/5d), no annotators/identities/multiple labels; VADER sentiment is deterministic lexicon scoring; market stochasticity is not annotator corruption; RF is not end-to-end DL. Pre-filled generic adapt corrected.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MaDL jointly trains ground-truth+annotator-performance deep models for noisy crowdworker labels; decision=discard (corrected from pre-filled adapt); gate green
+```
+
+</details>
