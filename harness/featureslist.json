@@ -7858,10 +7858,11 @@
         "Value-add decision (adopt/adapt/discard) documented in the paper note",
         "If adopted, methodology linked to a feature, model or evaluation in the project"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [],
-      "started": "2026-12-10",
-      "review_rounds": 0
+      "started": "2026-12-14",
+      "review_rounds": 0,
+      "closed": "2026-12-14"
     },
     {
       "id": "PAPER-0462",
@@ -7872,10 +7873,11 @@
         "Value-add decision (adopt/adapt/discard) documented in the paper note",
         "If adopted, methodology linked to a feature, model or evaluation in the project"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [],
       "started": "2026-12-10",
-      "review_rounds": 0
+      "review_rounds": 0,
+      "closed": "2026-12-14"
     },
     {
       "id": "PAPER-0463",
@@ -7886,10 +7888,11 @@
         "Value-add decision (adopt/adapt/discard) documented in the paper note",
         "If adopted, methodology linked to a feature, model or evaluation in the project"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [],
-      "started": "2026-12-10",
-      "review_rounds": 0
+      "started": "2026-12-14",
+      "review_rounds": 0,
+      "closed": "2026-12-14"
     },
     {
       "id": "PAPER-0464",
@@ -7900,10 +7903,11 @@
         "Value-add decision (adopt/adapt/discard) documented in the paper note",
         "If adopted, methodology linked to a feature, model or evaluation in the project"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [],
-      "started": "2026-12-10",
-      "review_rounds": 0
+      "started": "2026-12-14",
+      "review_rounds": 0,
+      "closed": "2026-12-14"
     },
     {
       "id": "PAPER-0465",
@@ -7914,10 +7918,11 @@
         "Value-add decision (adopt/adapt/discard) documented in the paper note",
         "If adopted, methodology linked to a feature, model or evaluation in the project"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [],
-      "started": "2026-12-10",
-      "review_rounds": 0
+      "started": "2026-12-14",
+      "review_rounds": 0,
+      "closed": "2026-12-14"
     },
     {
       "id": "PAPER-0466",
@@ -7928,10 +7933,11 @@
         "Value-add decision (adopt/adapt/discard) documented in the paper note",
         "If adopted, methodology linked to a feature, model or evaluation in the project"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [],
-      "started": "2026-12-10",
-      "review_rounds": 0
+      "started": "2026-12-14",
+      "review_rounds": 0,
+      "closed": "2026-12-14"
     },
     {
       "id": "PAPER-0467",
@@ -7942,10 +7948,11 @@
         "Value-add decision (adopt/adapt/discard) documented in the paper note",
         "If adopted, methodology linked to a feature, model or evaluation in the project"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [],
-      "started": "2026-12-10",
-      "review_rounds": 0
+      "started": "2026-12-14",
+      "review_rounds": 0,
+      "closed": "2026-12-14"
     },
     {
       "id": "PAPER-0468",
@@ -7956,10 +7963,11 @@
         "Value-add decision (adopt/adapt/discard) documented in the paper note",
         "If adopted, methodology linked to a feature, model or evaluation in the project"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [],
-      "started": "2026-12-10",
-      "review_rounds": 0
+      "started": "2026-12-14",
+      "review_rounds": 0,
+      "closed": "2026-12-14"
     },
     {
       "id": "PAPER-0469",

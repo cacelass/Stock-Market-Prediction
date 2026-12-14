@@ -37382,3 +37382,1187 @@ Reviewed abstract; original DQN CNN on raw Atari pixels, no finance/OHLCV/label/
 ```
 
 </details>
+
+## PAPER-0461 — Evaluate paper: The Peril of Popular Deep Learning Uncertainty Estimation Methods
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 48.50s
+- **Cambios:** docs/knowledge/papers/2112.05000v1.md
+- **Decisiones:** Adapt: require empirical OOD/regime-shift verification of ensemble disagreement/calibrated proba before use in backtest/evaluation/risk gating; discard GP/BNN/MCDropout models for tabular RF pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; GP flags OOD but BNN/MC-dropout do not; production RF has no DL UE to adopt, lesson is OOD verification for uncertainty gates; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0461 — Evaluate paper: The Peril of Popular Deep Learning Uncertainty Estimation Methods
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 43.62s
+- **Cambios:** docs/knowledge/papers/2112.05000v1.md
+- **Decisiones:** Adapt (narrowed, corrected from generic prefill): do NOT adopt GP/BNN/MCDropout (no DL in production RF train_model.py); adapt only OOD-verification lesson - RF vote share/conformal in models/conformal.py,gates/conformal_gate.py and ensemble disagreement in backtest/uncertainty.py must be shown to degrade/flag under regime shift, gated by PSI drift in features/feature_selector.py, before use in evaluation/risk sizing.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; GP flags OOD but BNN/MCDropout do not; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0461 — Evaluate paper: The Peril of Popular Deep Learning Uncertainty Estimation Methods
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 56.32s
+- **Cambios:** docs/knowledge/papers/2112.05000v1.md
+- **Decisiones:** Adapt OOD-verification lesson for uncertainty gating in inversion/backtest/uncertainty.py, evaluation and risk; discard GP/BNN/MCDropout models themselves - production is tabular RF (train_calibrated_rf isotonic + ensemble in train_model.py) with VADER, no DL. Must empirically show uncertainty rises on OOD/regime-shift periods before trusting it for sizing.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; GP flags OOD but BNN/MC-dropout do not, DL UE methods overconfident under shift; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0461 — Evaluate paper: The Peril of Popular Deep Learning Uncertainty Estimation Methods
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 70.71s (0:01:10)
+- **Cambios:** docs/knowledge/papers/2112.05000v1.md
+- **Decisiones:** Adapt narrowly (evaluation-only): do not adopt GP/BNN/MC-dropout for tabular RF in train_model.py; adapt OOD/regime-shift verification of calibrated RF proba, conformal sets (models/conformal.py) and ensemble disagreement before trusting uncertainty gates/sizing in backtest/uncertainty.py, evaluation/*, risk/*. Note decision verified/corrected vs pre-filled generic adapt.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; GP spikes OOD but BNN/MC-dropout do not, DL UE can be overconfident under shift; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0461 — Evaluate paper: The Peril of Popular Deep Learning Uncertainty Estimation Methods
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 75.28s (0:01:15)
+- **Cambios:** docs/knowledge/papers/2112.05000v1.md
+- **Decisiones:** Adapt cautionary OOD-verification lesson for uncertainty gating in backtest/evaluation/risk; discard GP/BNN/MCDropout models for RF+VADER pipeline; corrected pre-filled calibrated-confidence rationale
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL uncertainty methods fail OOD (GP ok, BNN/MCDropout not); decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0461 — Evaluate paper: The Peril of Popular Deep Learning Uncertainty Estimation Methods
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 86.09s (0:01:26)
+- **Cambios:** docs/knowledge/papers/2112.05000v1.md
+- **Decisiones:** Adapt OOD-verification caution for uncertainty gating in backtest/evaluation/risk; discard DL UE models (GP/BNN/MCDropout) - production model is tabular RandomForest+isotonic calibration in train_model.py, no deep net to apply them to. Pre-existing adapt decision verified against abstract and code and kept.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; GP high uncertainty on OOD but BNN/MCDropout fail to flag OOD; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0461 — Evaluate paper: The Peril of Popular Deep Learning Uncertainty Estimation Methods
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 84.47s (0:01:24)
+- **Cambios:** docs/knowledge/papers/2112.05000v1.md
+- **Decisiones:** Adapt OOD-verification lesson for uncertainty gating in backtest/evaluation/risk; discard DL UE models for RF+VADER pipeline (no DL, calibrated RF in train_model.py)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; GP flags OOD but BNN/MC-dropout do not, caution for UE gating; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0461 — Evaluate paper: The Peril of Popular Deep Learning Uncertainty Estimation Methods
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 86.03s (0:01:26)
+- **Cambios:** docs/knowledge/papers/2112.05000v1.md
+- **Decisiones:** Adapted as cautionary OOD-verification protocol for inversion/backtest/uncertainty.py, inversion/confidence/uncertainty.py and inversion/risk/sizing_uncertainty.py; discarded GP/BNN/MCDropout models themselves - no deep net in train_model.py RF pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; GP flags OOD but BNN/MC-dropout do not, DL UE models don't fit RF+VADER, adapt OOD verification for uncertainty gating; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0461 — Evaluate paper: The Peril of Popular Deep Learning Uncertainty Estimation Methods
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 98.01s (0:01:38)
+- **Cambios:** docs/knowledge/papers/2112.05000v1.md
+- **Decisiones:** Adapt OOD-verification lesson: verify uncertainty/disagreement scores rise under regime shift before gating in backtest/uncertainty.py; discard GP/BNN/MCDropout models themselves - production model is RF+VADER, no deep net
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL uncertainty methods (BNN/MCDropout) fail to flag OOD while GP does; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0462 — Evaluate paper: An Application of Deep Reinforcement Learning to Algorithmic Trading
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 60.44s (0:01:00)
+- **Cambios:** docs/knowledge/papers/2004.06627v3.md
+- **Decisiones:** Adapt only rigorous Sharpe-aware OOS evaluation for comparing RF/VADER signals in evaluation/backtest; discard TDQN/artificial-trajectory training as production model - project is supervised RF classifier for >2%/5d, and RL agents already exist scoped out (inversion/rl/drl_trading.py, advanced_dqn.py).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; TDQN DQN maximises Sharpe via artificial trajectories + rigorous assessment; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0462 — Evaluate paper: An Application of Deep Reinforcement Learning to Algorithmic Trading
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 82.83s (0:01:22)
+- **Cambios:** docs/knowledge/papers/2004.06627v3.md
+- **Decisiones:** Adapt rigorous Sharpe-aware out-of-sample evaluation for comparing RF signals in evaluation/backtest; discard TDQN and artificial-trajectory training as production replacement
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; TDQN DQN maximising Sharpe on artificial trajectories + rigorous assessment; RF supervised classifier is production model, RL already in inversion/rl/; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0462 — Evaluate paper: An Application of Deep Reinforcement Learning to Algorithmic Trading
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 81.22s (0:01:21)
+- **Cambios:** docs/knowledge/papers/2004.06627v3.md
+- **Decisiones:** Adapt only rigorous Sharpe-aware OOS evaluation for signal comparison in backtest/evaluation; discard TDQN/artificial-trajectory training as replacement for supervised RF+VADER (educational RL exists in inversion/rl but scoped out of production). Note verified: pre-filled execution-layer framing corrected.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; TDQN DRL maximising Sharpe on artificial trajectories; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0462 — Evaluate paper: An Application of Deep Reinforcement Learning to Algorithmic Trading
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 91.48s (0:01:31)
+- **Cambios:** docs/knowledge/papers/2004.06627v3.md
+- **Decisiones:** Adapt narrowly: not TDQN/artificial-trajectory training as production (supervised RF in train_model.py >2%/5d, features build_features.py + VADER analyzer.py; rl/drl_trading.py+advanced_dqn.py already scoped experiments without leakage controls for synthetic trajectories). Adapt rigorous cost-aware OOS Sharpe-style assessment in evaluation/backtest (already commission/slippage, DSR in backtest/overfitting.py) over AUC alone.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; TDQN DQN adapted to stock position choice maximising Sharpe, trained on artificial trajectories from limited history, plus rigorous assessment; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0462 — Evaluate paper: An Application of Deep Reinforcement Learning to Algorithmic Trading
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 95.59s (0:01:35)
+- **Cambios:** docs/knowledge/papers/2004.06627v3.md
+- **Decisiones:** Discard (corrects prefilled adapt): TDQN replaces supervised RF classifier objective in train_model.py rather than complementing it; sizing already in backtest_engine/risk kelly; Sharpe-by-phase and deflated Sharpe already in evaluation/strategy_benchmark.py and backtest/overfitting.py; rl/ already has educational DQN/DDQN/Dueling. No implementable detail on synthetic trajectories/assessment in abstract.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; TDQN Sharpe-max position DRL on synthetic trajectories, assessment unspecified; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0462 — Evaluate paper: An Application of Deep Reinforcement Learning to Algorithmic Trading
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 89.78s (0:01:29)
+- **Cambios:** docs/knowledge/papers/2004.06627v3.md
+- **Decisiones:** Discard: DRL policy replaces supervised RF classifier; existing inversion/rl/ exploratory DQN and evaluation/backtest Sharpe-PBO already cover assessment; unspecified rigorous methodology adds nothing implementable
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; TDQN deep-RL Sharpe maximisation on synthetic trajectories; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0462 — Evaluate paper: An Application of Deep Reinforcement Learning to Algorithmic Trading
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 90.38s (0:01:30)
+- **Cambios:** docs/knowledge/papers/2004.06627v3.md
+- **Decisiones:** Discard TDQN - replaces supervised RF classifier objective (>2% in 5d) with DQN policy on synthetic trajectories; Sharpe already ex-post in backtest_engine, sizing via Kelly in risk/, cost-aware/deflated Sharpe in evaluation/strategy_benchmark and backtest/overfitting; inversion/rl/ already scoped separate DQN experiment. Pre-existing discard verified and kept.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; TDQN DRL choosing position to maximise Sharpe trained on artificial trajectories; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0462 — Evaluate paper: An Application of Deep Reinforcement Learning to Algorithmic Trading
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 109.25s (0:01:49)
+- **Cambios:** docs/knowledge/papers/2004.06627v3.md
+- **Decisiones:** Discard: replaces RF classifier objective/labelling with DQN policy; position sizing already via backtest/Kelly, RL already exploratory in inversion/rl, Sharpe assessment unspecified vs existing benchmark/overfitting
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; TDQN DRL chooses position to maximise Sharpe on synthetic trajectories; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0463 — Evaluate paper: How to Discount Deep Reinforcement Learning: Towards New Dynamic Strategies
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 98.56s (0:01:38)
+- **Cambios:** docs/knowledge/papers/1512.02011v2.md
+- **Decisiones:** Discard: production RF+VADER supervised classification has no discount factor/Bellman target; only rl/ sandbox uses gamma=0.99 and a 2015 generic training trick adds no trading benefit
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DQN discount-factor schedule on generic RL benchmarks, no trading result; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0463 — Evaluate paper: How to Discount Deep Reinforcement Learning: Towards New Dynamic Strategies
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 114.69s (0:01:54)
+- **Cambios:** docs/knowledge/papers/1512.02011v2.md
+- **Decisiones:** Discard: generic RL training trick adds nothing to RF/VADER features, model, evaluation, backtest or risk; revisit only if DRL becomes production with trading benchmark
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; progressive DQN discount-factor schedule on generic RL benchmarks, no trading result and no discount in supervised RF pipeline (gamma only in non-production inversion/rl/); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0463 — Evaluate paper: How to Discount Deep Reinforcement Learning: Towards New Dynamic Strategies
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 125.41s (0:02:05)
+- **Cambios:** docs/knowledge/papers/1512.02011v2.md
+- **Decisiones:** Discard: discount-factor scheduling is internal to deep Q-networks; train_model.py RF has no discount/Bellman target; inversion/rl educational fixed-gamma only
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DQN discount annealing on generic RL benchmarks, no trading result and no DQN in RF production pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0463 — Evaluate paper: How to Discount Deep Reinforcement Learning: Towards New Dynamic Strategies
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 135.66s (0:02:15)
+- **Cambios:** docs/knowledge/papers/1512.02011v2.md
+- **Decisiones:** Discard: production is supervised RF classification with no discount/Bellman target; discount only exists in non-production inversion/rl/* (gamma=0.99) and a generic 2015 DQN trick gives no demonstrated trading benefit to features/model/evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; progressive DQN discount reduces steps on generic RL tasks, no trading result; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0463 — Evaluate paper: How to Discount Deep Reinforcement Learning: Towards New Dynamic Strategies
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 134.24s (0:02:14)
+- **Cambios:** docs/knowledge/papers/1512.02011v2.md
+- **Decisiones:** Discard: generic DQN training trick; production is supervised RF+VADER with no discount/Bellman policy. Only gamma=0.99 in non-production inversion/rl educational agent, no trading benefit shown. Pre-existing discard note verified against abstract and code.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; progressive DQN discount factor schedule, no trading result; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0463 — Evaluate paper: How to Discount Deep Reinforcement Learning: Towards New Dynamic Strategies
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 110.98s (0:01:50)
+- **Cambios:** docs/knowledge/papers/1512.02011v2.md
+- **Decisiones:** Discard: no gamma/Bellman/policy in supervised RF+VADER production; only educational inversion/rl/ fixed gamma=0.99, no demonstrated trading benefit
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; generic DQN discount-factor schedule, no trading result; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0463 — Evaluate paper: How to Discount Deep Reinforcement Learning: Towards New Dynamic Strategies
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 120.34s (0:02:00)
+- **Cambios:** docs/knowledge/papers/1512.02011v2.md
+- **Decisiones:** Discard verified: production RF in train_model.py has no discount/Bellman/policy; only non-production rl/drl_trading.py+advanced_dqn.py use fixed gamma=0.99 and abstract gives no financial evidence to change them, features (build_features.py), sentiment (analyzer.py), evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; progressively increasing DQN discount factor + varying LR reduces steps on generic RL benchmarks, no trading result; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0463 — Evaluate paper: How to Discount Deep Reinforcement Learning: Towards New Dynamic Strategies
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 121.69s (0:02:01)
+- **Cambios:** docs/knowledge/papers/1512.02011v2.md
+- **Decisiones:** Discard: DQN discount-factor scheduling has no analogue in supervised RF train_model.py (no Bellman target/policy); only rl/drl_trading.py+advanced_dqn.py have fixed gamma=0.99 and are non-production educational, generic benchmark gain gives no trading benefit. Verified note discard against abstract and rl code.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; increasing DQN discount schedule on generic RL benchmarks, no trading result; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0463 — Evaluate paper: How to Discount Deep Reinforcement Learning: Towards New Dynamic Strategies
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 126.96s (0:02:06)
+- **Cambios:** docs/knowledge/papers/1512.02011v2.md
+- **Decisiones:** Discard generic DQN discount/LR schedule - no stock/trading result in abstract, production RF classifier has no discount/Bellman/policy; only non-production inversion/rl/ (gamma=0.99 verified) could use it with no demonstrated trading benefit. Pre-existing discard verified and kept.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; progressive DQN discount schedule improves generic RL benchmarks, no trading result; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0464 — Evaluate paper: Deep learning for photoacoustic imaging: a survey
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 132.22s (0:02:12)
+- **Cambios:** docs/knowledge/papers/2008.04221v4.md
+- **Decisiones:** Discard: off-domain medical imaging survey, topic tag is a keyword artefact; no method applicable to features/model/sentiment/evaluation/backtest/risk of RF+VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey of deep learning for photoacoustic medical imaging (cs.CV/eess.IV); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0464 — Evaluate paper: Deep learning for photoacoustic imaging: a survey
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 122.52s (0:02:02)
+- **Cambios:** docs/knowledge/papers/2008.04221v4.md
+- **Decisiones:** Discard: cs.CV/eess.IV medical imaging survey, no tabular price/sentiment task or hook in features/train_model/RF+VADER/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL survey for photoacoustic medical imaging reconstruction-diagnosis, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0464 — Evaluate paper: Deep learning for photoacoustic imaging: a survey
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 137.10s (0:02:17)
+- **Cambios:** docs/knowledge/papers/2008.04221v4.md
+- **Decisiones:** Discard: off-domain medical imaging (cs.CV/eess.IV) - 'deep learning trading' tag is keyword artefact. No stock data, tabular features, RF/VADER, evaluation/backtest/risk applicability.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey of deep learning for photoacoustic medical imaging, no finance/time-series content; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0464 — Evaluate paper: Deep learning for photoacoustic imaging: a survey
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 132.45s (0:02:12)
+- **Cambios:** docs/knowledge/papers/2008.04221v4.md
+- **Decisiones:** Discard: off-domain medical imaging survey, topic tag is keyword artefact; nothing applicable to features/model/sentiment/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL survey for photoacoustic medical imaging reconstruction/diagnosis, no financial time-series method for RF/VADER pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0464 — Evaluate paper: Deep learning for photoacoustic imaging: a survey
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 151.83s (0:02:31)
+- **Cambios:** docs/knowledge/papers/2008.04221v4.md
+- **Decisiones:** Discard: off-domain cs.CV/eess.IV medical imaging survey; keyword topic tag artefact; nothing applies to build_features/train_model RF/VADER/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey of deep learning for photoacoustic medical imaging, no financial data or method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0464 — Evaluate paper: Deep learning for photoacoustic imaging: a survey
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 92.46s (0:01:32)
+- **Cambios:** docs/knowledge/papers/2008.04221v4.md
+- **Decisiones:** Discard off-domain medical-imaging survey (cs.CV/eess.IV); no financial time series, tabular features, or trading evaluation applicable to features/train_model RF/VADER/evaluation/backtest/risk; 'deep learning trading' tag is keyword artefact. Pre-existing discard verified and kept.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey of deep learning for photoacoustic medical imaging reconstruction/diagnosis; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0464 — Evaluate paper: Deep learning for photoacoustic imaging: a survey
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 134.73s (0:02:14)
+- **Cambios:** docs/knowledge/papers/2008.04221v4.md
+- **Decisiones:** Discard: off-domain medical imaging survey (cs.CV/eess.IV); keyword topic tag artefact. No stock/tabular/trading methodology applicable to RF+VADER pipeline in features/models/sentiment/evaluation/backtest/risk. Pre-existing discard note verified against abstract.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; deep learning for photoacoustic medical imaging survey, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0464 — Evaluate paper: Deep learning for photoacoustic imaging: a survey
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 124.74s (0:02:04)
+- **Cambios:** docs/knowledge/papers/2008.04221v4.md
+- **Decisiones:** Discard verified: cs.CV/eess.IV medical imaging survey, 'deep learning trading' tag is keyword artefact; no stock/tabular features/labels for build_features.py, RF train_model.py, VADER analyzer.py, evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey of deep learning for photoacoustic medical imaging reconstruction/diagnosis, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0464 — Evaluate paper: Deep learning for photoacoustic imaging: a survey
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 125.12s (0:02:05)
+- **Cambios:** docs/knowledge/papers/2008.04221v4.md
+- **Decisiones:** Discard: off-domain medical imaging survey, topic tag is keyword artefact; nothing applies to features/RF/VADER/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; deep learning survey for photoacoustic medical imaging, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0464 — Evaluate paper: Deep learning for photoacoustic imaging: a survey
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 123.79s (0:02:03)
+- **Cambios:** docs/knowledge/papers/2008.04221v4.md
+- **Decisiones:** Discard: off-domain medical imaging survey (keyword-ingestion artefact); no tabular feature, RF, sentiment, evaluation, backtest or risk method transfers to train_model.py/build_features.py/analyzer.py pipeline. Verified note discard against abstract.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL survey for photoacoustic medical imaging reconstruction-diagnosis, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0465 — Evaluate paper: Model-Based Regularization for Deep Reinforcement Learning with Transcoder Networks
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 78.90s (0:01:18)
+- **Cambios:** docs/knowledge/papers/1809.01906v2.md
+- **Decisiones:** Discard: auxiliary model-loss DQN training trick has no analogue in supervised RF+VADER pipeline; only rl/ sandbox uses DQN and Atari evidence does not transfer to market data
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; transcoder-network DQN regularization validated on 20 Atari games, no finance; decision=discard (corrected pre-filled adapt); gate green
+```
+
+</details>
+
+## PAPER-0465 — Evaluate paper: Model-Based Regularization for Deep Reinforcement Learning with Transcoder Networks
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 146.83s (0:02:26)
+- **Cambios:** docs/knowledge/papers/1809.01906v2.md
+- **Decisiones:** Discard: production RF classifier has no Q-function/Bellman target/environment model; only non-production inversion/rl/* DQN exists and Atari trick has no demonstrated market benefit for features/model/sentiment/evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; transcoder auxiliary model loss for DQN validated only on 20 Atari games, no trading experiment; decision=discard (corrected inconsistent prefilled adapt); gate green
+```
+
+</details>
+
+## PAPER-0465 — Evaluate paper: Model-Based Regularization for Deep Reinforcement Learning with Transcoder Networks
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 152.66s (0:02:32)
+- **Cambios:** docs/knowledge/papers/1809.01906v2.md
+- **Decisiones:** Discard: Atari DQN training trick inapplicable to RF/VADER production; correcting pre-filled adapt header to discard, RL only in non-production inversion/rl/
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; transcoder auxiliary model regularizer for DQN validated on 20 Atari games, no finance experiment and no Q-function in supervised RF pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0465 — Evaluate paper: Model-Based Regularization for Deep Reinforcement Learning with Transcoder Networks
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 147.57s (0:02:27)
+- **Cambios:** docs/knowledge/papers/1809.01906v2.md
+- **Decisiones:** Discard: Atari-validated auxiliary-loss DQN trick; production RF+VADER has no Q-function/Bellman/environment model. Educational inversion/rl only, speculative port with no market evidence. Pre-existing discard note verified against abstract and code.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; transcoder model-based regularization for DQN validated on Atari, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0465 — Evaluate paper: Model-Based Regularization for Deep Reinforcement Learning with Transcoder Networks
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 148.79s (0:02:28)
+- **Cambios:** docs/knowledge/papers/1809.01906v2.md
+- **Decisiones:** Discard: no Q-function/Bellman target in supervised RF production; DQN only in non-production inversion/rl sandbox, Atari trick no market evidence
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; transcoder auxiliary model loss for DQN validated on 20 Atari games, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0465 — Evaluate paper: Model-Based Regularization for Deep Reinforcement Learning with Transcoder Networks
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 150.76s (0:02:30)
+- **Cambios:** docs/knowledge/papers/1809.01906v2.md
+- **Decisiones:** Discard Atari-only DQN training trick - production RF classifier in train_model.py has no Q-function/Bellman/environment model; only non-production inversion/rl/ DQN couldhost it with no market evidence. Pre-existing discard verified and kept.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; transcoder auxiliary model loss for DQN validated on 20 Atari games, no trading experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0465 — Evaluate paper: Model-Based Regularization for Deep Reinforcement Learning with Transcoder Networks
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 137.85s (0:02:17)
+- **Cambios:** docs/knowledge/papers/1809.01906v2.md
+- **Decisiones:** Discard verified: production is supervised RF in train_model.py (>2%/5d, build_features.py features + VADER analyzer.py), no Q-function/Bellman/environment model; only non-production rl/drl_trading.py+advanced_dqn.py use DQN and Atari trick is speculative there, no change to evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; transcoder auxiliary model-loss regularizer for DQN validated on 20 Atari games vs vanilla DQN, no trading experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0465 — Evaluate paper: Model-Based Regularization for Deep Reinforcement Learning with Transcoder Networks
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 161.30s (0:02:41)
+- **Cambios:** docs/knowledge/papers/1809.01906v2.md
+- **Decisiones:** Discard: Atari-validated DQN training trick; train_model.py supervised RF has no Bellman target/environment model; inversion/rl is educational only
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; transcoder auxiliary model loss regularises DQN on 20 Atari games, no trading experiment and no Q-function in RF pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0465 — Evaluate paper: Model-Based Regularization for Deep Reinforcement Learning with Transcoder Networks
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 136.09s (0:02:16)
+- **Cambios:** docs/knowledge/papers/1809.01906v2.md
+- **Decisiones:** Discard: no Q-function/Bellman/environment model in supervised RF+VADER production; Atari trick speculative for educational rl/ only
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; transcoder model-based regularization for DQN validated on 20 Atari games, no trading; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0465 — Evaluate paper: Model-Based Regularization for Deep Reinforcement Learning with Transcoder Networks
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 161.57s (0:02:41)
+- **Cambios:** docs/knowledge/papers/1809.01906v2.md
+- **Decisiones:** Discard: auxiliary environment-model regularizer for value-based DQN has no analogue in supervised RF train_model.py (no Q-function/Bellman target); rl/ only has DQNAgent/DDQN/Dueling educational agents, Atari-validated trick gives no demonstrated market benefit and touches no features/models/sentiment/evaluation/backtest/risk module. Verified note discard against abstract and rl code (no transcoder).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; transcoder auxiliary model-loss regularizer for DQN validated on 20 Atari games, no markets; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0466 — Evaluate paper: PathologyGAN: Learning deep representations of cancer tissue
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 93.10s (0:01:33)
+- **Cambios:** docs/knowledge/papers/1907.02644v5.md
+- **Decisiones:** Discard: off-domain medical imaging GAN (eess.IV), topic tag is keyword artefact; no generative image method applicable to tabular RF+VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PathologyGAN generating H&E cancer tissue images, FID/pathologist evaluation; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0466 — Evaluate paper: PathologyGAN: Learning deep representations of cancer tissue
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 76.91s (0:01:16)
+- **Cambios:** docs/knowledge/papers/1907.02644v5.md
+- **Decisiones:** Discard off-domain histopathology GAN (eess.IV); no financial/time-series/prediction task applicable to tabular features, RF train_model, VADER, evaluation/backtest/risk; tag is keyword artefact. Pre-existing discard verified and kept.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PathologyGAN GAN on H&E cancer histopathology images, FID/pathologist evaluation; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0466 — Evaluate paper: PathologyGAN: Learning deep representations of cancer tissue
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 72.07s (0:01:12)
+- **Cambios:** docs/knowledge/papers/1907.02644v5.md
+- **Decisiones:** Discard: off-domain medical-imaging generative model; topic tag is keyword artefact. No image/latent/FID methodology applicable to tabular OHLCV RF+VADER pipeline (features/models/sentiment/evaluation/backtest/risk). Pre-existing discard note verified against abstract.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PathologyGAN GAN on H&E cancer histopathology images, FID/pathologist evaluation, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0466 — Evaluate paper: PathologyGAN: Learning deep representations of cancer tissue
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 78.72s (0:01:18)
+- **Cambios:** docs/knowledge/papers/1907.02644v5.md
+- **Decisiones:** Discard: off-domain medical imaging GAN; 'deep learning trading' tag is keyword artefact. No applicability to tabular OHLCV features, RF model, VADER sentiment, evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PathologyGAN on H&E cancer histopathology images, FID/pathologist evaluation, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0466 — Evaluate paper: PathologyGAN: Learning deep representations of cancer tissue
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 81.70s (0:01:21)
+- **Cambios:** docs/knowledge/papers/1907.02644v5.md
+- **Decisiones:** Discard: off-domain medical imaging GAN, keyword topic artefact; nothing for features/RF/VADER/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PathologyGAN GAN on H&E cancer histopathology (FID/pathologist ratings), no financial time-series or trading task; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0466 — Evaluate paper: PathologyGAN: Learning deep representations of cancer tissue
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 71.58s (0:01:11)
+- **Cambios:** docs/knowledge/papers/1907.02644v5.md
+- **Decisiones:** Discard: off-domain eess.IV histopathology GAN; keyword topic artefact; nothing applies to tabular features/RF/VADER/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PathologyGAN learns cancer tissue representations from H&E images, FID/pathologist eval, no financial data or prediction task; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0466 — Evaluate paper: PathologyGAN: Learning deep representations of cancer tissue
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 87.06s (0:01:27)
+- **Cambios:** docs/knowledge/papers/1907.02644v5.md
+- **Decisiones:** Discard: off-domain medical imaging generation, no OHLCV/tabular/VADER hook in features/train_model/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PathologyGAN GAN on H&E cancer histopathology, FID/pathologist eval, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0466 — Evaluate paper: PathologyGAN: Learning deep representations of cancer tissue
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 68.52s (0:01:08)
+- **Cambios:** docs/knowledge/papers/1907.02644v5.md
+- **Decisiones:** Discard: off-domain medical imaging, no financial/time-series task; nothing applies to tabular RF+VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PathologyGAN GAN for cancer histopathology images, FID/pathologist eval; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0466 — Evaluate paper: PathologyGAN: Learning deep representations of cancer tissue
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 70.29s (0:01:10)
+- **Cambios:** docs/knowledge/papers/1907.02644v5.md
+- **Decisiones:** Discard: off-domain histopathology GAN (keyword-ingestion artefact); FID/latent tissue semantics have no analogue in tabular RF+VADER pipeline (build_features/train_model/analyzer/evaluation/backtest/risk). Verified note discard against abstract.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PathologyGAN learns cancer tissue representations from H&E images, FID/pathologist eval, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0467 — Evaluate paper: Ensemble properties of high frequency data and intraday trading rules
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 327.63s (0:05:27)
+- **Cambios:** docs/knowledge/papers/1202.2447v2.md
+- **Decisiones:** Discard: timeframe/data mismatch - candle_backtest.py notes no tick data; daily vol/momentum/lag features already in build_features.py; adopting needs new intraday pipeline and task change
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; intraday HF S&P martingale scaling model exploiting intraday linear correlations vs GARCH, but project has only daily candles and 5-day horizon, no HF feed; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0467 — Evaluate paper: Ensemble properties of high frequency data and intraday trading rules
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 337.76s (0:05:37)
+- **Cambios:** docs/knowledge/papers/1202.2447v2.md
+- **Decisiones:** Discard: morning/afternoon conditioned HF model needs intraday tick data absent here (candle_backtest notes candle-only); 5-day daily RF horizon mismatch. Daily vol/momentum/GARCH-like equivalents already in add_derived_features/advanced_features. Pre-filled adapt corrected to discard; note verified against abstract and code.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; S&P intraday HF scaling/martingale model beating asym-GARCH, daily pipeline has no HF feed; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0467 — Evaluate paper: Ensemble properties of high frequency data and intraday trading rules
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 349.10s (0:05:49)
+- **Cambios:** docs/knowledge/papers/1202.2447v2.md
+- **Decisiones:** Discard: needs HF/intraday feed, pipeline is daily candles 5-day >2% RF; vol/momentum/GARCH-like features already in build_features/advanced_features
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; intraday HF S&P scaling/martingale conditioned forecasting beating asym-GARCH, profit needs intraday linear corr; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0467 — Evaluate paper: Ensemble properties of high frequency data and intraday trading rules
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 360.11s (0:06:00)
+- **Cambios:** docs/knowledge/papers/1202.2447v2.md
+- **Decisiones:** Discard - project uses daily candles only (candle_backtest: no tick-by-tick), 5-day >2% RF target; no HF feed for intraday scaling/morning-afternoon conditioning; daily vol/momentum/GARCH-like features already exist in build_features add_derived_features and advanced_features. Pre-filled generic adapt corrected.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; S&P intraday HF scaling/martingale conditioned-expectation model, trend strategy vs asymmetric GARCH; decision=discard (corrected from pre-filled adapt); gate green
+```
+
+</details>
+
+## PAPER-0467 — Evaluate paper: Ensemble properties of high frequency data and intraday trading rules
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 353.59s (0:05:53)
+- **Cambios:** docs/knowledge/papers/1202.2447v2.md
+- **Decisiones:** Discard: no HF/intraday data in daily OHLCV pipeline (candle_backtest notes candle-only), horizon mismatch intraday vs 5-day >2%, RF+VADER already has volatility/momentum/lag features and advanced_features GARCH-like features; would require new data pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; HF intraday S&P martingale/scaling model, morning/afternoon conditioned trend beats GARCH, no daily 5d method; decision=discard (verified corrected note); gate green
+```
+
+</details>
+
+## PAPER-0467 — Evaluate paper: Ensemble properties of high frequency data and intraday trading rules
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 371.07s (0:06:11)
+- **Cambios:** docs/knowledge/papers/1202.2447v2.md
+- **Decisiones:** Discard (corrects pre-filled adapt): project uses daily OHLCV candles (candle_backtest.py: only candle data, no tick), RF in train_model.py >2%/5d on daily add_derived_features + VADER analyzer.py; no HF feed for intraday scaling/morning-afternoon conditioning; daily vol/momentum/GARCH-like features already in build_features.py/advanced_features.py and regime_models.py. Would need new intraday pipeline/task.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; intraday HF S&P scaling/martingale conditioned-expectation model, trend strategy beats asymmetric GARCH using intraday linear correlations, profit vanishes without them; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0467 — Evaluate paper: Ensemble properties of high frequency data and intraday trading rules
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 357.21s (0:05:57)
+- **Cambios:** docs/knowledge/papers/1202.2447v2.md
+- **Decisiones:** Discard: requires HF intraday feed project lacks (daily candles only), 5-day horizon has no morning/afternoon analogue; vol/momentum already in add_derived_features
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; intraday HF S&P martingale scaling/conditioned trend strategy vs GARCH; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0467 — Evaluate paper: Ensemble properties of high frequency data and intraday trading rules
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 372.16s (0:06:12)
+- **Cambios:** docs/knowledge/papers/1202.2447v2.md
+- **Decisiones:** Discard (corrects prefilled adapt): method needs intraday tick/HF data and morning/afternoon conditioning, project has only daily yfinance candles (candle_backtest.py states no tick data) and 5-day horizon RF in train_model.py; daily momentum/lag/vol/atr in build_features.add_derived_features and GARCH-like features in advanced_features.py already cover transferable ideas. Adopting = new data pipeline/task, not adaptation. Verified note against abstract and code.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; intraday HF S&P martingale scaling model + conditioned trend strategy beat asym-GARCH, profit needs intraday linear corr; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0467 — Evaluate paper: Ensemble properties of high frequency data and intraday trading rules
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 417.18s (0:06:57)
+- **Cambios:** docs/knowledge/papers/1202.2447v2.md
+- **Decisiones:** Discard: requires new intraday HF data pipeline and horizon change; corrected pre-filled adapt keyword reasoning; verified candle_backtest OHLC-only and advanced_features GARCH-like features exist
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; intraday HF S&P martingale scaling/conditioned trend beating asym-GARCH needs HF data absent from daily candle pipeline and 5-day horizon; daily vol/momentum/GARCH-like already in features; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0467 — Evaluate paper: Ensemble properties of high frequency data and intraday trading rules
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 403.04s (0:06:43)
+- **Cambios:** docs/knowledge/papers/1202.2447v2.md
+- **Decisiones:** Discard: pipeline is daily candles predicting 5-day moves, no HF feed; edge rests on intraday correlations that vanish at this horizon; GARCH-like/volatility features already in advanced_features.py
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; intraday HF S&P martingale/scaling model beating asym-GARCH via HF linear correlations; decision=discard (corrected pre-filled adapt); gate green
+```
+
+</details>
+
+## PAPER-0468 — Evaluate paper: Layer-Specific Adaptive Learning Rates for Deep Networks
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 332.69s (0:05:32)
+- **Cambios:** docs/knowledge/papers/1510.04609v1.md
+- **Decisiones:** Discard generic DL optimiser - RF in train_model.py has no layers/gradients/backprop/learning rate; Optuna tuning is unrelated mechanism; no gradient-trained production component in evaluation/backtest/risk. Expanded specific justification in note verified and kept.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; layer-specific curvature-adaptive LRs for deep nets tested on MNIST/CIFAR10/ImageNet; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0468 — Evaluate paper: Layer-Specific Adaptive Learning Rates for Deep Networks
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 342.32s (0:05:42)
+- **Cambios:** docs/knowledge/papers/1510.04609v1.md
+- **Decisiones:** Discard: RF in train_model.py has no layers/backprop/LR; no gradient-trained component in evaluation/backtest/risk to apply optimizer
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; layer-specific curvature-adaptive LR for deep nets on MNIST/CIFAR/ImageNet vs vanishing gradients; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0468 — Evaluate paper: Layer-Specific Adaptive Learning Rates for Deep Networks
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 373.28s (0:06:13)
+- **Cambios:** docs/knowledge/papers/1510.04609v1.md
+- **Decisiones:** Discard: deep-net optimiser for image benchmarks only; train_model.py RandomForest has no backprop or per-layer LR; no gradient training in features/sentiment/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; layer-specific curvature-adaptive learning rates for deep nets tested on MNIST/CIFAR10/ImageNet, RF production model has no layers/gradients; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0468 — Evaluate paper: Layer-Specific Adaptive Learning Rates for Deep Networks
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 359.12s (0:05:59)
+- **Cambios:** docs/knowledge/papers/1510.04609v1.md
+- **Decisiones:** Discard: RF in train_model.py has no layers/backprop/learning rate; no gradient-trained production component in features/sentiment/evaluation/backtest/risk; image-benchmark optimiser with no financial evidence.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; layer-specific curvature-adaptive LR for deep nets, validated MNIST/CIFAR10/ImageNet only; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0468 — Evaluate paper: Layer-Specific Adaptive Learning Rates for Deep Networks
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 341.52s (0:05:41)
+- **Cambios:** docs/knowledge/papers/1510.04609v1.md
+- **Decisiones:** Discard: RF has no layers/backprop/learning rate; no gradient-trained production component; image benchmarks only
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; layer-specific curvature-adaptive LRs for deep nets on MNIST/CIFAR/ImageNet; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0468 — Evaluate paper: Layer-Specific Adaptive Learning Rates for Deep Networks
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 380.75s (0:06:20)
+- **Cambios:** docs/knowledge/papers/1510.04609v1.md
+- **Decisiones:** Discard verified: production sklearn RandomForest in train_model.py on tabular build_features.py features + VADER analyzer.py has no layers/backprop/learning-rate to schedule; no finance evidence for replacing RF, no change to evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; per-layer curvature-adaptive learning rates to fix vanishing gradients/saddle points, tested only on MNIST/CIFAR10/ImageNet; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0468 — Evaluate paper: Layer-Specific Adaptive Learning Rates for Deep Networks
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 406.24s (0:06:46)
+- **Cambios:** docs/knowledge/papers/1510.04609v1.md
+- **Decisiones:** Discard: deep-net optimiser (vanishing gradients/saddle points) with no applicable component — production sklearn RF in train_model.py has no layers/backprop/learning rate; no gradient training in evaluation/backtest/risk. Pre-existing discard note verified against abstract and code.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; layer-specific adaptive LR for deep nets on MNIST/CIFAR/ImageNet, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0468 — Evaluate paper: Layer-Specific Adaptive Learning Rates for Deep Networks
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 376.29s (0:06:16)
+- **Cambios:** docs/knowledge/papers/1510.04609v1.md
+- **Decisiones:** Discard: per-layer adaptive learning-rate scheme for backprop deep networks has no component in sklearn RandomForest train_model.py (no layers/gradients/LR, no torch in models/features) nor in evaluation/backtest/risk; image-benchmark only, no financial evidence. Verified note discard against abstract and train_model.py RF import.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; layer-specific curvature-adaptive LR optimizer for deep nets validated on MNIST/CIFAR10/ImageNet only; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0468 — Evaluate paper: Layer-Specific Adaptive Learning Rates for Deep Networks
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 333.02s (0:05:33)
+- **Cambios:** docs/knowledge/papers/1510.04609v1.md
+- **Decisiones:** Discard: image-benchmark deep-net optimiser inapplicable to tabular RandomForest/VADER pipeline; no gradient-trained production component
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; layer-specific curvature-adaptive LR optimizer for deep nets validated on MNIST/CIFAR/ImageNet, RF has no layers/backprop/learning-rate; decision=discard; gate green
+```
+
+</details>
