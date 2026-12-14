@@ -30902,3 +30902,579 @@ Abstract reviewed individually (Bo et al., risk-sensitive portfolio optimization
 ```
 
 </details>
+
+## PAPER-0325 — Evaluate paper: Decision-Making Frameworks for Network Resilience -- Managing and Mitigating Systemic (Cyber) Risk
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.47s
+- **Cambios:** docs/knowledge/papers/2312.13884v3.md
+- **Decisiones:** Discard: abstract cyber-network resilience framework with no transferable estimator for RF+VADER >2%/5d on 7 tickers; systemic-risk interventions already covered concretely by inversion/risk/* (Kelly, circuit breakers, governor), and project has no network topology/config data.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; decision framework for systemic cyber risk in digital networks (configs/interventions/cost), no equity predictor; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0325 — Evaluate paper: Decision-Making Frameworks for Network Resilience -- Managing and Mitigating Systemic (Cyber) Risk
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 20.19s
+- **Cambios:** docs/knowledge/papers/2312.13884v3.md
+- **Decisiones:** Discard: no market data/target or estimator for build_features/RandomForest/VADER; network-intervention framing needs topology absent for 7 tickers and risk already covered by inversion/risk Kelly/circuit-breakers/governor. Note already contained specific justification matching this review (concurrent update).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; systemic cyber-risk network framework with configurations/interventions/cost, no equity predictive model; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0325 — Evaluate paper: Decision-Making Frameworks for Network Resilience -- Managing and Mitigating Systemic (Cyber) Risk
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 21.87s
+- **Cambios:** docs/knowledge/papers/2312.13884v3.md
+- **Decisiones:** Discard: acceptable-configurations/interventions/cost for cyber networks does not map to build_features add_derived_features, RandomForest train_model, VADER analyzer, evaluation/backtest/risk; risk governor/Kelly already covers intervention cost more concretely
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; generic systemic cyber-risk network framework with no equity feature/model/backtest method for RF+VADER >2%/5d on 7 tickers; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0325 — Evaluate paper: Decision-Making Frameworks for Network Resilience -- Managing and Mitigating Systemic (Cyber) Risk
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 23.42s
+- **Cambios:** docs/knowledge/papers/2312.13884v3.md
+- **Decisiones:** Discard: no operational method for build_features/train_model/sentiment; risk/* already covers sizing/governors; needs unobserved network topology for 7 tickers
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; conceptual systemic cyber-risk framework (configs/interventions/cost), no estimator/feature for >2%/5d RF+VADER; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0325 — Evaluate paper: Decision-Making Frameworks for Network Resilience -- Managing and Mitigating Systemic (Cyber) Risk
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 23.37s
+- **Cambios:** docs/knowledge/papers/2312.13884v3.md
+- **Decisiones:** Discard: systemic cyber-risk framework (acceptable configs, interventions, cost) has no estimator/feature for 7-ticker RF >2%/5d + VADER pipeline; loose risk analogy already covered concretely by inversion/risk Kelly/circuit-breakers/governor, and adopting would require inventing unobserved network state. Note: note section was concurrently updated to the same discard decision before my edit landed.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; cyber network-resilience decision framework, no equity prediction method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0326 — Evaluate paper: Game-theoretic approach to risk-sensitive benchmarked asset management
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.38s
+- **Cambios:** docs/knowledge/papers/1503.01802v1.md
+- **Decisiones:** Adapt narrowly for evaluation/backtest: benchmark-relative risk-sensitive objective (excess vs equal-weight benchmark, per/worst volatility phase) complements strategy_benchmark.py phase_metrics; do NOT adopt SDE optimal strategies - continuous-time power-utility allocation incompatible with discrete RF 5-day signals and existing Kelly sizing in inversion/risk/.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; investor-vs-market stochastic differential game, power utility, adversarial stochastic benchmark, closed-form optimal strategies; decision=adapt (evaluation-only); gate green
+```
+
+</details>
+
+## PAPER-0326 — Evaluate paper: Game-theoretic approach to risk-sensitive benchmarked asset management
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.07s
+- **Cambios:** docs/knowledge/papers/1503.01802v1.md
+- **Decisiones:** Adapt narrowly for evaluation only: do NOT adopt continuous-time SDE/power-utility strategies (project emits discrete RF 5d probabilities, sizing already Kelly in inversion/risk); transfer benchmark-relative risk-sensitive framing to inversion/evaluation/strategy_benchmark.py (excess vs equal-weight/buy-hold benchmark by vol phase) complementing phase_metrics/break_even_hit_rate. Verified strategy_benchmark.py has phase/sharpe but no benchmark-excess metric yet.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; investor-vs-adversarial-market stochastic game for risk-sensitive benchmarked asset management, closed-form SDE pairs; decision=adapt (evaluation-only); gate green
+```
+
+</details>
+
+## PAPER-0327 — Evaluate paper: Adaptive Bernstein Copulas and Risk Management
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.24s
+- **Cambios:** docs/knowledge/papers/2011.00909v4.md
+- **Decisiones:** Adapt risk-only: RF/VADER per-ticker prediction gains nothing, but inversion/risk multi_asset_kelly (linear covariance) and portfolio_engine (correlation + 10k MC) miss tail dependence among 7 tech tickers; adaptive Bernstein skeleton offers non-Gaussian dependence with anti-overfitting for joint drawdown/ruin, to benchmark vs Gaussian before sizing use. No feature/model/target change.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Bernstein copulas discrete skeleton <n prevents dependence overfitting, vs Gaussian for risk measures; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0328 — Evaluate paper: Value-at-Risk time scaling for long-term risk estimation
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.60s
+- **Cambios:** docs/knowledge/papers/1408.2462v1.md
+- **Decisiones:** Adapt risk-only, partially adopted: inversion/risk/evt.py scale_var_es_horizon already cites this paper with sqrt vs linear 1d->5d scaling; complete adapting convolution-based distribution-dependent scaling fitted to empirical P&L tails (project 5d horizon, leptokurtic equities) and validate vs empirical 5d losses. No feature/RF/VADER/target change.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; VaR sqrt-time vs leptokurtic convolution scaling to long horizons, up to 4x Normal; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0328 — Evaluate paper: Value-at-Risk time scaling for long-term risk estimation
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.08s
+- **Cambios:** docs/knowledge/papers/1408.2462v1.md
+- **Decisiones:** Adapt (risk only, partially implemented): extend evt.py sqrt/linear bracket to fitted leptokurtic convolution scaling for 1d->5d VaR/ES, validate vs empirical 5-day losses; no feature/model/sentiment change
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; VaR sqrt-time vs leptokurtic convolution scaling up to 4x capital difference; already partially implemented in inversion/risk/evt.py scale_var_es_horizon citing this paper, default horizon 5d; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0329 — Evaluate paper: Congressional Districting: "Rocks-Pebbles-Sand"
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 21.77s
+- **Cambios:** docs/knowledge/papers/2311.11834v1.md
+- **Decisiones:** Discard: districting/gerrymandering algorithm with no market/price/return model; misleading risk-management tag. No mapping to features/RandomForest/VADER/evaluation/backtest/risk for 7-ticker >2%/5d prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; NC congressional districting ensemble, population equity vs county splits to avoid gerrymandering; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0329 — Evaluate paper: Congressional Districting: "Rocks-Pebbles-Sand"
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 32.38s
+- **Cambios:** docs/knowledge/papers/2311.11834v1.md
+- **Decisiones:** Discard: gerrymandering/districting case study, misleading risk-management tag; no market/price/portfolio model maps to build_features, RF train_model >2%/5d, VADER analyzer, evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; NC congressional districting Rocks-Pebbles-Sand, county splits/population equity; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0329 — Evaluate paper: Congressional Districting: "Rocks-Pebbles-Sand"
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 33.49s
+- **Cambios:** docs/knowledge/papers/2311.11834v1.md
+- **Decisiones:** Discard: districting/population-equity/county-splits has no analogue in 7-ticker >2%/5d RF+VADER pipeline, evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; NC congressional districting ensemble Rocks-Pebbles-Sand, no market model; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0329 — Evaluate paper: Congressional Districting: "Rocks-Pebbles-Sand"
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 30.43s
+- **Cambios:** docs/knowledge/papers/2311.11834v1.md
+- **Decisiones:** Discard: districting ensemble has no analogue in build_features, RandomForest train_model, VADER analyzer, evaluation/backtest/risk for 7-ticker >2%/5d prediction; topic tag is misleading
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; North Carolina congressional districting ensemble Rocks-Pebbles-Sand, population equity vs county splits, no market/price/return model; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0329 — Evaluate paper: Congressional Districting: "Rocks-Pebbles-Sand"
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 32.63s
+- **Cambios:** docs/knowledge/papers/2311.11834v1.md
+- **Decisiones:** Discard: districting ensemble has no market/price/return model; risk-management tag misleading (author surname Risk); no mapping to build_features, RF >2%/5d train_model, VADER analyzer, evaluation/backtest/risk for 7 tickers.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; algorithmic congressional districting North Carolina Rocks-Pebbles-Sand ensemble population equity vs county splits anti-gerrymandering; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0330 — Evaluate paper: An initial approach to Risk Management of Funding Costs
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 18.33s
+- **Cambios:** docs/knowledge/papers/1410.2034v1.md
+- **Decisiones:** Discard: no derivatives/bilateral counterparty/treasury funding spread in spot-equity RF+VADER pipeline; backtest bps costs != FVA/CVA; adapting needs CVA/FVA infrastructure for instruments not traded, no predictive signal for >2%/5d target.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; funding costs/CVA-DVA-FVA for bilateral-counterparty IRS, stochastic WCFS, unhedgeable funding risk; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0330 — Evaluate paper: An initial approach to Risk Management of Funding Costs
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 19.28s
+- **Cambios:** docs/knowledge/papers/1410.2034v1.md
+- **Decisiones:** Discard: no derivatives/counterparty/treasury funding-spread in spot-equity RF pipeline; execution bps != FVA/CVA
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; funding costs WCFS/CVA/DVA/FVA for bilateral IRS, tentative sketch; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0330 — Evaluate paper: An initial approach to Risk Management of Funding Costs
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 24.19s
+- **Cambios:** docs/knowledge/papers/1410.2034v1.md
+- **Decisiones:** Discard: no derivatives/counterparty/treasury/funding-spread objects in spot 7-ticker RF+VADER project; backtest bps costs are execution costs not FVA/CVA; adapting needs infrastructure for untraded instruments, no predictive signal.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; funding costs/CVA-DVA-FVA for bilateral counterparty IRS, stochastic WCFS; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0330 — Evaluate paper: An initial approach to Risk Management of Funding Costs
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 27.05s
+- **Cambios:** docs/knowledge/papers/1410.2034v1.md
+- **Decisiones:** Discard: unhedgeable funding-spread/CVA/FVA framework for bilateral derivative contracts (IRS) has no counterpart data or instruments in spot RF+VADER 7-ticker pipeline; bps transaction costs in evaluation are execution costs, not funding valuation adjustments.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; funding costs bilateral counterparty risk stochastic WCFS, CVA/DVA/FVA limits, interest-rate swaps illustration; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0330 — Evaluate paper: An initial approach to Risk Management of Funding Costs
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 23.99s
+- **Cambios:** docs/knowledge/papers/1410.2034v1.md
+- **Decisiones:** Discard: FVA/CVA replication infrastructure inapplicable to build_features/train_model/VADER/evaluation/backtest/risk spot 7-ticker >2%/5d prediction; backtest bps costs already distinct from funding valuation adjustments
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; funding costs bilateral counterparty risk stochastic WCFS CVA/DVA/FVA on interest-rate swaps, no derivative/counterparty/treasury objects in spot-equity pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0331 — Evaluate paper: Risk management in the Artificial Intelligence Act
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.89s
+- **Cambios:** docs/knowledge/papers/2212.03109v1.md
+- **Decisiones:** Discard for ML pipeline: statutory interpretation with no estimator/feature/metric for build_features/RandomForest/VADER/evaluation; drift/kill-switch/audit machinery already in inversion/monitoring independently, abstract gives no implementable method.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; EU AI Act Article 9 legal analysis for high-risk AI providers, enforcement/harmonised standards; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0331 — Evaluate paper: Risk management in the Artificial Intelligence Act
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 17.65s
+- **Cambios:** docs/knowledge/papers/2212.03109v1.md
+- **Decisiones:** Discard: regulatory compliance not market risk; no feature/model/sentiment/evaluation method; monitoring/audit already independent
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; legal analysis Article 9 proposed EU AI Act for high-risk providers, no predictive method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0331 — Evaluate paper: Risk management in the Artificial Intelligence Act
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 22.43s
+- **Cambios:** docs/knowledge/papers/2212.03109v1.md
+- **Decisiones:** Discard for pipeline: statutory interpretation proposes no estimator/feature/validation/metric for build_features, RF train_model, VADER, evaluation/backtest; existing audit_metrics/monitoring already cover model-risk machinery independently; retained only as regulatory background.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; legal analysis Art.9 EU AI Act risk management for high-risk systems; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0331 — Evaluate paper: Risk management in the Artificial Intelligence Act
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 22.57s
+- **Cambios:** docs/knowledge/papers/2212.03109v1.md
+- **Decisiones:** Discard for ML pipeline: statutory interpretation for high-risk AI providers gives no feature/model/validation/metric for RF+VADER; model-risk machinery (monitoring drift/kill switches/audit) already exists independently; retained only as regulatory background.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; legal analysis Article 9 proposed EU AI Act risk management for high-risk AI, enforcement/harmonised standards; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0331 — Evaluate paper: Risk management in the Artificial Intelligence Act
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 22.48s
+- **Cambios:** docs/knowledge/papers/2212.03109v1.md
+- **Decisiones:** Discard for ML pipeline: statutory interpretation adds nothing to build_features/train_model/sentiment/evaluation/backtest; monitoring drift/kill-switches already exist independently in inversion/monitoring/
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; legal analysis of EU AI Act Article 9 risk-management requirement for high-risk AI providers, no estimator/feature/validation method for RF+VADER pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0332 — Evaluate paper: Generative AI Enhanced Financial Risk Management Information Retrieval
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.93s
+- **Cambios:** docs/knowledge/papers/2504.06293v2.md
+- **Decisiones:** Discard: regulatory-document retrieval != sentiment prediction; inversion/sentiment is lexicon VADER daily per ticker, no OSFI corpus, corpus/domain mismatch for US tech news, no evidence improves RF >2%/5d features. Internal-doc RAG use is outside ML pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; RiskEmbed sentence-BERT fine-tuned on 94 OSFI regulatory guidelines for RAG QA ranking; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0332 — Evaluate paper: Generative AI Enhanced Financial Risk Management Information Retrieval
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 15.43s
+- **Cambios:** docs/knowledge/papers/2504.06293v2.md
+- **Decisiones:** Discard: regulatory-document retrieval embeddings do not map to VADER news sentiment (analyzer.py), price features (build_features.py), or RF >2%/5d (train_model.py); Canadian OSFI corpus/domain mismatch for US tech-equity news, no evidence of predictive gain.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; RiskData 94 OSFI guidelines 1991-2024, fine-tuned sentence-BERT RiskEmbed improves RAG/QA ranking vs general/financial embeddings; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0332 — Evaluate paper: Generative AI Enhanced Financial Risk Management Information Retrieval
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 16.27s
+- **Cambios:** docs/knowledge/papers/2504.06293v2.md
+- **Decisiones:** Discard: regulatory-text retrieval != VADER news sentiment or RF >2%/5d; corpus mismatch, no OSFI corpus in project
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; RiskEmbed sentence-BERT fine-tuned on 94 OSFI regulatory guidelines for RAG ranking; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0332 — Evaluate paper: Generative AI Enhanced Financial Risk Management Information Retrieval
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 15.08s
+- **Cambios:** docs/knowledge/papers/2504.06293v2.md
+- **Decisiones:** Discard for ML pipeline: retrieval over Canadian regulatory corpus does not map to VADER daily sentiment (analyzer.py), price features (build_features.py) or RF >2%/5d (train_model.py); replacing lexicon VADER with OSFI-tuned BERT retriever is domain mismatch for US tech news with no predictive evidence.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; RiskData/RiskEmbed SBERT fine-tuned on 94 OSFI guidelines for regulatory RAG ranking; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0333 — Evaluate paper: IoT-Driven Smart Management in Broiler Farming: Simulation of Remote Sensing and Control Systems
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 12.72s
+- **Cambios:** docs/knowledge/papers/2510.23356v1.md
+- **Decisiones:** Discard: poultry-farming IoT telemetry, misleading risk-management tag; no market/price/return content mapping to features/RandomForest/VADER/evaluation/backtest/risk for 7-ticker >2%/5d prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; IoT sensor simulation for broiler temperature/feeding control with dashboard/cloud DB; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0333 — Evaluate paper: IoT-Driven Smart Management in Broiler Farming: Simulation of Remote Sensing and Control Systems
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 14.35s
+- **Cambios:** docs/knowledge/papers/2510.23356v1.md
+- **Decisiones:** Discard: agricultural IoT telemetry has no mapping to build_features, train_model RandomForest, VADER sentiment, evaluation/backtest/risk for 7-ticker equity prediction
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; IoT sensor networks for broiler temperature/feeding control simulation, no market/price/financial-risk content; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0333 — Evaluate paper: IoT-Driven Smart Management in Broiler Farming: Simulation of Remote Sensing and Control Systems
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 18.89s
+- **Cambios:** docs/knowledge/papers/2510.23356v1.md
+- **Decisiones:** Discard: animal-production telemetry/control has no market/security model and no mapping to features, RF >2%/5d, VADER sentiment, evaluation/backtest/risk for 7 tech tickers; risk-management tag does not match abstract content.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; IoT sensor networks/embedded systems simulation for broiler temperature and feeding monitoring dashboard/cloud; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0333 — Evaluate paper: IoT-Driven Smart Management in Broiler Farming: Simulation of Remote Sensing and Control Systems
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 18.28s
+- **Cambios:** docs/knowledge/papers/2510.23356v1.md
+- **Decisiones:** Discard: animal-production telemetry has no mapping to RF features/VADER/backtest/risk for 7 tech equities
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; IoT broiler farming temperature/feeding sensors dashboard/cloud, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0333 — Evaluate paper: IoT-Driven Smart Management in Broiler Farming: Simulation of Remote Sensing and Control Systems
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 17.30s
+- **Cambios:** docs/knowledge/papers/2510.23356v1.md
+- **Decisiones:** Discard: poultry IoT control, spurious risk-management tag; no market/price/financial model maps to build_features, RF train_model, VADER analyzer, evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; IoT broiler farming temperature/feeding sensor simulation; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0334 — Evaluate paper: Value-at-Risk- and Expectile-based Systemic Risk Measures and Second-order Asymptotics: With Appl...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.44s
+- **Cambios:** docs/knowledge/papers/2404.18029v2.md
+- **Decisiones:** Discard: asymptotic Sarmanov/common-marginal theory, no predictive content; conditional-expectile estimation fragile with limited joint tail obs for 7 tickers; tail risk already covered by inversion/risk/evt.py EVT VaR/ES and portfolio covariance/correlation controls. Revisit only for multi-sector systemic reporting with long history.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; VaR/expectile ICE/SICE systemic measures, Sarmanov heavy-tail second-order asymptotics, MES/SES alternatives; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0334 — Evaluate paper: Value-at-Risk- and Expectile-based Systemic Risk Measures and Second-order Asymptotics: With Appl...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.50s
+- **Cambios:** docs/knowledge/papers/2404.18029v2.md
+- **Decisiones:** Discard: Sarmanov/RV second-order asymptotics disproportionate for 7 tickers, no feature/model/backtest value; tail risk already in inversion/risk/evt.py and kelly.py CVaR; revisit only for systemic-risk reporting
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; second-order asymptotics for VaR/expectile systemic risk measures ICE/SICE under multivariate Sarmanov heavy tails, theoretical not estimator, redundant with existing EVT VaR/ES and CVaR; decision=discard; gate green
+```
+
+</details>
