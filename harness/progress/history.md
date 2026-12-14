@@ -36550,3 +36550,675 @@ Reviewed abstract; descriptive catalog of 150+ cross-asset strategies, no transf
 ```
 
 </details>
+
+## PAPER-0450 — Evaluate paper: Vibe-Trading: Towards Agent-Native Trading
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.68s
+- **Cambios:** docs/knowledge/papers/2611.24845v1.md
+- **Decisiones:** Discard: provenance+authority-gate ideas already in inversion/utils/provenance.py and harness contracts gate; no feature/model/sentiment gain for train_model.py/build_features.py, adopting framework would duplicate harness
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; agent-native trading workspace on provenance/authority, no predictive methodology for RF+VADER >2%/5d; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0450 — Evaluate paper: Vibe-Trading: Towards Agent-Native Trading
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 11.47s
+- **Cambios:** docs/knowledge/papers/2611.24845v1.md
+- **Decisiones:** Discard: no feature/model/sentiment/evaluation methodology for >2% in 5d RF+VADER pipeline; provenance already in inversion/utils/provenance.py and authority gate in agents/contracts.py. Note: concurrent agent had already written matching discard decision; verified against code.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Vibe-Trading agent-native workspace, provenance/authority-gate architecture with no predictive methodology; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0450 — Evaluate paper: Vibe-Trading: Towards Agent-Native Trading
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 24.58s
+- **Cambios:** docs/knowledge/papers/2611.24845v1.md
+- **Decisiones:** Discard: abstract proposes trading-agent workspace/provenance, not a feature/labelling/sentiment/model method for >2% in 5d target in build_features.py/analyzer.py/train_model.py RF; provenance and authority-gate ideas already covered by inversion/utils/provenance.py and agents/contracts.py harness gate, verified present. Pre-existing note decision confirmed correct.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Vibe-Trading agent-native workspace with provenance/authority gate, no predictive feature/model method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0450 — Evaluate paper: Vibe-Trading: Towards Agent-Native Trading
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 25.34s
+- **Cambios:** docs/knowledge/papers/2611.24845v1.md
+- **Decisiones:** Discard: no feature/model/sentiment/evaluation method transferable to build_features/train_model/analyzer; provenance and authority-gate ideas already covered by inversion/utils/provenance.py and agents/contracts.py harness gate; broker/multi-agent layer out of scope. Note was concurrently updated to same discard decision and verified against abstract and code.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Vibe-Trading agent-native broker/paper-trading workspace, provenance+authority gate only, no predictive feature/model/sentiment method for >2%/5d RF+VADER; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0450 — Evaluate paper: Vibe-Trading: Towards Agent-Native Trading
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 25.73s
+- **Cambios:** docs/knowledge/papers/2611.24845v1.md
+- **Decisiones:** Discard: no feature/model/sentiment methodology; provenance (SHA/config/git/seed/versions in inversion/utils/provenance.py) and authority gate already exist, framework would duplicate harness
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; agent-native trading framework, no predictor for >2%/5d, provenance/authority already in provenance.py+harness gate; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0450 — Evaluate paper: Vibe-Trading: Towards Agent-Native Trading
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 24.72s
+- **Cambios:** docs/knowledge/papers/2611.24845v1.md
+- **Decisiones:** Discard: provenance+authority-gate ideas already in inversion/utils/provenance.py and harness contracts gate; no feature/model/sentiment gain for train_model.py/build_features.py, adopting framework would duplicate harness
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; agent-native trading workspace on provenance/authority, no predictive methodology for RF+VADER >2%/5d; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0451 — Evaluate paper: Practical Deep Reinforcement Learning Approach for Stock Trading
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.15s
+- **Cambios:** docs/knowledge/papers/1811.07522v3.md
+- **Decisiones:** Discard: return-maximising RL policy does not map to supervised >2% in 5d RF+VADER target in train_model.py/build_features.py/analyzer.py; no transferable feature/labelling/sentiment methodology in abstract; RL already non-production in inversion/rl/drl_trading.py and advanced_dqn.py. Corrected pre-filled adapt.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; deep RL agent on 30 stocks daily prices optimising Sharpe/returns vs DJIA/min-variance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0451 — Evaluate paper: Practical Deep Reinforcement Learning Approach for Stock Trading
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 8.46s
+- **Cambios:** docs/knowledge/papers/1811.07522v3.md
+- **Decisiones:** Discard: RL portfolio-return policy is different formulation from binary RF classifier in train_model.py on build_features + VADER; no new feature/labelling/calibration/metric; RL already explored non-production in inversion/rl/drl_trading.py and advanced_dqn.py. Verified existing note discard justification against abstract and inversion/rl code.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DRL agent on 30 stocks daily prices optimising Sharpe/cumulative return vs DJIA/min-variance, no transferable feature/label/sentiment method for supervised >2%/5d RF; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0452 — Evaluate paper: Deep Reinforcement Learning: An Overview
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 14.96s
+- **Cambios:** docs/knowledge/papers/1701.07274v6.md
+- **Decisiones:** Discard: generic DRL survey with no stock-trading methodology, features or results for RF+VADER >2% in 5d pipeline; targeted RL already in inversion/rl/. Corrected pre-filled adapt.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; general deep RL overview, finance only listed as one application; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0452 — Evaluate paper: Deep Reinforcement Learning: An Overview
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 26.86s
+- **Cambios:** docs/knowledge/papers/1701.07274v6.md
+- **Decisiones:** Discard verified: generic survey with no stock dataset/features/results; RL already implemented from trading-specific papers in inversion/rl/drl_trading.py and advanced_dqn.py, nothing transferable to train_model.py/build_features.py/analyzer.py
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; general DRL survey, finance one of 12 applications, no trading feature/model method for RF+VADER pipeline; decision=discard (verified pre-existing note); gate green
+```
+
+</details>
+
+## PAPER-0452 — Evaluate paper: Deep Reinforcement Learning: An Overview
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 26.53s
+- **Cambios:** docs/knowledge/papers/1701.07274v6.md
+- **Decisiones:** Discard: general RL overview not applicable to supervised RF+VADER >2%/5d pipeline in train_model/build_features/analyzer, nothing for evaluation/backtest/risk; targeted RL already in inversion/rl/. Verified existing discard note against abstract.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; generic 2017 DRL survey (DQN/policy/reward/exploration, finance only listed among 12 applications), no stock feature/model/result; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0452 — Evaluate paper: Deep Reinforcement Learning: An Overview
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 27.89s
+- **Cambios:** docs/knowledge/papers/1701.07274v6.md
+- **Decisiones:** Discard: generic survey with no feature/labelling/model result for RF+VADER >2%/5d pipeline; RL already implemented specifically in inversion/rl
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; general DRL survey, finance only listed as application, no trading method/result; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0453 — Evaluate paper: Deep Bayesian Multi-Target Learning for Recommender Systems
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 13.12s
+- **Cambios:** docs/knowledge/papers/1902.09154v1.md
+- **Decisiones:** Discard: project has a single binary >2%/5d target per ticker fitted by RF in train_model.py on build_features.py+VADER analyzer.py features; no co-occurring behavioural targets for DBMTL causal Bayesian network to exploit, and abstract gives no transferable feature/labelling/sentiment/evaluation method for features/evaluation/backtest/risk. Expanded pre-filled one-line discard with code-specific justification.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DBMTL Bayesian-network multi-target learning for Taobao recommendation (CTR/stay-time/purchase), no stock/time-series method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0453 — Evaluate paper: Deep Bayesian Multi-Target Learning for Recommender Systems
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 19.15s
+- **Cambios:** docs/knowledge/papers/1902.09154v1.md
+- **Decisiones:** Discard confirmed: no co-occurring targets in single binary >2% in 5d RF problem; e-commerce Bayesian network not transferable to build_features/train_model/analyzer/backtest. Note already contained verified discard (concurrent edit) matching independent judgment.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DBMTL Bayesian multi-target for Taobao live-streaming recommendation (CTR/stay/purchases); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0453 — Evaluate paper: Deep Bayesian Multi-Target Learning for Recommender Systems
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 26.12s
+- **Cambios:** docs/knowledge/papers/1902.09154v1.md
+- **Decisiones:** Discard: recommender multi-target causality does not map to single-target per-ticker RF in train_model.py on build_features+VADER; no time-series feature/label/leakage-safe/sentiment method for evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Deep Bayesian Multi-Target Learning for Taobao recommender (CTR/stay/purchase as Bayesian network of NNs), single binary >2%/5d RF target has no co-occurring targets to exploit; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0453 — Evaluate paper: Deep Bayesian Multi-Target Learning for Recommender Systems
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 27.21s
+- **Cambios:** docs/knowledge/papers/1902.09154v1.md
+- **Decisiones:** Discard verified: multi-target causal deep model for e-commerce behaviours does not map to single-target RF in train_model.py on OHLCV+VADER features; no leakage-safe temporal or sentiment methodology for build_features.py/analyzer.py
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DBMTL multi-target Bayesian network for Taobao recommender (CTR/stay/purchase), single binary target here so no transferable method; decision=discard (verified pre-existing note); gate green
+```
+
+</details>
+
+## PAPER-0453 — Evaluate paper: Deep Bayesian Multi-Target Learning for Recommender Systems
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 25.27s
+- **Cambios:** docs/knowledge/papers/1902.09154v1.md
+- **Decisiones:** Discard: multi-target causal NN for e-commerce has no co-targets to exploit in single-target RF (train_model.py) on OHLCV+VADER; no transferable feature/split/sentiment method
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DBMTL Bayesian-network multi-target recommender (Taobao CTR/stay/purchase), single binary target here; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0454 — Evaluate paper: Generalization in Deep Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 32.44s
+- **Cambios:** docs/knowledge/papers/1710.05468v9.md
+- **Decisiones:** Discard: DL capacity/generalisation theory prescribes nothing for the already low-capacity RF (depth5/min_leaf50) in train_model.py, and IID bounds do not transfer to non-stationary series; overfitting is already controlled empirically via chronological split, walk_forward_backtest.py and overfitting.py PBO/DSR in inversion/backtest/.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; theoretical deep-learning generalization guarantees, no stock feature/model/evaluation method; decision=discard (corrects pre-filled adapt); gate green
+```
+
+</details>
+
+## PAPER-0454 — Evaluate paper: Generalization in Deep Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 46.29s
+- **Cambios:** docs/knowledge/papers/1710.05468v9.md
+- **Decisiones:** Discard: DL capacity-bound theory prescribes no change to low-capacity RF (max_depth=5, min_samples_leaf=50 in train_model.py); IID guarantees do not transfer to non-stationary series; overfitting already controlled by walk-forward and PBO/DSR in inversion/backtest/. Note already contained matching discard from concurrent edit; verified.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; theoretical DL generalisation guarantees, no financial method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0454 — Evaluate paper: Generalization in Deep Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 53.06s
+- **Cambios:** docs/knowledge/papers/1710.05468v9.md
+- **Decisiones:** Discard: DL generalisation bounds prescribe nothing for low-capacity RF (max_depth=5,min_samples_leaf=50) in train_model.py; non-stationary financial series violate IID; overfitting already handled empirically via chronological split, walk-forward and PBO/DSR in backtest/. Verified existing discard note.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; pure theory on why deep nets generalise despite capacity/sharp minima, IID bounds, no stock feature/model/evaluation method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0454 — Evaluate paper: Generalization in Deep Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 51.63s
+- **Cambios:** docs/knowledge/papers/1710.05468v9.md
+- **Decisiones:** Discard verified: deep-net capacity bounds prescribe no hyperparameter/feature change for RF (depth5/leaf50) in train_model.py; IID guarantees do not transfer to non-stationary markets, overfitting already controlled in inversion/backtest/walk_forward_backtest.py and overfitting.py
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; pure DL generalisation theory (IID guarantees), no method for low-capacity RF on non-stationary series already validated walk-forward/PBO; decision=discard (verified pre-existing note); gate green
+```
+
+</details>
+
+## PAPER-0454 — Evaluate paper: Generalization in Deep Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 46.42s
+- **Cambios:** docs/knowledge/papers/1710.05468v9.md
+- **Decisiones:** Discard: RF already low-capacity (depth5/leaf50 in train_model.py); overfitting controlled via chronological split, walk-forward and PBO/DSR in backtest/overfitting.py
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; pure deep-learning generalisation theory, no stock/feature/eval method, IID bounds inapplicable to non-stationary series; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0455 — Evaluate paper: Multi-agent Deep Reinforcement Learning with Extremely Noisy Observations
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 49.22s
+- **Cambios:** docs/knowledge/papers/1812.00922v1.md
+- **Decisiones:** Discard: project trains independent per-ticker RFs in train_model.py, has no agents/policies/communication channel; noisy OHLCV/sentiment is handled by build_features.py/analyzer.py features plus regularised RF, and RL is already non-production in inversion/rl/. No component for features/models/evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MADDPG-M multi-agent RL with learned communication on generic non-stationary environments, no finance experiment/method; decision=discard (corrects pre-filled adapt); gate green
+```
+
+</details>
+
+## PAPER-0455 — Evaluate paper: Multi-agent Deep Reinforcement Learning with Extremely Noisy Observations
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 57.44s
+- **Cambios:** docs/knowledge/papers/1812.00922v1.md
+- **Decisiones:** Discard: generic MARL communication algorithm; project has independent per-ticker supervised RF (train_ticker in train_model.py), no agents/policies/communication channel; noisy observations handled by features/regularised RF. Note already contained verified discard matching independent judgment.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MADDPG-M multi-agent DRL with learned communication on six non-stationary environments, no finance experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0455 — Evaluate paper: Multi-agent Deep Reinforcement Learning with Extremely Noisy Observations
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 52.48s
+- **Cambios:** docs/knowledge/papers/1812.00922v1.md
+- **Decisiones:** Discard verified: no agents/policies/communication channel in train_model.py train_ticker per-ticker supervised RF; noisy observations handled via regularised RF/features smoothing, RL already experimental in inversion/rl/
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MADDPG-M multi-agent RL communication algorithm on generic non-stationary envs, no finance method for independent per-ticker RF+VADER; decision=discard (verified pre-existing note); gate green
+```
+
+</details>
+
+## PAPER-0455 — Evaluate paper: Multi-agent Deep Reinforcement Learning with Extremely Noisy Observations
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 55.77s
+- **Cambios:** docs/knowledge/papers/1812.00922v1.md
+- **Decisiones:** Discard: project has no trading agents/policies/communication channel; 7 tickers are independent supervised RFs in train_model.py on build_features+VADER, cross-ticker info is features not agent observations; RL already non-production in inversion/rl/. Verified existing discard note.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MADDPG-M multi-agent RL with learned communication medium for extremely noisy observations in 6 generic non-stationary envs, no finance/stock dataset or result; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0455 — Evaluate paper: Multi-agent Deep Reinforcement Learning with Extremely Noisy Observations
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 56.26s
+- **Cambios:** docs/knowledge/papers/1812.00922v1.md
+- **Decisiones:** Discard: no agents/policies/communication in independent per-ticker supervised RF pipeline; noisy OHLCV/news handled by features/scaling/regularised RF, RL already in inversion/rl
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MADDPG-M multi-agent communication under noisy observations, six non-stationary envs, no finance experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0456 — Evaluate paper: Biologically inspired architectures for sample-efficient deep reinforcement learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 51.08s
+- **Cambios:** docs/knowledge/papers/1911.11285v1.md
+- **Decisiones:** Discard: Atari DRL policy compression has no neural/coefficient surface in tabular RF in train_model.py; RL already tiny linear Q-learner in inversion/rl/. Corrected pre-filled adapt.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; tensor-factorised/wavelet-scattering compact DRL policies evaluated on Atari; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0456 — Evaluate paper: Biologically inspired architectures for sample-efficient deep reinforcement learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 53.82s
+- **Cambios:** docs/knowledge/papers/1911.11285v1.md
+- **Decisiones:** Discard: RF in train_model.py is tabular tree ensemble with no neural policy/convolutional filters to compress; non-production RL in inversion/rl/drl_trading.py already tiny linear Q-learner; no feature/model/sentiment/evaluation transfer. Verified existing discard note.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; tensor-factorised/wavelet-scattering compact DRL policies evaluated on Atari, no financial/stock experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0456 — Evaluate paper: Biologically inspired architectures for sample-efficient deep reinforcement learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 53.88s
+- **Cambios:** docs/knowledge/papers/1911.11285v1.md
+- **Decisiones:** Discard verified: Atari DRL compression has no surface in train_model.py RF (200 depth5 leaf50) or tiny linear Q-learner in inversion/rl/drl_trading.py; no finance feature/model result for build_features.py/analyzer.py
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; tensor-factorisation/wavelet DRL policy compression evaluated on Atari, no NN to compress in compact RF pipeline; decision=discard (verified/corrected note); gate green
+```
+
+</details>
+
+## PAPER-0456 — Evaluate paper: Biologically inspired architectures for sample-efficient deep reinforcement learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 56.39s
+- **Cambios:** docs/knowledge/papers/1911.11285v1.md
+- **Decisiones:** Discard: RF in train_model.py has no neural policy/coefficients to compress; inversion/rl is already tiny linear Q-learning, Atari parsimony irrelevant
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; tensor-factorised DRL policies evaluated on Atari, no finance/RF hook; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0456 — Evaluate paper: Biologically inspired architectures for sample-efficient deep reinforcement learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 61.13s (0:01:01)
+- **Cambios:** docs/knowledge/papers/1911.11285v1.md
+- **Decisiones:** Discard: production model is tabular RF in train_model.py with no neural policy/convolutional/tensor coefficients to compress; sample efficiency here is supervised historical samples, not RL environment interactions; wavelet front-end is for Atari frames, no validated OHLCV/sentiment transfer. Concurrent correction to same discard verified against abstract.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; tensor-factorised/wavelet-scattering compact RL policies evaluated on Atari, no finance method; decision=discard (corrects pre-filled adapt); gate green
+```
+
+</details>
+
+## PAPER-0457 — Evaluate paper: Deep Learning Model for Finding New Superconductors
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 35.11s
+- **Cambios:** docs/knowledge/papers/1812.01995v4.md
+- **Decisiones:** Discard confirmed: materials-science domain, composition inputs and Tc targets unrelated to >2% in 5d RF+VADER pipeline; synthetic-negative trick not transferable to observed financial returns. Pre-filled discard verified and expanded.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; deep learning periodic-table model predicting superconducting Tc (R2 0.92, precision 62%); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0457 — Evaluate paper: Deep Learning Model for Finding New Superconductors
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 48.56s
+- **Cambios:** docs/knowledge/papers/1812.01995v4.md
+- **Decisiones:** Discard: domain/inputs/targets have no counterpart in >2%/5d RF on build_features+VADER in train_model.py; garbage-in synthetic negatives not transferable (observed financial negatives, balanced class_weight already); fabricating rows risks leakage. Verified expanded discard note concurrently written.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL 'reading periodic table' predicting Tc R2=0.92 and superconductivity precision 62pct from chemical composition, materials discovery not markets; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0457 — Evaluate paper: Deep Learning Model for Finding New Superconductors
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 50.23s
+- **Cambios:** docs/knowledge/papers/1812.01995v4.md
+- **Decisiones:** Discard verified: materials inputs/targets have no counterpart in build_features.py/train_model.py/analyzer.py; synthetic-negative trick not transferable since financial negatives are observed and class_weight=balanced already handles imbalance
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; deep learning for superconductor discovery from chemical composition (Tc R2=0.92), unrelated domain/target/inputs to RF+VADER >2%/5d; decision=discard (verified pre-existing note); gate green
+```
+
+</details>
+
+## PAPER-0457 — Evaluate paper: Deep Learning Model for Finding New Superconductors
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 47.88s
+- **Cambios:** docs/knowledge/papers/1812.01995v4.md
+- **Decisiones:** Discard: materials inputs/targets have no analogue in >2%/5d RF on OHLCV+VADER; synthetic-negative garbage-in not transferable (financial negatives observed, class_weight=balanced already)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL for superconductor discovery from chemical composition (Tc R2 0.92), no finance counterpart; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0457 — Evaluate paper: Deep Learning Model for Finding New Superconductors
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 48.87s
+- **Cambios:** docs/knowledge/papers/1812.01995v4.md
+- **Decisiones:** Discard: no counterpart inputs/targets for >2%/5d RF in train_model.py with build_features.py/analyzer.py features; garbage-in synthetic negatives not transferable since financial negatives are observed and class balance already handled by class_weight=balanced. Pre-existing discard verified against abstract.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL on chemical composition to predict Tc/superconductivity (R2 0.92, precision 62%), materials science; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0458 — Evaluate paper: Application of deep reinforcement learning for Indian stock trading automation
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 24.21s
+- **Cambios:** docs/knowledge/papers/2106.16088v1.md
+- **Decisiones:** Adapt scoped to inversion/rl/: DDQN/Dueling variants from this paper already implemented in inversion/rl/advanced_dqn.py (cites 2106.16088) with passing tests; not adopted into production RF+VADER pipeline (reward policy on Indian equities vs supervised >2% in 5d on 7 US tickers). Corrected pre-filled adopt.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DQN/DDQN/Dueling DDQN compared on 10 Indian stocks; pytest tests/test_advanced_dqn.py 5 passed; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0458 — Evaluate paper: Application of deep reinforcement learning for Indian stock trading automation
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 43.40s
+- **Cambios:** docs/knowledge/papers/2106.16088v1.md
+- **Decisiones:** Adapt (already realised, non-production RL only): DDQNAgent/DuelingDQNAgent in advanced_dqn.py; corrects pre-filled adopt, no change to production RF+VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DQN/DDQN/Dueling-DDQN on 10 Indian stocks, exact variants already realised in inversion/rl/advanced_dqn.py citing 2106.16088; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0458 — Evaluate paper: Application of deep reinforcement learning for Indian stock trading automation
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 5 warnings in 46.37s
+- **Cambios:** docs/knowledge/papers/2106.16088v1.md
+- **Decisiones:** Adapt (already realised): DDQNAgent/DuelingDQNAgent in inversion/rl/advanced_dqn.py from this paper as non-production experiment; corrects pre-filled adopt overstating feature-engineering relevance to 7 tickers; no change to train_model.py/build_features.py/analyzer.py
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Indian-stock DQN/DDQN/Dueling comparison already adapted in inversion/rl/advanced_dqn.py citing 2106.16088, no feature/sentiment method for production RF+VADER >2%/5d; decision=adapt (already realised, verified note); gate green
+```
+
+</details>
+
+## PAPER-0458 — Evaluate paper: Application of deep reinforcement learning for Indian stock trading automation
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 50.92s
+- **Cambios:** docs/knowledge/papers/2106.16088v1.md
+- **Decisiones:** Adapt (already realised, non-production only): inversion/rl/advanced_dqn.py header cites paper 2106.16088 and implements DDQNAgent/DuelingDQNAgent over drl_trading.py, tests/test_advanced_dqn.py exists; no change to production RF in train_model.py, build_features.py or VADER analyzer.py. Corrects pre-filled adopt. Verified concurrently-updated adapt note against code.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DQN/DDQN/Dueling Double DQN on 10 Indian stocks, no transferable feature/sentiment/label method for supervised >2%/5d RF; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0458 — Evaluate paper: Application of deep reinforcement learning for Indian stock trading automation
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 47.04s
+- **Cambios:** docs/knowledge/papers/2106.16088v1.md
+- **Decisiones:** Adapt (already realised, non-production): DDQN/Dueling variants from this paper implemented in inversion/rl/advanced_dqn.py (cites 2106.16088, DDQNAgent+DuelingDQNAgent verified) on drl_trading.py env, tests/test_advanced_dqn.py present; not adopted into production RF train_model.py/build_features.py/analyzer.py pipeline for >2%/5d US tickers. Concurrent correction to same adapt decision verified against abstract and code.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DQN/DDQN/Dueling DDQN on ten Indian stocks, no named feature/sentiment/labelling for production pipeline; decision=adapt (corrects pre-filled adopt); gate green
+```
+
+</details>
