@@ -32918,3 +32918,163 @@ Reviewed abstract; hybrid quantum-classical algorithm pricing European/Asian opt
 ```
 
 </details>
+
+## PAPER-0374 — Evaluate paper: A Quantum algorithm for linear PDEs arising in Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 26.75s
+- **Cambios:** docs/knowledge/papers/1912.02753v2.md
+- **Decisiones:** Discard: quantum PDE pricing for options under Black-Scholes, no options/quantum hardware in project; supervised RF in train_model.py on OHLCV+VADER build_features.py/analyzer.py has no PDE to solve in features/models/evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; hybrid quantum-classical Black-Scholes European/Asian option pricing Schrödinger equivalence; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0374 — Evaluate paper: A Quantum algorithm for linear PDEs arising in Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 29.58s
+- **Cambios:** docs/knowledge/papers/1912.02753v2.md
+- **Decisiones:** Discard: quantum PDE option-pricing routine maps to nothing in RF OHLCV+VADER pipeline, evaluation, backtest or risk; Black-Scholes pricing assumptions unused.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; hybrid quantum-classical few-qubit algorithm pricing European/Asian Black-Scholes options via imaginary-time Schrodinger PDE, project prices no options and has no quantum hardware; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0374 — Evaluate paper: A Quantum algorithm for linear PDEs arising in Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 30.65s
+- **Cambios:** docs/knowledge/papers/1912.02753v2.md
+- **Decisiones:** Discard: quantum PDE option-pricing has no counterpart in RF+VADER classification pipeline (train_model.py, build_features.py, analyzer.py); project prices no options, has no quantum hardware, Black-Scholes unused in features/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; hybrid quantum-classical shallow-circuit pricing European/Asian Black-Scholes options via imaginary-time Schrodinger; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0374 — Evaluate paper: A Quantum algorithm for linear PDEs arising in Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 27.96s
+- **Cambios:** docs/knowledge/papers/1912.02753v2.md
+- **Decisiones:** Discard: quantum PDE option pricing, project has no options/quantum hardware and does not use Black-Scholes; RF+VADER equity classification unaffected
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; hybrid quantum-classical Black-Scholes European/Asian option pricing via imaginary-time Schrodinger; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0375 — Evaluate paper: MME-Finance: A Multimodal Finance Benchmark for Expert-level Understanding and Reasoning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 10.91s
+- **Cambios:** docs/knowledge/papers/2411.03314v1.md
+- **Decisiones:** Discard: project is tabular RF (train_model.py) + VADER text (analyzer.py) with OHLCV-derived indicators in build_features.py; no MLLM/image/VQA pipeline to apply a benchmark to. Corrected pre-existing adapt.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MME-Finance MLLM VQA benchmark on candlestick charts/screenshots, no predictive method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0375 — Evaluate paper: MME-Finance: A Multimodal Finance Benchmark for Expert-level Understanding and Reasoning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 25.41s
+- **Cambios:** docs/knowledge/papers/2411.03314v1.md
+- **Decisiones:** Discard: benchmark evaluates multimodal LLMs not present in project; numeric OHLCV features already supersede chart images, VADER is text-only, VQA accuracy maps to nothing in evaluation/backtest; revisit only if MLLM chart component introduced.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MME-Finance VQA benchmark for 19 MLLMs (best 65.69 Qwen2VL-72B / 63.18 GPT-4o, weakest on candlestick/indicator charts), no MLLM/image component in text-VADER + tabular RF pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0375 — Evaluate paper: MME-Finance: A Multimodal Finance Benchmark for Expert-level Understanding and Reasoning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 25.74s
+- **Cambios:** docs/knowledge/papers/2411.03314v1.md
+- **Decisiones:** Discard (correcting prior adapt): VQA benchmark for MLLMs, no predictive feature/label/model; verified no image/MLLM/VQA pipeline in inversion/ (only tabular OHLCV build_features.py + VADER analyzer.py + RF train_model.py, AUC/backtest evaluation); rendering OHLCV to images lossily re-encodes exact numeric features and paper shows MLLMs weakest on candlestick charts.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MME-Finance VQA benchmark for 19 MLLMs on candlestick chart images; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0375 — Evaluate paper: MME-Finance: A Multimodal Finance Benchmark for Expert-level Understanding and Reasoning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 26.05s
+- **Cambios:** docs/knowledge/papers/2411.03314v1.md
+- **Decisiones:** No predictive feature/label/model for >2% in 5d RF+VADER tabular pipeline; no MLLM/image ingestion; pre-existing discard verified correct
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MME-Finance is bilingual multimodal VQA benchmark for MLLMs on finance charts; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0375 — Evaluate paper: MME-Finance: A Multimodal Finance Benchmark for Expert-level Understanding and Reasoning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 20.66s
+- **Cambios:** docs/knowledge/papers/2411.03314v1.md
+- **Decisiones:** Discard: benchmarks MLLM perception/reasoning (Qwen2VL, GPT-4o) on chart images, no predictive feature/label/model/backtest. Project is tabular RF in train_model.py + OHLCV features in build_features.py + text VADER in analyzer.py, no image/VQA component. Pre-existing discard verified correct.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MME-Finance bilingual VQA benchmark for multimodal LLMs on candlestick charts; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0376 — Evaluate paper: Text mining arXiv: a look through quantitative finance papers
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.00s
+- **Cambios:** docs/knowledge/papers/2401.01751v2.md
+- **Decisiones:** Discard (pre-existing verified): no feature/model/label applicable to build_features.py/train_model.py RF or VADER analyzer.py; paper-topic modeling != news sentiment.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; text-mining/topic-modeling of arXiv q-fin papers 1997-2022, bibliometrics not prediction; decision=discard; gate green
+```
+
+</details>
