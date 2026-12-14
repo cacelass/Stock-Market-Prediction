@@ -33078,3 +33078,371 @@ Reviewed abstract; text-mining/topic-modeling of arXiv q-fin papers 1997-2022, b
 ```
 
 </details>
+
+## PAPER-0377 — Evaluate paper: Detecting intraday financial market states using temporal clustering
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.26s
+- **Cambios:** docs/knowledge/papers/1508.04900v3.md
+- **Decisiones:** Requires intraday tick/streaming data and HFT horizon; project is daily OHLCV RF+VADER 5-day label; corrected prior adopt to discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; intraday microstructure correlation-matrix clustering for HFT state detection; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0378 — Evaluate paper: A Terminology and Quantitative Framework for Assessing the Habitability of Solar System and Extra...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.12s
+- **Cambios:** docs/knowledge/papers/2505.22808v1.md
+- **Decisiones:** astro-ph.EP mis-tagged as q-fin; no equity feature/label/model/backtest mapping; discard verified
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; astrobiology Quantitative Habitability Framework for exoplanets/Mars/Europa; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0378 — Evaluate paper: A Terminology and Quantitative Framework for Assessing the Habitability of Solar System and Extra...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 13.07s
+- **Cambios:** docs/knowledge/papers/2505.22808v1.md
+- **Decisiones:** Discard: astro-ph.EP habitability framework with no equity feature/label/classifier/backtest mapping to build_features, train_model RF, VADER analyzer, evaluation, backtest or risk modules
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; astrobiology QHF for exoplanets/Mars/Europa, mis-tagged q-fin; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0378 — Evaluate paper: A Terminology and Quantitative Framework for Assessing the Habitability of Solar System and Extra...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 15.17s
+- **Cambios:** docs/knowledge/papers/2505.22808v1.md
+- **Decisiones:** Discard (pre-existing verified): astro-ph.EP mis-tagged quantitative finance; no mapping to build_features.py, train_model.py RF, analyzer.py VADER, evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Quantitative Habitability Framework for exoplanets/Mars/Europa astrobiology, no equity method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0378 — Evaluate paper: A Terminology and Quantitative Framework for Assessing the Habitability of Solar System and Extra...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 14.94s
+- **Cambios:** docs/knowledge/papers/2505.22808v1.md
+- **Decisiones:** Discard confirmed: astro-ph.EP astrobiology, mis-tagged quantitative finance; no stock feature/label/classifier/backtest maps to build_features.py, train_model.py RF, VADER analyzer.py, evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; QHF probabilistic habitat-vs-viability framework for exoplanets/Mars/Europa habitability; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0379 — Evaluate paper: Bitcoin, Currencies, and Fragility
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 8.17s
+- **Cambios:** docs/knowledge/papers/2106.14204v2.md
+- **Decisiones:** No predictive feature/label/model/backtest for 7-ticker equity RF; generic fragility is not an implementable method from this abstract; discard verified
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Taleb essay arguing bitcoin fails as currency/store of value, minimum-variance numeraire discussion; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0379 — Evaluate paper: Bitcoin, Currencies, and Fragility
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 12.67s
+- **Cambios:** docs/knowledge/papers/2106.14204v2.md
+- **Decisiones:** Discard: monetary-economics argument on bitcoin, no feature/label/classifier/backtest/sentiment method for 7 equity tickers >2% in 5d. No mapping to build_features.py, train_model.py RF, analyzer.py VADER, evaluation/backtest/risk. Pre-existing discard verified.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Taleb essay bitcoin fails as currency/store of value/safe haven, numeraire discussion; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0379 — Evaluate paper: Bitcoin, Currencies, and Fragility
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 12.02s
+- **Cambios:** docs/knowledge/papers/2106.14204v2.md
+- **Decisiones:** Discard: monetary-history argument on BTC fragility/numeraire gives no OHLCV feature, >2%/5d label, classifier, sentiment or backtest implementable in project modules
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Taleb bitcoin-as-currency/store-of-value essay, no predictive method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0380 — Evaluate paper: Constrained Tabular Diffusion for Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.51s
+- **Cambios:** docs/knowledge/papers/2606.28674v1.md
+- **Decisiones:** No predictive label/model gain; 7 liquid tickers have ample real daily data; synthetic rows risk temporal leakage; corrected prior adapt to discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; CTDF constrained synthetic tabular diffusion for compliance/simulation; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0380 — Evaluate paper: Constrained Tabular Diffusion for Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.15s
+- **Cambios:** docs/knowledge/papers/2606.28674v1.md
+- **Decisiones:** Discard (corrected pre-existing adapt; concurrent note edit verified): real daily data for 7 liquid tickers, synthetic rows would break causal rolling features in build_features.py and temporal honesty of RF/backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; constrained tabular diffusion synthetic-data generation, no forecast experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0381 — Evaluate paper: Honest Small Decision Models for Finance: Scale, Specialization Collapse, and Mixed-Corpus Remedi...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.66s
+- **Cambios:** docs/knowledge/papers/2611.03755v1.md
+- **Decisiones:** Paper null result argues against SLM replacing VADER/RF; calibrated RF already covers calibration; corrected prior adapt to discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; LoRA SLMs for typed finance decisions show no conditional edge over horizon prior; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0381 — Evaluate paper: Honest Small Decision Models for Finance: Scale, Specialization Collapse, and Mixed-Corpus Remedi...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.09s
+- **Cambios:** docs/knowledge/papers/2611.03755v1.md
+- **Decisiones:** Discard: paper's own reality-labeled result is null (acc 0.37-0.38 = prior, flat calibrated probs) so replacing VADER analyzer.py / RF train_model.py with SLM decision layer unjustified at huge cost. Calibration/ECE lesson already covered by inversion/calibration/* (Platt/isotonic/regime). Pre-existing adapt corrected in note; matches my judgment.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; LoRA SLMs 0.8-32B typed decisions, no edge over horizon prior on forward returns; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0382 — Evaluate paper: EXAONE Finance 1.0: An Attention-free Time Series Foundation Model for Financial Time Series
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.31s
+- **Cambios:** docs/knowledge/papers/2609.04239v2.md
+- **Decisiones:** Downgraded adopt to adapt: synthetic pretraining, no feature/sentiment ingestion; bounded walk-forward challenger benchmark vs RF baseline required before any adoption
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; EXAONE Finance attention-free TSFM SOTA on FinVerse incl portfolio profitability; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0383 — Evaluate paper: The Evolution of Reinforcement Learning in Quantitative Finance: A Survey
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 14.89s
+- **Cambios:** docs/knowledge/papers/2408.10932v3.md
+- **Decisiones:** Discard agreed (adapt corrected): survey has no implementable method; RL is paradigm replacement requiring environment/reward/simulator vs supervised RF in train_model.py on tabular+VADER features; sizing already in risk/* Kelly downstream of probabilities.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey of 167 RL-in-finance publications, transfer/meta/multi-agent RL, critique of weaknesses; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0383 — Evaluate paper: The Evolution of Reinforcement Learning in Quantitative Finance: A Survey
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 18.52s
+- **Cambios:** docs/knowledge/papers/2408.10932v3.md
+- **Decisiones:** Survey proposes no implementable method; RL paradigm mismatch vs supervised RF; Kelly sizing already in risk/; corrected prior adapt to discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey of 167 RL-in-finance publications; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0383 — Evaluate paper: The Evolution of Reinforcement Learning in Quantitative Finance: A Survey
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 21.19s
+- **Cambios:** docs/knowledge/papers/2408.10932v3.md
+- **Decisiones:** Discard: survey proposes no own implementable method; RL policy learning = paradigm replacement for supervised RF classification (train_model.py) needing simulator/reward design. Sizing already in risk/* Kelly downstream of probabilities. Pre-existing discard verified.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey of 167 RL-in-finance publications; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0383 — Evaluate paper: The Evolution of Reinforcement Learning in Quantitative Finance: A Survey
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 25.85s
+- **Cambios:** docs/knowledge/papers/2408.10932v3.md
+- **Decisiones:** Discard (corrected adapt; concurrent note verified): RL policy learning is paradigm replacement for supervised RF in train_model.py; sizing already in risk/* Kelly downstream of probabilities; survey gives no concrete component.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey of 167 RL-in-finance publications, no implementable method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0383 — Evaluate paper: The Evolution of Reinforcement Learning in Quantitative Finance: A Survey
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 20.57s
+- **Cambios:** docs/knowledge/papers/2408.10932v3.md
+- **Decisiones:** Discard: survey proposes no feature/label/policy component for supervised RF+VADER pipeline; Kelly sizing already downstream in risk; RL would be paradigm replacement requiring scoped simulator/reward protocol
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey of 167 RL-in-finance publications, no implementable method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0384 — Evaluate paper: Introduction to Solving Quant Finance Problems with Time-Stepped FBSDE and Deep Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 14.12s
+- **Cambios:** docs/knowledge/papers/1911.12231v1.md
+- **Decisiones:** Discard confirmed: derivatives pricing/control under assumed SDE dynamics, not equity-direction classification; no mapping to add_derived_features, RF train_model.py, VADER analyzer.py, evaluation/backtest, and risk/* has no options-FBSDE component.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; FBSDE final-value/control problems time-stepped and solved with DNNs, European option pricing example; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0384 — Evaluate paper: Introduction to Solving Quant Finance Problems with Time-Stepped FBSDE and Deep Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 16.91s
+- **Cambios:** docs/knowledge/papers/1911.12231v1.md
+- **Decisiones:** Options pricing/control under SDE dynamics, not >2%/5d directional signal; no mapping to features/RF/VADER/backtest; discard verified
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; FBSDE time-stepped deep control for European option pricing; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0384 — Evaluate paper: Introduction to Solving Quant Finance Problems with Time-Stepped FBSDE and Deep Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 18.95s
+- **Cambios:** docs/knowledge/papers/1911.12231v1.md
+- **Decisiones:** Discard: derivatives pricing/control under assumed SDE dynamics, produces option prices not >2% 5d equity signal. No mapping to build_features.py, train_model.py RF, analyzer.py VADER, evaluation/backtest/risk (no options/FBSDE component). Pre-existing discard verified.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; time-stepped FBSDE deep learning for European option pricing; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0384 — Evaluate paper: Introduction to Solving Quant Finance Problems with Time-Stepped FBSDE and Deep Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 17.49s
+- **Cambios:** docs/knowledge/papers/1911.12231v1.md
+- **Decisiones:** Discard: derivatives pricing/control theory produces option prices not >2%/5d equity-direction signal; no mapping to features, RF train_model, VADER, evaluation/backtest or Kelly risk sizing
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; FBSDE deep-learning formulation for European option pricing/control under SDE dynamics; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0384 — Evaluate paper: Introduction to Solving Quant Finance Problems with Time-Stepped FBSDE and Deep Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 20.55s
+- **Cambios:** docs/knowledge/papers/1911.12231v1.md
+- **Decisiones:** Discard (pre-existing verified): derivatives pricing under assumed SDE dynamics produces option prices/controls, not >2%/5d signal for RF train_model.py/features/VADER; risk/* has no FBSDE/options component.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; time-stepped FBSDE solved with DNN controls for European option pricing, no equity-direction method; decision=discard; gate green
+```
+
+</details>
