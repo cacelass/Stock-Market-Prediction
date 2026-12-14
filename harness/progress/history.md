@@ -33846,3 +33846,67 @@ Reviewed abstract; VC staging vs search/web social feedback, survival analysis 2
 ```
 
 </details>
+
+## PAPER-0396 — Evaluate paper: Large language models in finance : what is financial sentiment?
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.35s
+- **Cambios:** docs/knowledge/papers/2503.03612v4.md
+- **Decisiones:** Adapt: trial FinBERT-style encoder as parallel sentiment column behind analyzer daily interface vs VADER baseline, gated by downstream RF evaluation; downgraded pre-filled adopt as abstract reports no return-prediction gain
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; LLM financial sentiment comparison, FinBERT encoder classification vs GPT generation; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0396 — Evaluate paper: Large language models in finance : what is financial sentiment?
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.96s
+- **Cambios:** docs/knowledge/papers/2503.03612v4.md
+- **Decisiones:** Adapt not adopt: survey, no predictive gain shown; trial FinBERT encoder as parallel column vs VADER baseline in analyzer.py gated by downstream RF evaluation in evaluation/
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey FinBERT vs GPT sentiment; decision=adapt; gate green, note updated concurrently to adapt by parallel agent verified
+```
+
+</details>
+
+## PAPER-0397 — Evaluate paper: Biased Roulette Wheel: A Quantitative Trading Strategy Approach
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 12.31s
+- **Cambios:** docs/knowledge/papers/1609.09601v1.md
+- **Decisiones:** Discard: mechanical roulette bias on pocket frequencies does not map to OHLCV/VADER features or the >2%/5d RF target; walk-forward and Kelly already exist in inversion/backtest and inversion/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; roulette OU bias + flat vs Kelly on Riga spins; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0397 — Evaluate paper: Biased Roulette Wheel: A Quantitative Trading Strategy Approach
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 16.58s
+- **Cambios:** docs/knowledge/papers/1609.09601v1.md
+- **Decisiones:** Discard verified: discrete roulette pocket-frequency DGP has no analogue in OHLCV/VADER features for >2pct/5d RF label; nominally transferable backtest/walk-forward and Kelly already exist in backtest/walk_forward_framework.py and risk/kelly.py
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; biased roulette wheel (10980 Riga casino spins, OU pocket-frequency bias, flat vs Kelly) backtest/walk-forward; decision=discard; gate green
+```
+
+</details>
