@@ -35062,3 +35062,451 @@ Reviewed abstract; quantum amplitude loading/QAE for MC integration (options, Va
 ```
 
 </details>
+
+## PAPER-0419 — Evaluate paper: Epistemic Limits of Empirical Finance: Causal Reductionism and Self-Reference
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.66s
+- **Cambios:** docs/knowledge/papers/2311.16570v6.md
+- **Decisiones:** Discard: no feature/estimator/validation procedure for RF >2% target; project makes associational not causal claims, temporal anti-leakage already in build_features, no replacement for causal_add.py/Granger diagnostics offered
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; philosophical critique of causal inference in reflexive markets with predator-prey toy, no implementable method; decision=discard (corrected prefilled adapt); gate green
+```
+
+</details>
+
+## PAPER-0420 — Evaluate paper: On the new properties of conditional expectations with applications in finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.58s
+- **Cambios:** docs/knowledge/papers/2210.02859v2.md
+- **Decisiones:** Discard verified: RF already estimates conditional class probability nonparametrically; math.ST identities supply no feature/model/evaluation method for OHLCV+VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; theoretical conditional-expectation/copula identities, no estimator or feature; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0420 — Evaluate paper: On the new properties of conditional expectations with applications in finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 11.31s
+- **Cambios:** docs/knowledge/papers/2210.02859v2.md
+- **Decisiones:** Discard: theoretical E[X|Y] identities add nothing; RF in train_model.py estimates P(>2%|features) nonparametrically, build_features already empirical rolling stats, copula only a sampling option in risk/probability_engine.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; pure conditional-expectation theory (sigma-algebra/copula/martingale), no estimator/feature/eval procedure; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0420 — Evaluate paper: On the new properties of conditional expectations with applications in finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 11.48s
+- **Cambios:** docs/knowledge/papers/2210.02859v2.md
+- **Decisiones:** Discard: theory identities for E[X|Y]; RF+isotonic calibration in train_model.py already estimates conditional probability empirically; no feature/model/eval change
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; pure conditional-expectation theory, no estimator; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0421 — Evaluate paper: Learn to Accumulate Evidence from All Training Samples: Theory and Practice
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.36s
+- **Cambios:** docs/knowledge/papers/2306.11113v2.md
+- **Decisiones:** discard corrected from adapt: no differentiable loss/evidence head in RF; uncertainty already via isotonic calibration, ensemble disagreement, variance_score, bootstrap IC sizing
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; evidential-DL regularizer for DNN zero-evidence regions, generic datasets no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0421 — Evaluate paper: Learn to Accumulate Evidence from All Training Samples: Theory and Practice
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.84s
+- **Cambios:** docs/knowledge/papers/2306.11113v2.md
+- **Decisiones:** Discard verified (concurrent note matches): no differentiable evidence head in RandomForest; uncertainty already via calibrated RF, conformal/ensemble disagreement; replacing RF with evidential NN unjustified
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; evidential DNN regularizer for zero-evidence regions, no finance eval, inapplicable to RF; decision=discard (corrected prefilled adapt); gate green
+```
+
+</details>
+
+## PAPER-0422 — Evaluate paper: The Modern Mathematics of Deep Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 11.08s
+- **Cambios:** docs/knowledge/papers/2105.04026v2.md
+- **Decisiones:** discard corrected from adapt: shallow RF on hand-built features raises none of the NN questions; overfitting handled by temporal split, walk-forward, PBO/DSR
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey of mathematical analysis of deep learning (overparametrization, depth, non-convex optimization), no algorithm/finance result; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0422 — Evaluate paper: The Modern Mathematics of Deep Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 11.28s
+- **Cambios:** docs/knowledge/papers/2105.04026v2.md
+- **Decisiones:** Discard: no transferable method for shallow RF in train_model.py (max_depth=5); overfitting already controlled via temporal split and backtest/overfitting.py PBO/deflated Sharpe; theory survey changes no code.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey of mathematical analysis of DL (generalization/depth/optimization theory), no algorithm/feature/eval method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0422 — Evaluate paper: The Modern Mathematics of Deep Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 8.38s
+- **Cambios:** docs/knowledge/papers/2105.04026v2.md
+- **Decisiones:** Discard verified (concurrent note matches judgment): shallow RF max_depth=5/min_leaf=50 is opposite of overparametrized DL regime; overfitting already controlled by temporal splits, walk-forward, PBO/deflated Sharpe
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey of mathematical analysis of deep learning generalization, no finance method; decision=discard (corrected prefilled adapt); gate green
+```
+
+</details>
+
+## PAPER-0423 — Evaluate paper: Deep Learning and Computational Physics (Lecture Notes)
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 10.92s
+- **Cambios:** docs/knowledge/papers/2301.00942v1.md
+- **Decisiones:** discard confirmed: physics/PDE framing inapplicable to tabular OHLCV features, RF model, VADER sentiment, binary 5-day target
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; lecture notes DL for computational physics/PDEs for engineering students, no finance/time-series; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0423 — Evaluate paper: Deep Learning and Computational Physics (Lecture Notes)
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 19.83s
+- **Cambios:** docs/knowledge/papers/2301.00942v1.md
+- **Decisiones:** Discard verified (concurrent note matches): tabular RF on OHLCV indicators has no PDE/physics solver or NN architecture to adapt; trading topic tag is keyword artefact
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL+computational physics/PDE lecture notes, no finance/time-series method; decision=discard verified; gate green
+```
+
+</details>
+
+## PAPER-0423 — Evaluate paper: Deep Learning and Computational Physics (Lecture Notes)
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 26.58s
+- **Cambios:** docs/knowledge/papers/2301.00942v1.md
+- **Decisiones:** Discard: physics/PDE DL has no component in RF pipeline (train_model.py shallow RF, build_features tabular indicators, VADER sentiment); topic tag artefact; pre-existing discard verified.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL+computational physics/PDE lecture notes, no finance/time-series method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0423 — Evaluate paper: Deep Learning and Computational Physics (Lecture Notes)
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 20.07s
+- **Cambios:** docs/knowledge/papers/2301.00942v1.md
+- **Decisiones:** Discard: PDE/physics-informed DL pedagogy; project has no PDE/PINN component, tabular OHLCV+VADER into shallow RF in train_model.py
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL/computational-physics lecture notes, no finance method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0423 — Evaluate paper: Deep Learning and Computational Physics (Lecture Notes)
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 22.80s
+- **Cambios:** docs/knowledge/papers/2301.00942v1.md
+- **Decisiones:** Tabular OHLCV+VADER features and shallow RF have no PDE/NN component (grep inversion/ empty); topic tag is keyword artefact
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL/computational-physics lecture notes (PDEs), no finance method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0424 — Evaluate paper: Monodense Deep Neural Model for Determining Item Price Elasticity
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.64s
+- **Cambios:** docs/knowledge/papers/2603.29261v1.md
+- **Decisiones:** discard confirmed: no demand/pricing-treatment object in stock-direction pipeline; DNN embeddings inapplicable to tabular RF+VADER
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; retail item price elasticity of demand, Monodense DNN/DML/LGBM on retail transactions, no equity target; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0424 — Evaluate paper: Monodense Deep Neural Model for Determining Item Price Elasticity
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.08s
+- **Cambios:** docs/knowledge/papers/2603.29261v1.md
+- **Decisiones:** Discard verified (concurrent note matches): firm-set price/discount elasticity on retail transactions has no counterpart in >2% direction prediction from OHLCV+VADER; embedding DNN inapplicable to tabular RF
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; retail item price elasticity of demand via Monodense DNN/DML/LGBM, no demand outcome in equities; decision=discard verified; gate green
+```
+
+</details>
+
+## PAPER-0425 — Evaluate paper: A multitask deep learning model for real-time deployment in embedded systems
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 21.49s
+- **Cambios:** docs/knowledge/papers/1711.00146v1.md
+- **Decisiones:** discard confirmed: vision tasks/latency constraint absent; daily tabular RF+VADER already lightweight, no shared-trunk transfer
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; multitask DL for object detection+semantic segmentation embedded vision, 1.6x faster; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0425 — Evaluate paper: A multitask deep learning model for real-time deployment in embedded systems
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 27.57s
+- **Cambios:** docs/knowledge/papers/1711.00146v1.md
+- **Decisiones:** Discard: no images/shared backbone/real-time budget in per-ticker RF pipeline (train_model.py daily tabular features+VADER); pooled-ticker idea not supported by vision MTL result; pre-existing discard verified.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; multitask DL for object detection+segmentation on embedded vision, 1.6x lighter; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0425 — Evaluate paper: A multitask deep learning model for real-time deployment in embedded systems
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 29.66s
+- **Cambios:** docs/knowledge/papers/1711.00146v1.md
+- **Decisiones:** Discard: image tasks/latency constraint absent; daily tabular RF per ticker (pooled RF already tested in pooled.py, loses 6/7), no shared-trunk NN to adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; multitask vision detection+segmentation for embedded real-time, 1.6x lighter; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0425 — Evaluate paper: A multitask deep learning model for real-time deployment in embedded systems
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 27.12s
+- **Cambios:** docs/knowledge/papers/1711.00146v1.md
+- **Decisiones:** No shared-representation NN trunk in tabular RF, no embedded latency constraint in daily batch scoring of 7 tickers
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; multitask DL for embedded vision detection/segmentation; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0425 — Evaluate paper: A multitask deep learning model for real-time deployment in embedded systems
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 27.32s
+- **Cambios:** docs/knowledge/papers/1711.00146v1.md
+- **Decisiones:** Discard verified (concurrent note matches): shared CNN trunk for vision tasks has no counterpart in per-ticker shallow RF on tabular OHLCV+VADER daily batch; no embedded latency bottleneck
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; multitask object detection+segmentation for embedded CV, 1.6x faster, no finance task; decision=discard verified; gate green
+```
+
+</details>
+
+## PAPER-0426 — Evaluate paper: DILIE: Deep Internal Learning for Image Enhancement
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.22s
+- **Cambios:** docs/knowledge/papers/2012.06469v1.md
+- **Decisiones:** discard confirmed: image restoration modality/objective absent from tabular OHLCV+RF+VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; deep internal learning image enhancement for hazy/noisy images, SSIM validation; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0426 — Evaluate paper: DILIE: Deep Internal Learning for Image Enhancement
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 20.13s
+- **Cambios:** docs/knowledge/papers/2012.06469v1.md
+- **Decisiones:** Discard: image modality/perceptual restoration absent; tabular OHLCV+VADER into RF, no SSIM/style/content loss in evaluation/backtest
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; deep internal learning image enhancement dehaze/denoise SSIM; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0426 — Evaluate paper: DILIE: Deep Internal Learning for Image Enhancement
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 23.73s
+- **Cambios:** docs/knowledge/papers/2012.06469v1.md
+- **Decisiones:** Discard: per-image style/content enhancement has no analogue in tabular OHLCV+VADER features or RF model; topic tag keyword artefact; pre-existing discard verified.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; deep internal learning for hazy/noisy image enhancement (SSIM/perceptual), no images in pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0426 — Evaluate paper: DILIE: Deep Internal Learning for Image Enhancement
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 25.03s
+- **Cambios:** docs/knowledge/papers/2012.06469v1.md
+- **Decisiones:** Discard verified (concurrent note matches): tabular 1-D OHLCV+VADER rows have no images, style/content loss or SSIM objective; RF pipeline needs no image-restoration analogue
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; deep internal learning for image enhancement/dehazing validated by SSIM, wrong modality; decision=discard verified; gate green
+```
+
+</details>
+
+## PAPER-0426 — Evaluate paper: DILIE: Deep Internal Learning for Image Enhancement
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 25.81s
+- **Cambios:** docs/knowledge/papers/2012.06469v1.md
+- **Decisiones:** Wrong modality/objective: tabular OHLCV+VADER rows to RF, no images, style/content or perceptual metrics in features/evaluation/backtest
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; deep internal learning for image dehazing/denoising (SSIM); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0427 — Evaluate paper: Deep learning observables in computational fluid dynamics
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.61s
+- **Cambios:** docs/knowledge/papers/1903.03040v2.md
+- **Decisiones:** discard confirmed: no expensive PDE solver/map to surrogate; cheap tabular features + RF, UQ via calibration/disagreement/bootstrap
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DNN surrogate for CFD parameter-to-observable PDE map accelerating MC/QMC UQ, few samples; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0427 — Evaluate paper: Deep learning observables in computational fluid dynamics
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.70s
+- **Cambios:** docs/knowledge/papers/1903.03040v2.md
+- **Decisiones:** Discard: no expensive PDE solver to surrogate; cheap OHLCV features + shallow RF in train_model.py, uncertainty is calibration/bootstrap not PDE QMC propagation
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; CFD deep surrogate for PDE parameter-to-observable map, MC/QMC speedup; decision=discard; gate green
+```
+
+</details>
