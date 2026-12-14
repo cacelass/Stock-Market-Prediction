@@ -1,13 +1,13 @@
 # Tarea actual
 
-**Feature:** PAPER-0417
+**Feature:** PAPER-0418
 **Estado:** in_progress
 **Iniciada:** 2026-12-14
 **Responsable:** implementer
 
 ## Objetivo
 
-Academic paper ingested for RAG/knowledge. arXiv 1002.1995v1; topic 'quantitative finance'; published 2010-02-09T22:43:36Z; authors Andrey Itkin, Peter Carr. Knowledge note: docs/knowledge/papers/1002.1995v1.md. Assess whether it adds value to the project.
+Academic paper ingested for RAG/knowledge. arXiv 2611.39896v1; topic 'quantitative finance'; published 2026-11-29T17:18:41Z; authors Tamuz Danzig. Knowledge note: docs/knowledge/papers/2611.39896v1.md. Assess whether it adds value to the project.
 
 ## Criterios de aceptación
 

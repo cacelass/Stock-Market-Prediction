@@ -34982,3 +34982,35 @@ Reviewed abstract; descriptive DeFi vs traditional finance primer (legal/economi
 ```
 
 </details>
+
+## PAPER-0417 — Evaluate paper: Using pseudo-parabolic and fractional equations for option pricing in jump diffusion models
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.90s
+- **Cambios:** docs/knowledge/papers/1002.1995v1.md
+- **Decisiones:** Discard confirmed: Levy jump-diffusion PIDE transformation for option pricing has no counterpart in daily equity RF+VADER directional pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PIDE pseudo-parabolic option pricing; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0417 — Evaluate paper: Using pseudo-parabolic and fractional equations for option pricing in jump diffusion models
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.85s
+- **Cambios:** docs/knowledge/papers/1002.1995v1.md
+- **Decisiones:** Project prices no options and solves no PIDE; RF daily+VADER >2%/5d unrelated; prefilled discard confirmed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PIDE to pseudo-parabolic transformation for Levy jump-diffusion option pricing, no directional classifier method; decision=discard; gate green
+```
+
+</details>
