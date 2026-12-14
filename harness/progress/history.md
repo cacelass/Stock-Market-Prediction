@@ -33446,3 +33446,19 @@ Reviewed abstract; time-stepped FBSDE solved with DNN controls for European opti
 ```
 
 </details>
+
+## PAPER-0385 — Evaluate paper: Explaining AI in Finance: Past, Present, Prospects
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.55s
+- **Cambios:** docs/knowledge/papers/2306.02773v1.md
+- **Decisiones:** Discard corrected from adapt: no new XAI method and SHAP TreeExplainer on rf_<TICKER>.pkl already implemented in inversion/models/explain_shap.py (make shap) plus feature_selection/feature_agent; survey retained as background only, no pipeline change.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; XAI-in-finance survey highlighting Shapley values vs linear regression, EU regulation, trust simulations; decision=discard; gate green
+```
+
+</details>
