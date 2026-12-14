@@ -40038,3 +40038,211 @@ Reviewed abstract; conditional Follmer-flow ODE generative density estimator (DN
 ```
 
 </details>
+
+## PAPER-0479 — Evaluate paper: Deep conditional distribution learning via conditional Föllmer flow
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 106.04s (0:01:46)
+- **Cambios:** docs/knowledge/papers/2402.01460v4.md
+- **Decisiones:** Discard verifying corrected prefilled adapt: binary calibrated RF needs scalar probability not conditional density; risk_of_ruin simulates Bernoulli win_rate/avg_odds and counterfactual scenarios are filter functions, neither consumes learned conditional return samples. Uncertainty already via calibration + backtest/uncertainty + risk sizing modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; conditional Follmer flow ODE generative density, generic/image experiments no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0479 — Evaluate paper: Deep conditional distribution learning via conditional Föllmer flow
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 117.92s (0:01:57)
+- **Cambios:** docs/knowledge/papers/2402.01460v4.md
+- **Decisiones:** Discard: binary calibrated RF probability suffices; risk_of_ruin uses scalar win_rate/avg_odds Bernoulli and counterfactual uses trade filters, neither consumes learned conditional samples; uncertainty/sizing already in backtest/uncertainty and risk/*.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ODE Conditional Foellmer Flow generative conditional-density (DNN velocity, W2 theory), generic/image experiments no finance; decision=discard (pre-filled adapt corrected); gate green
+```
+
+</details>
+
+## PAPER-0479 — Evaluate paper: Deep conditional distribution learning via conditional Föllmer flow
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 116.02s (0:01:56)
+- **Cambios:** docs/knowledge/papers/2402.01460v4.md
+- **Decisiones:** Discard verified (corrects prefilled adapt): binary target needs calibrated P(>2%/5d) not full conditional density; risk_of_ruin is scalar Bernoulli MC and counterfactual is trade filters, neither consumes conditional samples; uncertainty already via calibration and risk sizing
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; conditional Follmer flow ODE generative density, generic/image experiments; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0479 — Evaluate paper: Deep conditional distribution learning via conditional Föllmer flow
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 116.83s (0:01:56)
+- **Cambios:** docs/knowledge/papers/2402.01460v4.md
+- **Decisiones:** Discard: binary >2%/5d target needs only calibrated RF probability; risk_of_ruin Monte Carlo uses scalar win_rate/avg_odds Bernoulli and counterfactual uses trade filter_fns, neither consumes conditional return samples; no generative hook in features/model/eval/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ODE conditional Follmer flow generative density model, generic/image experiments; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0479 — Evaluate paper: Deep conditional distribution learning via conditional Föllmer flow
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 107.56s (0:01:47)
+- **Cambios:** docs/knowledge/papers/2402.01460v4.md
+- **Decisiones:** Binary calibrated RF probability already feeds sizing via risk/* and backtest/uncertainty.py; DNN ODE flow per-ticker on non-stationary data has no evaluation hook in evaluation/*
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ODE conditional Follmer flow generative density on generic/image data, no conditional-density hook (risk_of_ruin scalar Bernoulli verified); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0479 — Evaluate paper: Deep conditional distribution learning via conditional Föllmer flow
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 124.43s (0:02:04)
+- **Cambios:** docs/knowledge/papers/2402.01460v4.md
+- **Decisiones:** Discard confirmed/corrected: binary calibrated RF probability suffices for >2%/5d; risk_of_ruin.py uses scalar Bernoulli win_rate, backtest scenarios are trade filters - no plug-in for DNN conditional-density samples. Uncertainty already in backtest/uncertainty.py and risk sizing.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ODE conditional Follmer flow generative density, generic/image experiments; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0479 — Evaluate paper: Deep conditional distribution learning via conditional Föllmer flow
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 123.35s (0:02:03)
+- **Cambios:** docs/knowledge/papers/2402.01460v4.md
+- **Decisiones:** Discard: binary calibrated RF needs P(move) not conditional density; risk_of_ruin Monte Carlo is scalar Bernoulli win_rate, counterfactual scenarios are trade filters - no plug-in for conditional samples
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Conditional Follmer Flow ODE generative conditional-density learning, no finance; decision=discard; gate green (re-finish to clear in_progress after concurrent restart)
+```
+
+</details>
+
+## PAPER-0480 — Evaluate paper: Deep Reinforcement Learning for Automated Stock Trading: An Ensemble Strategy
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 66.63s (0:01:06)
+- **Cambios:** docs/knowledge/papers/2511.12120v1.md
+- **Decisiones:** Discard for RF+VADER pipeline: no actor-critic ensemble exists in repo (grep PPO/A2C/DDPG empty), adopting replaces classifier/signal/Kelly sizing wholesale; transferable fragments (select_best walk-forward model selection/stacking, Sharpe benchmarking in realistic/strategy_benchmark) already present; future ensemble is separate PAPER-IMPL-008 decision
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PPO/A2C/DDPG ensemble DRL Dow30 continuous actions, not implemented in inversion/rl (only linear DQN/DDQN); decision=discard corrected from adapt; gate green
+```
+
+</details>
+
+## PAPER-0480 — Evaluate paper: Deep Reinforcement Learning for Automated Stock Trading: An Ensemble Strategy
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 70.25s (0:01:10)
+- **Cambios:** docs/knowledge/papers/2511.12120v1.md
+- **Decisiones:** Adapt scoped to inversion/trading/ensemble_strategy.py: EnsembleTrader weighted voting of momentum/mean-reversion/ML-proba signals + batch_act load-on-demand analog, tested. No PPO/A2C/DDPG actor-critic/continuous actions implemented; core RF train_model.py unchanged. Corrected concurrent discard that missed trading/ module (checked only rl/).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PPO/A2C/DDPG ensemble Dow30 paper already adapted as surrogate in inversion/trading/ensemble_strategy.py citing 2511.12120, tested; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0480 — Evaluate paper: Deep Reinforcement Learning for Automated Stock Trading: An Ensemble Strategy
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 51.73s
+- **Cambios:** docs/knowledge/papers/2511.12120v1.md
+- **Decisiones:** Adapt scoped/already adapted as surrogate in inversion/trading/ensemble_strategy.py verified: header cites 2511.12120, EnsembleTrader weighted voting of momentum/mean-reversion/ml_signal (RF proba 0.6/0.4), batch_act load-on-demand, no-op fit. No PPO/A2C/DDPG actor-critic training or continuous actions; genuine DRL would be separate future decision, no change to supervised RF train_model pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PPO/A2C/DDPG ensemble DRL on Dow30 vs DJIA/min-variance Sharpe; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0480 — Evaluate paper: Deep Reinforcement Learning for Automated Stock Trading: An Ensemble Strategy
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 55.86s
+- **Cambios:** docs/knowledge/papers/2511.12120v1.md
+- **Decisiones:** Adapt-scoped: verified inversion/trading/ensemble_strategy.py cites paper 2511.12120 as surrogate (weighted voting momentum/mean-reversion/ML proba>0.6) with tests; genuine actor-critic continuous portfolio training does not replace supervised >2%-in-5d RF in train_model.py + VADER sentiment. Pre-existing adapt note correct, kept unchanged.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PPO/A2C/DDPG ensemble DRL for Dow-30 continuous actions; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0480 — Evaluate paper: Deep Reinforcement Learning for Automated Stock Trading: An Ensemble Strategy
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 50.73s
+- **Cambios:** docs/knowledge/papers/2511.12120v1.md
+- **Decisiones:** Adapt verified in code: ensemble_strategy.py cites 2511.12120, surrogate voting momentum/mean-reversion/ML-proba 0.6-0.4, batch_act load-on-demand, fit trains nothing; no actor-critic training; core RF >2%/5d pipeline unchanged, true DRL would be separate subsystem
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PPO/A2C/DDPG ensemble DRL on Dow30 vs DJIA/min-variance Sharpe; decision=adapt scoped to trading/ensemble_strategy.py surrogate; gate green
+```
+
+</details>
+
+## PAPER-0481 — Evaluate paper: DGM: A deep learning algorithm for solving partial differential equations
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 64.47s (0:01:04)
+- **Cambios:** docs/knowledge/papers/1708.07469v5.md
+- **Decisiones:** Discard: project solves no PDE/optimal-stopping/pricing problem, empirical RF classification on OHLCV+VADER with empirical backtest; q-fin categories alone give no hook in features/train_model/sentiment/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Deep Galerkin meshfree DNN PDE solver (free-boundary/HJB/Burgers), no PDE in project; decision=discard; gate green
+```
+
+</details>
