@@ -35014,3 +35014,51 @@ Reviewed abstract; PIDE to pseudo-parabolic transformation for Levy jump-diffusi
 ```
 
 </details>
+
+## PAPER-0418 — Evaluate paper: Integration Amplitude Loading as a General Primitive for Quantum Monte Carlo Integration in Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.57s
+- **Cambios:** docs/knowledge/papers/2611.39896v1.md
+- **Decisiones:** Discard verified and expanded: classical sklearn RF on CPU, no quantum backend/hardware, no derivative pricing or large-scale MC; risk Kelly/EVT classical on small daily samples - IAL gives no feature/model/evaluation/backtest transfer
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; quantum IAL/QAE Monte Carlo with comparator loading (~50x T-depth for autocallables), option pricing/VaR/ES/credit; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0418 — Evaluate paper: Integration Amplitude Loading as a General Primitive for Quantum Monte Carlo Integration in Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 11.94s
+- **Cambios:** docs/knowledge/papers/2611.39896v1.md
+- **Decisiones:** Discard: quantum comparator/amplitude loading (50x T-depth for autocallables) has no quantum stack or derivative-pricing bottleneck in inversion/models/train_model.py, features/build_features.py, sentiment/analyzer.py, risk/; pre-existing discard verified correct.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; quantum IAL/QAE for option pricing and VaR needs quantum backend, none in classical RF pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0418 — Evaluate paper: Integration Amplitude Loading as a General Primitive for Quantum Monte Carlo Integration in Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 11.86s
+- **Cambios:** docs/knowledge/papers/2611.39896v1.md
+- **Decisiones:** Quantum comparator/QAE requires hardware and payoff-integration workload absent from daily OHLCV+VADER RF project; prefilled discard confirmed (concurrent expansion observed)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; quantum amplitude loading/QAE for MC integration (options, VaR/ES), no quantum backend in classical RF pipeline; decision=discard; gate green
+```
+
+</details>
