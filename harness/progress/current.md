@@ -1,24 +1,26 @@
 # Tarea actual
 
-**Feature:** PAPER-0471
-**Estado:** in_progress
-**Iniciada:** 2026-12-14
-**Responsable:** implementer
+> Estado vivo de la ejecución en curso. Es la memoria **fuera** de la ventana de
+> contexto: cualquier agente que arranque de cero lee este fichero y sabe dónde
+> está el trabajo sin releer el proyecto entero.
+
+**Feature:** _(ninguna)_
+**Estado:** idle
+**Iniciada:** —
+**Responsable:** —
 
 ## Objetivo
 
-Academic paper ingested for RAG/knowledge. arXiv 2110.00568v2; topic 'deep learning trading'; published 2021-10-01T17:50:48Z; authors Chi-Ken Lu, Patrick Shafto. Knowledge note: docs/knowledge/papers/2110.00568v2.md. Assess whether it adds value to the project.
+_(sin trabajo en curso)_
 
 ## Criterios de aceptación
 
-- [ ] Abstract reviewed for relevance to the stock-market-prediction pipeline
-- [ ] Value-add decision (adopt/adapt/discard) documented in the paper note
-- [ ] If adopted, methodology linked to a feature, model or evaluation in the project
+_(copiar aquí los `acceptance_criteria` de la feature al empezar)_
 
 ## Bitácora
 
-_(pendiente)_
+_(una línea por paso: qué se hizo, qué fichero se tocó, qué verificó)_
 
 ## Bloqueos
 
-_(ninguno)_
+_(qué impide avanzar y qué se necesita para desbloquearlo — vacío si nada)_

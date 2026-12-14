@@ -38886,3 +38886,35 @@ Reviewed abstract; MaDL joint ground-truth+annotator-performance DL for multi-an
 ```
 
 </details>
+
+## PAPER-0471 — Evaluate paper: Conditional Deep Gaussian Processes: empirical Bayes hyperdata learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 35.23s
+- **Cambios:** docs/knowledge/papers/2110.00568v2.md
+- **Decisiones:** Discard: DGP/GP inference replaces tabular RF in train_model.py with O(n^3) complexity, no link to >2%/5d target, features or VADER; uncertainty already via calibrated RF and backtest/uncertainty.py. Corrected pre-filled adapt.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Conditional DGP empirical-Bayes hyperdata theory, no finance eval; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0471 — Evaluate paper: Conditional Deep Gaussian Processes: empirical Bayes hyperdata learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 49.85s
+- **Cambios:** docs/knowledge/papers/2110.00568v2.md
+- **Decisiones:** Discard (correcting pre-filled adapt): hierarchical DGP would replace RF wholesale, O(n^3) scaling, no deep extractor/GP model in train_model; uncertainty already via calibrated RF, backtest/uncertainty, risk sizing; GP only EI diagnostic in optimization
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; conditional Deep GP hyperdata empirical Bayes, preliminary extrapolation, no finance; decision=discard; gate green
+```
+
+</details>
