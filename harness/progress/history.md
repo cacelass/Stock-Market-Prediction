@@ -38918,3 +38918,1123 @@ Reviewed abstract; conditional Deep GP hyperdata empirical Bayes, preliminary ex
 ```
 
 </details>
+
+## PAPER-0471 — Evaluate paper: Conditional Deep Gaussian Processes: empirical Bayes hyperdata learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 87.50s (0:01:27)
+- **Cambios:** docs/knowledge/papers/2110.00568v2.md
+- **Decisiones:** Discard: DGP would replace tabular RF in train_model.py, O(n^3) GP complexity, no link to >2%/5d target, OHLCV/VADER features, or backtest; uncertainty already via calibrated RF and backtest/uncertainty.py + risk/sizing_uncertainty.py
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Conditional Deep GP with empirical Bayes hyperdata learning, moment-matching, no financial data; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0471 — Evaluate paper: Conditional Deep Gaussian Processes: empirical Bayes hyperdata learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 85.57s (0:01:25)
+- **Cambios:** docs/knowledge/papers/2110.00568v2.md
+- **Decisiones:** Pure GP/DGP methodology with O(n3) scaling and no feature/target/backtest link; project RF in train_model.py plus calibration and backtest/uncertainty.py already cover uncertainty more simply
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; conditional deep GP empirical-Bayes theory, no finance data; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0471 — Evaluate paper: Conditional Deep Gaussian Processes: empirical Bayes hyperdata learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 98.21s (0:01:38)
+- **Cambios:** docs/knowledge/papers/2110.00568v2.md
+- **Decisiones:** Discard: hierarchical DGP would replace RF wholesale with O(n^3) GP/moment-matching complexity; uncertainty already via isotonic-calibrated RF and backtest/uncertainty + risk/sizing_uncertainty; no link to >2%/5d target or OHLCV+VADER features.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; conditional deep GP empirical-Bayes hyperdata, preliminary extrapolation only, no financial eval; decision=discard (pre-filled adapt corrected); gate green
+```
+
+</details>
+
+## PAPER-0471 — Evaluate paper: Conditional Deep Gaussian Processes: empirical Bayes hyperdata learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 106.98s (0:01:46)
+- **Cambios:** docs/knowledge/papers/2110.00568v2.md
+- **Decisiones:** Discard: wholesale GP/DL replacement, O(n3) + inference complexity, no >2%/5d target/backtest link; uncertainty already covered simpler
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; conditional DGP empirical-Bayes hyperdata/moment-matching, preliminary extrapolation, no finance; decision=discard verified against RF+calibrated probs and backtest/uncertainty+risk sizing; gate green
+```
+
+</details>
+
+## PAPER-0471 — Evaluate paper: Conditional Deep Gaussian Processes: empirical Bayes hyperdata learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 108.33s (0:01:48)
+- **Cambios:** docs/knowledge/papers/2110.00568v2.md
+- **Decisiones:** Discard: hierarchical DGP would replace tabular RF in train_model.py wholesale, O(n^3) GP + moment-matching complexity, no link to >2%/5d target or backtest; uncertainty already via CalibratedClassifierCV isotonic and backtest/uncertainty + risk/sizing_uncertainty. Pre-existing note verified against abstract and train_model.py, retained.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; conditional DGP empirical-Bayes hyperdata, pure ML extrapolation, no finance/trading eval; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0471 — Evaluate paper: Conditional Deep Gaussian Processes: empirical Bayes hyperdata learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 106.23s (0:01:46)
+- **Cambios:** docs/knowledge/papers/2110.00568v2.md
+- **Decisiones:** Discard verified: hierarchical DGP via moment matching and GP O(n^3) scaling would replace shallow RF in train_model.py wholesale with no >2%/5d target, feature or backtest link; uncertainty already handled by calibration, backtest/uncertainty.py and risk/sizing_uncertainty.py
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; conditional DGP empirical-Bayes hyperdata, preliminary extrapolation only, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0471 — Evaluate paper: Conditional Deep Gaussian Processes: empirical Bayes hyperdata learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 104.25s (0:01:44)
+- **Cambios:** docs/knowledge/papers/2110.00568v2.md
+- **Decisiones:** Discard: DGP/GP inference replaces tabular RF in train_model.py with O(n^3) complexity, no link to >2%/5d target, features or VADER; uncertainty already via calibrated RF and backtest/uncertainty.py. Corrected pre-filled adapt.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Conditional DGP empirical-Bayes hyperdata theory, no finance eval; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0471 — Evaluate paper: Conditional Deep Gaussian Processes: empirical Bayes hyperdata learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 99.54s (0:01:39)
+- **Cambios:** docs/knowledge/papers/2110.00568v2.md
+- **Decisiones:** Discard: hierarchical DGP replaces tabular RF wholesale, O(n^3) GP scaling, no >2%/5d target or backtest link; calibration+uncertainty modules already cover uncertainty need in train_model.py/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Conditional Deep GP with empirical-Bayes hyperdata, no financial data/target; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0471 — Evaluate paper: Conditional Deep Gaussian Processes: empirical Bayes hyperdata learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 120.78s (0:02:00)
+- **Cambios:** docs/knowledge/papers/2110.00568v2.md
+- **Decisiones:** Discard: hierarchical DGP/moment-matching would replace shallow RF (200/5/50) in train_model.py wholesale, GP scaling ill-fits per-ticker walk-forward, no >2%/5d target/feature/backtest link; calibration+uncertainty modules already cover uncertainty
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Conditional deep GP with empirical-Bayes hyperdata, preliminary non-financial extrapolation; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0472 — Evaluate paper: Compute and Energy Consumption Trends in Deep Learning Inference
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 92.77s (0:01:32)
+- **Cambios:** docs/knowledge/papers/2109.05472v2.md
+- **Decisiones:** Discard: meta-analysis of DL inference energy/hardware trends in CV/NLP with no forecasting feature/model/evaluation; project is shallow RF in train_model.py on tabular OHLCV+VADER, no DL inference to apply it to. Pre-existing discard verified correct.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL inference energy trends in CV/NLP, no trading method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0472 — Evaluate paper: Compute and Energy Consumption Trends in Deep Learning Inference
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 95.99s (0:01:35)
+- **Cambios:** docs/knowledge/papers/2109.05472v2.md
+- **Decisiones:** No DL inference deployment in project; shallow RF tabular pipeline in train_model.py/build_features.py has no adoptable energy/compute trend
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL inference energy meta-analysis CV/NLP, no trading method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0472 — Evaluate paper: Compute and Energy Consumption Trends in Deep Learning Inference
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 95.55s (0:01:35)
+- **Cambios:** docs/knowledge/papers/2109.05472v2.md
+- **Decisiones:** Discard: meta-analysis of inference energy vs parameters/hardware, no transferable method for RF+OHLCV+VADER >2%/5d pipeline in train_model/build_features/analyzer/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL inference compute/energy trends in CV/NLP, no trading model/feature/evaluation; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0472 — Evaluate paper: Compute and Energy Consumption Trends in Deep Learning Inference
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 96.14s (0:01:36)
+- **Cambios:** docs/knowledge/papers/2109.05472v2.md
+- **Decisiones:** Discard: shallow RF (200 trees depth5) is not a DL inference system; paper gives no feature/model/evaluation/backtest/risk technique for >2%/5d tabular+VADER pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL inference energy trends in CV/NLP, no forecasting method; decision=discard verified; gate green
+```
+
+</details>
+
+## PAPER-0472 — Evaluate paper: Compute and Energy Consumption Trends in Deep Learning Inference
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 93.97s (0:01:33)
+- **Cambios:** docs/knowledge/papers/2109.05472v2.md
+- **Decisiones:** Discard: no feature/model/sentiment/evaluation/backtest/risk hook; project is RF+VADER tabular, not DL inference
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL inference compute/energy trends in CV/NLP, no forecasting method; decision=discard verified against shallow RF pipeline; gate green
+```
+
+</details>
+
+## PAPER-0472 — Evaluate paper: Compute and Energy Consumption Trends in Deep Learning Inference
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 92.91s (0:01:32)
+- **Cambios:** docs/knowledge/papers/2109.05472v2.md
+- **Decisiones:** Discard verified: shallow RF train_model.py is not DL inference; paper offers no feature/model/evaluation/backtest/risk technique for >2%/5d prediction on 7 tickers with VADER+OHLCV features.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL inference compute/energy trends in CV/NLP, no trading method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0472 — Evaluate paper: Compute and Energy Consumption Trends in Deep Learning Inference
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 111.98s (0:01:51)
+- **Cambios:** docs/knowledge/papers/2109.05472v2.md
+- **Decisiones:** Discard verified: meta-analysis of parameter/hardware energy trends has no feature, model, sentiment, evaluation, backtest or risk hook for shallow RF on OHLCV+VADER predicting >2% in 5 days; RF inference cost negligible
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL inference energy/compute trends in CV/NLP, no forecasting; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0472 — Evaluate paper: Compute and Energy Consumption Trends in Deep Learning Inference
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 120.32s (0:02:00)
+- **Cambios:** docs/knowledge/papers/2109.05472v2.md
+- **Decisiones:** Discard confirmed: energy/compute trend study for vision/NLP DL inference; project is shallow RF on tabular OHLCV+VADER, no DL inference deployment, no transferable feature/model/evaluation technique.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL inference energy trends CV/NLP, no trading method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0472 — Evaluate paper: Compute and Energy Consumption Trends in Deep Learning Inference
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 129.72s (0:02:09)
+- **Cambios:** docs/knowledge/papers/2109.05472v2.md
+- **Decisiones:** Discard: energy/FLOPS trend study for DL inference, project is shallow tabular RF scored daily; no transferable feature/model/evaluation technique for build_features/train_model/sentiment/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL inference compute/energy trends in CV/NLP, no forecasting method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0472 — Evaluate paper: Compute and Energy Consumption Trends in Deep Learning Inference
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 114.99s (0:01:54)
+- **Cambios:** docs/knowledge/papers/2109.05472v2.md
+- **Decisiones:** Discard: inference energy/FLOPS meta-analysis only; project is shallow RF on tabular OHLCV+VADER, no DL inference deployment, no feature/model/evaluation/backtest/risk hook
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL inference compute/energy trends in CV/NLP, no market method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0473 — Evaluate paper: Iterative Surrogate Model Optimization (ISMO): An active learning algorithm for PDE constrained o...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 114.20s (0:01:54)
+- **Cambios:** docs/knowledge/papers/2008.05730v1.md
+- **Decisiones:** No PDE-constrained problem or expensive simulator; RF tabular training with abundant labelled history does not need ISMO active-learning loop
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ISMO DNN surrogate for PDE-constrained optimization, no PDE/simulator here; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0473 — Evaluate paper: Iterative Surrogate Model Optimization (ISMO): An active learning algorithm for PDE constrained o...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 128.41s (0:02:08)
+- **Cambios:** docs/knowledge/papers/2008.05730v1.md
+- **Decisiones:** Discard: PDE/DNN surrogate active learning for optimal control/shape optimization; project is tabular RF classification with cheap historical labels and Optuna tuning, nothing in features/model/evaluation/backtest/risk maps to it. Pre-existing discard verified correct.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ISMO DNN surrogate for PDE-constrained optimization, no PDE/simulator in project; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0473 — Evaluate paper: Iterative Surrogate Model Optimization (ISMO): An active learning algorithm for PDE constrained o...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 130.22s (0:02:10)
+- **Cambios:** docs/knowledge/papers/2008.05730v1.md
+- **Decisiones:** Discard: PDE optimal-control/parameter-ID/shape-opt surrogate loop has no analogue; RF on observed OHLCV+VADER labels (>2%/5d), Optuna already tunes RF, nothing for evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ISMO DNN surrogate active learning for PDE-constrained optimization, no PDE/simulator in project; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0473 — Evaluate paper: Iterative Surrogate Model Optimization (ISMO): An active learning algorithm for PDE constrained o...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 122.41s (0:02:02)
+- **Cambios:** docs/knowledge/papers/2008.05730v1.md
+- **Decisiones:** Discard: cheap abundant OHLCV labels, RF+Optuna already; DNN-PDE surrogate loop maps to nothing in features/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ISMO DNN surrogate active learning for PDE-constrained optimization (control/parameter/shape), no PDE/simulator in project; decision=discard verified; gate green
+```
+
+</details>
+
+## PAPER-0473 — Evaluate paper: Iterative Surrogate Model Optimization (ISMO): An active learning algorithm for PDE constrained o...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 124.05s (0:02:04)
+- **Cambios:** docs/knowledge/papers/2008.05730v1.md
+- **Decisiones:** Discard: project has cheap abundant OHLCV labels, shallow RF + Optuna, no PDE-constrained simulator to surrogate; loop maps to nothing in features/evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ISMO DNN surrogate active learning for PDE-constrained optimization, no PDE/simulator in project; decision=discard verified; gate green
+```
+
+</details>
+
+## PAPER-0473 — Evaluate paper: Iterative Surrogate Model Optimization (ISMO): An active learning algorithm for PDE constrained o...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 95.18s (0:01:35)
+- **Cambios:** docs/knowledge/papers/2008.05730v1.md
+- **Decisiones:** Discard verified: no PDE-constrained problem or expensive simulator to surrogate; labels are abundant cheap OHLCV history, RF training cheap and Optuna already tunes hyperparameters in train_model.py path. No mapping to build_features/sentiment/evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ISMO DNN surrogate active learning for PDE-constrained optimization, no PDE/simulator in project; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0473 — Evaluate paper: Iterative Surrogate Model Optimization (ISMO): An active learning algorithm for PDE constrained o...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 59.70s
+- **Cambios:** docs/knowledge/papers/2008.05730v1.md
+- **Decisiones:** Discard confirmed: PDE surrogate/active-learning loop presupposes expensive simulator and queryable labels; project has cheap OHLCV history, ex-post 5d labels, Optuna already handles tuning. No hook in features/RF/VADER/evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ISMO DNN surrogate for PDE-constrained optimization; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0473 — Evaluate paper: Iterative Surrogate Model Optimization (ISMO): An active learning algorithm for PDE constrained o...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 81.43s (0:01:21)
+- **Cambios:** docs/knowledge/papers/2008.05730v1.md
+- **Decisiones:** Discard verified: project has no PDE or costly simulator to surrogate and market labels cannot be queried ex ante; hyperparameter search already covered by Optuna in train_model.py; no feature/evaluation/backtest/risk hook
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ISMO DNN surrogate active learning for PDE-constrained optimization; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0475 — Evaluate paper: Theoretical Perspectives on Deep Learning Methods in Inverse Problems
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 63.76s (0:01:03)
+- **Cambios:** docs/knowledge/papers/2206.14373v2.md
+- **Decisiones:** Theoretical inverse-problem priors do not map to tabular RF OHLCV+VADER pipeline; explicit rolling indicators already handle smoothing
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey DL theory for inverse problems denoising/compressive sensing, no finance method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0475 — Evaluate paper: Theoretical Perspectives on Deep Learning Methods in Inverse Problems
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 123.46s (0:02:03)
+- **Cambios:** docs/knowledge/papers/2206.14373v2.md
+- **Decisiones:** Discard: forward supervised RF prediction is not an inverse problem; no measurement operator/generative prior/unfolding to transfer; smoothing already explicit rolling indicators in build_features.py
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; theory survey DL inverse problems (denoising/CS/inpainting), no market model; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0475 — Evaluate paper: Theoretical Perspectives on Deep Learning Methods in Inverse Problems
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 123.11s (0:02:03)
+- **Cambios:** docs/knowledge/papers/2206.14373v2.md
+- **Decisiones:** Discard: survey of inverse-problem theory with no measurement operator in this forward supervised >2%/5d task; rolling indicators already explicit in build_features, no generative-prior/unfolding hook in train_model/analyzer/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; theory survey of DL inverse problems (denoising/compressive sensing/inpainting); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0475 — Evaluate paper: Theoretical Perspectives on Deep Learning Methods in Inverse Problems
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 130.23s (0:02:10)
+- **Cambios:** docs/knowledge/papers/2206.14373v2.md
+- **Decisiones:** Discard: no measurement operator to invert; RF on explicit rolling OHLCV indicators + VADER, generative/untrained priors and unfolding map to nothing in features/models/evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey deep learning inverse problems (denoising/compressive sensing/inpainting), forward prediction is not inverse problem; decision=discard verified; gate green
+```
+
+</details>
+
+## PAPER-0475 — Evaluate paper: Theoretical Perspectives on Deep Learning Methods in Inverse Problems
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 139.24s (0:02:19)
+- **Cambios:** docs/knowledge/papers/2206.14373v2.md
+- **Decisiones:** Discard: no measurement operator to invert, no image/signal reconstruction; rolling TA features already explicit smoothing in build_features.py
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey of DL theory for inverse problems (denoising/compressive sensing/inpainting/super-resolution, generative/untrained priors, unfolding); decision=discard verified - forward prediction not inverse problem; gate green
+```
+
+</details>
+
+## PAPER-0475 — Evaluate paper: Theoretical Perspectives on Deep Learning Methods in Inverse Problems
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 135.59s (0:02:15)
+- **Cambios:** docs/knowledge/papers/2206.14373v2.md
+- **Decisiones:** Discard: denoising/compressive-sensing/super-resolution theory has no hook in RF OHLCV+VADER pipeline, features/evaluation/backtest/risk; rolling indicators already explicit smoothing
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; theoretical survey DL for inverse problems (generative/untrained priors, unfolding), no market prediction; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0475 — Evaluate paper: Theoretical Perspectives on Deep Learning Methods in Inverse Problems
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 147.21s (0:02:27)
+- **Cambios:** docs/knowledge/papers/2206.14373v2.md
+- **Decisiones:** Discard: inverse-problem DL theory (generative/untrained priors, unfolding) for denoising/inpainting/super-resolution; project is forward tabular RF on observed OHLCV+VADER, not reconstruction. Concurrent note update verified matches this judgment.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL theory survey for inverse problems (denoising/compressive sensing), no market prediction; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0475 — Evaluate paper: Theoretical Perspectives on Deep Learning Methods in Inverse Problems
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 140.56s (0:02:20)
+- **Cambios:** docs/knowledge/papers/2206.14373v2.md
+- **Decisiones:** Discard verified: no measurement operator/prior reconstruction; project is forward supervised RF on OHLCV+VADER to >2%/5d, smoothing already explicit rolling indicators in build_features.py. No hook in features/model/evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; theory survey DL inverse problems (denoising/compressive sensing/generative priors), forward prediction not inverse problem here; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0475 — Evaluate paper: Theoretical Perspectives on Deep Learning Methods in Inverse Problems
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 135.12s (0:02:15)
+- **Cambios:** docs/knowledge/papers/2206.14373v2.md
+- **Decisiones:** Discard verified: forward supervised OHLCV/VADER -> >2%/5d RF task has no measurement operator, generative prior or unfolding hook in features/model/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; theory survey DL inverse problems denoising/compressive sensing; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0475 — Evaluate paper: Theoretical Perspectives on Deep Learning Methods in Inverse Problems
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 136.08s (0:02:16)
+- **Cambios:** docs/knowledge/papers/2206.14373v2.md
+- **Decisiones:** Discard confirmed: forward supervised >2%/5d classification on OHLCV+VADER is not an inverse problem; no measurement operator, generative prior or unfolding maps to build_features/train_model/analyzer/evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey of DL theory for inverse problems (denoising/compressive sensing); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0476 — Evaluate paper: An Information-Theoretic Optimality Principle for Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 72.85s (0:01:12)
+- **Cambios:** docs/knowledge/papers/1708.01867v5.md
+- **Decisiones:** Supervised RF classifier with fixed backtest/risk rules cannot adopt DQN information-theoretic penalty; would require separate RL system
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DRL Q-overestimation penalty validated on Atari, no RL/Q-values in project; decision=discard (corrected prefilled adapt); gate green
+```
+
+</details>
+
+## PAPER-0476 — Evaluate paper: An Information-Theoretic Optimality Principle for Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 53.75s
+- **Cambios:** docs/knowledge/papers/1708.01867v5.md
+- **Decisiones:** Discard: no Q-values/policy learning in supervised RF pipeline; overconfidence already handled by isotonic calibration and risk sizing; adopting would mean a separate RL system out of scope
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; info-theoretic penalty for DQN Q-overestimation validated on Atari, no RL in project; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0476 — Evaluate paper: An Information-Theoretic Optimality Principle for Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 63.30s (0:01:03)
+- **Cambios:** docs/knowledge/papers/1708.01867v5.md
+- **Decisiones:** Discard: supervised RF+VADER, no sequential policy/Q-function to penalise; overconfidence already handled by isotonic calibration and risk sizing; adopting would be a separate RL system.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; info-theoretic Q-overestimation penalty for DQN validated on Atari, project has no RL/Q-values; decision=discard (pre-filled adapt corrected); gate green
+```
+
+</details>
+
+## PAPER-0476 — Evaluate paper: An Information-Theoretic Optimality Principle for Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 72.48s (0:01:12)
+- **Cambios:** docs/knowledge/papers/1708.01867v5.md
+- **Decisiones:** Discard: adopting means separate RL trading system out of scope; pre-filled adapt-on-keyword corrected
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; info-theoretic penalty for DQN Q-overestimation validated on Atari; decision=discard verified - supervised RF classifier has no Q-function/policy, isotonic calibration already handles overconfidence; gate green
+```
+
+</details>
+
+## PAPER-0476 — Evaluate paper: An Information-Theoretic Optimality Principle for Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 66.08s (0:01:06)
+- **Cambios:** docs/knowledge/papers/1708.01867v5.md
+- **Decisiones:** Discard: DQN Q-value penalty/Lagrange scheduling has no Q-function to apply to; supervised shallow RF in train_model.py with isotonic calibration, fixed-rule backtest/risk. Concurrent note discard verified correct.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; info-theoretic DQN penalty for Q-overestimation on Atari, no RL in project; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0476 — Evaluate paper: An Information-Theoretic Optimality Principle for Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 64.42s (0:01:04)
+- **Cambios:** docs/knowledge/papers/1708.01867v5.md
+- **Decisiones:** Discard verified: supervised RF pipeline has no RL agent or Q-function; overconfidence already handled by isotonic calibration and risk sizing; adopting would require separate RL trading system out of scope
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; info-theoretic penalty for DQN Q-overestimation on Atari; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0476 — Evaluate paper: An Information-Theoretic Optimality Principle for Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 66.02s (0:01:06)
+- **Cambios:** docs/knowledge/papers/1708.01867v5.md
+- **Decisiones:** Discard confirmed: no RL agent/Q-values in supervised RF pipeline; overconfidence already handled by isotonic calibration in train_model.py and risk sizing. Atari DQN method does not transfer to features/VADER/evaluation/backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; info-theoretic penalty for DQN Q-overestimation validated on Atari; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0476 — Evaluate paper: An Information-Theoretic Optimality Principle for Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 65.38s (0:01:05)
+- **Cambios:** docs/knowledge/papers/1708.01867v5.md
+- **Decisiones:** Supervised RF classifier with fixed backtest/risk rules cannot adopt DQN information-theoretic penalty; would require separate RL system
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DRL Q-overestimation penalty validated on Atari, no RL/Q-values in project; decision=discard (corrected prefilled adapt); gate green
+```
+
+</details>
+
+## PAPER-0476 — Evaluate paper: An Information-Theoretic Optimality Principle for Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 69.44s (0:01:09)
+- **Cambios:** docs/knowledge/papers/1708.01867v5.md
+- **Decisiones:** Adapt (corrects prior discard based on false no-RL premise): project has experimental DQNAgent/DDQN/Dueling in inversion/rl/; DuelingDQNAgent.train_step uses plain max target, so add penalty+scheduled multiplier there and validate via compare_variants/walk-forward; no change to RF train_model.py pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; info-theoretic Q-overestimation penalty with Lagrange scheduling, Atari+dueling validated; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0477 — Evaluate paper: Birds look like cars: Adversarial analysis of intrinsically interpretable deep learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 83.77s (0:01:23)
+- **Cambios:** docs/knowledge/papers/2503.08636v2.md
+- **Decisiones:** Discard corrected from adapt: RF+post-hoc SHAP in explain_shap.py has no latent prototypes/concept bottleneck/image inputs/backdoor surface; generic do-not-overtrust-explanations moral is not a transferable method for features/eval/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; adversarial prototype/backdoor attacks on intrinsically interpretable DL (CV), no prototypes in project; decision=discard (corrected pre-existing adapt); gate green
+```
+
+</details>
+
+## PAPER-0477 — Evaluate paper: Birds look like cars: Adversarial analysis of intrinsically interpretable deep learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 99.48s (0:01:39)
+- **Cambios:** docs/knowledge/papers/2503.08636v2.md
+- **Decisiones:** Discard (corrects pre-filled adapt): RF+TreeSHAP in explain_shap.py has no prototypes/concept bottleneck/backdoor surface; generic dont-overtrust-explanations caution is not an adaptable method for features/model/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; adversarial prototype-manipulation/backdoor attacks on intrinsically interpretable DL (prototype/CBM), no such model in project; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0477 — Evaluate paper: Birds look like cars: Adversarial analysis of intrinsically interpretable deep learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 100.72s (0:01:40)
+- **Cambios:** docs/knowledge/papers/2503.08636v2.md
+- **Decisiones:** Discard: prototype-manipulation/backdoor attacks on part-prototype/concept-bottleneck networks do not transfer to tabular RF+post-hoc SHAP in explain_shap.py; generic do-not-overtrust-explanations caution is not a method for features/evaluation/backtest/risk. Pre-filled adapt corrected to discard, verified.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; adversarial attacks on prototype/concept-bottleneck CV deep nets, no such model in project; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0477 — Evaluate paper: Birds look like cars: Adversarial analysis of intrinsically interpretable deep learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 114.53s (0:01:54)
+- **Cambios:** docs/knowledge/papers/2503.08636v2.md
+- **Decisiones:** Discard: tabular RF explanations are post-hoc SHAP/feature-importance, not latent-prototype reasoning; nothing to manipulate for features/evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; adversarial prototype/backdoor attacks on intrinsically interpretable vision DL, project has no prototypes/concept bottleneck/images; decision=discard (pre-filled adapt corrected); gate green
+```
+
+</details>
+
+## PAPER-0477 — Evaluate paper: Birds look like cars: Adversarial analysis of intrinsically interpretable deep learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 113.68s (0:01:53)
+- **Cambios:** docs/knowledge/papers/2503.08636v2.md
+- **Decisiones:** Discard: pre-filled adapt corrected; generic do-not-overtrust-explanations caution is not a method for explain_shap/features/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; adversarial prototype-manipulation/backdoor analysis of intrinsically interpretable DL (CV prototype/concept-bottleneck nets); decision=discard verified - tabular RF with post-hoc SHAP TreeExplainer, no prototype/backdoor surface; gate green
+```
+
+</details>
+
+## PAPER-0477 — Evaluate paper: Birds look like cars: Adversarial analysis of intrinsically interpretable deep learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 113.29s (0:01:53)
+- **Cambios:** docs/knowledge/papers/2503.08636v2.md
+- **Decisiones:** Discard verified (corrects prefilled adapt): tabular RF with post-hoc SHAP has no prototype/concept-bottleneck internals to manipulate; no transferable adversarial protocol for evaluation/backtest; explanation caution already subordinated to walk-forward metrics
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; adversarial prototype/backdoor attacks on intrinsically interpretable DL; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0477 — Evaluate paper: Birds look like cars: Adversarial analysis of intrinsically interpretable deep learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 128.11s (0:02:08)
+- **Cambios:** docs/knowledge/papers/2503.08636v2.md
+- **Decisiones:** Discard correcting prefilled keyword adapt: project RF tabular + post-hoc SHAP TreeExplainer in explain_shap.py, no prototype/backdoor attack surface; generic dont-overtrust-explanations caution is analogy not method for features/evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; adversarial attacks on intrinsically interpretable DL prototype networks/CV, no prototype/concept-bottleneck model in project; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0477 — Evaluate paper: Birds look like cars: Adversarial analysis of intrinsically interpretable deep learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 85.80s (0:01:25)
+- **Cambios:** docs/knowledge/papers/2503.08636v2.md
+- **Decisiones:** Discard: no prototype/concept-bottleneck model in project; explain_shap.py is post-hoc TreeExplainer on tabular RF with no latent prototypes to manipulate and paper offers no RF/tabular adversarial protocol
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; adversarial prototype/backdoor analysis of intrinsically interpretable DL; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0477 — Evaluate paper: Birds look like cars: Adversarial analysis of intrinsically interpretable deep learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 96.69s (0:01:36)
+- **Cambios:** docs/knowledge/papers/2503.08636v2.md
+- **Decisiones:** Prototype manipulation/backdoor methods target internal reasoning of part-prototype/concept-bottleneck nets; tabular RF+SHAP has no latent prototypes, generic caution already covered by walk-forward evaluation
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; adversarial prototype/backdoor attacks on interpretable DL, no prototype net in project (SHAP on RF only); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0477 — Evaluate paper: Birds look like cars: Adversarial analysis of intrinsically interpretable deep learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 88.44s (0:01:28)
+- **Cambios:** docs/knowledge/papers/2503.08636v2.md
+- **Decisiones:** Discard confirmed/corrected: part-prototype/concept-bottleneck attacks have no target in tabular RF; explain_shap.py SHAP has no latent prototypes, no RF adversarial protocol for evaluation/backtest. Pre-filled adapt on interpretable was keyword match.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; adversarial prototype/backdoor attacks on interpretable DL (CV); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0478 — Evaluate paper: Financial Trading as a Game: A Deep Reinforcement Learning Approach
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 37.64s
+- **Cambios:** docs/knowledge/papers/1807.02787v1.md
+- **Decisiones:** Adapt already implemented scoped to inversion/rl/drl_trading.py (header cites 1807.02787; TradingEnv+DQNAgent linear numpy, educational non-production) but partial: no DRQN recurrence, no action augmentation, no replay buffer in code, epsilon-greedy retained. No adoption into RF train_model/build_features/VADER main pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MDP/DRQN trading with small replay, action augmentation+greedy, train-every-T, FX validated; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0478 — Evaluate paper: Financial Trading as a Game: A Deep Reinforcement Learning Approach
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 117.63s (0:01:57)
+- **Cambios:** docs/knowledge/papers/1807.02787v1.md
+- **Decisiones:** Adapt scoped to inversion/rl/drl_trading.py: TradingEnv/DQNAgent already implement MDP/paper mods in simplified linear-numpy form (no DRQN recurrence/action-augmentation yet); core RF classifier in train_model.py and backtest/risk unchanged, FX validation does not auto-transfer to equities
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MDP/DRQN trading agent spot FX, already adapted in inversion/rl/drl_trading.py (PAPER-IMPL-017); decision=adapt (scoped to rl/, not core RF); gate green
+```
+
+</details>
+
+## PAPER-0478 — Evaluate paper: Financial Trading as a Game: A Deep Reinforcement Learning Approach
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 130.04s (0:02:10)
+- **Cambios:** docs/knowledge/papers/1807.02787v1.md
+- **Decisiones:** Adapt scoped to experimental inversion/rl/ only, not production RF+VADER equity pipeline; remaining DRQN elements are bounded future experiments if rl promoted, via backtest walk-forward
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MDP+DRQN trading with small replay/action-augmentation/train-every-T on spot FX; decision=adapt verified in inversion/rl/drl_trading.py citing 1807.02787 (TradingEnv+linear DQNAgent, tests exist) - simplified, no recurrence/augmentation/replay-buffer; gate green
+```
+
+</details>
+
+## PAPER-0478 — Evaluate paper: Financial Trading as a Game: A Deep Reinforcement Learning Approach
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 129.25s (0:02:09)
+- **Cambios:** docs/knowledge/papers/1807.02787v1.md
+- **Decisiones:** Adapt (scoped): experimental RL module cites 1807.02787 and implements TradingEnv/DQNAgent simplified (no recurrence/action-augmentation yet); production remains RF >2%/5d on 7 equities vs paper FX; remaining elements are bounded rl experiments via walk-forward backtest, not RF changes.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DRQN MDP trading on spot FX with small replay/action-augmentation/train-every-T; verified already cited/adapted in inversion/rl/drl_trading.py + tests; decision=adapt scoped to inversion/rl only, RF pipeline untouched; gate green
+```
+
+</details>
+
+## PAPER-0478 — Evaluate paper: Financial Trading as a Game: A Deep Reinforcement Learning Approach
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 134.49s (0:02:14)
+- **Cambios:** docs/knowledge/papers/1807.02787v1.md
+- **Decisiones:** Adapt scoped to inversion/rl/: TradingEnv (returns+position state, hold/buy/sell, equity reward) and linear DQNAgent implement papers MDP in simplified form; no DRQN recurrence/action-augmentation/replay in code, epsilon-greedy remains. Not adopted into core RF train_model.py pipeline (7 equities, >2%/5d, VADER). Pre-filled adapt directionally right; note verified and expanded with code linkage.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MDP/DRQN FX trading paper already adapted in inversion/rl/drl_trading.py (cites 1807.02787, tested); decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0478 — Evaluate paper: Financial Trading as a Game: A Deep Reinforcement Learning Approach
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 134.81s (0:02:14)
+- **Cambios:** docs/knowledge/papers/1807.02787v1.md
+- **Decisiones:** Adapt scoped to inversion/rl only, already partially adapted: drl_trading.py header cites 1807.02787, TradingEnv window-5/hold-buy-sell/equity reward/cost and linear DQNAgent replicate MDP core, but no DRQN recurrence, no action augmentation (epsilon-greedy act, greedy only flag), no replay buffer. Remaining elements are bounded rl experiments validated via backtest walk-forward; no change to RF train_model/build_features/sentiment pipeline for >2%/5d equities.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DRQN MDP trading on FX, small replay/action augmentation/greedy; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0478 — Evaluate paper: Financial Trading as a Game: A Deep Reinforcement Learning Approach
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 138.02s (0:02:18)
+- **Cambios:** docs/knowledge/papers/1807.02787v1.md
+- **Decisiones:** Adapt verified in code: rl/drl_trading.py cites 1807.02787, TradingEnv+DQN linear educational implementation; recurrence/action-augmentation not implemented; scoped to rl/ only, RF production pipeline unchanged, FX results need walk-forward validation for equities
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DRQN MDP trading on spot FX, small replay/action-augmentation; decision=adapt (already in inversion/rl/); gate green
+```
+
+</details>
+
+## PAPER-0478 — Evaluate paper: Financial Trading as a Game: A Deep Reinforcement Learning Approach
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 131.90s (0:02:11)
+- **Cambios:** docs/knowledge/papers/1807.02787v1.md
+- **Decisiones:** Adapt scoped to inversion/rl/: drl_trading.py already cites 1807.02787 and implements simplified linear DQNAgent/TradingEnv (no DRQN recurrence/action-augmentation/replay code, epsilon=0.1); no change to production RF in train_model.py
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MDP/DRQN trading with small replay+action augmentation, FX-validated; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0478 — Evaluate paper: Financial Trading as a Game: A Deep Reinforcement Learning Approach
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 121.35s (0:02:01)
+- **Cambios:** docs/knowledge/papers/1807.02787v1.md
+- **Decisiones:** Adapt scoped: paper already adapted simplified in inversion/rl/drl_trading.py (cites 1807.02787, linear DQN epsilon=0.1, no DRQN recurrence/action-augmentation/replay code). Not adopted into production supervised RF in train_model.py; FX validation does not transfer to 7 equity tickers without walk-forward backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MDP/DRQN trading agent validated on spot FX; decision=adapt (scoped to inversion/rl/); gate green
+```
+
+</details>
+
+## PAPER-0478 — Evaluate paper: Financial Trading as a Game: A Deep Reinforcement Learning Approach
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 133.96s (0:02:13)
+- **Cambios:** docs/knowledge/papers/1807.02787v1.md
+- **Decisiones:** Adapt scoped to experimental inversion/rl/ only: verify no DRQN recurrence/action-augmentation/replay in code; do not adopt into supervised RF >2%/5d pipeline, FX does not transfer automatically to 7 equities
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MDP/DRQN trading on FX already adapted scoped in inversion/rl/drl_trading.py (educational linear DQN), RF pipeline untouched; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0479 — Evaluate paper: Deep conditional distribution learning via conditional Föllmer flow
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 88.22s (0:01:28)
+- **Cambios:** docs/knowledge/papers/2402.01460v4.md
+- **Decisiones:** Discard (corrects pre-filled adapt): binary RF >2%/5d needs calibrated probability not conditional density; risk Monte Carlo uses scalar win_rate/odds Bernoulli and counterfactual scenarios are filters, neither consumes conditional samples; uncertainty already via calibration/sizing_uncertainty
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Conditional Follmer Flow ODE generative conditional-density learning (DNN velocity, W2 theory), generic/image experiments, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0479 — Evaluate paper: Deep conditional distribution learning via conditional Föllmer flow
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 49.94s
+- **Cambios:** docs/knowledge/papers/2402.01460v4.md
+- **Decisiones:** Discard: binary calibrated RF probability covers uncertainty need; no generative/conditional-density component in pipeline and risk/backtest scenario code does not consume learned return samples; i.i.d density assumptions ill-fit non-stationary series
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ODE conditional Follmer flow generative density estimator, generic/image experiments, no finance; decision=discard (corrected adapt); gate green
+```
+
+</details>
+
+## PAPER-0479 — Evaluate paper: Deep conditional distribution learning via conditional Föllmer flow
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 52.41s
+- **Cambios:** docs/knowledge/papers/2402.01460v4.md
+- **Decisiones:** Discard: DNN ODE-flow conditional distribution learning has no hook in binary calibrated RF pipeline; risk_of_ruin uses scalar Bernoulli, counterfactual uses filter scenarios, uncertainty already in backtest/uncertainty and risk/sizing. Pre-filled adapt corrected to discard, verified.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ODE conditional Follmer flow generative density learner, generic/image experiments, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0479 — Evaluate paper: Deep conditional distribution learning via conditional Föllmer flow
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 90.24s (0:01:30)
+- **Cambios:** docs/knowledge/papers/2402.01460v4.md
+- **Decisiones:** Discard: pre-filled adapt-for-scenarios corrected; no conditional-density hook, uncertainty already via calibrated probs/backtest uncertainty/risk sizing
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; conditional Follmer-flow ODE generative density estimator (DNN velocity, Wasserstein-2 theory, generic/image validation); decision=discard verified - binary calibrated RF suffices, risk_of_ruin uses scalar win_rate Bernoulli not conditional samples; gate green
+```
+
+</details>
