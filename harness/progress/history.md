@@ -35542,3 +35542,483 @@ Reviewed abstract; generalized regularized evidential DL validated on MNIST/CIFA
 ```
 
 </details>
+
+## PAPER-0428 — Evaluate paper: Generalized Regularized Evidential Deep Learning Models: Theory and Comprehensive Evaluation
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 10.15s
+- **Cambios:** docs/knowledge/papers/2512.23753v1.md
+- **Decisiones:** Discard: EDL Subjective-Logic DNN activations have no host in RandomForest pipeline (no activations/gradients/evidence head in train_model.py); uncertainty need already covered by isotonic CalibratedClassifierCV, ensemble disagreement and bootstrap Brier gating; adopting would require replacing RF+VADER with unevidenced evidential DNN
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; evidential DNN activations/regularizers validated only on MNIST/CIFAR/TinyImageNet vision benchmarks, no time-series/finance experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0428 — Evaluate paper: Generalized Regularized Evidential Deep Learning Models: Theory and Comprehensive Evaluation
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 10.17s
+- **Cambios:** docs/knowledge/papers/2512.23753v1.md
+- **Decisiones:** Discard: evidential DNN activations/regularizers have no host in RF pipeline (train_model.py RF+isotonic calibration, no activations/evidence head); vision benchmarks only, no financial time-series evidence for >2%-in-5d target; uncertainty need already covered by calibration/ensemble variance.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Generalized regularized evidential DL fixes DNN learning-freeze, validated on MNIST/CIFAR/Tiny-ImageNet/few-shot/face restoration; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0429 — Evaluate paper: Activation Analysis of a Byte-Based Deep Neural Network for Malware Classification
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.55s
+- **Cambios:** docs/knowledge/papers/1903.04717v2.md
+- **Decisiones:** Discard (corrected prefilled adapt): malware binary-byte DNN has no host in OHLCV tabular RF pipeline; add_derived_features are causal economic transforms, not raw bytes/embeddings; no evidence for >2%-in-5d target.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Byte-based DNN learns malware features from raw binary bytes via embeddings/disassembly; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0430 — Evaluate paper: Predicting Thrombectomy Recanalization from CT Imaging Using Deep Learning Models
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.14s
+- **Cambios:** docs/knowledge/papers/2302.04143v2.md
+- **Decisiones:** Discard: medical CT/CTA image classification with no OHLCV/sentiment time-series analogue; RF/VADER tabular pipeline in train_model.py/build_features.py has no vision/slice-localization host.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; SCANet vision-transformer predicts stroke thrombectomy recanalization from CT/CTA, ROC-AUC 77.3%; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0431 — Evaluate paper: PePR: Performance Per Resource Unit as a Metric to Promote Small-Scale Deep Learning in Medical I...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.61s
+- **Cambios:** docs/knowledge/papers/2403.12562v2.md
+- **Decisiones:** Discard: PePR DL parameter/compute efficiency metric for medical images has no host in small sklearn RandomForest pipeline; evaluation already uses accuracy/AUC/Brier/backtest, no DL architecture ladder to score
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PePR performance-per-resource metric over 131 DL architectures on 3 medical-image datasets, no tabular/finance validation; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0431 — Evaluate paper: PePR: Performance Per Resource Unit as a Metric to Promote Small-Scale Deep Learning in Medical I...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 10.67s
+- **Cambios:** docs/knowledge/papers/2403.12562v2.md
+- **Decisiones:** Discard: no DL architecture/parameter ladder or pretrained backbone in sklearn RF pipeline; PePR score undefined for tree ensembles; shallow RF already small-scale; evaluation already accuracy/AUC/Brier/backtest
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PePR performance-per-resource metric over 131 DL architectures (1M-130M params) on medical images, pretrained fine-tuning; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0431 — Evaluate paper: PePR: Performance Per Resource Unit as a Metric to Promote Small-Scale Deep Learning in Medical I...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 10.66s
+- **Cambios:** docs/knowledge/papers/2403.12562v2.md
+- **Decisiones:** Discard: medical-image DL efficiency metric (params/pretraining) has no analogue for shallow RF in train_model.py; evaluation already AUC/Brier/backtest; RF already small-scale, bottleneck is signal not compute. Concurrent expanded note confirms same decision.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PePR scores 131 DL architectures on medical images by performance/resource; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0432 — Evaluate paper: DeepCFL: Deep Contextual Features Learning from a Single Image
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.12s
+- **Cambios:** docs/knowledge/papers/2011.03712v1.md
+- **Decisiones:** Discard: single-image GAN low-level vision with pixel in/out; pipeline uses causal tabular OHLCV features + VADER in RandomForest, no image/GAN host.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DeepCFL single-image GAN contextual features for inpainting/outpainting/restoration; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0432 — Evaluate paper: DeepCFL: Deep Contextual Features Learning from a Single Image
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 8.32s
+- **Cambios:** docs/knowledge/papers/2011.03712v1.md
+- **Decisiones:** Discard: single-image GAN contextual vectors for image restoration have no host in causal tabular OHLCV+VADER RandomForest pipeline; no image/GAN/inpainting component transferable to features/model/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DeepCFL single-image GAN for inpainting/outpainting/restoration/resizing, cs.CV pixel tasks only; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0433 — Evaluate paper: Solution of Physics-based Bayesian Inverse Problems with Deep Generative Priors
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 18.30s
+- **Cambios:** docs/knowledge/papers/2107.02926v2.md
+- **Decisiones:** Discard: method infers physical fields via GAN prior + physics forward model in latent space; project is supervised RF classification on causal tabular OHLCV+VADER features with isotonic calibration (train_model.py) - no inverse problem, forward model or GAN to host it. Pre-filled discard confirmed after independent review.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; GAN-prior Bayesian inversion in latent space for physics fields - no forward physical model or inverse problem in RF pipeline, UQ already via isotonic calibration; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0433 — Evaluate paper: Solution of Physics-based Bayesian Inverse Problems with Deep Generative Priors
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 23.79s
+- **Cambios:** docs/knowledge/papers/2107.02926v2.md
+- **Decisiones:** Discard: no physics forward model/latent field/GAN prior in discriminative RF classification; uncertainty already via isotonic calibration/ensemble. Concurrent expanded note confirms.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Bayesian physics inverse problems solved via GAN prior in latent space; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0433 — Evaluate paper: Solution of Physics-based Bayesian Inverse Problems with Deep Generative Priors
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 27.54s
+- **Cambios:** docs/knowledge/papers/2107.02926v2.md
+- **Decisiones:** Discard: requires PDE forward model/hidden field/GAN prior; pipeline is RF binary classification on observed tabular features, uncertainty already via calibration and ensemble variance.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Physics Bayesian Inverse Problems GAN prior latent-space inference; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0433 — Evaluate paper: Solution of Physics-based Bayesian Inverse Problems with Deep Generative Priors
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 27.01s
+- **Cambios:** docs/knowledge/papers/2107.02926v2.md
+- **Decisiones:** Discard: no physics forward operator, latent field to invert, or GAN in supervised RF classification; Bayesian/uncertainty need already met by isotonic calibration and ensemble/sizing uncertainty modules
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; GAN-prior Bayesian inversion in latent space for ill-posed physics fields (geophysics/climate/biomechanics) under forward PDE; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0433 — Evaluate paper: Solution of Physics-based Bayesian Inverse Problems with Deep Generative Priors
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 22.83s
+- **Cambios:** docs/knowledge/papers/2107.02926v2.md
+- **Decisiones:** Discard: GAN-prior latent Bayesian inversion requires physics forward model/hidden field absent from forward RF+VADER tabular classification (>2% in 5d); uncertainty already covered by isotonic calibration/ensemble/bootstrap, no transferable component
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; GAN prior in latent space for physics-based Bayesian inverse problems (geophysics/climate fields), synthetic+experimental physics data; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0434 — Evaluate paper: Hybrid deep learning-based strategy for the hepatocellular carcinoma cancer grade classification ...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 13.08s
+- **Cambios:** docs/knowledge/papers/2412.03084v2.md
+- **Decisiones:** Discard: CNN transfer-learning over histopathology patches (colour normalization, augmentation) has no host among causal tabular OHLCV features (build_features.add_derived_features), VADER (sentiment/analyzer.py) or RandomForest (train_model.py) for >2%-in-5-days. Pre-filled discard confirmed after independent review.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; hybrid pretrained-CNN feature extractor + FC head for HCC grade from H&E histopathology patches - medical images, no image modality in tabular RF+VADER pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0434 — Evaluate paper: Hybrid deep learning-based strategy for the hepatocellular carcinoma cancer grade classification ...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 16.43s
+- **Cambios:** docs/knowledge/papers/2412.03084v2.md
+- **Decisiones:** Discard: microscopy image patches/colour normalization/pretrained vision CNN have no host in tabular OHLCV+VADER RF pipeline; cancer grading != >2%-in-5d equities.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Hybrid pretrained-CNN feature extractor classifies HCC grade from H&E histopathology patches (ResNet50/EfficientNet); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0434 — Evaluate paper: Hybrid deep learning-based strategy for the hepatocellular carcinoma cancer grade classification ...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 18.57s
+- **Cambios:** docs/knowledge/papers/2412.03084v2.md
+- **Decisiones:** Discard: medical microscopy image classification via pretrained CNN extractors; pipeline is tabular OHLCV+VADER features into RandomForest, no image/patch modality.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Hybrid DL HCC grade classification pretrained CNN ResNet50/EfficientNet H&E histopathology patches; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0434 — Evaluate paper: Hybrid deep learning-based strategy for the hepatocellular carcinoma cancer grade classification ...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 20.45s
+- **Cambios:** docs/knowledge/papers/2412.03084v2.md
+- **Decisiones:** Discard: histopathology image patches/pretrained vision extractor have no host in tabular OHLCV+VADER RandomForest pipeline; transfer-learning-over-pixels does not map to causal financial features for >2%-in-5-days, nothing for evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; hybrid pretrained-CNN (ResNet50/EfficientNet) feature extraction on H&E liver histopathology patches for HCC grade, TCGA-LIHC/KMC; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0434 — Evaluate paper: Hybrid deep learning-based strategy for the hepatocellular carcinoma cancer grade classification ...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 19.01s
+- **Cambios:** docs/knowledge/papers/2412.03084v2.md
+- **Decisiones:** Discard: microscopy image patches/pixel transfer learning have no host in causal tabular OHLCV+VADER features or RF >2%-in-5-days classifier; adopting requires image model unevidenced for equities
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; hybrid pretrained-CNN (ResNet50/EfficientNet) + FC classifier grading hepatocellular carcinoma from H&E histopathology patches (TCGA-LIHC/KMC); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0435 — Evaluate paper: Memorization in Deep Neural Networks: Does the Loss Function matter?
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.18s
+- **Cambios:** docs/knowledge/papers/2107.09957v2.md
+- **Decisiones:** Discard (corrected prefilled adapt): RF in train_model.py has no differentiable loss to replace (Gini splits, depth/leaf regularization); symmetric-loss DNN would require replacing RF unevidenced for noisy >2%-in-5d labels.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Symmetric losses resist DNN memorization of random labels on MNIST/CIFAR-10; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0435 — Evaluate paper: Memorization in Deep Neural Networks: Does the Loss Function matter?
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 17.03s
+- **Cambios:** docs/knowledge/papers/2107.09957v2.md
+- **Decisiones:** Discard (corrected adapt): differentiable DNN loss choice has no host in RandomForest (Gini splits, depth/min_samples regularization) for >2%-in-5-days; overfitting already controlled by shallow trees + chronological split; symmetric-loss DNN unevidenced on noisy financial labels
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; symmetric loss functions resist DNN memorization of random labels on MNIST/CIFAR-10 vs cross-entropy/squared error; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0435 — Evaluate paper: Memorization in Deep Neural Networks: Does the Loss Function matter?
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 16.66s
+- **Cambios:** docs/knowledge/papers/2107.09957v2.md
+- **Decisiones:** Discard: DNN differentiable-loss design against label memorization has no hook in RandomForest/sklearn HGB; overfitting already controlled by shallow trees and chronological walk-forward.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Memorization in DNNs symmetric loss vs CE/squared on MNIST/CIFAR-10 random labels; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0435 — Evaluate paper: Memorization in Deep Neural Networks: Does the Loss Function matter?
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 16.41s
+- **Cambios:** docs/knowledge/papers/2107.09957v2.md
+- **Decisiones:** Discard: RF Gini splits with depth5/min_samples_leaf50 have no differentiable loss to swap; HGB log_loss fixed in sklearn; overfitting already controlled by chronological split and shallow trees; pre-filled adapt corrected
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; symmetric loss functions resist random-label memorization in overparameterized DNNs on MNIST/CIFAR-10 vs cross-entropy/squared error; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0436 — Evaluate paper: DCIL: Deep Contextual Internal Learning for Image Restoration and Image Retargeting
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 8.59s
+- **Cambios:** docs/knowledge/papers/1912.04229v1.md
+- **Decisiones:** Discard: single-image contextual/internal learning for image resize/restoration has no transferable operation for causal OHLCV features (build_features.add_derived_features), VADER sentiment or RandomForest (train_model.py) on the >2%-in-5-days target. Pre-filled discard confirmed after independent review.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DCIL single-image internal learning for restoration/retargeting (super-resolution, noisy resize) - pixel images judged by structural similarity, no causal tabular host; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0436 — Evaluate paper: DCIL: Deep Contextual Internal Learning for Image Restoration and Image Retargeting
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.16s
+- **Cambios:** docs/knowledge/papers/1912.04229v1.md
+- **Decisiones:** Discard: pixel-image restoration judged by structural similarity has no host in causal multi-year OHLCV+VADER tabular RF pipeline. Concurrent expanded note confirms.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DCIL single-image internal learning for restoration/retargeting/super-resolution resize; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0437 — Evaluate paper: On the approximation of rough functions with deep neural networks
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 8.61s
+- **Cambios:** docs/knowledge/papers/1912.06732v2.md
+- **Decisiones:** Discard: representation theorem (ENO procedure as ReLU network with Lipschitz error bounds) proposes no training/feature method for supervised >2%-in-5-days classification with RandomForest (train_model.py) on causal tabular+VADER features; conservation-law/compression tests do not transfer. Pre-filled discard confirmed after independent review.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ENO interpolation cast as deep ReLU network, approximation theory for conservation laws/compression - no forecasting method, 'rough' is interpolation regularity not price series; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0437 — Evaluate paper: On the approximation of rough functions with deep neural networks
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 22.53s
+- **Cambios:** docs/knowledge/papers/1912.06732v2.md
+- **Decisiones:** Discard: ENO-as-ReLU approximation theory for PDE solutions has no host in tabular OHLCV+VADER RandomForest classification; rough-functions keyword is deterministic interpolation, not rough volatility/supervised >2%-in-5-days learning; no transferable feature/model/evaluation component
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ENO interpolation cast as deep ReLU network, high-order accuracy for Lipschitz functions, tested on nonlinear conservation laws/data compression (math.NA); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0437 — Evaluate paper: On the approximation of rough functions with deep neural networks
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 26.11s
+- **Cambios:** docs/knowledge/papers/1912.06732v2.md
+- **Decisiones:** Discard: approximation-theory result (ENO as ReLU net for Lipschitz/conservation laws); rough here is not rough volatility, and RF tabular pipeline has no ReLU/ENO/PDE host.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; On approximation of rough functions ENO interpolation as deep ReLU network conservation laws; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0437 — Evaluate paper: On the approximation of rough functions with deep neural networks
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 24.46s
+- **Cambios:** docs/knowledge/papers/1912.06732v2.md
+- **Decisiones:** Discard: deterministic approximation theory, no predictive method/dataset/market result; rough functions = smoothness class not price roughness; no host in RF train_model.py, build_features.py, analyzer.py, evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ENO interpolation proven castable as deep ReLU network at any order, transferring high-order Lipschitz accuracy; tests on nonlinear conservation laws and data compression; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0437 — Evaluate paper: On the approximation of rough functions with deep neural networks
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 25.27s
+- **Cambios:** docs/knowledge/papers/1912.06732v2.md
+- **Decisiones:** Discard: approximation theory for Lipschitz functions, not rough price series; defines no change to RF features/model/evaluation in train_model.py/build_features.py. Concurrent expanded note confirms.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ENO interpolation cast as deep ReLU network, tested on conservation laws/data compression; decision=discard; gate green
+```
+
+</details>
