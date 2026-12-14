@@ -33462,3 +33462,387 @@ Reviewed abstract; XAI-in-finance survey highlighting Shapley values vs linear r
 ```
 
 </details>
+
+## PAPER-0386 — Evaluate paper: Free Lunch
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.66s
+- **Cambios:** docs/knowledge/papers/1002.2741v1.md
+- **Decisiones:** Discard confirmed: FTAP/no-arbitrage theory contains no feature, >2%/5d classifier, sentiment or backtest method; risk/* Kelly sizing on predicted probabilities does not price contingent claims, so no mapping to features/RF/VADER/evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; rigorous no-free-lunch definition for Fundamental Theorem of Asset Pricing; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0386 — Evaluate paper: Free Lunch
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.32s
+- **Cambios:** docs/knowledge/papers/1002.2741v1.md
+- **Decisiones:** Discard: rigorous arbitrage-free pricing-measure theory gives no OHLCV feature, >2%/5d label/classifier, sentiment or backtest implementable in features, train_model RF, VADER, evaluation/backtest or Kelly risk modules
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; no-free-lunch definition note for FTAP, foundational theory; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0387 — Evaluate paper: FinRL: A Deep Reinforcement Learning Library for Automated Stock Trading in Quantitative Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.51s
+- **Cambios:** docs/knowledge/papers/2011.09607v2.md
+- **Decisiones:** Discard: DRL continuous-action library replaces supervised RF paradigm; core is RF classifier in train_model.py for >2pct/5d plus VADER, backtest already handles costs/slippage in trading/backtest.py and sizing in risk/*; inversion/rl is educational toy only, no core feature/model/evaluator gains
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; FinRL DRL library for automated stock trading (DQN/PPO/SAC envs); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0388 — Evaluate paper: AI in Finance: Challenges, Techniques and Opportunities
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 10.43s
+- **Cambios:** docs/knowledge/papers/2107.09051v1.md
+- **Decisiones:** Discard: high-level survey roadmap with no implementable feature/model/evaluation method for RF+VADER >2%/5d pipeline; corrected pre-filled adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Cao 2021 broad AI-in-finance survey, no concrete method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0388 — Evaluate paper: AI in Finance: Challenges, Techniques and Opportunities
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 12.26s
+- **Cambios:** docs/knowledge/papers/2107.09051v1.md
+- **Decisiones:** High-level survey with no feature construction, model, sentiment, evaluation or backtest procedure mapping to RF train_model.py / VADER analyzer.py / evaluation/backtest; discard verified, background reading only
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Cao survey/roadmap of AI-in-finance techniques/challenges, no concrete method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0388 — Evaluate paper: AI in Finance: Challenges, Techniques and Opportunities
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 10.02s
+- **Cambios:** docs/knowledge/papers/2107.09051v1.md
+- **Decisiones:** Discard: survey with no implementable feature/model/sentiment/evaluation/backtest method mapping to RF+VADER pipeline in train_model.py/build_features/analyzer/backtest; note already showed discard on re-read (concurrent edit) matching my judgment, correcting prefilled adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Cao 2021 broad AI-in-finance survey/roadmap no concrete method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0389 — Evaluate paper: A Rational Finance Explanation of the Stock Predictability Puzzle
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.37s
+- **Cambios:** docs/knowledge/papers/1911.02194v1.md
+- **Decisiones:** Discard: requires options/implied vol data absent from project; no implementable feature/model for RF+VADER pipeline; corrected pre-filled adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Black-Scholes predictability puzzle, implied excess predictability; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0389 — Evaluate paper: A Rational Finance Explanation of the Stock Predictability Puzzle
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.09s
+- **Cambios:** docs/knowledge/papers/1911.02194v1.md
+- **Decisiones:** Discard verified: requires option/implied-vol data absent from repo (grep no matches) and options pricing, project is RF+VADER >2pct/5d classifier with no options component; note decision already discard and matches abstract/code
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; rational-finance Black-Scholes extension with implied excess predictability/variance risk premium; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0390 — Evaluate paper: The LLM Pro Finance Suite: Multilingual Large Language Models for Financial Applications
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.58s
+- **Cambios:** docs/knowledge/papers/2511.08621v1.md
+- **Decisiones:** Discard: generative LLM suite cost/scale mismatch vs deterministic VADER, multilingual irrelevant, no >2%/5d prediction evidence; corrected pre-filled adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; 8-70B multilingual financial LLMs, NLP/translation benchmarks no return prediction; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0390 — Evaluate paper: The LLM Pro Finance Suite: Multilingual Large Language Models for Financial Applications
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 8.09s
+- **Cambios:** docs/knowledge/papers/2511.08621v1.md
+- **Decisiones:** Discard verified: 8B+ generative LLM per headline cost/non-deterministic vs deterministic VADER in sentiment/analyzer.py for English US tickers, multilingual irrelevant, no evidence of improving >2pct/5d label over VADER; note already discard matching judgment
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; 8B-70B multilingual financial LLMs evaluated on NLP/translation benchmarks, no stock-movement eval; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0391 — Evaluate paper: X-Value adjustments: accounting versus economic management perspectives
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 10.24s
+- **Cambios:** docs/knowledge/papers/2009.04514v1.md
+- **Decisiones:** Discard confirmed: CVA/DVA/FVA derivatives valuation has no mapping to RF equity direction pipeline, backtest or risk modules
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; XVA accounting vs management invariance framework for derivatives; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0391 — Evaluate paper: X-Value adjustments: accounting versus economic management perspectives
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 18.00s
+- **Cambios:** docs/knowledge/papers/2009.04514v1.md
+- **Decisiones:** Discard verified: XVA derivatives valuation/balance-sheet topic, grep shows no XVA in inversion/, project RF+VADER equity-direction classifier has no derivatives/counterparty/funding component to map to features/model/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; X-Value (credit/debit/funding) adjustments accounting vs management paradigms for derivatives portfolios; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0391 — Evaluate paper: X-Value adjustments: accounting versus economic management perspectives
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 19.33s
+- **Cambios:** docs/knowledge/papers/2009.04514v1.md
+- **Decisiones:** Discard verified in note: no derivatives book/CVA-DVA-FVA or balance-sheet component; RF+VADER equity direction pipeline and Kelly risk sizing in risk/* do not map to XVA paradigm classification
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; XVA credit/debit/funding adjustments for derivatives valuation, invariance principle; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0391 — Evaluate paper: X-Value adjustments: accounting versus economic management perspectives
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 16.74s
+- **Cambios:** docs/knowledge/papers/2009.04514v1.md
+- **Decisiones:** No derivatives book/CVA/DVA/FVA/discount-funding curves in codebase (grep none in inversion/); spot equity RF+VADER >2%/5d pipeline with cost/slippage backtest and Kelly sizing gains no feature/model/evaluation/risk component from XVA; discard verified (note updated concurrently)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; XVA accounting-vs-management paradigms (credit/debit/funding adjustments, invariance, discount curves), derivatives valuation; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0392 — Evaluate paper: Generative Adversarial Networks in finance: an overview
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.48s
+- **Cambios:** docs/knowledge/papers/2106.06364v2.md
+- **Decisiones:** Discard: no downstream prediction validation, synthetic-data leakage/mismatch risk for regularized RF on real features+VADER; corrected pre-filled adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; GAN finance overview, POC evaluated on statistical properties only; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0392 — Evaluate paper: Generative Adversarial Networks in finance: an overview
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 12.54s
+- **Cambios:** docs/knowledge/papers/2106.06364v2.md
+- **Decisiones:** Discard verified: no downstream prediction validation, synthetic GAN series risk distributional mismatch/leakage across temporal split and distort 5d label, RF (depth5/min_leaf50) on real features+VADER is not data-starved DL; note already discard matching judgment
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; GAN overview for financial time-series generation, proof-of-concept evaluated only on statistical properties; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0392 — Evaluate paper: Generative Adversarial Networks in finance: an overview
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 12.47s
+- **Cambios:** docs/knowledge/papers/2106.06364v2.md
+- **Decisiones:** Discard: GAN synthetic series not validated for RF >2%/5d label, leakage/instability risk vs train_model; imbalance already SMOTE/ADASYN/Gaussian in imbalance_handler.py; corrects prefilled adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; GAN overview PoC statistical properties only no downstream prediction; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0393 — Evaluate paper: QuantMind: A Context-Engineering Based Knowledge Framework for Quantitative Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.20s
+- **Cambios:** docs/knowledge/papers/2509.21507v1.md
+- **Decisiones:** Discard: research RAG tooling, no feature/model/evaluation for RF+VADER pipeline and duplicates existing project RAG; corrected pre-filled adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; QuantMind RAG knowledge framework evaluated by user study; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0393 — Evaluate paper: QuantMind: A Context-Engineering Based Knowledge Framework for Quantitative Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 13.84s
+- **Cambios:** docs/knowledge/papers/2509.21507v1.md
+- **Decisiones:** Discard: document RAG/extraction framework supplies no feature/model/sentiment/evaluation/backtest/risk method for RF+VADER >2%/5d, duplicates existing rag tooling, user-study not return prediction
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; QuantMind LLM/RAG knowledge extraction retrieval user study factual accuracy; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0393 — Evaluate paper: QuantMind: A Context-Engineering Based Knowledge Framework for Quantitative Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 12.09s
+- **Cambios:** docs/knowledge/papers/2509.21507v1.md
+- **Decisiones:** Discard verified: no predictive feature/model/sentiment/evaluation/backtest/risk methodology, validated on factual accuracy not returns, duplicates existing project RAG tooling and point-in-time concerns already handled by feature temporal contract; note already discard matching judgment
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; QuantMind LLM/RAG two-stage knowledge extraction/retrieval for filings/earnings calls validated by user study; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0394 — Evaluate paper: Recent Advances in Reinforcement Learning in Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 10.19s
+- **Cambios:** docs/knowledge/papers/2112.04553v4.md
+- **Decisiones:** Discard: survey for MDP control problems, paradigm mismatch with supervised RF direction classification, no execution environment in project; corrected pre-filled adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; RL in finance survey covering execution/market-making/hedging; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0394 — Evaluate paper: Recent Advances in Reinforcement Learning in Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 11.64s
+- **Cambios:** docs/knowledge/papers/2112.04553v4.md
+- **Decisiones:** Discard verified: survey offers no single implementable algorithm/reward/validation for supervised RF >2pct/5d classifier, paradigm mismatch sequential MDP control vs classification, no order-routing/execution simulator in backtest/risk for RL policy; note already discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Hambly et al survey of RL in finance (MDP/value/policy/deep RL) for execution/portfolio/options/market-making; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0394 — Evaluate paper: Recent Advances in Reinforcement Learning in Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.32s
+- **Cambios:** docs/knowledge/papers/2112.04553v4.md
+- **Decisiones:** Supervised RF+VADER >2%/5d classification; signal/sizing/backtest already in trading/signals.py, trading/backtest.py, backtest/realistic.py, risk/*; inversion/rl/* is educational toy not production; survey offers no implementable incremental step - discard verified (note updated concurrently), consistent with FinRL PAPER-0387
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; RL-in-finance survey (MDP, value/policy, deep RL; execution/portfolio/options/market-making applications), no validated algorithm for this target; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0395 — Evaluate paper: The Role of Social Feedback in Financing of Technology Ventures
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.51s
+- **Cambios:** docs/knowledge/papers/1301.2196v1.md
+- **Decisiones:** Discard confirmed: private VC financing outcome/population/method do not map to listed-equity RF+VADER 5-day prediction despite social keyword
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; VC staging vs search/web social feedback, survival analysis 2004-2012 startups; decision=discard; gate green
+```
+
+</details>
