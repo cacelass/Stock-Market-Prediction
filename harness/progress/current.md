@@ -1,13 +1,13 @@
 # Tarea actual
 
-**Feature:** PAPER-0346
+**Feature:** PAPER-0365
 **Estado:** in_progress
 **Iniciada:** 2026-12-14
 **Responsable:** implementer
 
 ## Objetivo
 
-Academic paper ingested for RAG/knowledge. arXiv 1501.02007v4; topic 'risk management'; published 2015-01-08T23:54:07Z; authors Marcelo Brutti Righi, Paulo Sergio Ceretta. Knowledge note: docs/knowledge/papers/1501.02007v4.md. Assess whether it adds value to the project.
+Academic paper ingested for RAG/knowledge. arXiv 2512.12924v1; topic 'quantitative finance'; published 2025-12-15T02:20:42Z; authors Gagan Deep, Akash Deep, William Lamptey. Knowledge note: docs/knowledge/papers/2512.12924v1.md. Assess whether it adds value to the project.
 
 ## Criterios de aceptación
 

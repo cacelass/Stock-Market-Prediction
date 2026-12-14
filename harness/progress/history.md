@@ -31926,3 +31926,483 @@ Reviewed abstract; Shortfall Deviation Risk coherent measure combining ES with s
 ```
 
 </details>
+
+## PAPER-0346 — Evaluate paper: Shortfall Deviation Risk: An alternative to risk measurement
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 8.89s
+- **Cambios:** docs/knowledge/papers/1501.02007v4.md
+- **Decisiones:** Adapt only as extra stress diagnostic in inversion/risk/evt.py alongside existing GPD VaR/ES and kelly.py CVaR-drawdown, pending full-text estimator and backtest vs ES on 7 tickers in turbulence; no bearing on RF/features/VADER direction prediction
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; SDR coherent risk measure combining ES+SD dispersion penalty claiming >VaR/ES in turbulence; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0346 — Evaluate paper: Shortfall Deviation Risk: An alternative to risk measurement
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.63s
+- **Cambios:** docs/knowledge/papers/1501.02007v4.md
+- **Decisiones:** Adapt as additional stress diagnostic in inversion/risk/evt.py alongside existing GPD VaR/ES and kelly.py CVaR-constrained sizing, backtested vs ES in inversion/backtest/* on turbulent episodes; retain only if dispersion penalty adds discrimination beyond ES; no bearing on RF/VADER direction model
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Shortfall Deviation Risk coherent measure combining ES with dispersion of worse-than-ES results, claimed stronger protection than VaR/ES in turbulence; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0346 — Evaluate paper: Shortfall Deviation Risk: An alternative to risk measurement
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.55s
+- **Cambios:** docs/knowledge/papers/1501.02007v4.md
+- **Decisiones:** adapt: weighted-ES dual may be near-redundant with deeper-tail ES; retain only if adds discrimination in turbulent episodes; no bearing on RF/features/VADER
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; SDR=ES penalised by shortfall dispersion, coherent, claims > VaR/ES protection in turbulence; decision=adapt (candidate diagnostic in evt.py vs existing VaR/ES & Kelly CVaR-drawdown, needs full-text estimator + backtest vs ES); gate green
+```
+
+</details>
+
+## PAPER-0347 — Evaluate paper: Model Risk Management for Generative AI In Financial Institutions
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.07s
+- **Cambios:** docs/knowledge/papers/2503.15668v1.md
+- **Decisiones:** Discard: no GenAI/LLM component in train_model.py/build_features.py/analyzer.py to govern; no transferable feature/estimator/metric; revisit only if LLM sentiment added
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; GenAI MRM for regulated banks focused on hallucination/toxicity controls, no generative model in RF+VADER pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0347 — Evaluate paper: Model Risk Management for Generative AI In Financial Institutions
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.06s
+- **Cambios:** docs/knowledge/papers/2503.15668v1.md
+- **Decisiones:** No generative model in RF (inversion/models/train_model.py)+VADER (inversion/sentiment/analyzer.py) pipeline; hallucination/toxicity controls have no hook in features/evaluation/backtest/risk; revisit only if LLM sentiment added. Note already contained identical discard judgment on re-read.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; GenAI model-risk framework for regulated banks (hallucination/toxicity controls); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0348 — Evaluate paper: Methods for Uncertainty Representation in Risk Management: A Comparative Review and Decision-Orie...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.39s
+- **Cambios:** docs/knowledge/papers/2606.27804v1.md
+- **Decisiones:** Discard: taxonomy only; probabilistic/conformal/Bayesian-dropout uncertainty already in confidence/gates/risk; fuzzy branch gives no concrete method for VADER/RF probabilities
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; 370-paper taxonomy of uncertainty representation families for safety-critical RM, no implementable estimator/selection rule; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0348 — Evaluate paper: Methods for Uncertainty Representation in Risk Management: A Comparative Review and Decision-Orie...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.78s
+- **Cambios:** docs/knowledge/papers/2606.27804v1.md
+- **Decisiones:** Discard: review/taxonomy only; project's calibrated RF in train_model.py and confidence/risk uncertainty modules already fill probabilistic slot; no feature, sentiment or backtest change follows
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; 370-paper taxonomy of uncertainty representation with no implementable method and operational guidance still missing; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0348 — Evaluate paper: Methods for Uncertainty Representation in Risk Management: A Comparative Review and Decision-Orie...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.91s
+- **Cambios:** docs/knowledge/papers/2606.27804v1.md
+- **Decisiones:** Project already implements probabilistic uncertainty concretely (calibrated RF, ensemble-disagreement, OOS lower bounds for sizing); taxonomy changes no feature/model/backtest. Note contained identical discard judgment on re-read.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; 370-paper taxonomy of uncertainty representation, probabilistic predominant, no implementable method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0349 — Evaluate paper: A unified approach to pricing and risk management of equity and credit risk
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.24s
+- **Cambios:** docs/knowledge/papers/1212.5395v2.md
+- **Decisiones:** Discard: pricing/survival-measure machinery has no call site in RF direction classifier, VADER features, or VaR/ES-Kelly risk sizing; 5-day default risk for 7 megacaps not modelled
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; affine equity+credit risk-neutral pricing with jump-to-default Heston, no derivatives/CDS/default exposure in directional pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0349 — Evaluate paper: A unified approach to pricing and risk management of equity and credit risk
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.65s
+- **Cambios:** docs/knowledge/papers/1212.5395v2.md
+- **Decisiones:** Discard: Q-measure defaultable-claim pricing does not map to physical >2% in 5d RF prediction on 7 equities; no CDS/default-intensity data, no derivative book in risk/*, EVT/Kelly already cover tail sizing
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; risk-neutral affine jump-to-default Heston pricing with survival measures, no credit/pricing data or target in project; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0350 — Evaluate paper: Risk Analysis in the Selection of Project Managers Based on ANP and FMEA
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.35s
+- **Cambios:** docs/knowledge/papers/2311.03224v1.md
+- **Decisiones:** Discard: hiring/project-governance risk, not financial risk; ANP-FMEA criteria ranking inapplicable to RF features/model/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ANP-FMEA for civil-engineering project-manager selection (hiring risks), no market data/method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0350 — Evaluate paper: Risk Analysis in the Selection of Project Managers Based on ANP and FMEA
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 17.76s
+- **Cambios:** docs/knowledge/papers/2311.03224v1.md
+- **Decisiones:** Discard: lexical risk-management match only; hiring-attribute RPN scores cannot enter features/RF/VADER/backtest and do not replace return-based VaR/ES/Kelly risk layer
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ANP-FMEA expert weighting for civil-engineering project-manager hiring risk, no market data or predictive model; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0350 — Evaluate paper: Risk Analysis in the Selection of Project Managers Based on ANP and FMEA
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 18.65s
+- **Cambios:** docs/knowledge/papers/2311.03224v1.md
+- **Decisiones:** Hiring/HR decision methodology, no market feature/model/evaluation transfer to RF+VADER pipeline; risk/* already quantitative. Note contained identical discard judgment on re-read.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ANP-FMEA ranking of project-manager selection risks for civil engineering; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0350 — Evaluate paper: Risk Analysis in the Selection of Project Managers Based on ANP and FMEA
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 18.22s
+- **Cambios:** docs/knowledge/papers/2311.03224v1.md
+- **Decisiones:** discard: hiring-risk MCDM does not transfer to RF/VADER equity pipeline or financial risk layer
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ANP-FMEA for civil-engineering project-manager selection (political influence/construction experience risks); decision=discard (no market data/estimator, lexical risk match only); gate green
+```
+
+</details>
+
+## PAPER-0360 — Evaluate paper: How Decentralized is the Governance of Blockchain-based Finance: Empirical Evidence from four Gov...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.82s
+- **Cambios:** docs/knowledge/papers/2102.10096v2.md
+- **Decisiones:** Discard: DeFi token-holder decentralisation unrelated to 7-ticker RF+VADER direction prediction; no transferable feature/evaluation for equities
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; dispersion coefficients for governance-token distribution across 4 DeFi apps, equity universe has no tokens/on-chain governance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0360 — Evaluate paper: How Decentralized is the Governance of Blockchain-based Finance: Empirical Evidence from four Gov...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.49s
+- **Cambios:** docs/knowledge/papers/2102.10096v2.md
+- **Decisiones:** Discard: universe is 7 listed equities, no tokens/on-chain/holder data; dispersion coefficients have no feature/label/eval slot in RF+VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DeFi governance-token distribution dispersion across four blockchain apps for IS governance design; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0361 — Evaluate paper: Uncovering the mesoscale structure of the credit default swap market to improve portfolio risk mo...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.59s
+- **Cambios:** docs/knowledge/papers/2006.03014v2.md
+- **Decisiones:** Discard: CDS default modelling inapplicable to 7-equity RF direction task; RMT/community adaptation degenerate at n=7 highly-correlated tech names; revisit only with broad universe + portfolio credit task
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; RMT correlation null + hierarchical communities for CDS default-risk model, no CDS data and n=7 universe degenerate for mesoscale detection; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0361 — Evaluate paper: Uncovering the mesoscale structure of the credit default swap market to improve portfolio risk mo...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.48s
+- **Cambios:** docs/knowledge/papers/2006.03014v2.md
+- **Decisiones:** Discard: no CDS/default data and n=7 mega-cap tech universe makes mesoscale decomposition degenerate (collapses to market factor); claimed gain is portfolio default-risk, not 5-day directional AUC
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; RMT null-model hierarchical community detection on CDS correlations feeding a default-risk model; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0362 — Evaluate paper: The Inverted Parabola World of Classical Quantitative Finance: Non-Equilibrium and Non-Perturbati...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 10.77s
+- **Cambios:** docs/knowledge/papers/2008.03623v1.md
+- **Decisiones:** Discard: conceptual essay only; discriminative RF+VADER pipeline does not depend on GBM pricing foundations and abstract gives no implementable change
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; physics critique of GBM/local-stochastic vol as negative-mass oscillator, alternative formulation unspecified, no estimator/feature/result; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0362 — Evaluate paper: The Inverted Parabola World of Classical Quantitative Finance: Non-Equilibrium and Non-Perturbati...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 15.26s
+- **Cambios:** docs/knowledge/papers/2008.03623v1.md
+- **Decisiones:** Discard: no estimable model/feature/fitting procedure; pipeline is discriminative RF+VADER, GBM foundations not load-bearing for features/labels/metrics
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; conceptual physics critique of GBM/local/stochastic-vol as negative-mass oscillator, alternative formulation unspecified; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0362 — Evaluate paper: The Inverted Parabola World of Classical Quantitative Finance: Non-Equilibrium and Non-Perturbati...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 20.86s
+- **Cambios:** docs/knowledge/papers/2008.03623v1.md
+- **Decisiones:** discard: conceptual reformulation with no testable change to features/labels/metrics
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; GBM/local-stochastic vol as negative-mass oscillator, physics reformulation, no estimable model/feature/result in abstract; decision=discard (discriminative RF pipeline, no generative pricing slot); gate green
+```
+
+</details>
+
+## PAPER-0362 — Evaluate paper: The Inverted Parabola World of Classical Quantitative Finance: Non-Equilibrium and Non-Perturbati...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 21.45s
+- **Cambios:** docs/knowledge/papers/2008.03623v1.md
+- **Decisiones:** Discard: no implementable method for RF+VADER >2% in 5d classifier; project uses model-free features not GBM pricing, nothing testable in backtest/evaluation
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; GBM-as-negative-mass-oscillator critique with unspecified physics alternative, no equation/estimator/empirical test; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0362 — Evaluate paper: The Inverted Parabola World of Classical Quantitative Finance: Non-Equilibrium and Non-Perturbati...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 19.12s
+- **Cambios:** docs/knowledge/papers/2008.03623v1.md
+- **Decisiones:** Project does not use GBM/Heston pricing; RF on empirical features + VADER evaluated walk-forward. No feature/estimator/calibration in abstract to adopt. Note already contained identical discard judgment.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; conceptual physics critique of GBM/local-stochastic vol as negative-mass oscillator, no implementable estimator; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0363 — Evaluate paper: Self-Financing Trading and the Ito-Doeblin Lemma
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.70s
+- **Cambios:** docs/knowledge/papers/1501.02750v1.md
+- **Decisiones:** Discard: pedagogical stochastic-calculus background for continuous hedging; no derivatives book, no Ito term needed in discrete RF backtest/Kelly sizing
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; expository note on self-financing/Ito-Doeblin continuous-time replication (Harrison-Kreps/Pliska), no new method/metric, discrete backtest accounting already self-financing; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0363 — Evaluate paper: Self-Financing Trading and the Ito-Doeblin Lemma
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.39s
+- **Cambios:** docs/knowledge/papers/1501.02750v1.md
+- **Decisiones:** discard: pedagogical stochastic-calculus note; nothing to implement in discrete RF+VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; expository self-financing reminder (Harrison-Kreps/Pliska, Ito-Doeblin), continuous-time replication theory, no new estimator; decision=discard (discrete backtest cash accounting already self-financing, no derivatives book); gate green
+```
+
+</details>
+
+## PAPER-0364 — Evaluate paper: The Quantitative Finance Aspects of Automated Market Markers in DeFi
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 10.76s
+- **Cambios:** docs/knowledge/papers/2212.10974v1.md
+- **Decisiones:** Discard: DeFi AMM microstructure inapplicable to taker-side RF+VADER equity classifier on exchange-traded 7 tickers; no transferable feature/execution model
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; review of Ethereum AMM smart-contract market making and derivatives link, equities trade on CLOB exchanges not AMM pools, no LP/pricing-curve problem; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0364 — Evaluate paper: The Quantitative Finance Aspects of Automated Market Markers in DeFi
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 14.07s
+- **Cambios:** docs/knowledge/papers/2212.10974v1.md
+- **Decisiones:** discard: DeFi AMM microstructure does not transfer to daily equity order-book features
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; review of Ethereum AMM smart-contract market making and derivatives-pricing link; decision=discard (CLOB listed equities, taker-side RF direction, no pools/LP/impermanent-loss surface); gate green
+```
+
+</details>
+
+## PAPER-0364 — Evaluate paper: The Quantitative Finance Aspects of Automated Market Markers in DeFi
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 19.71s
+- **Cambios:** docs/knowledge/papers/2212.10974v1.md
+- **Decisiones:** Discard: venue/asset mismatch - listed equities with flat-commission backtest, no liquidity pools or reserves to model; AMM invariant/pricing analogies give no feature, label or execution estimator for RF backtest
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; review of Ethereum AMM smart-contract market making and derivatives-pricing analogies, no pools/LP/on-chain data in equity pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0364 — Evaluate paper: The Quantitative Finance Aspects of Automated Market Markers in DeFi
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 17.94s
+- **Cambios:** docs/knowledge/papers/2212.10974v1.md
+- **Decisiones:** Discard: price-taking centralized-equity RF+VADER pipeline has no pools/reserves/LP/impermanent-loss or market-making book; AMM curves offer no feature/estimator for >2%/5d equities
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; review of Ethereum AMM smart-contract mathematics and AMM/derivatives-pricing relationship; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0364 — Evaluate paper: The Quantitative Finance Aspects of Automated Market Markers in DeFi
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 19.59s
+- **Cambios:** docs/knowledge/papers/2212.10974v1.md
+- **Decisiones:** No liquidity pools/on-chain execution in listed-equity RF pipeline; AMM curve/option analogies transfer neither feature nor slippage model (would need order-book data). Note contained identical discard judgment on re-read.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; review of blockchain AMMs (smart-contract liquidity pools) and derivatives pricing/hedging links; decision=discard; gate green
+```
+
+</details>
