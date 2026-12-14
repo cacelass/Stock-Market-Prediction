@@ -1,26 +1,24 @@
 # Tarea actual
 
-> Estado vivo de la ejecución en curso. Es la memoria **fuera** de la ventana de
-> contexto: cualquier agente que arranque de cero lee este fichero y sabe dónde
-> está el trabajo sin releer el proyecto entero.
-
-**Feature:** _(ninguna)_
-**Estado:** idle
-**Iniciada:** —
-**Responsable:** —
+**Feature:** PAPER-0638
+**Estado:** in_progress
+**Iniciada:** 2026-12-15
+**Responsable:** implementer
 
 ## Objetivo
 
-_(sin trabajo en curso)_
+Academic paper ingested for RAG/knowledge. arXiv 1902.01015v3; topic 'factor investing'; published 2019-02-04T02:48:03Z; authors Guanhao Feng, Jingyu He. Knowledge note: docs/knowledge/papers/1902.01015v3.md. Assess whether it adds value to the project.
 
 ## Criterios de aceptación
 
-_(copiar aquí los `acceptance_criteria` de la feature al empezar)_
+- [ ] Abstract reviewed for relevance to the stock-market-prediction pipeline
+- [ ] Value-add decision (adopt/adapt/discard) documented in the paper note
+- [ ] If adopted, methodology linked to a feature, model or evaluation in the project
 
 ## Bitácora
 
-_(una línea por paso: qué se hizo, qué fichero se tocó, qué verificó)_
+_(pendiente)_
 
 ## Bloqueos
 
-_(qué impide avanzar y qué se necesita para desbloquearlo — vacío si nada)_
+_(ninguno)_

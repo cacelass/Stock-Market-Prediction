@@ -43030,3 +43030,67 @@ Reviewed abstract; continuous-time limit-order-book liquidity model needs intrad
 ```
 
 </details>
+
+## PAPER-0679 — Evaluate paper: Quant Convergence: Bridging Classical Value Investing and Modern Factor Models for Systematic Equ...
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.37s
+- **Cambios:** docs/knowledge/papers/2606.24575v1.md
+- **Decisiones:** Adapt: Graham fundamental features as slow filter in build_features.py (needs fundamentals feed) + Calmar/drawdown in evaluation/backtest; not adopt for 5-day target as-is
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Graham RF vs XGBoost/AutoGluon S&P500 buy-hold; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0593 — Evaluate paper: Asset Pricing in the Presence of Market Microstructure Noise
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.67s
+- **Cambios:** docs/knowledge/papers/2511.00308v1.md
+- **Decisiones:** Discard: options pricing theory with noise coefficients; no options pricing code in inversion/ and daily RF+VADER task does not use martingale pricing or trade-level noise estimation.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; BSM/binomial European-option pricing incorporating microstructure noise under martingale measure; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0594 — Evaluate paper: Housing Market Microstructure
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.70s
+- **Cambios:** docs/knowledge/papers/0907.1853v1.md
+- **Decisiones:** Discard: real-estate/subprime structural simulation, unrelated asset/agents/data to listed-equity daily RF+VADER pipeline in features/models/trading/backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; housing price model with utility-maximizing homeowner sale decisions under stochastic rates/demand; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0637 — Evaluate paper: Constraints for non-zero secondary loadings in confirmatory factor analysis
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.58s
+- **Cambios:** docs/knowledge/papers/1503.03405v2.md
+- **Decisiones:** Discard: psychometric CFA mis-tagged as factor investing; project has no latent measurement model/scales, RF uses observed OHLCV+VADER features, PCA util is not CFA
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; CFA secondary-loadings constraints with buffered scales (psychometrics); decision=discard; gate green
+```
+
+</details>
