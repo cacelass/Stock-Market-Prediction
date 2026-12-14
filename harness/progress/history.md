@@ -40454,3 +40454,1075 @@ Reviewed abstract; ADRQN conv+LSTM for POMDPs on flickering Atari, no ADRQN/POMD
 ```
 
 </details>
+
+## PAPER-0483 — Evaluate paper: d3rlpy: An Offline Deep Reinforcement Learning Library
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 64.16s (0:01:04)
+- **Cambios:** docs/knowledge/papers/2111.03788v2.md
+- **Decisiones:** Discard: library/tooling for offline deep RL, no market validation; core is supervised RF in train_model.py, eval/backtest consume probabilities not RL policies. Adding d3rlpy dependency unjustified. Corrected pre-filled adapt.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; d3rlpy offline-RL library benchmarked on D4RL/Atari, no trading experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0483 — Evaluate paper: d3rlpy: An Offline Deep Reinforcement Learning Library
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 107.87s (0:01:47)
+- **Cambios:** docs/knowledge/papers/2111.03788v2.md
+- **Decisiones:** Discard (concurrently corrected in note, matches my judgment): grep d3rlpy in inversion/ no matches, not in pyproject deps; production RF+VADER supervised >2%-in-5d, experimental RL is self-contained numpy in inversion/rl/. Heavy dep with no hook in features/model/eval/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; d3rlpy offline DRL library benchmarked on D4RL/Atari, no market validation; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0483 — Evaluate paper: d3rlpy: An Offline Deep Reinforcement Learning Library
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 120.15s (0:02:00)
+- **Cambios:** docs/knowledge/papers/2111.03788v2.md
+- **Decisiones:** Discard: benchmarks D4RL/Atari only, no market data; core RF+VADER supervised pipeline in train_model.py/build_features.py/analyzer.py does not consume an offline RL policy; checked inversion/rl/ (drl_trading.py, advanced_dqn.py are self-contained numpy educational) and inversion/trading/environment.py (promotion gates, not MDP) - adopting heavy d3rlpy/torch dependency unwarranted.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; d3rlpy offline DRL library benchmarked on D4RL/Atari, no finance experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0483 — Evaluate paper: d3rlpy: An Offline Deep Reinforcement Learning Library
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 136.86s (0:02:16)
+- **Cambios:** docs/knowledge/papers/2111.03788v2.md
+- **Decisiones:** Discard: main pipeline is supervised RF in train_model.py on tabular+VADER features; inversion/rl is explicitly educational numpy (drl_trading.py:10), trading/ does not use offline deep RL; adding d3rlpy heavy dep with no market validation unjustified
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; d3rlpy offline deep RL library benchmarked on D4RL/Atari, no finance experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0483 — Evaluate paper: d3rlpy: An Offline Deep Reinforcement Learning Library
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 131.60s (0:02:11)
+- **Cambios:** docs/knowledge/papers/2111.03788v2.md
+- **Decisiones:** Discard (corrected from pre-filled adapt): supervised RF+VADER >2%/5d pipeline in train_model.py/build_features.py; inversion/rl is educational numpy linear Q-learning, trading/environment.py is deployment promotion not MDP; no offline transition dataset or finance benchmark; torch only in optional extra, d3rlpy absent. Revisit only if production offline-RL becomes explicit goal.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; d3rlpy offline DRL library benchmarked only on D4RL/Atari, no finance experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0483 — Evaluate paper: d3rlpy: An Offline Deep Reinforcement Learning Library
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 145.54s (0:02:25)
+- **Cambios:** docs/knowledge/papers/2111.03788v2.md
+- **Decisiones:** Discard: library paper with no market/trading experiment; adopting adds heavy offline-RL dependency and unvalidated policy line to supervised RF+VADER pipeline with no hook in features/models/evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; d3rlpy offline-RL library benchmarked D4RL/Atari, no d3rlpy in code/deps; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0483 — Evaluate paper: d3rlpy: An Offline Deep Reinforcement Learning Library
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 146.46s (0:02:26)
+- **Cambios:** docs/knowledge/papers/2111.03788v2.md
+- **Decisiones:** Discard: no trading/finance validation; production RF+VADER supervised pipeline has no offline RL policy hook; inversion/rl is educational numpy online DQN, d3rlpy absent from deps (torch only optional extra). Verified pre-existing discard correct.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; d3rlpy offline-RL library benchmarked on D4RL/Atari only; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0483 — Evaluate paper: d3rlpy: An Offline Deep Reinforcement Learning Library
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 126.90s (0:02:06)
+- **Cambios:** docs/knowledge/papers/2111.03788v2.md
+- **Decisiones:** Discard: library paper with no market validation; project is supervised RF+VADER; inversion/rl is educational numpy Q-learning, no d3rlpy dependency; adopting would add heavy deep-RL stack with no demonstrated gain
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; d3rlpy offline deep RL library paper, benchmarks D4RL/Atari, no financial experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0483 — Evaluate paper: d3rlpy: An Offline Deep Reinforcement Learning Library
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 145.07s (0:02:25)
+- **Cambios:** docs/knowledge/papers/2111.03788v2.md
+- **Decisiones:** Discard: library paper non-finance benchmarks; core is supervised RF in inversion/models/train_model.py on build_features+VADER, not offline RL policy; inversion/rl is self-contained numpy educational, adding d3rlpy heavy unvalidated - note already contained this corrected discard (vs prefilled adapt) and verified against abstract/code
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; d3rlpy offline RL library benchmarked on D4RL/Atari, no finance experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0483 — Evaluate paper: d3rlpy: An Offline Deep Reinforcement Learning Library
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 112.79s (0:01:52)
+- **Cambios:** docs/knowledge/papers/2111.03788v2.md
+- **Decisiones:** Discard: library paper with no market data/reward design; core pipeline is supervised RandomForest in train_model.py on tabular+VADER features, and inversion/rl/ is educational self-contained numpy linear-Q/DDQN (drl_trading.py header). d3rlpy absent from inversion/ and pyproject; torch only in optional redes_neuronales extra. Adopting would add heavy unvalidated offline-policy line, not improve RF prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; d3rlpy offline deep RL library paper benchmarked on D4RL/Atari, no financial experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0484 — Evaluate paper: ZPD Teaching Strategies for Deep Reinforcement Learning from Demonstrations
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 85.51s (0:01:25)
+- **Cambios:** docs/knowledge/papers/1910.12154v1.md
+- **Decisiones:** Discard: Atari-only RL-from-demonstrations curriculum; project is supervised RF on tabular+VADER features with no expert trading demonstrations to draw from. Corrected pre-filled adapt.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ZPD demonstrator selection for DQfD on nine Atari games, no markets or demo trajectories; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0484 — Evaluate paper: ZPD Teaching Strategies for Deep Reinforcement Learning from Demonstrations
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 54.02s
+- **Cambios:** docs/knowledge/papers/1910.12154v1.md
+- **Decisiones:** Discard verified: no demonstration/DQfD/ZPD teaching code in inversion/ (only word in vader_lexicon.txt); project has no expert demonstration trajectories, production is supervised RF+VADER >2%-in-5d. No hook in features/model/eval.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ZPD demonstrator selection for DQfD across 9 Atari games, no markets; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0484 — Evaluate paper: ZPD Teaching Strategies for Deep Reinforcement Learning from Demonstrations
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 55.94s
+- **Cambios:** docs/knowledge/papers/1910.12154v1.md
+- **Decisiones:** Discard: Atari-only LfD/DQfD curriculum, no market/trading experiment and no expert demonstration trajectories in project; core RF in train_model.py on build_features.py + VADER analyzer.py is supervised >2%/5d, not imitation learning; checked inversion/rl/ (numpy educational DQN/DDQN, no demonstrator/DQfD code) and inversion/trading/ (signals/backtest/risk, no demo collection) - no mapping to feature/model/evaluation.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ZPD demonstrator selection for DQfD evaluated on 9 Atari games, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0484 — Evaluate paper: ZPD Teaching Strategies for Deep Reinforcement Learning from Demonstrations
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 76.35s (0:01:16)
+- **Cambios:** docs/knowledge/papers/1910.12154v1.md
+- **Decisiones:** Discard: project has no expert demonstration trajectories in inversion/rl (educational numpy) or inversion/trading (verified grep); core is supervised RF >2%/5d, ZPD curriculum maps to no feature/model/eval
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ZPD demonstrator selection for DQfD evaluated on 9 Atari games, no market data; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0484 — Evaluate paper: ZPD Teaching Strategies for Deep Reinforcement Learning from Demonstrations
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 81.04s (0:01:21)
+- **Cambios:** docs/knowledge/papers/1910.12154v1.md
+- **Decisiones:** Discard: no market/trading experiment and project has no expert demonstration trajectories; supervised RF+VADER pipeline has no DQfD/ZPD hook; inversion/rl is educational numpy Q-learning without demonstrations
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ZPD demonstrator selection for DQfD evaluated on 9 Atari games, no financial experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0484 — Evaluate paper: ZPD Teaching Strategies for Deep Reinforcement Learning from Demonstrations
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 98.06s (0:01:38)
+- **Cambios:** docs/knowledge/papers/1910.12154v1.md
+- **Decisiones:** Discard: no expert demonstration trajectories or RL-from-demonstrations line in project; core is supervised RF binary classification + VADER, ZPD curriculum has no feature/model/evaluation hook.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ZPD demonstrator selection for DQfD on 9 Atari games, no demonstrations/DQfD in inversion/; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0484 — Evaluate paper: ZPD Teaching Strategies for Deep Reinforcement Learning from Demonstrations
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 107.47s (0:01:47)
+- **Cambios:** docs/knowledge/papers/1910.12154v1.md
+- **Decisiones:** Discard: no expert demonstration trajectories or DQfD code in inversion/rl or inversion/trading (grep only VADER lexicon word); core is supervised RF+VADER probabilities. Verified pre-existing discard correct.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ZPD demonstrator selection for DQfD on 9 Atari games; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0484 — Evaluate paper: ZPD Teaching Strategies for Deep Reinforcement Learning from Demonstrations
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 98.32s (0:01:38)
+- **Cambios:** docs/knowledge/papers/1910.12154v1.md
+- **Decisiones:** Discard: no expert demonstration trajectories in inversion/rl (educational numpy Q-learning) or inversion/trading (deployment env); core supervised RF in train_model.py on build_features+VADER consumes probabilities, not demos; Atari-only evidence does not map to >2%/5d task.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ZPD demonstrator selection for DQfD across nine Atari games, no finance data; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0484 — Evaluate paper: ZPD Teaching Strategies for Deep Reinforcement Learning from Demonstrations
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 112.74s (0:01:52)
+- **Cambios:** docs/knowledge/papers/1910.12154v1.md
+- **Decisiones:** Discard: no expert demonstration trajectories in inversion/rl/trading (verified grep), core supervised RF >2%/5d in train_model.py, ZPD curriculum maps to no feature/model/eval; note discard verified correct vs prefilled adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ZPD demonstrator selection for DQfD across nine Atari games, no market experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0488 — Evaluate paper: Reimagining Application User Interface (UI) Design using Deep Learning Methods: Challenges and Op...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 113.79s (0:01:53)
+- **Cambios:** docs/knowledge/papers/2303.13055v1.md
+- **Decisiones:** Discard: UI-design survey mis-tagged deep learning trading; no stock/time-series/prediction experiment; nothing transferable to RF in train_model.py, build_features.py, VADER analyzer.py, evaluation/backtest/risk for >2%/5d on 7 tickers. Pre-existing discard verified correct.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL survey for UI design automation (cs.HC), no market/finance content; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0488 — Evaluate paper: Reimagining Application User Interface (UI) Design using Deep Learning Methods: Challenges and Op...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 131.02s (0:02:11)
+- **Cambios:** docs/knowledge/papers/2303.13055v1.md
+- **Decisiones:** Discard verified/expanded: DNN/CNN/RNN/GAN review for UI design only; no hook in RF train_model.py, build_features.py, VADER analyzer, evaluation/backtest/risk for >2%-in-5d prediction.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL survey for UI design automation, HCI domain no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0488 — Evaluate paper: Reimagining Application User Interface (UI) Design using Deep Learning Methods: Challenges and Op...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 120.12s (0:02:00)
+- **Cambios:** docs/knowledge/papers/2303.13055v1.md
+- **Decisiones:** Discard: cs.HC survey on UI-design automation mis-tagged deep learning trading; no stock, time-series prediction, sentiment, evaluation or backtest methodology transferable to RandomForest+VADER pipeline in train_model.py/build_features.py.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey of deep learning for UI design automation, no finance/prediction; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0488 — Evaluate paper: Reimagining Application User Interface (UI) Design using Deep Learning Methods: Challenges and Op...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 112.52s (0:01:52)
+- **Cambios:** docs/knowledge/papers/2303.13055v1.md
+- **Decisiones:** Discard confirmed: UI-design survey unrelated to RF+VADER pipeline (train_model.py/build_features.py/analyzer.py/evaluation/backtest/risk). Note was concurrently expanded to same discard; verified matches my judgment.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL survey for UI design (HCI), no market/trading content; decision=discard (pre-filled verified correct); gate green
+```
+
+</details>
+
+## PAPER-0488 — Evaluate paper: Reimagining Application User Interface (UI) Design using Deep Learning Methods: Challenges and Op...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 108.21s (0:01:48)
+- **Cambios:** docs/knowledge/papers/2303.13055v1.md
+- **Decisiones:** Discard: mis-tagged deep learning trading; abstract is HCI/UI-design survey with no transferable feature, model, sentiment, evaluation, backtest or risk methodology for RF+VADER >2%/5d pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey of deep learning for UI design automation (cs.HC), no market/trading content; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0488 — Evaluate paper: Reimagining Application User Interface (UI) Design using Deep Learning Methods: Challenges and Op...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 111.50s (0:01:51)
+- **Cambios:** docs/knowledge/papers/2303.13055v1.md
+- **Decisiones:** Discard: HCI/UI-design survey with no stock, time-series or trading methodology; nothing transferable to RF+VADER features, evaluation, backtest or risk pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey of deep learning for UI design automation (cs.HC), no market/prediction content, mis-tagged topic; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0488 — Evaluate paper: Reimagining Application User Interface (UI) Design using Deep Learning Methods: Challenges and Op...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 103.46s (0:01:43)
+- **Cambios:** docs/knowledge/papers/2303.13055v1.md
+- **Decisiones:** Discard: UI-design automation survey mis-tagged deep learning trading; no feature/model/sentiment/evaluation/backtest/risk methodology transferable to RF+VADER stock pipeline.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL survey for UI design (cs.HC), no market/prediction content; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0488 — Evaluate paper: Reimagining Application User Interface (UI) Design using Deep Learning Methods: Challenges and Op...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 92.79s (0:01:32)
+- **Cambios:** docs/knowledge/papers/2303.13055v1.md
+- **Decisiones:** Discard: mis-tagged deep learning trading; nothing for RF train_model.py, build_features, VADER analyzer, evaluation/backtest/risk on 7 tickers; visualization/visualize.py is charting only, not DL UI generation.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL survey for UI design automation (cs.HC), no market/prediction experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0488 — Evaluate paper: Reimagining Application User Interface (UI) Design using Deep Learning Methods: Challenges and Op...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 82.87s (0:01:22)
+- **Cambios:** docs/knowledge/papers/2303.13055v1.md
+- **Decisiones:** Discard: HCI/UI survey mis-tagged deep learning trading; no transferable feature/model/sentiment/eval/backtest/risk methodology for RF+VADER >2%/5d pipeline; note discard independently verified
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL survey for UI design automation cs.HC, no market data/experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0488 — Evaluate paper: Reimagining Application User Interface (UI) Design using Deep Learning Methods: Challenges and Op...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 87.32s (0:01:27)
+- **Cambios:** docs/knowledge/papers/2303.13055v1.md
+- **Decisiones:** Discard: UI-design survey mis-tagged as trading; no transferable feature/model/evaluation method for RF+VADER >2%/5d prediction on 7 tickers. Verified pre-existing discard correct, no edit needed.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DL survey for UI design automation (cs.HC), no financial data/experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0489 — Evaluate paper: An Ensemble Method of Deep Reinforcement Learning for Automated Cryptocurrency Trading
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 74.22s (0:01:14)
+- **Cambios:** docs/knowledge/papers/2309.00626v1.md
+- **Decisiones:** Adapt narrowly: crypto DRL portfolio policy does not transfer to supervised RF (train_model.py); adaptable part is multi-period model selection + distributional OOS reporting for select_best.py (single 80/20 split verified line 94) and walk_forward_framework.py, plus periodic retraining cadence. Note verified against abstract and code.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DRL ensemble for intraday crypto with multi-period validation selection, mixture policy, distributional OOS, periodic retraining; decision=adapt (narrow: validation protocol only, not DRL strategy); gate green
+```
+
+</details>
+
+## PAPER-0489 — Evaluate paper: An Ensemble Method of Deep Reinforcement Learning for Automated Cryptocurrency Trading
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 83.09s (0:01:23)
+- **Cambios:** docs/knowledge/papers/2309.00626v1.md
+- **Decisiones:** Adapt narrowly, corrected from generic prefill: discard crypto DRL/mixture portfolio policy (core is RF+VADER in train_model.py/build_features.py/analyzer.py; checked inversion/rl numpy educational DQN/DDQN and inversion/trading plumbing - no DRL ensemble agent); adapt multi-validation-period model selection for select_best.py candidates, distributional per-period OOS reporting, and periodic retraining cadence already in backtest/walk_forward_framework.py.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; crypto intraday DRL ensemble with multi-period validation selection, mixture policy, distributional OOS, periodic retraining; decision=adapt (validation protocol only); gate green
+```
+
+</details>
+
+## PAPER-0489 — Evaluate paper: An Ensemble Method of Deep Reinforcement Learning for Automated Cryptocurrency Trading
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 99.51s (0:01:39)
+- **Cambios:** docs/knowledge/papers/2309.00626v1.md
+- **Decisiones:** Adapt narrowly: discard DRL mixture-policy core (project ensembles are supervised in inversion/ensemble and trading/ensemble_strategy voting; inversion/rl is educational numpy). Transferable: multi-period model selection + distributional per-period OOS reporting. Verified select_best.py L94-95 single 80/20 split despite walk-forward docstring; tune_model.py already WF mean AUC, gap is per-period distribution/worst-fold in selection/evaluation.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ensemble DRL for intraday crypto with multi-period validation selection and distributional OOS; decision=adapt (narrow, evaluation only); gate green
+```
+
+</details>
+
+## PAPER-0489 — Evaluate paper: An Ensemble Method of Deep Reinforcement Learning for Automated Cryptocurrency Trading
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 119.29s (0:01:59)
+- **Cambios:** docs/knowledge/papers/2309.00626v1.md
+- **Decisiones:** Accepted note's adapt-narrow (matches my judgment): crypto DRL mixture-policy core discarded (no code cites 2309.00626, rl/ is educational numpy); adaptable fragment only is multi-period model selection/distributional OOS - select_best.py still uses single 80/20 split vs walk_forward_framework per-period results. No DRL feature/model adopted.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ensemble DRL intraday crypto, mixture policy, multi-period selection, periodic retrain; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0489 — Evaluate paper: An Ensemble Method of Deep Reinforcement Learning for Automated Cryptocurrency Trading
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 111.35s (0:01:51)
+- **Cambios:** docs/knowledge/papers/2309.00626v1.md
+- **Decisiones:** Adapt narrow: reject DRL mixture-policy/crypto portfolio; adapt multi-validation-period model selection, distributional/per-period OOS reporting and periodic retraining to inversion/models/select_best.py and walk-forward backtest/evaluation.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; crypto intraday DRL ensemble, multi-period selection/distributional OOS adaptable to select_best single-split gap; decision=adapt narrow; gate green
+```
+
+</details>
+
+## PAPER-0489 — Evaluate paper: An Ensemble Method of Deep Reinforcement Learning for Automated Cryptocurrency Trading
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 118.78s (0:01:58)
+- **Cambios:** docs/knowledge/papers/2309.00626v1.md
+- **Decisiones:** Adapt narrow: reject crypto DRL mixture-policy (rl/ is educational numpy, trading/ has no such agent); adapt multi-period model selection + distributional OOS reporting to select_best.py which verified uses single 80/20 split L94-95 despite walk-forward docstring, leveraging existing walk_forward_framework per-period results
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DRL ensemble for intraday crypto with multi-period validation and distributional OOS; decision=adapt (narrow validation only); gate green
+```
+
+</details>
+
+## PAPER-0489 — Evaluate paper: An Ensemble Method of Deep Reinforcement Learning for Automated Cryptocurrency Trading
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 117.19s (0:01:57)
+- **Cambios:** docs/knowledge/papers/2309.00626v1.md
+- **Decisiones:** Adapt narrow (validation protocol only, not DRL/mixture policy): verified select_best.py claims walk-forward AUC but uses single 80/20 split, so multi-period selection + per-period distributional reporting maps to select_best/walk_forward_framework (embargo, per-period results); crypto portfolio DRL does not transfer to supervised RF train_model.py, rl/ is numpy educational, trading/ is plumbing.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; crypto intraday DRL ensemble with multi-period validation selection, distributional OOS, periodic retraining; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0489 — Evaluate paper: An Ensemble Method of Deep Reinforcement Learning for Automated Cryptocurrency Trading
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 115.20s (0:01:55)
+- **Cambios:** docs/knowledge/papers/2309.00626v1.md
+- **Decisiones:** Adapt narrowly: adopt no crypto DRL/mixture-policy code; adapt multi-period model selection and distributional OOS reporting to select_best.py (currently single 80/20 split) and walk-forward backtest; periodic retraining already in walk-forward framework
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; crypto intraday DRL ensemble with multi-period validation, mixture policy, distributional OOS, periodic retraining; decision=adapt (validation protocol only); gate green
+```
+
+</details>
+
+## PAPER-0489 — Evaluate paper: An Ensemble Method of Deep Reinforcement Learning for Automated Cryptocurrency Trading
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 105.58s (0:01:45)
+- **Cambios:** docs/knowledge/papers/2309.00626v1.md
+- **Decisiones:** Adapt narrow: do NOT adopt DRL/mixture policy (RF core in train_model.py, inversion/rl numpy educational, inversion/trading ensemble_strategy is voting surrogate); adapt multi-period model selection+distributional OOS reporting to select_best.py (verified single 80/20 at L94-95) and walk_forward_framework per-period results
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; crypto DRL ensemble multi-validation selection + distributional OOS + periodic retrain; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0489 — Evaluate paper: An Ensemble Method of Deep Reinforcement Learning for Automated Cryptocurrency Trading
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 103.02s (0:01:43)
+- **Cambios:** docs/knowledge/papers/2309.00626v1.md
+- **Decisiones:** Adapt narrow only: reject crypto DRL mixture-policy (no portfolio DRL in inversion/rl or inversion/trading; core is supervised RF). Adapt multi-validation-period model selection + distributional OOS reporting to inversion/models/select_best.py (verified single 80/20 split at L94) aligned with walk_forward_framework per-period results. Verified pre-existing adapt narrow correct.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; crypto intraday DRL ensemble with multi-period validation selection and distributional OOS; decision=adapt (narrow); gate green
+```
+
+</details>
+
+## PAPER-0492 — Evaluate paper: Value Bonuses using Ensemble Errors for Exploration in Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 58.71s
+- **Cambios:** docs/knowledge/papers/2602.12375v1.md
+- **Decisiones:** Discard: exploration bonus needs sequential RL agent with visited state-actions; project is batch supervised RF on historical features+VADER. No market experiment. Corrected pre-filled adapt.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; VBE ensemble-error exploration bonus for RL, benchmarked on classic envs/Atari, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0492 — Evaluate paper: Value Bonuses using Ensemble Errors for Exploration in Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 55.94s
+- **Cambios:** docs/knowledge/papers/2602.12375v1.md
+- **Decisiones:** Discard (corrects generic adapt prefill; note updated concurrently to same discard, verified): no market/portfolio experiment; core RF+VADER supervised in train_model.py/build_features.py/analyzer.py has no exploration loop; checked inversion/rl (self-contained numpy educational linear-Q epsilon-greedy, no RQF ensemble) and inversion/trading/environment.py (promotion gates not interactive MDP); historical price path cannot be explored first-visit.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; VBE ensemble-RQF exploration bonuses benchmarked on classic envs/Atari vs Bootstrap DQN/RND/ACB, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0492 — Evaluate paper: Value Bonuses using Ensemble Errors for Exploration in Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 65.42s (0:01:05)
+- **Cambios:** docs/knowledge/papers/2602.12375v1.md
+- **Decisiones:** Discard: RL exploration algorithm with no market/portfolio experiment despite topic tag; project is offline supervised RandomForest with no exploration/exploitation loop, rl/ is educational numpy, and uncertainty already handled in inversion/confidence/uncertainty.py. Decaying Q-bonus has no supervised analogue.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; VBE RL exploration bonus benchmarked on classic envs/Atari vs Bootstrap DQN/RND, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0492 — Evaluate paper: Value Bonuses using Ensemble Errors for Exploration in Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 71.01s (0:01:11)
+- **Cambios:** docs/knowledge/papers/2602.12375v1.md
+- **Decisiones:** Discard verified: no VBE/value-bonus code in inversion/; no online exploration loop in supervised RF+VADER pipeline, uncertainty already in confidence/uncertainty.py and backtest/uncertainty.py; rl/ is educational numpy. Topic tag 'portfolio' has no finance experiment in abstract.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; VBE ensemble-error value bonuses for RL exploration, classic envs+Atari vs BootstrapDQN/RND/ACB; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0492 — Evaluate paper: Value Bonuses using Ensemble Errors for Exploration in Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 68.57s (0:01:08)
+- **Cambios:** docs/knowledge/papers/2602.12375v1.md
+- **Decisiones:** Discard: no market/portfolio experiment despite tag; project is offline supervised RF, rl/ exploration is only epsilon-greedy in educational numpy DQN (verified), uncertainty already in inversion/confidence/; decaying Q bonus has no supervised analogue
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; VBE ensemble-error exploration bonus for RL benchmarked on classic envs/Atari vs Bootstrap DQN/RND/ACB, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0492 — Evaluate paper: Value Bonuses using Ensemble Errors for Exploration in Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 84.68s (0:01:24)
+- **Cambios:** docs/knowledge/papers/2602.12375v1.md
+- **Decisiones:** Discard: no market/portfolio experiment despite topic tag; supervised offline RF has no exploration loop or visited-state bonus, inversion/rl educational numpy; uncertainty already in inversion/confidence and backtest/uncertainty; note discard verified
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; VBE ensemble-error exploration bonus vs Bootstrap DQN/RND on classic envs+Atari, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0492 — Evaluate paper: Value Bonuses using Ensemble Errors for Exploration in Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 83.76s (0:01:23)
+- **Cambios:** docs/knowledge/papers/2602.12375v1.md
+- **Decisiones:** Discard: RL exploration bonus requires online sequential agent; project is offline supervised RF+VADER with existing confidence/backtest uncertainty, no exploration loop or market experiment in paper.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; VBE ensemble-error exploration on classic/Atari envs, no VBE/value-bonus in inversion/, uncertainty modules exist; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0492 — Evaluate paper: Value Bonuses using Ensemble Errors for Exploration in Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 88.18s (0:01:28)
+- **Cambios:** docs/knowledge/papers/2602.12375v1.md
+- **Decisiones:** Discard: offline supervised RF+VADER has no exploration loop or first-visit bonus hook; uncertainty already in confidence/backtest modules; inversion/rl is educational numpy, no VBE applicable
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; VBE ensemble-error exploration for RL benchmarked on classic envs/Atari, no finance experiment despite portfolio tag; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0492 — Evaluate paper: Value Bonuses using Ensemble Errors for Exploration in Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 91.62s (0:01:31)
+- **Cambios:** docs/knowledge/papers/2602.12375v1.md
+- **Decisiones:** Discard (corrected from adapt): project is offline supervised RF in train_model.py, no online exploration loop; inversion/rl is epsilon-greedy numpy educational, uncertainty already in confidence/uncertainty.py (bootstrap/conformal) and backtest/uncertainty.py; decaying Q bonus has no supervised analogue.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; VBE ensemble-error value bonuses for RL exploration on classic envs/Atari vs Bootstrap DQN/RND/ACB, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0492 — Evaluate paper: Value Bonuses using Ensemble Errors for Exploration in Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 77.37s (0:01:17)
+- **Cambios:** docs/knowledge/papers/2602.12375v1.md
+- **Decisiones:** Discard: no market/portfolio experiment despite tag; supervised offline RF has no online exploration loop; inversion/rl is epsilon-greedy (0.1) educational numpy DQN with no VBE/RQF code (grep none), uncertainty handled in inversion/confidence/. Verified pre-existing discard correct.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; VBE ensemble-error exploration bonuses vs Bootstrap DQN/RND/ACB on classic envs+Atari, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0493 — Evaluate paper: Causal-Paced Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 53.17s
+- **Cambios:** docs/knowledge/papers/2507.02910v1.md
+- **Decisiones:** Discard (corrects generic adapt prefill; note concurrently updated to same discard, verified and augmented): no market experiment; RF+VADER supervised core in train_model.py/build_features.py/analyzer.py has no RL task sequence/curriculum/interaction data; checked inversion/rl educational numpy DQN, inversion/trading/environment.py promotion gates, and inversion/features/causal_add.py (separate ADD DAG paper 2504.15268, not CP-DRL) - causal keyword overlap is not applicability.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; CP-DRL curriculum RL via SCM-difference novelty on Point Mass/Bipedal Walker, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0493 — Evaluate paper: Causal-Paced Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 54.68s
+- **Cambios:** docs/knowledge/papers/2507.02910v1.md
+- **Decisiones:** Discard: curriculum task sequencing via SCM novelty has no counterpart in batch supervised RF training on fixed historical features; no RL tasks/interaction data in project. Corrected pre-filled adapt.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Causal-Paced curriculum RL validated on Point Mass/Bipedal Walker, no market experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0493 — Evaluate paper: Causal-Paced Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 57.94s
+- **Cambios:** docs/knowledge/papers/2507.02910v1.md
+- **Decisiones:** Discard: curriculum-RL task sequencing by SCM-difference novelty validated only on control benchmarks; no RL task family in inversion/rl, supervised RF core has no curriculum/interaction data. Existing causal_add.py is ADD DAG discovery (2504.15268), not CP-DRL.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; CP-DRL curriculum RL validated on Point Mass/Bipedal Walker, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0493 — Evaluate paper: Causal-Paced Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 63.79s (0:01:03)
+- **Cambios:** docs/knowledge/papers/2507.02910v1.md
+- **Decisiones:** Discard: no RL task sequence/curriculum in project (verified grep inversion/); causal_add.py is ADD DAG discovery not CP-DRL; supervised RF on fixed historical features has no agent-environment interaction data for SCM novelty
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; CP-DRL curriculum RL by SCM-difference novelty evaluated on Point Mass/Bipedal Walker, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0493 — Evaluate paper: Causal-Paced Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 60.13s (0:01:00)
+- **Cambios:** docs/knowledge/papers/2507.02910v1.md
+- **Decisiones:** Discard verified: no CP-DRL/curriculum in inversion/; causal_add.py is ADD DAG discovery (2504.15268) not SCM curriculum sequencing; supervised RF+VADER has no RL task sequence/interaction data. Topic tag portfolio unsupported by abstract.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; CP-DRL curriculum RL via SCM-difference novelty, Point Mass+Bipedal Walker benchmarks; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0493 — Evaluate paper: Causal-Paced Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 56.11s
+- **Cambios:** docs/knowledge/papers/2507.02910v1.md
+- **Decisiones:** Discard: no RL task sequence/curriculum or agent interaction data in supervised RF+VADER pipeline; causal keyword code is unrelated ADD DAG discovery, mapping tickers/regimes to tasks would be speculative.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; CP-DRL curriculum on Point Mass/Bipedal Walker, causal_add.py is ADD 2504.15268 not CP-DRL, no curriculum code; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0493 — Evaluate paper: Causal-Paced Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 56.21s
+- **Cambios:** docs/knowledge/papers/2507.02910v1.md
+- **Decisiones:** Discard: no RL task curriculum exists in supervised RF+VADER pipeline; causal_add.py is ADD DAG discovery unrelated to SCM curriculum pacing; mapping tickers to tasks would be speculative
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; CP-DRL curriculum RL via SCM-difference novelty validated on Point Mass/Bipedal Walker, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0493 — Evaluate paper: Causal-Paced Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 60.39s (0:01:00)
+- **Cambios:** docs/knowledge/papers/2507.02910v1.md
+- **Decisiones:** Discard: no RL task sequence/curriculum in inversion/rl, supervised RF fixed features; causal_add.py verified ADD DAG discovery not SCM-difference curriculum, keyword trap; mapping tickers to tasks speculative
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Causal-Paced curriculum RL on Point Mass/Bipedal Walker, no market experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0509 — Evaluate paper: An Optimistic Perspective on Offline Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 63.66s (0:01:03)
+- **Cambios:** docs/knowledge/papers/1907.04543v4.md
+- **Decisiones:** Discard: REM presupposes logged (s,a,r,s') dataset from behavior policy; project has supervised labelled rows for RF, inversion/rl simulates online educational transitions, inversion/trading/environment.py verified as promotion gates not MDP. No offline logged trading transitions (grep: no REM/offline-RL code). Verified pre-existing discard correct.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; offline RL/REM on DQN replay dataset of 60 Atari games, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0509 — Evaluate paper: An Optimistic Perspective on Offline Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 56.14s
+- **Cambios:** docs/knowledge/papers/1907.04543v4.md
+- **Decisiones:** Discard confirmed: REM needs logged (state,action,reward) transitions; project labels historical rows for supervised RF, inversion/rl is simulated educational env not logged data. Note concurrently expanded to same discard; verified against abstract/code.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; REM offline Q-learning on DQN replay of 60 Atari games, no market data; decision=discard (pre-filled verified); gate green
+```
+
+</details>
+
+## PAPER-0509 — Evaluate paper: An Optimistic Perspective on Offline Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 61.48s (0:01:01)
+- **Cambios:** docs/knowledge/papers/1907.04543v4.md
+- **Decisiones:** Discard: REM presupposes logged (s,a,r,s') offline dataset; project has supervised RF rows in train_model.py, inversion/rl is online numpy educational env with small replay memory, trading/replay.py is audit reconstruction not RL transitions, trading/environment.py is deployment gates. No offline policy dataset exists.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; offline RL REM on DQN replay of 60 Atari games, no finance experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0509 — Evaluate paper: An Optimistic Perspective on Offline Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 80.12s (0:01:20)
+- **Cambios:** docs/knowledge/papers/1907.04543v4.md
+- **Decisiones:** Discard (prefill verified/expanded): REM needs fixed logged (s,a,r,s') interactions from a behavior policy - project has historical labelled rows for supervised RF in train_model.py/build_features.py/analyzer.py, not logged trading transitions; checked inversion/rl (numpy educational online-simulated TradingEnv, not offline dataset; explicitly not production) and inversion/trading (RF-probability signals/backtest/risk, environment.py promotion gates) - no offline RL dataset or policy to apply REM to.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; REM offline RL on DQN replay dataset of 60 Atari games, dataset size/diversity ablations, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0509 — Evaluate paper: An Optimistic Perspective on Offline Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 61.55s (0:01:01)
+- **Cambios:** docs/knowledge/papers/1907.04543v4.md
+- **Decisiones:** Discard: REM presupposes logged (s,a,r,s') transitions from a behavior policy; none exist (rl/ is online educational numpy TradingEnv, trading/environment.py is promotion gates not an MDP). Core is supervised RF on labeled historical rows; ensemble-Q does not transfer to classifier.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; offline RL/REM on DQN replay dataset over 60 Atari games, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0509 — Evaluate paper: An Optimistic Perspective on Offline Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 62.32s (0:01:02)
+- **Cambios:** docs/knowledge/papers/1907.04543v4.md
+- **Decisiones:** Discard: REM needs logged (s,a,r,s') transitions from behavior policy; project has none - rl/ simulates online in educational numpy env, trading/environment.py verified as promotion gates not MDP; supervised RF labels are not logged policy interactions
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; offline RL REM on DQN replay dataset of 60 Atari games, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0509 — Evaluate paper: An Optimistic Perspective on Offline Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 63.32s (0:01:03)
+- **Cambios:** docs/knowledge/papers/1907.04543v4.md
+- **Decisiones:** Discard: REM needs logged (s,a,r,s') transitions from behavior policy; project has supervised labelled rows only, RL env simulates online educationally, trading/environment.py is promotion gates not MDP
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; offline RL/REM on DQN replay of 60 Atari games, no finance experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0509 — Evaluate paper: An Optimistic Perspective on Offline Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 62.59s (0:01:02)
+- **Cambios:** docs/knowledge/papers/1907.04543v4.md
+- **Decisiones:** Discard verified: no REM/logged-transition offline RL in inversion/ (grep REM only INCREMENTAL substring); trading/environment.py is promotion gates AUDIT-008 not MDP, rl TradingEnv simulates online educational transitions; project supervised RF+VADER has no logged (s,a,r,s') behavior-policy dataset. Topic portfolio tag unsupported.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; offline RL REM on DQN replay of 60 Atari games, Bellman consistency on random convex Q ensembles; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0509 — Evaluate paper: An Optimistic Perspective on Offline Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 50.42s
+- **Cambios:** docs/knowledge/papers/1907.04543v4.md
+- **Decisiones:** Discard: REM requires fixed logged (s,a,r,s') dataset from behavior policy; project is supervised RF+VADER on labelled historical rows with only online educational TradingEnv, no logged trading dataset or market experiment.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; REM offline RL on 60 Atari DQN replay, no REM/logged transitions in inversion/, environment.py is promotion gates; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0509 — Evaluate paper: An Optimistic Perspective on Offline Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 63.69s (0:01:03)
+- **Cambios:** docs/knowledge/papers/1907.04543v4.md
+- **Decisiones:** Discard: REM needs logged (s,a,r,s') behavior-policy dataset; project has supervised labelled rows for RF, inversion/rl TradingEnv simulates online educational transitions, inversion/trading/environment is promotion gates not MDP; no real logged trading transitions
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; offline RL REM on DQN replay of 60 Atari games, no market experiment; decision=discard; gate green
+```
+
+</details>
