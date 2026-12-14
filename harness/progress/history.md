@@ -31910,3 +31910,19 @@ Reviewed abstract; Investor-vs-Project-Manager confidence game for project decis
 ```
 
 </details>
+
+## PAPER-0346 — Evaluate paper: Shortfall Deviation Risk: An alternative to risk measurement
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.62s
+- **Cambios:** docs/knowledge/papers/1501.02007v4.md
+- **Decisiones:** Adapt only as additional stress diagnostic in inversion/risk/evt.py from full-text definition (abstract gives no estimator), backtested head-to-head vs ES and kelly.py CVaR-of-drawdown on 7 tickers through turbulent episodes; retain only if adds discrimination beyond ES; no RF/features/sentiment impact.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Shortfall Deviation Risk coherent measure combining ES with shortfall dispersion, weighted-ES dual, claims greater protection in turbulence; decision=adapt; gate green
+```
+
+</details>
