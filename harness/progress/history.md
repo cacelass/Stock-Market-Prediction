@@ -32406,3 +32406,35 @@ Reviewed abstract; review of blockchain AMMs (smart-contract liquidity pools) an
 ```
 
 </details>
+
+## PAPER-0365 — Evaluate paper: Interpretable Hypothesis-Driven Trading:A Rigorous Walk-Forward Validation Framework for Market M...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.91s
+- **Cambios:** docs/knowledge/papers/2512.12924v1.md
+- **Decisiones:** Adopt validation protocol only (embargo=5 matches 5d label overlap, rolling OOS periods, costs, validate_no_lookahead, regime-split reporting); discard RL/NL-hypothesis signal generator, wire calibrated RF probabilities instead of raw preds
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; strict information-set walk-forward over 34 periods with embargo, costs, honest p=0.34 and regime dependence, already implemented in walk_forward_framework.py citing this paper; decision=adopt; gate green
+```
+
+</details>
+
+## PAPER-0365 — Evaluate paper: Interpretable Hypothesis-Driven Trading:A Rigorous Walk-Forward Validation Framework for Market M...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 21.25s
+- **Cambios:** docs/knowledge/papers/2512.12924v1.md
+- **Decisiones:** Adopt validation discipline only: already in inversion/backtest/walk_forward_framework.py (embargo=5 matching 5-day label, costs on position change) + overfitting.py PBO/DSR; discard RL signal generator and NL hypothesis explanations - project model is supervised RandomForest in inversion/models/train_model.py with VADER sentiment, not microstructure patterns
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; walk-forward validation framework over 34 periods, honest insignificant results; decision=adopt; gate green
+```
+
+</details>
