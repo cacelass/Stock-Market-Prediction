@@ -34390,3 +34390,99 @@ Reviewed abstract; NN predicts international public finances from US public fina
 ```
 
 </details>
+
+## PAPER-0406 — Evaluate paper: Artificial Intelligence-based Analysis of Change in Public Finance between US and International M...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 12.45s
+- **Cambios:** docs/knowledge/papers/2403.18823v1.md
+- **Decisiones:** Discard: sovereign fiscal-aggregate regression, no transferable feature/protocol for RF+VADER >2%/5d on 7 tickers; note justification verified
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; neural-net predicting international public finances from US finances, MSE=2.79 no baseline/feature protocol, fiscal target not equities; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0406 — Evaluate paper: Artificial Intelligence-based Analysis of Change in Public Finance between US and International M...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 14.88s
+- **Cambios:** docs/knowledge/papers/2403.18823v1.md
+- **Decisiones:** Discard confirmed: sovereign fiscal-aggregate regression target mismatch vs binary >2%/5d equity RF, no transferable feature/protocol; macro spillover already proxied by VIX/treasury/USD/sector cols
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; NN predicting international public finance changes from US, MSE 2.79 no baseline/protocol; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0406 — Evaluate paper: Artificial Intelligence-based Analysis of Change in Public Finance between US and International M...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 13.27s
+- **Cambios:** docs/knowledge/papers/2403.18823v1.md
+- **Decisiones:** Discard: sovereign fiscal-aggregate target, not >2%/5d direction on 7 US equities; MSE without scale/baseline/features/point-in-time protocol gives no transferable feature/model/evaluation for RF+VADER pipeline (macro spillover already proxied by optional vix/treasury/usd columns). Pre-filled discard confirmed.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; NN regression of international public finances from US, MSE 2.79 no baseline/protocol, target mismatch vs equities; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0407 — Evaluate paper: From Deep Learning to LLMs: A survey of AI in Quantitative Investment
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.04s
+- **Cambios:** docs/knowledge/papers/2503.21422v1.md
+- **Decisiones:** Discard corrected from pre-existing adapt: taxonomy only, no concrete transferable technique; project already has RF+DL baselines and non-LLM VADER, nothing specific for build_features/train_model/analyzer/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey from traditional features/DL to LLM agents in quant investment, no dataset/model/backtest specified; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0407 — Evaluate paper: From Deep Learning to LLMs: A survey of AI in Quantitative Investment
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.54s
+- **Cambios:** docs/knowledge/papers/2503.21422v1.md
+- **Decisiones:** Discard corrected: taxonomy/roadmap only, project uses DL alternatives + non-LLM VADER already; no concrete feature/evaluation protocol for >2%/5d RF pipeline; concurrent note edit verified
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey DL-to-LLM AI in quant investment, no dataset/model/backtest specified; decision=discard (corrected from adapt); gate green
+```
+
+</details>
+
+## PAPER-0407 — Evaluate paper: From Deep Learning to LLMs: A survey of AI in Quantitative Investment
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.47s
+- **Cambios:** docs/knowledge/papers/2503.21422v1.md
+- **Decisiones:** Discard: survey of human-crafted features -> deep learning -> LLM agents names no implementable feature/model/evaluation for >2%/5d RF+VADER pipeline; DL alternatives already explored (lstm_predictor.py, tsfm_baseline.py), sentiment deliberately non-LLM VADER. Pre-filled adapt corrected to discard (concurrent note verified).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey DL-to-LLM AI in quant investment, taxonomy only no dataset/spec/results/backtest; decision=discard (pre-filled adapt corrected); gate green
+```
+
+</details>
