@@ -34486,3 +34486,35 @@ Reviewed abstract; survey DL-to-LLM AI in quant investment, taxonomy only no dat
 ```
 
 </details>
+
+## PAPER-0408 — Evaluate paper: Analyzing Nursing Assistant Attitudes Towards Empathic Geriatric Caregiving Using Quantitative Et...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.41s
+- **Cambios:** docs/knowledge/papers/2405.08948v2.md
+- **Decisiones:** Discard: unrelated healthcare/HCI domain, no feature/classifier/backtest transferable to RF+VADER >2%/5d pipeline; pre-existing discard confirmed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; quantitative ethnography of nursing-assistant attitudes in geriatric care (n=10 interviews), no finance data/method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0408 — Evaluate paper: Analyzing Nursing Assistant Attitudes Towards Empathic Geriatric Caregiving Using Quantitative Et...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.60s
+- **Cambios:** docs/knowledge/papers/2405.08948v2.md
+- **Decisiones:** Discard: healthcare HCI ethnography mis-tagged quantitative finance by keyword; no OHLCV/sentiment/classifier/backtest transferable to build_features.py, train_model.py RF, VADER analyzer, evaluation/backtest/risk for >2%-in-5d target.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; nursing QE interview study (n=10, t-test d=1.63), no market data/method; decision=discard; gate green
+```
+
+</details>
