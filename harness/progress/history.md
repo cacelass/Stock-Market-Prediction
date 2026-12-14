@@ -31494,3 +31494,419 @@ Reviewed abstract; OLS Hofstede PDI/IDV/MAS/UAI vs abnormal core earnings manage
 ```
 
 </details>
+
+## PAPER-0336 — Evaluate paper: Optimizing S-shaped utility and implications for risk management
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.23s
+- **Cambios:** docs/knowledge/papers/1711.00443v3.md
+- **Decisiones:** No ML/feature value for train_model.py/build_features.py; adapt only as risk-design caution: evt.py VaR/ES is reporting, binding guardrail is concave Kelly/log sizing in kelly.py
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; S-shaped utility theory shows VaR/ES do not constrain tail-risk-seeking payoffs, concave utility does; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0337 — Evaluate paper: Distributed Kaplan-Meier Analysis via the Influence Function with Application to COVID-19 and COV...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.48s
+- **Cambios:** docs/knowledge/papers/2507.14351v1.md
+- **Decisiones:** No censored survival outcome or multi-site sharing in project; fixed 5-day binary RF target incompatible with KM estimator, no transfer to features/model/sentiment/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; distributed Kaplan-Meier for COVID adverse events, privacy-preserving multi-center survival estimation; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0337 — Evaluate paper: Distributed Kaplan-Meier Analysis via the Influence Function with Application to COVID-19 and COV...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 16.04s
+- **Cambios:** docs/knowledge/papers/2507.14351v1.md
+- **Decisiones:** No censored time-to-event outcome, survival curve or multi-site sharing constraint in project; fixed-horizon 5-day binary label (>2%) with RandomForest in train_model.py and features in build_features.py; survival reframing would be a different research question; no transfer to features/sentiment/evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; distributed Kaplan-Meier via influence function for COVID/vaccine adverse events, privacy-preserving multi-center; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0337 — Evaluate paper: Distributed Kaplan-Meier Analysis via the Influence Function with Application to COVID-19 and COV...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 17.56s
+- **Cambios:** docs/knowledge/papers/2507.14351v1.md
+- **Decisiones:** Discard: no censored time-to-event outcome, survival curve or multi-site privacy constraint in fixed 5-day >2% binary RF pipeline; not applicable to features/sentiment/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; distributed Kaplan-Meier/influence-function for privacy-preserving multi-center COVID thromboembolic survival analysis; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0337 — Evaluate paper: Distributed Kaplan-Meier Analysis via the Influence Function with Application to COVID-19 and COV...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 17.37s
+- **Cambios:** docs/knowledge/papers/2507.14351v1.md
+- **Decisiones:** Discard: no censored time-to-event outcome, survival curves, or multi-site privacy constraint in this project; fixed-horizon 5-day binary >2% label with RF in train_model.py does not map to KM/IPW-KM estimator. No feature, sentiment, backtest or risk application.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; distributed KM/influence-function for privacy-preserving multi-center COVID thromboembolic study; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0338 — Evaluate paper: Real-time Risk Metrics for Programmatic Stablecoin Crypto Asset-Liability Management (CALM)
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.89s
+- **Cambios:** docs/knowledge/papers/2401.13399v1.md
+- **Decisiones:** No stablecoin liabilities/reserves/on-chain data in equity direction project; protocol solvency metrics do not transfer to RF features, sentiment, backtest or existing Kelly/EVT/circuit-breaker risk layer
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; CALM stablecoin capitalization/liquidity metrics for DAI on-chain protocol risk; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0338 — Evaluate paper: Real-time Risk Metrics for Programmatic Stablecoin Crypto Asset-Liability Management (CALM)
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.81s
+- **Cambios:** docs/knowledge/papers/2401.13399v1.md
+- **Decisiones:** Discard: project issues no stablecoin liabilities/reserves and trades 7 listed equities via daily RF direction; on-chain capitalization/maturity-gap metrics have no counterpart in features/train_model/sentiment/evaluation/backtest; generic real-time monitoring already in risk circuit-breakers/governor.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; real-time capitalization/liquidity risk metrics and CALM maturity-gap/buffer rules for DAI stablecoin protocol; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0339 — Evaluate paper: Wrong-Way Bounds in Counterparty Credit Risk Management
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 5.95s
+- **Cambios:** docs/knowledge/papers/1505.02292v1.md
+- **Decisiones:** No counterparty/CVA/derivatives book; joint for 7 tickers is empirically estimable from common history, so marginals-only worst-case coupling is unnecessary; no feature/model/sentiment transfer
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; worst-case CVaR coupling bounds for wrong-way counterparty credit risk/CVA via LP; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0340 — Evaluate paper: Theoretical Sensitivity Analysis for Quantitative Operational Risk Management
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.37s
+- **Cambios:** docs/knowledge/papers/1104.0359v5.md
+- **Decisiones:** No operational-loss data or capital in project; market-risk EVT in risk/evt.py does not need operational VaR additivity asymptotics; no transfer to features/model/sentiment/backtest
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Basel operational-risk VaR(L+S)-VaR(L) tail asymptotics for loss-factor sensitivity; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0340 — Evaluate paper: Theoretical Sensitivity Analysis for Quantitative Operational Risk Management
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 21.25s
+- **Cambios:** docs/knowledge/papers/1104.0359v5.md
+- **Decisiones:** Discard: no operational-loss events or Basel capital in project; evt.py market-tail VaR/ES does not need L/S operational additivity result. Concurrent note matches discard judgment.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; VaR(L+S)-VaR(L) asymptotics for Basel operational-risk AMA heavy-tailed losses; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0340 — Evaluate paper: Theoretical Sensitivity Analysis for Quantitative Operational Risk Management
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 21.97s
+- **Cambios:** docs/knowledge/papers/1104.0359v5.md
+- **Decisiones:** Discard: operational-loss (non-market) Basel AMA capital, no operational loss events in project; market-risk EVT VaR/ES in risk/evt.py does not need this additivity result; no transfer to RF target/features/VADER/evaluation/backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; asymptotic VaR(L+S)-VaR(L) sensitivity for Basel operational risk with heavy-tailed losses; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0340 — Evaluate paper: Theoretical Sensitivity Analysis for Quantitative Operational Risk Management
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 23.29s
+- **Cambios:** docs/knowledge/papers/1104.0359v5.md
+- **Decisiones:** Discard: no operational-loss events or Basel capital in equity project; market EVT VaR/ES in risk/evt.py does not need operational additivity theorem, no RF/VADER/backtest transfer
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; heavy-tail VaR(L+S)-VaR(L) sensitivity for Basel operational-risk losses; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0340 — Evaluate paper: Theoretical Sensitivity Analysis for Quantitative Operational Risk Management
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 24.57s
+- **Cambios:** docs/knowledge/papers/1104.0359v5.md
+- **Decisiones:** No operational-loss events/L-S decomposition in project; EVT in risk/evt.py is market-return tails and does not need operational VaR additivity; no transfer to RF features/sentiment/evaluation/backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; asymptotic VaR(L+S)-VaR(L) sensitivity for heavy-tailed operational losses Basel II AMA; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0341 — Evaluate paper: Expected Shortfall as a Tool for Financial Risk Management
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.95s
+- **Cambios:** docs/knowledge/papers/cond-mat_0102304v1.md
+- **Decisiones:** Adopt ES-over-VaR as already implemented in inversion/risk/evt.py (GPD+historical ES) and CVaR drawdown in kelly.py; paper supplies coherence justification, estimators are local; no RF/feature/sentiment change
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Acerbi et al. ES is subadditive/coherent unlike VaR, distinguishing portfolios VaR cannot; decision=adopt; gate green
+```
+
+</details>
+
+## PAPER-0342 — Evaluate paper: Quantitative Risk Management in Volatile Markets with an Expectile-Based Framework for the FTSE I...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.17s
+- **Cambios:** docs/knowledge/papers/2507.13391v1.md
+- **Decisiones:** Adapt only as cross-check estimator in inversion/risk/evt.py alongside existing GPD/historical VaR-ES; requires local backtest on 7 tickers, ES remains primary; no RF/feature/sentiment impact
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; expectile regression EVaR claimed to beat VaR on 20y FTSE100 in volatile periods; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0343 — Evaluate paper: A Personal data Value at Risk Approach
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.73s
+- **Cambios:** docs/knowledge/papers/2411.03217v2.md
+- **Decisiones:** No personal data/DPIA in project; privacy VaR metaphor does not transfer to market VaR/ES in risk/evt.py nor RF features/model/sentiment
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; personal-data VaR for GDPR DPIA quantitative risk-based compliance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0343 — Evaluate paper: A Personal data Value at Risk Approach
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 11.74s
+- **Cambios:** docs/knowledge/papers/2411.03217v2.md
+- **Decisiones:** Discard: GDPR privacy-impact risk, project holds no personal data/DPIA obligation (public prices/news for 7 tickers); financial VaR/ES in risk/evt.py is different concept despite shared label; no transfer to RF/features/VADER/evaluation/backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; personal-data VaR quantitative GDPR/DPIA approach calibrating expert opinion for data controllers; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0343 — Evaluate paper: A Personal data Value at Risk Approach
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 11.80s
+- **Cambios:** docs/knowledge/papers/2411.03217v2.md
+- **Decisiones:** Discard: metaphorical VaR, project uses public market/news data with no personal data/DPIA; no transfer to RF features, VADER, evaluation, backtest or market-risk evt.py
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; quantitative personal-data VaR for GDPR DPIA/data-protection compliance from controller perspective; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0344 — Evaluate paper: Extremal Analysis of Flooding Risk and Management
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 8.57s
+- **Cambios:** docs/knowledge/papers/2112.00562v1.md
+- **Decisiones:** POT already implemented in risk/evt.py for equity losses; flood premiums/cat-bond triggers have no counterpart in 7-ticker RF pipeline, no feature/model/sentiment transfer
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; POT/point-process EVT for China flood losses, GRA-TOPSIS premium zoning and cat-bond pricing; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0344 — Evaluate paper: Extremal Analysis of Flooding Risk and Management
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 21.98s
+- **Cambios:** docs/knowledge/papers/2112.00562v1.md
+- **Decisiones:** Discard: no flood/precipitation data, insurance liabilities or cat bonds; POT/GPD tail fitting already in evt.py for market losses, flood-specific layers transfer nowhere. Concurrent note matches discard.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; POT/PP EVT for China flood losses, insurance zoning GRA/TOPSIS and cat-bond pricing; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0344 — Evaluate paper: Extremal Analysis of Flooding Risk and Management
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 24.27s
+- **Cambios:** docs/knowledge/papers/2112.00562v1.md
+- **Decisiones:** Discard: POT/GPD already in inversion/risk/evt.py for equity tails; precipitation vulnerability premiums and cat-bond triggers have no counterpart in 7-equity RF pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; POT/point-process EVT for flood losses in China feeding GRA/TOPSIS insurance zoning and cat-bond pricing; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0344 — Evaluate paper: Extremal Analysis of Flooding Risk and Management
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 24.06s
+- **Cambios:** docs/knowledge/papers/2112.00562v1.md
+- **Decisiones:** POT/GPD already implemented for equity losses in inversion/risk/evt.py; precipitation, geographic premium zoning, cat-bond triggers/pricing have no counterpart in 7-ticker RF pipeline; nothing beyond already-present POT transfers.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; POT/point-process EVT for China flood losses feeding GRA/TOPSIS insurance premiums and cat-bond pricing; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0344 — Evaluate paper: Extremal Analysis of Flooding Risk and Management
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 23.08s
+- **Cambios:** docs/knowledge/papers/2112.00562v1.md
+- **Decisiones:** Discard: flood/insurance/cat-bond domain with no exposure/liabilities in 7-equity direction project; POT/GPD tail fitting already implemented in risk/evt.py for equity losses, distinctive zoning/pricing layer has no counterpart in features/RF/VADER/evaluation/backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; POT/point-process EVT for China flood losses/precipitation, GRA/TOPSIS insurance zoning and cat-bond pricing; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0345 — Evaluate paper: Psychological model of the investor and manager behavior in risk
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.06s
+- **Cambios:** docs/knowledge/papers/1901.08772v1.md
+- **Decisiones:** No investor-manager project game in project; VADER measures text polarity not game confidence, sizing uses Kelly; no estimable transfer to RF features/model/evaluation/backtest
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; two-player Investor/Manager confidence game for project-management risk decisions; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0345 — Evaluate paper: Psychological model of the investor and manager behavior in risk
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 12.31s
+- **Cambios:** docs/knowledge/papers/1901.08772v1.md
+- **Decisiones:** No principal-agent project-management interaction in project; VADER in sentiment/analyzer.py measures text polarity not game confidence; no estimable mapping to returns/features; sizing uses Kelly/log-utility in risk/*, not accept/reject confidence.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; psychological/game-theoretic Investor vs Project Manager confidence model in project management; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0345 — Evaluate paper: Psychological model of the investor and manager behavior in risk
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 12.26s
+- **Cambios:** docs/knowledge/papers/1901.08772v1.md
+- **Decisiones:** Discard: no principal-agent project interaction in project; RF probabilities and VADER polarity are not game-theoretic confidence levels, abstract gives no estimable feature/target mapping, sizing already Kelly/log-utility. Note decision matches judgment.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Investor-vs-Project-Manager confidence game for project decisions under risk; decision=discard; gate green
+```
+
+</details>
