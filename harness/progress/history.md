@@ -41878,3 +41878,1155 @@ Reviewed abstract; MaxEnt exploration bonus for model-based Dreamer, generic RL 
 ```
 
 </details>
+
+## PAPER-0523 — Evaluate paper: Maximum Entropy Model-based Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 28.01s
+- **Cambios:** docs/knowledge/papers/2112.01195v1.md
+- **Decisiones:** Discard: core pipeline is supervised RF in train_model.py + build_features.py + VADER; RL exists (inversion/rl/drl_trading.py linear numpy DQN, advanced_dqn.py DDQN/Dueling over returns-window TradingEnv, inversion/trading/*) but has no learned world/latent dynamics model, so Dreamer max-entropy bonus has no integration point; adopting requires building Dreamer from scratch for peripheral educational RL with no torch stack.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; max-entropy exploration for Dreamer model-based RL improves sample efficiency on control tasks, no market/portfolio experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0523 — Evaluate paper: Maximum Entropy Model-based Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 23.03s
+- **Cambios:** docs/knowledge/papers/2112.01195v1.md
+- **Decisiones:** Discard: no latent world model in inversion/rl (numpy linear/DDQN epsilon-greedy), no integration point with RF+VADER supervised pipeline in train_model.py
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; max-entropy exploration for model-based RL/Dreamer, generic control no market experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0524 — Evaluate paper: Sample-Efficient Reinforcement Learning via Counterfactual-Based Data Augmentation
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 10.44s
+- **Cambios:** docs/knowledge/papers/2012.09092v1.md
+- **Decisiones:** Discard corrected adapt: healthcare SCM identifiability does not transfer; TradingEnv counterfactuals already replayable without SCM, RF uses balanced class_weight, backtest/counterfactual.py is only bet-filter scenarios
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; SCM counterfactual augmentation for healthcare RL; decision=discard (corrected prefilled adapt); gate green
+```
+
+</details>
+
+## PAPER-0524 — Evaluate paper: Sample-Efficient Reinforcement Learning via Counterfactual-Based Data Augmentation
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 28.99s
+- **Cambios:** docs/knowledge/papers/2012.09092v1.md
+- **Decisiones:** Discard (corrects prefilled adapt): SCM across subjects does not transfer to single nonstationary price path per ticker; no SCM code, inversion/rl is numpy linear DQN/DDQN; core RF supervised needs no counterfactual augmentation and it would risk leakage
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; SCM counterfactual augmentation for heterogeneous healthcare subjects, Q-learning; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0524 — Evaluate paper: Sample-Efficient Reinforcement Learning via Counterfactual-Based Data Augmentation
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 32.90s
+- **Cambios:** docs/knowledge/papers/2012.09092v1.md
+- **Decisiones:** Discard: core RF in train_model.py over build_features.py+VADER has observed future-return labels, not treatments; RL exists (inversion/rl/drl_trading.py, advanced_dqn.py numpy DQN/DDQN over TradingEnv, inversion/trading/*) but trading env transitions are replayable from price history, inversion/backtest/counterfactual.py is bet-filter scenarios not SCM; SCM stationarity/identifiability fails for nonstationary markets and synthetic rows risk leakage.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; SCM counterfactual RL for scarce heterogeneous healthcare patients, Q-learning on augmented data; decision=discard (corrects pre-filled adapt); gate green
+```
+
+</details>
+
+## PAPER-0524 — Evaluate paper: Sample-Efficient Reinforcement Learning via Counterfactual-Based Data Augmentation
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 32.57s
+- **Cambios:** docs/knowledge/papers/2012.09092v1.md
+- **Decisiones:** Discard: supervised RF core in train_model.py with balanced class weight, pooled daily features not few-per-subject trajectories; RL exists (drl_trading/advanced_dqn educational numpy) but counterfactual actions are exactly replayable from price history in TradingEnv (no market impact), so SCM across subjects unnecessary/unidentifiable for exogenous OHLCV; backtest/counterfactual.py is bet-filter scenario analysis only. Note concurrently updated to same discard conclusion - verified matches judgment.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; SCM counterfactual RL for scarce heterogeneous healthcare patients; decision=discard (corrects pre-filled adapt); gate green
+```
+
+</details>
+
+## PAPER-0524 — Evaluate paper: Sample-Efficient Reinforcement Learning via Counterfactual-Based Data Augmentation
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 31.77s
+- **Cambios:** docs/knowledge/papers/2012.09092v1.md
+- **Decisiones:** Discard: scarcity/heterogeneity is per-patient healthcare; market counterfactuals replayable exactly from price history in TradingEnv/backtest, backtest/counterfactual.py is filter scenarios; no SCM integration point in RF pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; SCM counterfactual augmentation for heterogeneous healthcare Q-learning; decision=discard (corrects prefilled adapt); gate green
+```
+
+</details>
+
+## PAPER-0525 — Evaluate paper: Reinforcement Learning for Portfolio Optimization with a Financial Goal and Defined Time Horizons
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 23.19s
+- **Cambios:** docs/knowledge/papers/2511.18076v1.md
+- **Decisiones:** Discard: project is supervised RF+VADER signal prediction, not target-date contributions portfolio; inversion/rl is educational DQN, trading/risk portfolio weights already exist, inverse-RL adds no transferable feature/model/evaluation
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; G-Learning/GIRL goal-based portfolio, Sharpe 0.42->0.483 marginal; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0525 — Evaluate paper: Reinforcement Learning for Portfolio Optimization with a Financial Goal and Defined Time Horizons
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 34.20s
+- **Cambios:** docs/knowledge/papers/2511.18076v1.md
+- **Decisiones:** Discard: no periodic contributions/target-date mandate; fixed-capital RF threshold signals + equal-weight portfolio; RL is educational numpy DQN; corrects pre-filled adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; G-Learning/GIRL goal-based portfolio, marginal GIRL gain; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0525 — Evaluate paper: Reinforcement Learning for Portfolio Optimization with a Financial Goal and Defined Time Horizons
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 44.01s
+- **Cambios:** docs/knowledge/papers/2511.18076v1.md
+- **Decisiones:** Discard: goal/contribution inverse-RL not applicable to supervised RF 5-day signal; RL exists (linear DQN) and risk/portfolio modules already handle sizing, no MDP for GIRL
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; G-Learning/GIRL goal portfolio Sharpe 0.42->0.483 GIRL marginal; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0525 — Evaluate paper: Reinforcement Learning for Portfolio Optimization with a Financial Goal and Defined Time Horizons
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 45.64s
+- **Cambios:** docs/knowledge/papers/2511.18076v1.md
+- **Decisiones:** Discard: prefilled adapt corrected; no G-Learning/GIRL or target-date contributions in inversion/rl (linear DQN demonstrator), allocation already in trading/portfolio.py and risk Kelly/Black-Litterman
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; G-Learning/GIRL goal-based portfolio Sharpe 0.42->0.483 marginal per authors, no goal/contribution problem in this 5-day RF pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0525 — Evaluate paper: Reinforcement Learning for Portfolio Optimization with a Financial Goal and Defined Time Horizons
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 39.07s
+- **Cambios:** docs/knowledge/papers/2511.18076v1.md
+- **Decisiones:** Discard: abstract is target-date accumulation minimizing contributions, not RF >2%/5d signal; RL exists (numpy DQN/DDQN) and risk/portfolio modules handle sizing, no inverse-RL reward learner or contributions problem to attach to
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; G-Learning/GIRL goal-date portfolio, Sharpe 0.42->0.483 marginal GIRL gain; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0525 — Evaluate paper: Reinforcement Learning for Portfolio Optimization with a Financial Goal and Defined Time Horizons
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 40.72s
+- **Cambios:** docs/knowledge/papers/2511.18076v1.md
+- **Decisiones:** Discard: portfolio.py equal-weight + signals.py 0.6 threshold, no target-date/contribution objective, no inverse-RL in inversion/rl (single-asset DQN only)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; G-Learning/GIRL goal-date portfolio with contributions, Sharpe 0.42->0.483 marginal per authors; decision=discard (note updated concurrently, verified); gate green
+```
+
+</details>
+
+## PAPER-0525 — Evaluate paper: Reinforcement Learning for Portfolio Optimization with a Financial Goal and Defined Time Horizons
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 30.93s
+- **Cambios:** docs/knowledge/papers/2511.18076v1.md
+- **Decisiones:** Discard: no target-date/contribution mandate; sizing already via risk Kelly/portfolio_engine and trading/portfolio equal weights; core is RF signal not IRL reward tuning
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; G-Learning/GIRL goal-date portfolio, Sharpe 0.42->0.483 authors call GIRL marginal; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0526 — Evaluate paper: Benchmarking Robustness of Deep Reinforcement Learning approaches to Online Portfolio Management
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.94s
+- **Cambios:** docs/knowledge/papers/2306.10950v1.md
+- **Decisiones:** Adapt narrowly: use robustness/degradation benchmark lesson as gate for inversion/rl DQNAgent/DDQN via existing walk_forward_backtest, overfitting PBO/DSR and strategy_benchmark volatility phases; no change to RF+VADER core pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DRL portfolio robustness benchmark, most agents not robust/degrade quickly; decision=adapt (evaluation-only for inversion/rl); gate green
+```
+
+</details>
+
+## PAPER-0526 — Evaluate paper: Benchmarking Robustness of Deep Reinforcement Learning approaches to Online Portfolio Management
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 20.46s
+- **Cambios:** docs/knowledge/papers/2306.10950v1.md
+- **Decisiones:** Adapt evaluation-only: gate inversion/rl agents with walk-forward/PBO-DSR/vol-phase degradation checks; do not adopt DRL portfolio algorithms (paper finds them non-robust); no change to RF+VADER core
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DRL portfolio agents non-robust/generalize poorly; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0526 — Evaluate paper: Benchmarking Robustness of Deep Reinforcement Learning approaches to Online Portfolio Management
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 22.11s
+- **Cambios:** docs/knowledge/papers/2306.10950v1.md
+- **Decisiones:** Adapt narrow evaluation-only: use walk-forward/PBO-DSR robustness gating for existing linear DQN/DDQN before promotion; no DRL portfolio model adopted for RF core
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DRL portfolio robustness benchmark mostly non-robust; decision=adapt (evaluation-only, prefilled verified); gate green
+```
+
+</details>
+
+## PAPER-0526 — Evaluate paper: Benchmarking Robustness of Deep Reinforcement Learning approaches to Online Portfolio Management
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 22.80s
+- **Cambios:** docs/knowledge/papers/2306.10950v1.md
+- **Decisiones:** Adapt narrowly as robustness gate: run inversion/rl agents through walk_forward_backtest, PBO/DSR overfitting, volatility-phase metrics across disjoint periods before any promotion beyond educational status
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DRL online portfolio robustness benchmark, mostly non-robust/degrading; verified inversion/rl + walk_forward/overfitting/strategy_benchmark exist; decision=adapt (evaluation-only gate for RL agents, no change to RF+VADER); gate green
+```
+
+</details>
+
+## PAPER-0585 — Evaluate paper: Microstructure sensitive fatigue life prediction model for SLM fabricated Hastelloy-X
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.94s
+- **Cambios:** docs/knowledge/papers/2211.08305v1.md
+- **Decisiones:** Discard: keyword false positive - grain microstructure in SLM alloy fatigue (CP-FFT/EBSD/RVE), no method applicable to daily RF+VADER pipeline, features, models, backtest, risk, rl/ or trading/.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; CP-FFT fatigue-life model for Hastelloy-X grains, materials science not market microstructure; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0585 — Evaluate paper: Microstructure sensitive fatigue life prediction model for SLM fabricated Hastelloy-X
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 14.33s
+- **Cambios:** docs/knowledge/papers/2211.08305v1.md
+- **Decisiones:** Discard: materials-science microstructure (grains in RVEs) falsely tagged market microstructure; no price/return/order-book method maps to RF/features/sentiment/backtest, project market-microstructure features in odds_microstructure.py are unrelated
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; CP-FFT fatigue life for SLM Hastelloy-X from EBSD grain distributions; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0585 — Evaluate paper: Microstructure sensitive fatigue life prediction model for SLM fabricated Hastelloy-X
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 15.65s
+- **Cambios:** docs/knowledge/papers/2211.08305v1.md
+- **Decisiones:** Discard: keyword false positive on microstructure; no price/order-book/return methodology mappable to features, RF, sentiment, backtest or trading
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; CP-FFT fatigue life for SLM Hastelloy-X, materials science not market microstructure; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0527 — Evaluate paper: Tutorial and Survey on Probabilistic Graphical Model and Variational Inference in Deep Reinforcem...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 11.26s
+- **Cambios:** docs/knowledge/papers/1908.09381v5.md
+- **Decisiones:** Discard: survey with no actionable algorithm; RF uncertainty already via isotonic calibration+conformal+calibration modules; no PGM/VI or deep RL policy in inversion/rl to attach to
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PGM/variational inference tutorial survey for deep RL, no market experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0586 — Evaluate paper: Pragmatic Information Rates, Generalizations of the Kelly Criterion, and Financial Market Efficiency
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.50s
+- **Cambios:** docs/knowledge/papers/0903.2243v5.md
+- **Decisiones:** Discard: theoretical info-rate bounds only; fractional/robust Kelly already in inversion/risk/, trading sizing in trading/portfolio.py+risk.py; nothing to adopt for RF+VADER features/model/backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; pragmatic-information/Kelly horse-race theory, efficiency definition, no estimator; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0527 — Evaluate paper: Tutorial and Survey on Probabilistic Graphical Model and Variational Inference in Deep Reinforcem...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 18.55s
+- **Cambios:** docs/knowledge/papers/1908.09381v5.md
+- **Decisiones:** Discard verified: no trading/portfolio result despite topic tag; core RF in train_model.py with calibrated/conformal uncertainty already; no PGM/VI code in inversion/ (grep verified), rl/ is numpy DQN/DDQN/Dueling educational with no deep latent-variable policy to attach survey machinery to. No feature/label/model/evaluation change.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; tutorial/survey on PGM+VARIATIONAL inference in deep RL, no market experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0527 — Evaluate paper: Tutorial and Survey on Probabilistic Graphical Model and Variational Inference in Deep Reinforcem...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 22.40s
+- **Cambios:** docs/knowledge/papers/1908.09381v5.md
+- **Decisiones:** Discard: survey/taxonomy only, no finance agent to adopt; no variational/graphical-model code in inversion/, RL is numpy DQN/DDQN, and RF uncertainty already via isotonic calibration + conformal + calibration/confidence modules
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; tutorial survey on PGM/variational inference in deep RL, no market experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0527 — Evaluate paper: Tutorial and Survey on Probabilistic Graphical Model and Variational Inference in Deep Reinforcem...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 29.15s
+- **Cambios:** docs/knowledge/papers/1908.09381v5.md
+- **Decisiones:** Discard: survey/taxonomy only, nothing to adopt into RF+VADER features/model/evaluation; uncertainty already handled via CalibratedClassifierCV, conformal and calibration modules
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PGM/variational-inference deep-RL tutorial survey, no market/trading experiment; verified train_model RF+isotonic calibration, conformal/calibration modules exist, no PGM/VI code in inversion/rl; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0527 — Evaluate paper: Tutorial and Survey on Probabilistic Graphical Model and Variational Inference in Deep Reinforcem...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 29.77s
+- **Cambios:** docs/knowledge/papers/1908.09381v5.md
+- **Decisiones:** Discard: survey only, no algorithm/data result; RF+VADER pipeline uncertainty already handled by calibration/conformal in inversion/models/calibration/confidence, RL is numpy linear DQN with no latent-variable policy
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PGM/variational inference tutorial survey for deep RL, no market experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0527 — Evaluate paper: Tutorial and Survey on Probabilistic Graphical Model and Variational Inference in Deep Reinforcem...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 26.36s
+- **Cambios:** docs/knowledge/papers/1908.09381v5.md
+- **Decisiones:** Discard: production RF train_model.py + build_features.py + VADER analyzer.py; uncertainty already via CalibratedClassifierCV, inversion/models/conformal.py, inversion/calibration/, inversion/confidence/; grep finds no variational/graphical-model code in inversion/ and inversion/rl/ is linear numpy DQN/DDQN/Dueling with no deep latent-variable policy; survey changes no feature/label/model/evaluation.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; tutorial/survey on PGM+variational inference in deep RL with derivations/taxonomy, no market experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0587 — Evaluate paper: M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 21.42s
+- **Cambios:** docs/knowledge/papers/2608.19227v2.md
+- **Decisiones:** Discard: needs LOB/order-event data and foundation-model infra; project is daily OHLCV+VADER RF (only daily OFI proxy in advanced_features.py), no LOB/tick/RL data pipeline to adapt it to.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; M3 generative LOB/order-flow foundation model on order-level data; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0587 — Evaluate paper: M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 18.76s
+- **Cambios:** docs/knowledge/papers/2608.19227v2.md
+- **Decisiones:** Discard: needs LOB/tick/order-event data and foundation-model stack; project is daily OHLCV+VADER RF with only daily OFI proxy in advanced_features; no integration point in features/model/backtest/trading
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; M3 generates order-flow trajectories vs LOB liquidity from order-level data; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0587 — Evaluate paper: M3: A State-Event Generative Foundation Model for Market Microstructure Dynamics
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 14.69s
+- **Cambios:** docs/knowledge/papers/2608.19227v2.md
+- **Decisiones:** Discard: requires large-scale order-level/LOB data; project has daily OHLCV+VADER only (closest is add_ofi_proxy candle approximation in advanced_features.py), no tick/LOB feed or foundation-model stack; would need new data source and model class
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; M3 generative foundation model for order-flow/LOB microstructure simulation; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0528 — Evaluate paper: Towards General Negotiation Strategies with End-to-End Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.30s
+- **Cambios:** docs/knowledge/papers/2406.15096v1.md
+- **Decisiones:** Discard verified and expanded: no counterparty negotiation in inversion/trading or inversion/rl (single-agent buy/sell/hold at quoted price), core is supervised RF+VADER classification
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; RL negotiation agents with graph-NN policies for variable-dimension bargaining, no negotiation/order-book protocol in project (paper trading at observed prices); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0528 — Evaluate paper: Towards General Negotiation Strategies with End-to-End Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 23.98s
+- **Cambios:** docs/knowledge/papers/2406.15096v1.md
+- **Decisiones:** Discard: no negotiation/counterparty/order-book problem in project; RF+VADER signal + paper trading at close, RL is single-agent DQN buy/sell/hold
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; multi-agent negotiation RL with GNN graph policy; decision=discard (concurrent note already discard, verified matches); gate green
+```
+
+</details>
+
+## PAPER-0528 — Evaluate paper: Towards General Negotiation Strategies with End-to-End Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 35.03s
+- **Cambios:** docs/knowledge/papers/2406.15096v1.md
+- **Decisiones:** Discard: core RF train_model.py/build_features.py+VADER; RL exists (inversion/rl/drl_trading.py, advanced_dqn.py numpy single-agent DQN/DDQN/Dueling; inversion/trading/paper.py+portfolio.py price-taking paper trading) but grep finds no negotiation/GNN/multi-agent code and no counterparty bargaining protocol or variable-dimension action graph in the project.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; GNN end-to-end RL for multi-agent negotiation with variable-dim graph obs/actions, unseen negotiation problems; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0528 — Evaluate paper: Towards General Negotiation Strategies with End-to-End Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 34.04s
+- **Cambios:** docs/knowledge/papers/2406.15096v1.md
+- **Decisiones:** Discard: no negotiation counterparty/protocol or GNN policy in project (grep none); single-agent DQN demo and paper trading at market prices, RF+VADER core
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; end-to-end RL negotiation with GNN graph policies, unseen negotiation counterparts; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0528 — Evaluate paper: Towards General Negotiation Strategies with End-to-End Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 44.96s
+- **Cambios:** docs/knowledge/papers/2406.15096v1.md
+- **Decisiones:** Discard verified: no negotiation/protocol/counterparty in project (grep no negoti* / market-making / limit-order in inversion/); core supervised RF train_model.py, executions at quoted price in trading/paper.py+portfolio.py, rl/ single-agent buy/sell/hold educational DQN/DDQN. GNN variable-dimension negotiation policy has no state/action mapping.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; end-to-end RL negotiation agents with graph policy transferring across negotiation problems; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0528 — Evaluate paper: Towards General Negotiation Strategies with End-to-End Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 37.62s
+- **Cambios:** docs/knowledge/papers/2406.15096v1.md
+- **Decisiones:** Discard: no negotiation/counterparty/order-book code in inversion/, rl is single-agent buy/hold/sell DQN executed at quoted prices, no variable-dimension negotiation state for graph policy
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; end-to-end RL negotiation agents with GNN graph policies across negotiation problems; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0528 — Evaluate paper: Towards General Negotiation Strategies with End-to-End Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 37.40s
+- **Cambios:** docs/knowledge/papers/2406.15096v1.md
+- **Decisiones:** Discard: no negotiation/counterparty/market-making in inversion/ (grep no hits), core is supervised RF classification and paper trading at quoted prices; variable-dimension graph negotiation policy has no integration point vs numpy DQN buy/sell/hold
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; end-to-end graph-RL negotiation agents transfer across negotiation problems; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0588 — Evaluate paper: The microstructural foundations of leverage effect and rough volatility
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 26.12s
+- **Cambios:** docs/knowledge/papers/1609.05177v1.md
+- **Decisiones:** Discard: no daily estimator/feature; needs HFT order flow/metaorders absent here; Hurst/skew/HAR vol already in advanced_features.py, volatility.py and models/volatility.py.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Hawkes HFT microstructure converging to Heston/rough Heston, theoretical derivation; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0588 — Evaluate paper: The microstructural foundations of leverage effect and rough volatility
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 19.05s
+- **Cambios:** docs/knowledge/papers/1609.05177v1.md
+- **Decisiones:** Discard: no daily-frequency estimator/feature for >2%-in-5-days target and HFT inputs absent; leverage/rough-vol already proxied by Hurst/skew/kurtosis in advanced_features/volatility and HAR in models/volatility
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Hawkes-process HFT micro model converging to Heston/rough Heston, theoretical foundations only; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0588 — Evaluate paper: The microstructural foundations of leverage effect and rough volatility
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 19.60s
+- **Cambios:** docs/knowledge/papers/1609.05177v1.md
+- **Decisiones:** Discard: theoretical HFT paper, no intraday/metaorder data in daily OHLCV project; volatility/leverage proxied by Hurst/skew/HAR features already in advanced_features/volatility/models
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Hawkes microstructure model converging to Heston/rough Heston; decision=discard verified; gate green
+```
+
+</details>
+
+## PAPER-0529 — Evaluate paper: Efficient Reinforcement Learning via Initial Pure Exploration
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 23.01s
+- **Cambios:** docs/knowledge/papers/1706.02237v1.md
+- **Decisiones:** Discard: core RF train_model.py/build_features.py+VADER with walk-forward backtest already its train/test analogue; RL exists (inversion/rl/drl_trading.py, advanced_dqn.py epsilon-greedy numpy DQN/DDQN/Dueling, inversion/trading/*) but no posterior-sampling/practice-episode MDP machinery, and nonstationary exogenous prices make Bayesian transition posteriors ill-posed; adopting replaces peripheral RL wholesale with no RF gain.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PSPE+PSRL Bayesian posterior sampling for fixed-horizon episodic MDP pure exploration then regret RL, regret-rate theory; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0529 — Evaluate paper: Efficient Reinforcement Learning via Initial Pure Exploration
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 38.88s
+- **Cambios:** docs/knowledge/papers/1706.02237v1.md
+- **Decisiones:** Discard: no practice-phase MDP or posterior-sampling agent; rl/ is epsilon-greedy DQN, production RF validated walk-forward; PSPE/PSRL would replace peripheral RL wholesale
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PSPE+PSRL Bayesian pure exploration for episodic MDP practice/evaluation phases; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0529 — Evaluate paper: Efficient Reinforcement Learning via Initial Pure Exploration
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 41.77s
+- **Cambios:** docs/knowledge/papers/1706.02237v1.md
+- **Decisiones:** Discard verified: no market experiment despite tag; RF core train_model.py, train/test already walk-forward in backtest/; rl/ educational epsilon-greedy DQN/DDQN/Dueling single-pass TradingEnv, grep no PSRL/PSPE/posterior code, exogenous non-stationary prices make Bayesian posterior over stationary MDP transitions ill-posed. Replacing RL wholesale gains nothing for RF+VADER.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PSPE+PSRL Bayesian pure exploration for episodic MDPs, regret theory; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0529 — Evaluate paper: Efficient Reinforcement Learning via Initial Pure Exploration
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 39.55s
+- **Cambios:** docs/knowledge/papers/1706.02237v1.md
+- **Decisiones:** Discard: no market experiment or posterior-sampling code (grep no PSRL/PSPE/Thompson); inversion/rl is epsilon-greedy numpy DQN single-pass over nonstationary prices, RF walk-forward already separates train/test; replacing peripheral RL wholesale gives no RF+VADER gain
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PSPE+PSRL Bayesian pure exploration for episodic MDPs, regret-rate theory; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0529 — Evaluate paper: Efficient Reinforcement Learning via Initial Pure Exploration
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 41.19s
+- **Cambios:** docs/knowledge/papers/1706.02237v1.md
+- **Decisiones:** Discard: no posterior-sampling code in inversion/, rl uses epsilon-greedy (0.1) only, non-stationary exogenous prices make stationary MDP posterior ill-posed, walk-forward already covers train/test split
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PSPE+PSRL Bayesian posterior sampling for episodic MDP pure exploration, regret theory no market experiment; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0529 — Evaluate paper: Efficient Reinforcement Learning via Initial Pure Exploration
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 33.33s
+- **Cambios:** docs/knowledge/papers/1706.02237v1.md
+- **Decisiones:** Discard: no market/portfolio experiment; supervised RF walk-forward is the train/test analogue; inversion/rl is epsilon-greedy numpy DQN on non-stationary exogenous prices with no posterior over transitions or practice/evaluation MDP split
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PSPE/PSRL Bayesian posterior sampling with practice phase for fixed-horizon episodic MDPs, regret theory; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0529 — Evaluate paper: Efficient Reinforcement Learning via Initial Pure Exploration
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 24.02s
+- **Cambios:** docs/knowledge/papers/1706.02237v1.md
+- **Decisiones:** Discard: no market experiment, production is supervised RF+VADER with walk-forward; inversion/rl is epsilon-greedy linear DQN (no posterior sampling/PSRL), non-stationary exogenous prices make practice-MDP posterior ill-posed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PSPE+PSRL Bayesian pure exploration then RL, regret theory; decision=discard verified against code; gate green
+```
+
+</details>
+
+## PAPER-0589 — Evaluate paper: Unifying Market Microstructure and Dynamic Asset Pricing
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.64s
+- **Cambios:** docs/knowledge/papers/2304.02356v3.md
+- **Decisiones:** Discard: options/contingent-claim pricing theory, no options code in inversion/; task is daily RF direction classification, MA/AR dependence already via lag/momentum features.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; binary-tree contingent-claim pricing with MA/AR history dependence under martingale measure; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0530 — Evaluate paper: Reinforcement Learning for Improving Agent Design
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 12.42s
+- **Cambios:** docs/knowledge/papers/1810.03779v3.md
+- **Decisiones:** Discard: robotics co-design has no physical body to optimize in trading; state/features fixed, design search already via Optuna/walk-forward in supervised pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; joint policy+morphology learning in Gym; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0530 — Evaluate paper: Reinforcement Learning for Improving Agent Design
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 30.48s
+- **Cambios:** docs/knowledge/papers/1810.03779v3.md
+- **Decisiones:** Discard verified: trading agent has no physical structure; state fixed by TradingEnv returns window in rl/drl_trading.py and features build_features.py, rl/ advanced_dqn educational only; design search analogue already supervised Optuna/RF tuning in train_model.py with walk-forward. No Gym/morphology transfer to RF+VADER. Note concurrently expanded to same discard - verified.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; co-learning Gym agent physical morphology + policy, robotics control; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0530 — Evaluate paper: Reinforcement Learning for Improving Agent Design
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 31.85s
+- **Cambios:** docs/knowledge/papers/1810.03779v3.md
+- **Decisiones:** Discard verified: no morphology/co-design in inversion/rl or trading, design search analogue is supervised Optuna tuning with walk-forward validation
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; joint policy+morphology learning in OpenAI Gym, trading agent has no physical body to co-design, TradingEnv state fixed (window=5); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0530 — Evaluate paper: Reinforcement Learning for Improving Agent Design
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 35.04s
+- **Cambios:** docs/knowledge/papers/1810.03779v3.md
+- **Decisiones:** Discard: trading agent has no physical structure to co-design; TradingEnv state/feature set fixed in inversion/rl and inversion/features; supervised analogue (Optuna tuning, RF-vs-HistGBM) already in train_model.py with walk-forward validation
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; joint learning of Gym agent physical morphology and policy (robotics control); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0530 — Evaluate paper: Reinforcement Learning for Improving Agent Design
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 38.32s
+- **Cambios:** docs/knowledge/papers/1810.03779v3.md
+- **Decisiones:** Discard: trading agent has no physical structure to co-design; TradingEnv state fixed, RL is numpy DQN/DDQN, analogous design search already exists as Optuna tuning in inversion/tuning/ for RF in train_model.py
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; joint learning of Gym agent physical morphology + policy; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0530 — Evaluate paper: Reinforcement Learning for Improving Agent Design
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 37.68s
+- **Cambios:** docs/knowledge/papers/1810.03779v3.md
+- **Decisiones:** Discard: trading agent has no physical morphology, no Gym in inversion/; supervised design search already via Optuna in inversion/tuning feeding RF in train_model.py, RL is educational fixed-state DQN
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; joint RL policy + agent morphology learning in Gym; decision=discard verified; gate green
+```
+
+</details>
+
+## PAPER-0590 — Evaluate paper: Steady coexistence of the subjects of the market representing the private and state capital
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 22.44s
+- **Cambios:** docs/knowledge/papers/0812.4028v1.md
+- **Decisiones:** Discard: macro ownership-mix dynamical theory only, no feature/model/estimator for 7-ticker daily RF+VADER task in features/models/trading/backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; nonlinear private/state capital coexistence dynamics and crisis cascades; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0590 — Evaluate paper: Steady coexistence of the subjects of the market representing the private and state capital
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 22.73s
+- **Cambios:** docs/knowledge/papers/0812.4028v1.md
+- **Decisiones:** Discard: no estimable feature/model/dataset/validation for 7-ticker >2%/5d RF task, no mapping to features/models/trading/backtest in inversion/
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; theoretical nonlinear coexistence equations private vs state capital, subharmonic cascade to crises; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0531 — Evaluate paper: Multi-task Maximum Entropy Inverse Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.48s
+- **Cambios:** docs/knowledge/papers/1805.08882v2.md
+- **Decisiones:** Discard: no expert trader demonstrations to invert; supervised RF label in train_model.py is explicit objective, risk/ Kelly/Black-Litterman explicit, rl/ educational DQN/DDQN with hand-defined reward and trading/ own executions. 7 tickers are pooled supervised tasks not distinct rewards to recover. Expanded sparse pre-filled discard after verifying against abstract+code.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; multi-task MaxEnt IRL inferring rewards from expert demos, gridworld/robotics, authors note serious limitations; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0531 — Evaluate paper: Multi-task Maximum Entropy Inverse Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.08s
+- **Cambios:** docs/knowledge/papers/1805.08882v2.md
+- **Decisiones:** Discard verified/expanded: supervised RF objective already explicit, no imitation/IRL need in inversion/rl or trading
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; multi-task MaxEnt inverse RL from expert demonstrations (gridworld/robotics, authors report serious limitations), no expert trajectories or IRL code in project, reward hand-coded in TradingEnv; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0614 — Evaluate paper: Who sets the range? Funding mechanics and 4h context in crypto markets
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.55s
+- **Cambios:** docs/knowledge/papers/2601.06084v1.md
+- **Decisiones:** Discard: perpetual futures funding and 4h crypto context do not map to 5-day >2% prediction on 7 cash tickers; no funding/intraday-range data in build_features/train_model/analyzer.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; crypto perp-funding/4h range mechanism not applicable to daily cash-equity RF pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0635 — Evaluate paper: Beyond Prompting: An Autonomous Framework for Systematic Factor Investing via Agentic AI
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.63s
+- **Cambios:** docs/knowledge/papers/2603.14288v2.md
+- **Decisiones:** Adapt only anti-snooping OOS+economic-rationale gate for feature adoption in train/backtest; discard LLM self-evolving factor engine - no LLM generation in fixed RF+VADER pipeline and 7 tickers cannot form cross-sectional long-short portfolios
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; autonomous agentic factor investing with OOS/rationale discipline, long-short Sharpe 3.11 on US equities; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0636 — Evaluate paper: Comprehensive Unified Models of Structural and Reduced Form Models for Defaultable Fixed Income B...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.60s
+- **Cambios:** docs/knowledge/papers/1309.1647v3.md
+- **Decisiones:** Discard: bond coupon/default pricing has no bond data, credit feature or pricing need in equity RF >2% 5d pipeline; not transferable to features/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; unified structural/reduced-form pricing for defaultable corporate bonds with coupons/taxes/Poisson default; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0658 — Evaluate paper: Spin g-factor due to electronic interactions in graphene
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.66s
+- **Cambios:** docs/knowledge/papers/1601.07454v2.md
+- **Decisiones:** Discard: g-factor is gyromagnetic, not financial factor; nothing applicable to build_features/train_model RF/VADER sentiment/evaluation/backtest/risk/rl/trading for 7 tickers
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; graphene spin g-factor pseudo-QED physics, no finance/ML method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0658 — Evaluate paper: Spin g-factor due to electronic interactions in graphene
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.16s
+- **Cambios:** docs/knowledge/papers/1601.07454v2.md
+- **Decisiones:** Discard: 'factor' is gyromagnetic g-factor, not financial factor investing; no transferable methodology to build_features.py, train_model.py RF (>2%/5d), VADER analyzer.py, evaluation/backtest/risk, inversion/rl/ or inversion/trading/ which operate on price/sentiment series for 7 tickers.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; pseudo-QED spin g-factor correction in graphene vs SiO2/SiC experiments, cond-mat.str-el; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0532 — Evaluate paper: How Should We Meta-Learn Reinforcement Learning Algorithms?
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.24s
+- **Cambios:** docs/knowledge/papers/2507.17668v2.md
+- **Decisiones:** Discard: meta-learning RL update rules has no integration point; RF tuning already Optuna+walk-forward, RL is educational linear DQN without meta-train environments
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; meta-learning RL algorithms comparison/guidelines; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0532 — Evaluate paper: How Should We Meta-Learn Reinforcement Learning Algorithms?
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.91s
+- **Cambios:** docs/knowledge/papers/2507.17668v2.md
+- **Decisiones:** Discard: core RF/HGB hyperparameter meta-optimisation already Optuna walk-forward in inversion/tuning/tune_model.py+tune_hgb_model.py over build_features.py+VADER (analyzer.py), train_model.py; RL exists (inversion/rl/drl_trading.py, advanced_dqn.py hand-coded linear numpy DQN/DDQN/Dueling, inversion/trading/*) but no meta-train environment distribution, meta-learning infrastructure or production RL algorithm to redesign.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; empirical comparison of evolution/LLM meta-learning methods for RL algorithm components, interpretability/sample-cost guidelines; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0533 — Evaluate paper: Strategic Dialogue Management via Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.74s
+- **Cambios:** docs/knowledge/papers/1511.08099v1.md
+- **Decisiones:** Discard: Catan negotiation dialogue has no mapping to VADER sentiment scoring or buy/sell/hold RL; no dialogue/counterparty protocol in project
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DRL strategic dialogue in Settlers of Catan; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0591 — Evaluate paper: A Microstructure Analysis of Coupling in CFMMs
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 15.32s
+- **Cambios:** docs/knowledge/papers/2510.06095v1.md
+- **Decisiones:** Discard: DeFi AMM/CFMM market design, no pools/oracles/smart contracts in equity daily RF+VADER pipeline (features/models/trading/backtest).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; CFMM coupling/oracle intermediate asset and basket inflation in DeFi pools; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0533 — Evaluate paper: Strategic Dialogue Management via Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 16.30s
+- **Cambios:** docs/knowledge/papers/1511.08099v1.md
+- **Decisiones:** Discard verified/expanded: Catan dialogue state/action/reward has no mapping to RF+VADER pipeline, paper trading or inversion/rl demonstrator
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; deep-RL strategic dialogue/negotiation in Settlers of Catan (53% win vs bots), no dialogue/negotiation code in inversion/ (VADER headline scoring only), RL actions are buy/sell/hold positions; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0591 — Evaluate paper: A Microstructure Analysis of Coupling in CFMMs
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 15.62s
+- **Cambios:** docs/knowledge/papers/2510.06095v1.md
+- **Decisiones:** Discard: project trades listed equities AAPL/MSFT/GOOGL/AMZN/META/TSLA/NVDA on daily OHLCV+VADER via train_model.py/build_features.py/analyzer.py and price-taking paper trading in inversion/trading/; grep finds no CFMM/AMM/DeFi/smart-contract/oracle-pool code in inversion/, so coupled-pool price impact has no integration point in features/models/backtest/rl/trading.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DeFi coupled CFMM microstructure, oracle/intermediate asset basket inflation vs price drift/trade size/depth, constant-product case study; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0592 — Evaluate paper: Looking into informal currency markets as Limit Order Books: impact of market makers
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.49s
+- **Cambios:** docs/knowledge/papers/2503.03858v1.md
+- **Decisiones:** Discard: informal FX LOB scraping and market-making simulation; project is listed equities daily OHLCV+VADER RF with long/out trading, no LOB feed or quoting/MM inventory module.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Cuban informal FX bid/ask intentions as LOB with Avellaneda-Stoikov market maker; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0615 — Evaluate paper: Reduced form modeling of limit order markets
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.11s
+- **Cambios:** docs/knowledge/papers/1006.4517v1.md
+- **Decisiones:** Discard: LOM liquidity risk-factor model calibrated on Copenhagen intraday data cannot feed daily 5-day RF features; no order-book depth collected in build_features/backtest/trading.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; continuous-time limit-order-book liquidity model needs intraday LOB data absent from daily pipeline; decision=discard; gate green
+```
+
+</details>
