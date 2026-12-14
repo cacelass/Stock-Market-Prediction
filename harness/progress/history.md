@@ -40246,3 +40246,147 @@ Reviewed abstract; Deep Galerkin meshfree DNN PDE solver (free-boundary/HJB/Burg
 ```
 
 </details>
+
+## PAPER-0481 — Evaluate paper: DGM: A deep learning algorithm for solving partial differential equations
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 112.26s (0:01:52)
+- **Cambios:** docs/knowledge/papers/1708.07469v5.md
+- **Decisiones:** Discard: no PDE/option-pricing/stochastic-control formulation in inversion (grep empty); RF binary classifier on OHLCV+VADER has no differential operator/IC/BC hook in features/model/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Deep Galerkin Method meshfree DNN PDE solver (free-boundary/HJB/Burgers, up to 200d), no PDE in project; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0481 — Evaluate paper: DGM: A deep learning algorithm for solving partial differential equations
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 132.64s (0:02:12)
+- **Cambios:** docs/knowledge/papers/1708.07469v5.md
+- **Decisiones:** Discard: no PDE/Galerkin/HJB code or pricing/control problem in inversion/; supervised binary >2%/5d RF pipeline has no PDE-solver hook in features/model/sentiment/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Deep Galerkin meshfree PDE solver up to 200d/HJB/Burgers; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0481 — Evaluate paper: DGM: A deep learning algorithm for solving partial differential equations
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 138.41s (0:02:18)
+- **Cambios:** docs/knowledge/papers/1708.07469v5.md
+- **Decisiones:** Discard: DGM solves high-dim PDEs/HJB/Burgers; project is supervised RF binary classification + VADER, no option-pricing/PDE formulation or hook in features/models/evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DGM meshfree PDE solver, no PDE in inversion/; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0481 — Evaluate paper: DGM: A deep learning algorithm for solving partial differential equations
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 149.71s (0:02:29)
+- **Cambios:** docs/knowledge/papers/1708.07469v5.md
+- **Decisiones:** Discard: PDE solver trained on differential operator+boundary conditions has no hook in supervised RF binary >2%/5d pipeline (features/train_model/sentiment/evaluation/backtest/risk); q-fin category alone does not create an HJB/option-pricing problem. Note discard verified correct.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DGM meshfree DNN PDE solver (HJB/Burgers/free-boundary), no PDE in project, grep for 1708.07469 empty; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0481 — Evaluate paper: DGM: A deep learning algorithm for solving partial differential equations
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 150.92s (0:02:30)
+- **Cambios:** docs/knowledge/papers/1708.07469v5.md
+- **Decisiones:** Discard confirmed: no PDE, boundary conditions or option-pricing task in project; supervised RF >2%/5d on OHLCV+VADER has no hook for DGM in features/model/evaluation/backtest/risk. q-fin category alone does not make a PDE solver applicable.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Deep Galerkin meshfree DNN solver for high-dim PDEs (free-boundary/HJB/Burgers); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0481 — Evaluate paper: DGM: A deep learning algorithm for solving partial differential equations
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 152.68s (0:02:32)
+- **Cambios:** docs/knowledge/papers/1708.07469v5.md
+- **Decisiones:** No PDE, option-pricing or stochastic-control formulation in project; supervised RF binary classifier has no hook for meshfree DNN PDE solver despite q-fin categories
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Deep Galerkin PDE solver (free-boundary/HJB/Burgers), no PDE/Galerkin/HJB in inversion/ (grep clean); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0481 — Evaluate paper: DGM: A deep learning algorithm for solving partial differential equations
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 139.88s (0:02:19)
+- **Cambios:** docs/knowledge/papers/1708.07469v5.md
+- **Decisiones:** Discard verified: grep Galerkin/HJB/Black-Scholes/partial differential in inversion/ returns no matches; project is supervised binary RF >2%/5d on OHLCV+VADER, no option-pricing/stochastic-control/boundary-value problem for a meshfree PDE solver to hook into features/model/evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Deep Galerkin meshfree DNN PDE solver free-boundary/HJB/Burgers up to 200d, q-fin categories but no PDE posed; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0481 — Evaluate paper: DGM: A deep learning algorithm for solving partial differential equations
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 139.33s (0:02:19)
+- **Cambios:** docs/knowledge/papers/1708.07469v5.md
+- **Decisiones:** Discard verified: no PDE/Galerkin/HJB/Black-Scholes code in inversion/ (grep no matches); project is supervised RF binary >2%-in-5d on tabular OHLCV+VADER, no boundary-value/option-pricing problem for a meshfree PDE solver to solve in features/model/eval/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; meshfree DNN PDE solver DGM up to 200d free-boundary/HJB/Burgers; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0481 — Evaluate paper: DGM: A deep learning algorithm for solving partial differential equations
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 134.32s (0:02:14)
+- **Cambios:** docs/knowledge/papers/1708.07469v5.md
+- **Decisiones:** Discard verified: grep confirms no PDE/Galerkin/HJB/option-pricing problem in inversion/; supervised RF on OHLCV+VADER for >2%/5d has no differential operator or boundary conditions for DGM to satisfy
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DGM meshfree DNN PDE solver free-boundary/HJB/Burgers up to 200d; decision=discard; gate green
+```
+
+</details>
