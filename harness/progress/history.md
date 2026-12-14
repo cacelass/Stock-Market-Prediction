@@ -34518,3 +34518,467 @@ Reviewed abstract; nursing QE interview study (n=10, t-test d=1.63), no market d
 ```
 
 </details>
+
+## PAPER-0409 — Evaluate paper: Statistical properties of stock order books: empirical results and models
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.20s
+- **Cambios:** docs/knowledge/papers/cond-mat_0203511v2.md
+- **Decisiones:** Discard (corrects pre-filled adapt): LOB power-law/humped-shape/zero-intelligence results need tick LOB data; project uses daily OHLCV + RF + VADER, no LOB feature possible in build_features/train_model/analyzer/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Bouchaud order-book statistics; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0409 — Evaluate paper: Statistical properties of stock order books: empirical results and models
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 17.45s
+- **Cambios:** docs/knowledge/papers/cond-mat_0203511v2.md
+- **Decisiones:** Discard: project uses daily OHLCV only, no L2/tick ingestion in build_features.py/constants FEATURE_COLS; overturning pre-filled adapt. Concurrent note correction verified against abstract+code.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Paris LOB power-law/zero-intelligence descriptive study, no daily-bar predictive feature; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0409 — Evaluate paper: Statistical properties of stock order books: empirical results and models
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 17.76s
+- **Cambios:** docs/knowledge/papers/cond-mat_0203511v2.md
+- **Decisiones:** No LOB/tick data in add_derived_features/train_model; intraday microstructure mismatches daily >2%/5d RF target; corrected prefilled adapt to discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; order-book power-law/humped-shape descriptive study, no 5-day predictor, no LOB data in daily OHLCV pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0409 — Evaluate paper: Statistical properties of stock order books: empirical results and models
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 16.38s
+- **Cambios:** docs/knowledge/papers/cond-mat_0203511v2.md
+- **Decisiones:** Discard (concurrent note verified, matches my judgment): power-law limit prices/humped book/zero-intelligence model is descriptive microstructure, not a 5-day return predictor; project daily OHLCV has no order-book feed for build_features; Roll spread already in advanced_features.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; descriptive Paris order-book statistics, no predictive feature and no L2 data in daily pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0410 — Evaluate paper: De-risking renewable energy investments: Assessing contract design and project finance using oper...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 8.91s
+- **Cambios:** docs/knowledge/papers/2605.23400v1.md
+- **Decisiones:** Discard confirmed: CfD/DSCR/LCOE wind-park finance has no feature/label/eval counterpart in daily OHLCV+RF+VADER pipeline for 7 tickers
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; renewable CfD project finance study; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0410 — Evaluate paper: De-risking renewable energy investments: Assessing contract design and project finance using oper...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.04s
+- **Cambios:** docs/knowledge/papers/2605.23400v1.md
+- **Decisiones:** Discard verified: CfD/FiT hedging, DSCR debt capacity and LCOE for German wind parks have no counterpart in daily OHLCV RF+VADER pipeline for 7 US tickers, nor in evaluation/backtest/risk (Kelly/EVT/circuit breakers)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; wind park CfD contract/project-finance DSCR study 2013-24; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0411 — Evaluate paper: A framework for anomaly detection using language modeling, and its applications to finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.59s
+- **Cambios:** docs/knowledge/papers/1908.09156v1.md
+- **Decisiones:** Discard (corrects pre-filled adapt): abstract is framework/opportunities with no method/feature/result; VADER daily sentiment pipeline has no LM corpus to adapt it to
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; generic LM anomaly framework; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0411 — Evaluate paper: A framework for anomaly detection using language modeling, and its applications to finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.86s
+- **Cambios:** docs/knowledge/papers/1908.09156v1.md
+- **Decisiones:** Discard: overturn pre-filled adapt; VADER analyzer has no embedding/filings pipeline, and sentiment_vol/count already proxy unusual news days. Concurrent note correction verified.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; generic LM text-anomaly framework, no algorithm/corpus/evaluation specified; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0412 — Evaluate paper: Fractional processes as models in stochastic finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.81s
+- **Cambios:** docs/knowledge/papers/1004.3106v1.md
+- **Decisiones:** Discard confirmed: fBM/mixed-fBM arbitrage/hedging/option-pricing survey has no directional feature for daily RF+VADER >2% in 5d pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; fractional BM option-pricing survey; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0412 — Evaluate paper: Fractional processes as models in stochastic finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 11.99s
+- **Cambios:** docs/knowledge/papers/1004.3106v1.md
+- **Decisiones:** Discard: options-pricing theory does not yield a >2%-in-5d feature for build_features/train_model RF or risk sizing; Hurst/long-memory feature is not specified or validated here. Pre-filled discard verified.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; fBM pricing/arbitrage/hedging survey, no directional feature/evaluation; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0412 — Evaluate paper: Fractional processes as models in stochastic finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 12.02s
+- **Cambios:** docs/knowledge/papers/1004.3106v1.md
+- **Decisiones:** Derivatives pricing/hedging theory unrelated to daily OHLCV RF >2%/5d task; prefilled discard confirmed (concurrent expansion to same discard observed)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; fBm/mixed-fBm pricing/hedging survey, no directional feature or empirical method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0413 — Evaluate paper: Nonlinear PDEs risen when solving some optimization problems in finance, and their solutions
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 10.48s
+- **Cambios:** docs/knowledge/papers/1510.04899v1.md
+- **Decisiones:** Discard confirmed: PDE numerical-solution review has no counterpart in RF directional pipeline (features/train/sentiment/evaluation/backtest/risk)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; nonlinear PDE finance-optimization review; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0413 — Evaluate paper: Nonlinear PDEs risen when solving some optimization problems in finance, and their solutions
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 13.74s
+- **Cambios:** docs/knowledge/papers/1510.04899v1.md
+- **Decisiones:** Discard verified: no PDE/stochastic-control solver in RF+VADER daily pipeline; PDE methods give no feature/label/evaluation for train_model, backtest or Kelly risk sizing
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; review nonlinear finance PDEs from optimisation problems, numerical/analytical solution methods; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0413 — Evaluate paper: Nonlinear PDEs risen when solving some optimization problems in finance, and their solutions
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 20.64s
+- **Cambios:** docs/knowledge/papers/1510.04899v1.md
+- **Decisiones:** Discard: project solves no PDE/control problem; RF temporal classification in train_model.py, walk-forward backtest and Kelly risk need no PDE solver. Pre-filled discard verified.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; nonlinear PDE review/solvers for finance optimisation, no classifier feature or empirical method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0413 — Evaluate paper: Nonlinear PDEs risen when solving some optimization problems in finance, and their solutions
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 19.86s
+- **Cambios:** docs/knowledge/papers/1510.04899v1.md
+- **Decisiones:** Discard verified: math-finance PDE properties/numerics for control/derivatives optimization; project RF classification + Kelly sizing in train_model/risk solve no PDE, no transferable feature/model/evaluation for >2% in 5 days.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; nonlinear PDE review from finance optimization problems, no predictive method/data; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0413 — Evaluate paper: Nonlinear PDEs risen when solving some optimization problems in finance, and their solutions
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 19.98s
+- **Cambios:** docs/knowledge/papers/1510.04899v1.md
+- **Decisiones:** Project solves no PDE/control problem; RF on daily features+VADER unrelated to PDE solvers; prefilled discard confirmed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; nonlinear PDE optimisation problems in mathematical finance, numerical PDE solutions, no classifier feature/model; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0414 — Evaluate paper: Causal Discovery via Simultaneous DAG Recovery Using the Angles Space of Directional Dependence M...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.31s
+- **Cambios:** docs/knowledge/papers/2504.15268v18.md
+- **Decisiones:** Discard (corrects pre-filled adopt): ADD is preliminary/unbenchmarked per abstract; small fixed FEATURE_COLS of lagged deterministic transforms ill-suited to i.i.d. DAG recovery; no validated gain for RF pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ADD causal discovery preliminary study; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0414 — Evaluate paper: Causal Discovery via Simultaneous DAG Recovery Using the Angles Space of Directional Dependence M...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.54s
+- **Cambios:** docs/knowledge/papers/2504.15268v18.md
+- **Decisiones:** Simultaneous DAG on contemporaneous vars ill-posed for lagged transforms of same price history; no validated gain over ElasticNet/TimeSeriesSplit selection; corrected prefilled adopt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ADD simultaneous DAG recovery, preliminary unbenchmarked, contemporaneous causal discovery vs lagged deterministic features; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0414 — Evaluate paper: Causal Discovery via Simultaneous DAG Recovery Using the Angles Space of Directional Dependence M...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.41s
+- **Cambios:** docs/knowledge/papers/2504.15268v18.md
+- **Decisiones:** Discard verified (adopt corrected): unbenchmarked causal DAG on contemporaneous deterministic lagged transforms ill-posed for >2% in 5d prediction; small FEATURE_COLS contract in constants.py + regularized RF in train_model.py + existing ElasticNet selection leave no validated gain.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ADD simultaneous DAG recovery is preliminary and authors call for benchmarking; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0415 — Evaluate paper: FTX's downfall and Binance's consolidation: The fragility of centralised digital finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.64s
+- **Cambios:** docs/knowledge/papers/2302.11371v3.md
+- **Decisiones:** Discard confirmed: on-chain FTX/Terra-Luna dependency study has no counterpart in daily equity RF+VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; FTX failure crypto post-mortem; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0415 — Evaluate paper: FTX's downfall and Binance's consolidation: The fragility of centralised digital finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 24.59s
+- **Cambios:** docs/knowledge/papers/2302.11371v3.md
+- **Decisiones:** Discard confirmed: Terra-Luna/FTX liquidity, FTT misuse, hourly dependency nets over 199 cryptos and Binance tweet event; no feature/model for daily equities >2% in 5 days, cross-asset macro already in constants FEATURE_COLS.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; forensic FTX collapse/on-chain crypto dependency study, no equity prediction method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0415 — Evaluate paper: FTX's downfall and Binance's consolidation: The fragility of centralised digital finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 24.78s
+- **Cambios:** docs/knowledge/papers/2302.11371v3.md
+- **Decisiones:** Crypto exchange collapse domain mismatch vs 7 US equities daily OHLCV+VADER RF; prefilled discard confirmed (concurrent expansion observed)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; FTX/Terra-Luna crypto forensic with on-chain hourly dependency analysis, no equity daily methodology; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0415 — Evaluate paper: FTX's downfall and Binance's consolidation: The fragility of centralised digital finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 27.60s
+- **Cambios:** docs/knowledge/papers/2302.11371v3.md
+- **Decisiones:** Discard: 199-crypto hourly/on-chain analysis and tweet event study do not map to daily OHLCV+VADER RF for 7 US equities >2%-in-5d. Pre-filled discard verified.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; FTX/Binance crypto forensic on-chain dependency study, no equity feature/model method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0415 — Evaluate paper: FTX's downfall and Binance's consolidation: The fragility of centralised digital finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 26.23s
+- **Cambios:** docs/knowledge/papers/2302.11371v3.md
+- **Decisiones:** Discard verified: crypto exchange failure/on-chain analysis has no counterpart in daily listed-equity RF+VADER pipeline for 7 tickers; no feature/label/evaluation transfer to features/models/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; forensic study FTX Nov2022 collapse, on-chain FTT leverage, 199-crypto hourly dependency structures; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0416 — Evaluate paper: Decentralized Finance (DeFi)
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.13s
+- **Cambios:** docs/knowledge/papers/2304.01918v1.md
+- **Decisiones:** Discard confirmed: DeFi vs traditional finance primer (legal/security/privacy) has no predictive feature/model for equity RF+VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DeFi descriptive primer; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0416 — Evaluate paper: Decentralized Finance (DeFi)
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 26.01s
+- **Cambios:** docs/knowledge/papers/2304.01918v1.md
+- **Decisiones:** Discard: blockchain/regulation/security comparison gives no feature for build_features.py, RF in train_model.py, VADER analyzer, or evaluation/backtest/risk for >2%-in-5d equities. Pre-filled discard verified.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; descriptive DeFi vs traditional finance primer, no predictive model/feature/backtest; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0416 — Evaluate paper: Decentralized Finance (DeFi)
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 26.66s
+- **Cambios:** docs/knowledge/papers/2304.01918v1.md
+- **Decisiones:** Taxonomy/regulation paper has no feature/model/evaluation transferable to daily equity RF>VADER pipeline; prefilled discard confirmed
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; descriptive DeFi vs TradFi primer (legal/security/privacy taxonomy), no predictive model; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0416 — Evaluate paper: Decentralized Finance (DeFi)
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 26.56s
+- **Cambios:** docs/knowledge/papers/2304.01918v1.md
+- **Decisiones:** Discard confirmed: taxonomy/legal-economic comparison of decentralized finance, no feature/label/model/backtest transferable to daily OHLCV+VADER RandomForest for >2% in 5 days in build_features/train_model/evaluation/backtest/risk.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; descriptive DeFi vs traditional-finance primer on regulation/security/stablecoins, no predictive model; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0416 — Evaluate paper: Decentralized Finance (DeFi)
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 25.27s
+- **Cambios:** docs/knowledge/papers/2304.01918v1.md
+- **Decisiones:** Discard verified: no predictive model/feature/backtest in abstract; DeFi taxonomy/regulation gives nothing for daily equity RF+VADER pipeline, evaluation, backtest or risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; descriptive DeFi vs traditional finance primer (legal/economic/security), taxonomy centralised vs decentralised; decision=discard; gate green
+```
+
+</details>
