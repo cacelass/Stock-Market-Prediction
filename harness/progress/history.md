@@ -36022,3 +36022,35 @@ Reviewed abstract; ENO interpolation cast as deep ReLU network, tested on conser
 ```
 
 </details>
+
+## PAPER-0438 — Evaluate paper: AI for trading strategies
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.98s
+- **Cambios:** docs/knowledge/papers/2208.07168v1.md
+- **Decisiones:** Adapt (corrects pre-filled adopt): phase-stratified benchmarking vs classical baselines is implemented in inversion/evaluation/strategy_benchmark.py (volatility_phases, phase_metrics, summarize_by_phase, lagged-signal trading_returns), adapted from oil trading P&L to binary >2%/5d equity accuracy/Sharpe. LSTM/SVMR/kNN not adopted; oil-market RF corroboration weak for 7-ticker RF+VADER classification. Methodology linked to evaluation module as required.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ML vs Cross-Signal/ARMA-GARCH in crude oil with high/low-volatility phase robustness - benchmarking design already implemented (adapted to binary equity classification) in inversion/evaluation/strategy_benchmark.py citing this paper; decision=adapt (corrected pre-filled adopt); gate green
+```
+
+</details>
+
+## PAPER-0438 — Evaluate paper: AI for trading strategies
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 8.04s
+- **Cambios:** docs/knowledge/papers/2208.07168v1.md
+- **Decisiones:** Adapt stands: volatility-phase benchmark design implemented in inversion/evaluation/strategy_benchmark.py (volatility_phases/summarize_by_phase); oil regression task and LSTM/SVMR/kNN set not transferred to equity binary RF task in train_model.py
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; crude-oil ML vs classical strategies stratified by volatility phase; decision=adapt; gate green
+```
+
+</details>
