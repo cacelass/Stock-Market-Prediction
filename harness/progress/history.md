@@ -32438,3 +32438,483 @@ Reviewed abstract; walk-forward validation framework over 34 periods, honest ins
 ```
 
 </details>
+
+## PAPER-0365 — Evaluate paper: Interpretable Hypothesis-Driven Trading:A Rigorous Walk-Forward Validation Framework for Market M...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 21.86s
+- **Cambios:** docs/knowledge/papers/2512.12924v1.md
+- **Decisiones:** Adopt validation discipline only (already in inversion/backtest/walk_forward_framework.py citing this paper: rolling windows embargo=5 matching 5d label overlap, position-change costs, validate_no_lookahead; plus overfitting.py PBO/DSR). Discard RL/NL-hypothesis generator and microstructure patterns; report RF regime-split. Note verified in code after concurrent rewrite to same adopt decision.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; walk-forward validation with information-set discipline, 34 test periods, costs, honest p=0.34 reporting; decision=adopt; gate green
+```
+
+</details>
+
+## PAPER-0365 — Evaluate paper: Interpretable Hypothesis-Driven Trading:A Rigorous Walk-Forward Validation Framework for Market M...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 22.80s
+- **Cambios:** docs/knowledge/papers/2512.12924v1.md
+- **Decisiones:** Adopt validation protocol (information-set discipline, embargo=5 for 5d label, costs, regime-split reporting) already in inversion/backtest/walk_forward_framework.py; discard RL/microstructure signal generator
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; walk-forward validation framework, regime-dependent insignificant aggregate results; decision=adopt; gate green
+```
+
+</details>
+
+## PAPER-0365 — Evaluate paper: Interpretable Hypothesis-Driven Trading:A Rigorous Walk-Forward Validation Framework for Market M...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 19.99s
+- **Cambios:** docs/knowledge/papers/2512.12924v1.md
+- **Decisiones:** Adopt validation protocol in inversion/backtest/walk_forward_framework.py (embargo=5 matches >2%-in-5d label overlap, costs, no-lookahead checks); regime-split reporting for RF in train_model.py; discard RL/NL-hypothesis generator incompatible with RF+VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; rigorous walk-forward validation mitigates overfitting/lookahead, 34 periods, regime dependence; decision=adopt; gate green
+```
+
+</details>
+
+## PAPER-0366 — Evaluate paper: Impact of the Global Crisis on SME Internal vs. External Financing in China
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.25s
+- **Cambios:** docs/knowledge/papers/1707.06635v1.md
+- **Decisiones:** Discard: cross-sectional determinants of SME leverage (profitability, tax shields, tangibility) do not map to OHLCV+VADER features in inversion/features/build_features.py, nor to the RandomForest classifier in inversion/models/train_model.py predicting >2% in 5 days for 7 US mega-caps; no usable signal for inversion/backtest or inversion/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; SME capital-structure/leverage regression for Chinese firms 2004-2014; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0366 — Evaluate paper: Impact of the Global Crisis on SME Internal vs. External Financing in China
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 10.75s
+- **Cambios:** docs/knowledge/papers/1707.06635v1.md
+- **Decisiones:** Discard: annual accounting determinants (profitability, tangibility, tax shields) for 158 Chinese SMEs do not map to daily OHLCV+VADER features in build_features.py/analyzer.py nor to RF target >2% in 5d for 7 US mega-caps in train_model.py; no backtest/risk use in inversion/backtest or inversion/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; SME capital-structure/leverage regressions China 2004-2014, no price/sentiment signal; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0366 — Evaluate paper: Impact of the Global Crisis on SME Internal vs. External Financing in China
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 10.70s
+- **Cambios:** docs/knowledge/papers/1707.06635v1.md
+- **Decisiones:** Discard: corporate-finance leverage determinants for Chinese SMEs, no price-direction signal, no counterpart features/universe/horizon in RF+VADER daily pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; SME capital-structure/leverage regression China 2004-2014; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0367 — Evaluate paper: Risk Measures in Quantitative Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.10s
+- **Cambios:** docs/knowledge/papers/0904.0870v1.md
+- **Decisiones:** Discard: 2009 seminar survey with no estimator or data; its one implementable idea, CVaR, is already in inversion/optimization/fin_guided_portfolio.py (cvar(), min_cvar objective) alongside Kelly/drawdown risk in inversion/risk/; Treynor ratio irrelevant to single-name RF signals in inversion/models/train_model.py
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; chronological survey of risk measures Bernoulli to CVaR, no empirical method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0367 — Evaluate paper: Risk Measures in Quantitative Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.97s
+- **Cambios:** docs/knowledge/papers/0904.0870v1.md
+- **Decisiones:** Discard as methodology: survey with no new estimator; CVaR already implemented in inversion/optimization/fin_guided_portfolio.py:cvar/min_cvar and inversion/risk/kelly.py _cvar_drawdown; Treynor/market-model ratios irrelevant to single-name >2% 5d RF signals in train_model.py and features in build_features.py.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; chronological survey Bernoulli-Markowitz-CVaR-Treynor 2009; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0368 — Evaluate paper: FX Options in Target Zone
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.75s
+- **Cambios:** docs/knowledge/papers/1512.01527v2.md
+- **Decisiones:** Discard: risk-neutral PDE pricing of FX options under stochastically-bounded exchange rates; project has no FX pairs or options - it classifies equity direction (>2% in 5d) with RandomForest in inversion/models/train_model.py on OHLCV+VADER features, so no method transfers to features/models/evaluation/backtest
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; FX options pricing PDE in target zones with reflecting boundaries; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0368 — Evaluate paper: FX Options in Target Zone
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 12.25s
+- **Cambios:** docs/knowledge/papers/1512.01527v2.md
+- **Decisiones:** Discard: risk-neutral PDE pricing for band-constrained FX options and stochastic rate differential has no counterpart in equity RF pipeline (train_model.py/build_features.py/analyzer.py) for 7 US stocks; project holds no FX/options; mean-reversion mention is for PDE tractability, generic versions already in RSI/BB/drawdown features.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; FX option pricing in target zones reflecting boundaries PDE analytic series; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0368 — Evaluate paper: FX Options in Target Zone
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 13.96s
+- **Cambios:** docs/knowledge/papers/1512.01527v2.md
+- **Decisiones:** Discard: risk-neutral FX-options PDE has no counterpart in equity RF pipeline (train_model.py, build_features.py OHLCV, analyzer.py VADER); project holds no FX pairs/options, no use in evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; FX option pricing in target zones via PDE analytic series, reflecting boundaries; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0368 — Evaluate paper: FX Options in Target Zone
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 13.18s
+- **Cambios:** docs/knowledge/papers/1512.01527v2.md
+- **Decisiones:** Discard: risk-neutral FX option pricing, no FX/options in project; equity direction RF+VADER has no pricing-PDE counterpart
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; FX options PDE pricing in reflecting target zones; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0369 — Evaluate paper: Multilayer heat equations: application to finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.92s
+- **Cambios:** docs/knowledge/papers/2102.08338v1.md
+- **Decisiones:** Discard: numerical PDE pricing engine for one-factor short-rate models (Black-Karasinski/Verhulst), barrier options and Dupire; project fits no derivatives/short-rate models - RandomForest on OHLCV+VADER in inversion/models/train_model.py - so a faster PDE solver maps to nothing in features/models/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; multilayer heat-equation PDE solver for barrier options and Dupire equation; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0369 — Evaluate paper: Multilayer heat equations: application to finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.56s
+- **Cambios:** docs/knowledge/papers/2102.08338v1.md
+- **Decisiones:** Discard: faster one-factor PDE solver helps option pricing only; no PDE/pricing component in RandomForest OHLCV+VADER pipeline, backtest or risk modules.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; multilayer PDE solver for barrier-option/short-rate pricing and Dupire, no derivatives pricing in project; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0370 — Evaluate paper: Behavioral Finance -- Asset Prices Predictability, Equity Premium Puzzle, Volatility Puzzle: The ...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 12.78s
+- **Cambios:** docs/knowledge/papers/1710.03211v2.md
+- **Decisiones:** Discard as methodology: abstract offers no implementable model, data or predictive rule for inversion/features/build_features.py or the RandomForest in inversion/models/train_model.py; kept only as theoretical framing that return predictability need not imply behavioral bias
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; theoretical resolution of predictability/equity-premium/volatility puzzles within rational finance, no specified estimable model; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0370 — Evaluate paper: Behavioral Finance -- Asset Prices Predictability, Equity Premium Puzzle, Volatility Puzzle: The ...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 18.66s
+- **Cambios:** docs/knowledge/papers/1710.03211v2.md
+- **Decisiones:** Discard: long-horizon theoretical framing yields no new feature/model; OHLCV in build_features.py, VADER in analyzer.py, RF in train_model.py unchanged; background only for evaluation/backtest interpretation
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; conceptual rational-finance resolutions of predictability/equity-premium/volatility puzzles, no estimable predictive rule specified; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0370 — Evaluate paper: Behavioral Finance -- Asset Prices Predictability, Equity Premium Puzzle, Volatility Puzzle: The ...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 24.70s
+- **Cambios:** docs/knowledge/papers/1710.03211v2.md
+- **Decisiones:** Discard as methodology: conceptual asset-pricing argument, no dataset/feature/estimator for 5-day RF+VADER pipeline; background only
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; rational-finance resolutions of predictability/equity-premium/volatility puzzles, no implementable model; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0370 — Evaluate paper: Behavioral Finance -- Asset Prices Predictability, Equity Premium Puzzle, Volatility Puzzle: The ...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 24.66s
+- **Cambios:** docs/knowledge/papers/1710.03211v2.md
+- **Decisiones:** Discard: theoretical framing with no concrete feature/model/evaluation procedure for build_features.py, train_model.py RandomForest, evaluation/ or backtest/; long-run puzzles vs 5-day >2% label.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; conceptual rational-finance resolutions of predictability/equity-premium/volatility puzzles, no named estimable predictor; VADER sentiment already operationalises behavioural channel; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0370 — Evaluate paper: Behavioral Finance -- Asset Prices Predictability, Equity Premium Puzzle, Volatility Puzzle: The ...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 22.00s
+- **Cambios:** docs/knowledge/papers/1710.03211v2.md
+- **Decisiones:** Discard: conceptual/theoretical with no estimable feature/model/protocol in abstract; equity premium is long-run aggregate not 5-day single-name >2% signal for RF in train_model.py; generic vol features already in build_features.py; no guidance for VADER sentiment in analyzer.py/evaluation/backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; rational-finance resolutions of predictability/equity-premium/volatility puzzles, theoretical; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0371 — Evaluate paper: Polynomial Diffusions and Applications in Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 8.18s
+- **Cambios:** docs/knowledge/papers/1404.0989v6.md
+- **Decisiones:** Discard: pure probability theory (moment determinacy, stochastic invariance on semialgebraic spaces) for diffusions used in derivatives pricing; project fits no diffusion and prices no derivatives - RandomForest classifier on OHLCV+VADER in inversion/models/train_model.py - so no transfer to features/models/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; mathematical existence/uniqueness foundations for polynomial diffusions with rates/credit/volatility pricing applications; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0371 — Evaluate paper: Polynomial Diffusions and Applications in Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 11.30s
+- **Cambios:** docs/knowledge/papers/1404.0989v6.md
+- **Decisiones:** Discard: pure probability theory for rate/credit/stochastic-vol pricing diffusions; no diffusion fitting in RF+VADER pipeline (train_model.py, build_features.py, analyzer.py) nor evaluation/backtest/risk use
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; mathematical foundations existence/uniqueness polynomial diffusions on semialgebraic state spaces; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0371 — Evaluate paper: Polynomial Diffusions and Applications in Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 10.33s
+- **Cambios:** docs/knowledge/papers/1404.0989v6.md
+- **Decisiones:** Discard: foundational probability theory for diffusions used in pricing models, project fits no diffusion and prices no derivatives
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; pure-math existence/uniqueness theory for polynomial diffusions; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0372 — Evaluate paper: Neural Network-based Automatic Factor Construction
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.31s
+- **Cambios:** docs/knowledge/papers/2008.06225v3.md
+- **Decisiones:** Adapt: GP-style automatic factor construction already implemented in inversion/features/auto_factor.py (cites this paper, IC-ranked candidates for build_features.py/train_model.py RandomForest); the paper's NNAFC contribution (NN/FC/RNN-constructed factors) is not implemented - adopt only as future candidates behind rank-IC, walk-forward embargo and SHAP gates, since paper validates portfolio Sharpe not >2%-in-5d classification
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; NNAFC neural automatic factor construction claimed superior to GP, FC/RNN better than CNN for financial series; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0372 — Evaluate paper: Neural Network-based Automatic Factor Construction
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 19.30s
+- **Cambios:** docs/knowledge/papers/2008.06225v3.md
+- **Decisiones:** Adapt: automatic factor construction maps to feature engineering; GP/random-expression IC-ranked version exists in auto_factor.py but is standalone (tests only, not in build_features pipeline); NN-constructed factors only behind rank-IC + walk_forward_validate (5-day embargo) + SHAP gates to prevent leakage/overfitting in >2%-in-5-days RF classification.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; NNAFC automatic factor construction (FC/RNN > CNN, improves multi-factor Sharpe/drawdown); GP-style version already in inversion/features/auto_factor.py citing this paper, NN variant not wired into build_features/train_model; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0372 — Evaluate paper: Neural Network-based Automatic Factor Construction
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 19.40s
+- **Cambios:** docs/knowledge/papers/2008.06225v3.md
+- **Decisiones:** Adapt: GP-style automatic construction already in inversion/features/auto_factor.py feeding build_features.py/train_model.py RF; NN-constructed factors only as future candidates behind IC screening, embargoed walk-forward and SHAP gates for >2%-in-5d per ticker, never raw adoption given leakage/overfit risk on 7 tickers
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; NNAFC NN automatic factor construction FC/RNN>CNN improves multi-factor Sharpe/drawdown; note adapt verified auto_factor.py cites paper; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0372 — Evaluate paper: Neural Network-based Automatic Factor Construction
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 19.78s
+- **Cambios:** docs/knowledge/papers/2008.06225v3.md
+- **Decisiones:** Adapt: GP auto-factor already in inversion/features/auto_factor.py IC-ranked; NN factors only as candidates behind walk-forward embargo+SHAP gates, not core RF pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; NNAFC neural automatic factor construction vs GP baseline; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0373 — Evaluate paper: Unlocking The Future of Food Security Through Access to Finance for Sustainable Agribusiness Perf...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.07s
+- **Cambios:** docs/knowledge/papers/2511.18576v1.md
+- **Decisiones:** Discard: development-economics survey with latent constructs and no market data or traded assets; project predicts >2% in 5d for 7 US equities via RandomForest on OHLCV+VADER, so PLS-SEM survey methodology maps to nothing in inversion/features, models, evaluation, backtest or risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PLS-SEM survey of finance access and food security among 380 Ogun smallholder farmers, R2=0.615; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0373 — Evaluate paper: Unlocking The Future of Food Security Through Access to Finance for Sustainable Agribusiness Perf...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 9.71s
+- **Cambios:** docs/knowledge/papers/2511.18576v1.md
+- **Decisiones:** Discard: development-economics PLS-SEM on survey latent constructs, no market data/traded asset/predictive model; no counterpart in OHLCV+VADER features build_features.py, RF train_model.py, analyzer.py, evaluation/backtest/risk for 7 US equities.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PLS-SEM survey access-to-finance vs food security Ogun State n=380 R2=0.615; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0373 — Evaluate paper: Unlocking The Future of Food Security Through Access to Finance for Sustainable Agribusiness Perf...
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 8.46s
+- **Cambios:** docs/knowledge/papers/2511.18576v1.md
+- **Decisiones:** Discard: development-economics survey, no market data/traded asset/predictive model for US equity RF+VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PLS-SEM survey of 380 Nigerian smallholder farmers, finance access vs food security; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0374 — Evaluate paper: A Quantum algorithm for linear PDEs arising in Finance
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 12.13s
+- **Cambios:** docs/knowledge/papers/1912.02753v2.md
+- **Decisiones:** Discard: quantum circuit PDE solver for Black-Scholes option pricing; project prices no derivatives and uses no quantum hardware - RandomForest classifier on OHLCV+VADER in inversion/models/train_model.py - so no method transfers to features/models/evaluation/backtest/risk
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; hybrid quantum-classical algorithm pricing European/Asian options in Black-Scholes via imaginary-time Schrodinger equivalence; decision=discard; gate green
+```
+
+</details>
