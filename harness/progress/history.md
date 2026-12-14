@@ -41750,3 +41750,131 @@ Reviewed abstract; language-conditioned RL for robotic instruction-following/act
 ```
 
 </details>
+
+## PAPER-0522 — Evaluate paper: Language-Conditioned Reinforcement Learning to Solve Misunderstandings with Action Corrections
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 41.16s
+- **Cambios:** docs/knowledge/papers/2211.10168v1.md
+- **Decisiones:** Discard (prefill verified; note concurrently expanded to same discard, checked analyzer.py VADER compound/pos/neg/neu daily aggregation vs train_model.py RF features: no language goals/instructions/corrections to an agent; checked inversion/rl educational numpy DQN no language conditioning and inversion/trading promotion-gate environment - no instruction-following loop).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; language-conditioned RL incremental action-repair for robotic instruction-following, synthetic instructor benchmarks, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0522 — Evaluate paper: Language-Conditioned Reinforcement Learning to Solve Misunderstandings with Action Corrections
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 41.40s
+- **Cambios:** docs/knowledge/papers/2211.10168v1.md
+- **Decisiones:** Discard: verified no instruction/language-conditioned code in inversion/ (grep); project language is VADER news sentiment aggregated daily in sentiment/analyzer.py feeding RF features, rl/ states are numeric return windows; no instructor dialogue or correction loop analogue
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; language-conditioned RL robotic instruction-following with synthetic instructor corrections, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0522 — Evaluate paper: Language-Conditioned Reinforcement Learning to Solve Misunderstandings with Action Corrections
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 48.40s
+- **Cambios:** docs/knowledge/papers/2211.10168v1.md
+- **Decisiones:** Discard: robotics dialogue/correction loop has no analogue; project text is VADER lexicon sentiment aggregated daily into RF features, no instructor, language goals or robot actions
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; language-conditioned RL with incremental action-repair for robotic instruction-following, synthetic instructor benchmarks, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0522 — Evaluate paper: Language-Conditioned Reinforcement Learning to Solve Misunderstandings with Action Corrections
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 54.48s
+- **Cambios:** docs/knowledge/papers/2211.10168v1.md
+- **Decisiones:** Discard: VADER news sentiment in analyzer.py is not instructor language goals/corrections; no language-conditioned policy in inversion/rl/trading (verified); note concurrent expanded discard matches independent judgment
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; language-conditioned RL robotic instruction-following synthetic instructor benchmarks cs.RO, no market content; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0522 — Evaluate paper: Language-Conditioned Reinforcement Learning to Solve Misunderstandings with Action Corrections
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 51.60s
+- **Cambios:** docs/knowledge/papers/2211.10168v1.md
+- **Decisiones:** Discard: sentiment/analyzer.py is VADER compound/pos/neg/neu aggregated daily per ticker, no instructor dialogue or language-goal conditioning; inversion/rl is numpy educational Q-learning without language conditioning; nothing maps to RF train_model.py features for >2%/5d.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; language-conditioned RL incremental action-repair for robotic instruction-following with synthetic instructor benchmarks, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0522 — Evaluate paper: Language-Conditioned Reinforcement Learning to Solve Misunderstandings with Action Corrections
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 54.73s
+- **Cambios:** docs/knowledge/papers/2211.10168v1.md
+- **Decisiones:** Discard: incremental action-repair for robot instructions has no analogue; sentiment is VADER scores per news in analyzer.py, rl/ is numeric DQN, no language goals/dialogue
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; language-conditioned RL robotic instruction-following with synthetic instructor, no market content; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0523 — Evaluate paper: Maximum Entropy Model-based Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 32.09s
+- **Cambios:** docs/knowledge/papers/2112.01195v1.md
+- **Decisiones:** Discard: Dreamer latent world-model exploration has no integration point in supervised RF pipeline nor in numpy linear DQN/DDQN RL (drl_trading/advanced_dqn, epsilon-greedy, no dynamics model); building Dreamer disproportionate
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MaxEnt exploration improves Dreamer model-based RL; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0523 — Evaluate paper: Maximum Entropy Model-based Reinforcement Learning
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 25.71s
+- **Cambios:** docs/knowledge/papers/2112.01195v1.md
+- **Decisiones:** Discard: core is supervised RF in train_model.py; RL exists (drl_trading linear DQN, advanced_dqn DDQN/Dueling, epsilon-greedy numpy) plus trading/ but no learned world model/Dreamer latent dynamics or torch stack to attach model-based exploration to; adopting means building latent dynamics from scratch with no link to RF/sentiment/walk-forward evaluation. Pre-filled discard verified correct.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MaxEnt exploration bonus for model-based Dreamer, generic RL no portfolio/stock method; decision=discard; gate green
+```
+
+</details>
