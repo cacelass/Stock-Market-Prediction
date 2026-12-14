@@ -30870,3 +30870,35 @@ Reviewed abstract; Solvency 2/ORSA capital allocation for multi-branch insurers 
 ```
 
 </details>
+
+## PAPER-0216 — Evaluate paper: Portfolio optimization with two coherent risk measures
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.32s
+- **Cambios:** docs/knowledge/papers/1903.10454v3.md
+- **Decisiones:** Discard: static Gaussian coherent-risk portfolio theory, no predictive feature/label/model for RF+VADER 5d >2% pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed individually (Aktürk & Ararat, static two-coherent-risk-measure portfolio optimization); decision=discard documented in docs/knowledge/papers/1903.10454v3.md; harness gate green (358 passed, 1 skipped)
+```
+
+</details>
+
+## PAPER-0224 — Evaluate paper: Risk Sensitive Portfolio Optimization with Default Contagion and Regime-Switching
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 5.93s
+- **Cambios:** docs/knowledge/papers/1712.05676v4.md
+- **Decisiones:** Discard: continuous-time credit/default-contagion control, no transferable feature/label/model for RF+VADER 5d >2% pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Abstract reviewed individually (Bo et al., risk-sensitive portfolio optimization with default contagion and regime-switching); decision=discard documented in docs/knowledge/papers/1712.05676v4.md; harness gate green (358 passed, 1 skipped)
+```
+
+</details>

@@ -4230,11 +4230,11 @@
         "Value-add decision (adopt/adapt/discard) documented in the paper note",
         "If adopted, methodology linked to a feature, model or evaluation in the project"
       ],
-      "status": "blocked",
+      "status": "done",
       "depends_on": [],
-      "started": "2026-12-11",
+      "started": "2026-12-14",
       "review_rounds": 0,
-      "blocked_reason": "Review done (discard, note updated/confirmed) but harness finish blocked by pre-existing gate failure unrelated to this doc-only change (test_adapt_papers_pass3_features_sentiment.py::test_add_emotion_features_aggregates_per_day + env pytest collection errors)."
+      "closed": "2026-12-14"
     },
     {
       "id": "PAPER-0217",
@@ -4348,11 +4348,11 @@
         "Value-add decision (adopt/adapt/discard) documented in the paper note",
         "If adopted, methodology linked to a feature, model or evaluation in the project"
       ],
-      "status": "blocked",
+      "status": "done",
       "depends_on": [],
-      "started": "2026-12-11",
+      "started": "2026-12-14",
       "review_rounds": 0,
-      "blocked_reason": "Review done (discard, note already had specific justification confirmed against abstract) but harness finish blocked by pre-existing gate failure unrelated to this doc-only review (test_adapt_papers_pass3_features_sentiment.py + env pytest collection errors)."
+      "closed": "2026-12-14"
     },
     {
       "id": "PAPER-0225",
@@ -5822,8 +5822,10 @@
         "Value-add decision (adopt/adapt/discard) documented in the paper note",
         "If adopted, methodology linked to a feature, model or evaluation in the project"
       ],
-      "status": "pending",
-      "depends_on": []
+      "status": "in_progress",
+      "depends_on": [],
+      "started": "2026-12-14",
+      "review_rounds": 0
     },
     {
       "id": "PAPER-0326",
