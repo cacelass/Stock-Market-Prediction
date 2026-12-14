@@ -7831,7 +7831,8 @@
       "status": "in_progress",
       "depends_on": [],
       "started": "2026-12-14",
-      "review_rounds": 0
+      "review_rounds": 0,
+      "closed": "2026-12-14"
     },
     {
       "id": "PAPER-0460",

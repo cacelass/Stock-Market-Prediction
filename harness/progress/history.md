@@ -37222,3 +37222,19 @@ Reviewed abstract; DQN/DDQN/Dueling DDQN on ten Indian stocks, no named feature/
 ```
 
 </details>
+
+## PAPER-0459 — Evaluate paper: Comparing Deep Reinforcement Learning and Evolutionary Methods in Continuous Control
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 20.09s
+- **Cambios:** docs/knowledge/papers/1712.00006v2.md
+- **Decisiones:** Discard: continuous-control comparison irrelevant to supervised discrete RF pipeline; project RL uses discrete actions; RF tuning already via Optuna in inversion/tuning/tune_model.py. Corrected pre-filled adapt.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; PPO/DDPG vs evolutionary strategies on continuous control, no consistent winner, no finance; decision=discard; gate green
+```
+
+</details>
