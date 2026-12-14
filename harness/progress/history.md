@@ -40390,3 +40390,67 @@ Reviewed abstract; DGM meshfree DNN PDE solver free-boundary/HJB/Burgers up to 2
 ```
 
 </details>
+
+## PAPER-0482 — Evaluate paper: On Improving Deep Reinforcement Learning for POMDPs
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 44.46s
+- **Cambios:** docs/knowledge/papers/1804.06309v2.md
+- **Decisiones:** Discard: core task is supervised RF binary classification on tabular+VADER features (train_model.py/build_features.py/analyzer.py); ADRQN CNN+LSTM+DQN needs a new RL policy/reward and has no financial evidence. Corrected pre-filled generic adapt.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ADRQN for POMDPs validated only on flickering Atari, no market validation; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0482 — Evaluate paper: On Improving Deep Reinforcement Learning for POMDPs
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 33.38s
+- **Cambios:** docs/knowledge/papers/1804.06309v2.md
+- **Decisiones:** Discard (corrects pre-filled adapt): production RF supervised calibrated, no Q-policy; rl/drl_trading is torch-free linear MDP with fully observable TradingEnv state, no ADRQN/DRQN/POMDP code; adaptation would require new conv+LSTM deep recurrent rewrite with no market validation
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ADRQN conv+LSTM action-observation architecture for POMDPs, flickering Atari only; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0482 — Evaluate paper: On Improving Deep Reinforcement Learning for POMDPs
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 36.76s
+- **Cambios:** docs/knowledge/papers/1804.06309v2.md
+- **Decisiones:** Discard: no POMDP/occluded-observation problem-hook in supervised RF+VADER pipeline; experimental rl is fully-observable linear numpy MDP, adapting ADRQN would be a rewrite with zero market evidence.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ADRQN conv+LSTM POMDP Q-net validated on Atari only, no such code in inversion/rl; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0482 — Evaluate paper: On Improving Deep Reinforcement Learning for POMDPs
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 31.09s
+- **Cambios:** docs/knowledge/papers/1804.06309v2.md
+- **Decisiones:** Discard: action-specific DRQN latent-state architecture for partially observable Atari has no hook in supervised RF on fully observed tabular OHLCV+VADER; experimental rl/drl_trading.py is fully observable linear MDP, adapting ADRQN would be rewrite with zero market evidence. Pre-filled adapt corrected to discard, verified.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ADRQN conv+LSTM for POMDPs on flickering Atari, no ADRQN/POMDP code (grep empty); decision=discard; gate green
+```
+
+</details>

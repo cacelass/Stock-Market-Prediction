@@ -1,13 +1,13 @@
 # Tarea actual
 
-**Feature:** PAPER-0482
+**Feature:** PAPER-0483
 **Estado:** in_progress
 **Iniciada:** 2026-12-14
 **Responsable:** implementer
 
 ## Objetivo
 
-Academic paper ingested for RAG/knowledge. arXiv 1804.06309v2; topic 'deep learning trading'; published 2018-04-17T15:08:36Z; authors Pengfei Zhu, Xin Li, Pascal Poupart. Knowledge note: docs/knowledge/papers/1804.06309v2.md. Assess whether it adds value to the project.
+Academic paper ingested for RAG/knowledge. arXiv 2111.03788v2; topic 'deep learning trading'; published 2021-11-06T03:09:39Z; authors Takuma Seno, Michita Imai. Knowledge note: docs/knowledge/papers/2111.03788v2.md. Assess whether it adds value to the project.
 
 ## Criterios de aceptación
 
