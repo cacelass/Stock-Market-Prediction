@@ -1,13 +1,13 @@
 # Tarea actual
 
-**Feature:** PAPER-0449
+**Feature:** PAPER-0450
 **Estado:** in_progress
 **Iniciada:** 2026-12-14
 **Responsable:** implementer
 
 ## Objetivo
 
-Academic paper ingested for RAG/knowledge. arXiv 1912.04492v1; topic 'deep learning trading'; published 2019-11-14T14:58:13Z; authors Zura Kakushadze, Juan Andrés Serur. Knowledge note: docs/knowledge/papers/1912.04492v1.md. Assess whether it adds value to the project.
+Academic paper ingested for RAG/knowledge. arXiv 2611.24845v1; topic 'deep learning trading'; published 2026-11-18T18:07:57Z; authors Haozhe Wu, Zhonghang Li, Chao Huang. Knowledge note: docs/knowledge/papers/2611.24845v1.md. Assess whether it adds value to the project.
 
 ## Criterios de aceptación
 

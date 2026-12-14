@@ -36534,3 +36534,19 @@ Reviewed abstract; strong baselines Bayesian DL UCI regression critique; decisio
 ```
 
 </details>
+
+## PAPER-0449 — Evaluate paper: 151 Estrategias de Trading (151 Trading Strategies)
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.41s
+- **Cambios:** docs/knowledge/papers/1912.04492v1.md
+- **Decisiones:** Discard: broad descriptive book across unavailable asset classes, only generic ANN/Bayes/kNN mentions, no specific feature/labelling method for build_features.py/train_model.py on 7 tickers; bibliography only
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; descriptive catalog of 150+ cross-asset strategies, no transferable evaluated methodology for RF+VADER >2%/5d pipeline; decision=discard; gate green
+```
+
+</details>
