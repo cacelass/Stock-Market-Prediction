@@ -38758,3 +38758,131 @@ Reviewed abstract; MaDL jointly trains ground-truth+annotator-performance deep m
 ```
 
 </details>
+
+## PAPER-0470 — Evaluate paper: Multi-annotator Deep Learning: A Probabilistic Framework for Classification
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 88.80s (0:01:28)
+- **Cambios:** docs/knowledge/papers/2304.02539v2.md
+- **Decisiones:** Discard: single deterministic >2%/5d label and deterministic VADER score, no annotators/identities; RF not end-to-end DL, market stochasticity is not annotator corruption
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MaDL joint ground-truth+annotator-performance DL for noisy crowdsourced labels; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0470 — Evaluate paper: Multi-annotator Deep Learning: A Probabilistic Framework for Classification
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 33 warnings in 108.84s (0:01:48)
+- **Cambios:** docs/knowledge/papers/2304.02539v2.md
+- **Decisiones:** Discard: project target is single deterministic >2%/5d market label, no annotators/multi-labels; VADER is deterministic lexicon scoring, not crowd annotation; production RF is not end-to-end DL. Market stochasticity is not annotator corruption.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MaDL joint ground-truth/annotator-performance model for noisy crowdworker labels in deep nets; decision=discard (corrected prefilled adapt); gate green
+```
+
+</details>
+
+## PAPER-0470 — Evaluate paper: Multi-annotator Deep Learning: A Probabilistic Framework for Classification
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 90.64s (0:01:30)
+- **Cambios:** docs/knowledge/papers/2304.02539v2.md
+- **Decisiones:** Discard: requires multi-annotator labels + identity/performance modelling and an end-to-end deep net; train_model.py target is one market-derived label per row, analyzer.py is deterministic VADER lexicon, neither has annotators to down-weight
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MaDL jointly learns ground-truth and annotator-performance models for noisy crowdworker labels in end-to-end deep nets, project has single deterministic market label and lexicon VADER scores, no annotators; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0470 — Evaluate paper: Multi-annotator Deep Learning: A Probabilistic Framework for Classification
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 98.30s (0:01:38)
+- **Cambios:** docs/knowledge/papers/2304.02539v2.md
+- **Decisiones:** Discard: project target is single deterministic market label, no annotators/identities; VADER single score; RF not end-to-end deep net
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MaDL multi-annotator deep learning jointly learns ground truth + annotator performance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0470 — Evaluate paper: Multi-annotator Deep Learning: A Probabilistic Framework for Classification
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 90.95s (0:01:30)
+- **Cambios:** docs/knowledge/papers/2304.02539v2.md
+- **Decisiones:** Discard: requires multiple error-prone annotators per instance and end-to-end deep training; project target is single deterministic market label (>2% in 5d) for sklearn RF, VADER gives one score per article — market stochasticity is not annotator corruption. Pre-existing discard note verified against abstract and code (no annotator machinery in inversion/).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MaDL multi-annotator deep learning framework for noisy crowd labels, no finance; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0470 — Evaluate paper: Multi-annotator Deep Learning: A Probabilistic Framework for Classification
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 84.12s (0:01:24)
+- **Cambios:** docs/knowledge/papers/2304.02539v2.md
+- **Decisiones:** Discard: no annotators/multiple labels/annotator identity in train_model.py target (>2% in 5d from prices) nor VADER analyzer.py; RF is not end-to-end deep net; market stochasticity is not annotator corruption.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MaDL multi-annotator deep learning needs crowd labels, project target is deterministic market label and VADER is lexicon scoring; decision=discard (pre-filled adapt corrected); gate green
+```
+
+</details>
+
+## PAPER-0470 — Evaluate paper: Multi-annotator Deep Learning: A Probabilistic Framework for Classification
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 93.60s (0:01:33)
+- **Cambios:** docs/knowledge/papers/2304.02539v2.md
+- **Decisiones:** Discard: target is single deterministic market-derived label, no annotators/identities; VADER is one lexicon score; RF is not end-to-end deep net; ensemble members are predictors not annotators
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MaDL joint ground-truth/annotator-performance deep training for noisy crowd labels; decision=discard (corrected pre-filled adapt); gate green
+```
+
+</details>
+
+## PAPER-0470 — Evaluate paper: Multi-annotator Deep Learning: A Probabilistic Framework for Classification
+
+- **Cerrada:** 2026-12-14
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 90.86s (0:01:30)
+- **Cambios:** docs/knowledge/papers/2304.02539v2.md
+- **Decisiones:** Discard: no multi-annotator data, no annotator identity/performance to model, RF not end-to-end DL; pre-filled adapt corrected
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MaDL joint ground-truth+annotator-performance DL for multi-annotator labels; decision=discard verified - project has single deterministic market label and deterministic VADER, no annotators; gate green
+```
+
+</details>
