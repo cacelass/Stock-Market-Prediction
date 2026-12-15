@@ -44998,3 +44998,67 @@ Reviewed abstract; Signal Credibility Index on prediction-market logit prices + 
 ```
 
 </details>
+
+## PAPER-0673 — Evaluate paper: Optimizing Investment Strategies with Lazy Factor and Probability Weighting: A Price Portfolio Fo...
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 10.54s
+- **Cambios:** docs/knowledge/papers/2306.07928v1.md
+- **Decisiones:** Adapt (narrowed): test trailing EXPMA slope/rate-change (and optionally ARIMA 5-step deviation) as RF features vs existing EMA/MACD/trend features with walk-forward validation; discard mean-variance Monte Carlo allocation part for this classifier
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; lazy-factor EXPMA trend + ARIMA forecasts + mean-variance transaction costs; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0625 — Evaluate paper: Microstructure under the Microscope: Tools to Survive and Thrive in The Age of (Too Much) Informa...
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 9.60s
+- **Cambios:** docs/knowledge/papers/1703.08812v1.md
+- **Decisiones:** Discard: distribution-similarity tool for diversification has no demonstrated link to directional prediction; drift monitoring is performance-based and simpler distances would dominate if needed. (Re-finished after status reverted to pending by concurrent harness write race; note decision unchanged.)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Re-close after concurrent-write revert: reviewed abstract; Bhattacharyya+JL distribution-comparison essay descriptive, no predictive validation for 5-day RF; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0643 — Evaluate paper: Optimization Method of Multi-factor Investment Model Driven by Deep Learning for Risk Control
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 8.84s
+- **Cambios:** docs/knowledge/papers/2507.00332v1.md
+- **Decisiones:** Discard: no factor-portfolio allocation layer, RF tabular classifier is production model; Sharpe/maxDD already in backtest_engine/realistic; LSTM would be model-family replacement not adaptation
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; LSTM+multi-factor optimization for portfolio risk control (drawdown/Sharpe/VaR), asset allocation; decision=discard (corrected from adapt); gate green
+```
+
+</details>
+
+## PAPER-0691 — Evaluate paper: Scale Factor Duality for Conformal Cyclic Cosmologies
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 9.35s
+- **Cambios:** docs/knowledge/papers/1604.08032v3.md
+- **Decisiones:** Discard: theoretical cosmology SFD/CCC, no finance method applicable to RF/VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; scale factor duality conformal cyclic cosmology dilaton gravity hep-th/gr-qc; decision=discard; gate green
+```
+
+</details>
