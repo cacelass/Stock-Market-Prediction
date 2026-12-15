@@ -44886,3 +44886,115 @@ Reviewed abstract; connections between constrained optimization and DP/RL scheme
 ```
 
 </details>
+
+## PAPER-0671 — Evaluate paper: Quenching factor measurement for NaI(Tl) scintillation crystal
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 9.67s
+- **Cambios:** docs/knowledge/papers/1809.10310v2.md
+- **Decisiones:** Discard: detector quenching factor != financial factor; no application to RF/VADER/features/evaluation/backtest/risk/rl/trading
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; NaI(Tl) quenching factor measurement for WIMP detection; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0631 — Evaluate paper: E2EAI: End-to-End Deep Learning Framework for Active Investing
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 9.52s
+- **Cambios:** docs/knowledge/papers/2305.16364v1.md
+- **Decisiones:** Discard (overturns pre-filled adapt): end-to-end portfolio construction/selection stages have no object with 7 tickers; modular features->RF->calibration->Kelly pipeline incompatible with joint portfolio objective.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; E2EAI joint factor-selection-to-portfolio deep learning presupposes broad cross-section, project has 7 tickers and modular calibrated-RF pipeline; decision=discard (corrects pre-filled adapt); gate green
+```
+
+</details>
+
+## PAPER-0642 — Evaluate paper: New Physics versus Quenching Factors in Coherent Neutrino Scattering
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 11.23s
+- **Cambios:** docs/knowledge/papers/2502.12308v2.md
+- **Decisiones:** Discard: hep-ph neutrino physics mis-tagged factor investing via quenching factors keyword; no financial data/method applicable to RF+VADER equity pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; CEvNS germanium neutrino scattering quenching factors Dresden-II/CONUS+/COHERENT; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0632 — Evaluate paper: Factor Investing with a Deep Multi-Factor Model
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 11.29s
+- **Cambios:** docs/knowledge/papers/2210.12462v1.md
+- **Decisiones:** Adapt (narrowed): add same-day cross-sectionally demeaned (market-neutralized) feature variants for pooled model in pooled.py/build_features.py and validate via existing walk-forward AUC; discard hierarchical stock-graph/graph-attention deep factors and factor-attention (SHAP exists).
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; deep graph-attention factor learner degenerate on 7 tickers and objective-mismatched, but market-neutralization modules adapt to pooled RF features (none exist yet); decision=adapt (narrowed); gate green
+```
+
+</details>
+
+## PAPER-0633 — Evaluate paper: iQUANT: Interactive Quantitative Investment Using Sparse Regression Factors
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 10.00s
+- **Cambios:** docs/knowledge/papers/2104.11485v1.md
+- **Decisiones:** Discard (overturns pre-filled adapt): HCI trader-in-loop factor/portfolio refinement on 3000 stocks has no stage in automated 7-ticker RF pipeline; sparse regression selection already implemented and temporally validated.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; iQUANT is interactive visualization/HCI system validated by user study, sparse ElasticNet selection already exists with temporal CV (elasticnet_selector.py); decision=discard (corrects pre-filled adapt); gate green
+```
+
+</details>
+
+## PAPER-0672 — Evaluate paper: The Dressing Factor and Crossing Equations
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 11.51s
+- **Cambios:** docs/knowledge/papers/0904.4575v3.md
+- **Decisiones:** Discard: string-theory dressing factor != financial factor; no application to RF/VADER/features/evaluation/backtest/risk/rl/trading
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; BES dressing factor AdS5xS5 string theory S-matrix; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0584 — Evaluate paper: The Signal Credibility Index for Prediction Markets: A Microstructure-Grounded Diagnostic with We...
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 10.72s
+- **Cambios:** docs/knowledge/papers/2604.27041v1.md
+- **Decisiones:** Discard: SCI requires prediction-market logit prices and wallet flow concentration absent from daily equity RF+VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Signal Credibility Index on prediction-market logit prices + wallet HHI_flow, project has no prediction-market/flow data and generic persistence already in daily momentum features; decision=discard; gate green
+```
+
+</details>
