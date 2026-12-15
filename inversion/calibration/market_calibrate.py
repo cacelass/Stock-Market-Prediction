@@ -3,13 +3,13 @@
 Sobre calibrate.py (que solo calibra 1X2), este módulo añade:
 - O/U 2.5
 - BTTS (ambos marcan)
-- Goles de equipo (0-1, 2+)
+- Retornos de activo (0-1, 2+)
 - Calibración condicional por cuota/competición
 
 Los datos esperados vienen de parquet con columnas como:
   - O/U 2.5: over25 (0/1), mkt_pinn_over25, mkt_pinn_under25
   - BTTS: btts (0/1), mkt_pinn_btts (opcional)
-  - Goles: goals_home, goals_away
+  - Retornos: return_actual, return_expected
   - 1X2: mkt_pinn_h, mkt_pinn_d, mkt_pinn_a
 """
 
@@ -280,22 +280,26 @@ def calibrate_btts(
     return cal_probs, metrics
 
 
-def calibrate_team_goals(
+def calibrate_asset_returns(
     probs: np.ndarray,
     outcomes: np.ndarray,
     method: str = "auto",
 ) -> tuple[np.ndarray, dict]:
-    """Calibra goles de un equipo (0-1 goles, 2+ goles).
+    """Calibra retornos de activo (resultado binario).
 
     Args:
-        probs: probabilidad cruda de que el equipo marque >= 2 goles.
-        outcomes: 1 si 2+ goles, 0 si 0-1 goles.
+        probs: probabilidad cruda del evento positivo de retorno.
+        outcomes: 1 si ocurre el evento positivo, 0 si no.
     """
     cal = MarketCalibrator(method=method)
-    cal.fit(probs, outcomes, market="team_goals")
-    cal_probs = cal.predict(probs, market="team_goals")
-    metrics = cal.brier_before_after(probs, outcomes, market="team_goals")
+    cal.fit(probs, outcomes, market="returns")
+    cal_probs = cal.predict(probs, market="returns")
+    metrics = cal.brier_before_after(probs, outcomes, market="returns")
     return cal_probs, metrics
+
+
+# Alias retrocompatible: nombre anterior a calibrate_asset_returns.
+calibrate_team_goals = calibrate_asset_returns
 
 
 def calibrate_conditional(

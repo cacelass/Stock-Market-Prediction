@@ -1,7 +1,5 @@
 # DEPRECATED: Sports-specific market logic (goals, settlement, etc.)
 # Adapted from edgebet. For stock market data, use inversion.risk/ and inversion.features/ instead.
-# DEPRECATED: Sports-specific market logic (goals, settlement, etc.)
-# Adapted from edgebet. For stock market data, use inversion.risk/ and inversion.features/ instead.
 """Motor de liquidación para apuestas simples y combinadas.
 
 Calcula el resultado (ganancia/pérdida) de una apuesta basándose
