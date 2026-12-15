@@ -43478,3 +43478,691 @@ Reviewed abstract; Polymarket NBA arbitrage from 75M LOB snapshots, 3.6s median 
 ```
 
 </details>
+
+## PAPER-0607 — Evaluate paper: Market or Markets? Investigating Google Search's Market Shares Under Horizontal and Vertical Segm...
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.22s
+- **Cambios:** docs/knowledge/papers/2407.11918v1.md
+- **Decisiones:** Discard: IO market-definition study, not trading microstructure; keyword false hit on 'market'; no feature/model for GOOGL in daily RF+VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; antitrust Google Search market-share segmentation 71.8% horizontal share; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0533 — Evaluate paper: Strategic Dialogue Management via Deep Reinforcement Learning
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.96s
+- **Cambios:** docs/knowledge/papers/1511.08099v1.md
+- **Decisiones:** Discard: Catan resource-offer dialogue policies have no state/action/reward mapping to supervised >2%-in-5d RF classifier, VADER sentiment scoring, backtest or risk modules; verified RL exists in inversion/rl (buy/sell/hold DQN) but actions are positions not dialogue acts
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DRL strategic dialogue/negotiation in Settlers of Catan, no dialogue component in RF+VADER pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0616 — Evaluate paper: The amazing power of dimensional analysis: Quantifying market impact
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.65s
+- **Cambios:** docs/knowledge/papers/1702.05434v2.md
+- **Decisiones:** Discard: market-impact scaling law does not produce a 5-day direction feature; backtest uses fixed bps costs and project has no metaorder execution records to calibrate impact.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; square-root metaorder impact theorem is execution-cost theory with no coefficient/data for daily RF signal pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0659 — Evaluate paper: Bayesian Nonparametric Factor Analysis via Marginalized Dirichlet Process Column Clustering with ...
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.83s
+- **Cambios:** docs/knowledge/papers/2609.34546v1.md
+- **Decisiones:** Discard: marginalized DP spike-slab Gibbs overkill for 7 tickers, no loading/covariance need in RF+VADER pipeline (build_features/train_model/sentiment/evaluation/backtest/risk/rl/trading); adapt considered and rejected
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Bayesian nonparametric DP factor analysis for covariance/genomics, not supervised stock target; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0534 — Evaluate paper: Zero-Shot Reinforcement Learning Under Partial Observability
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.57s
+- **Cambios:** docs/knowledge/papers/2506.15446v1.md
+- **Decisiones:** Discard: production model is supervised RF >2pct-in-5d on tabular+VADER features, 7 tickers are assets not unseen reward tasks; inversion/rl numpy DQN has no recurrent memory, reward-free pretraining or task family
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; zero-shot RL reward-free pretraining degrades under partial observability, memory remedy; no reward-task family or recurrent RL in RF pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0535 — Evaluate paper: End-to-End Reinforcement Learning for Torque Based Variable Height Hopping
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.95s
+- **Cambios:** docs/knowledge/papers/2307.16676v2.md
+- **Decisiones:** Discard: no robot, actuators, continuous torque or contact-phase state in project; RF on daily bars plus numpy buy/sell/hold RL has no transferable state/action/reward mapping
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; end-to-end RL torque controller for legged-robot variable-height hopping, sim-to-real; robotics only; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0561 — Evaluate paper: Uncertainty relations in models of market microstructure
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.95s
+- **Cambios:** docs/knowledge/papers/math_0409076v2.md
+- **Decisiones:** Discard: theoretical microstructure bound with no estimable feature or forecast method for daily RF/VADER pipeline; verified pre-existing discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; interacting-particle spin model lower bound on price/volume measurement in frozen phase; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0562 — Evaluate paper: Limit Order Book Dynamics in Matching Markets: Microstructure, Spread, and Execution Slippage
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.18s
+- **Cambios:** docs/knowledge/papers/2511.20606v2.md
+- **Decisiones:** Discard: preference matching-market analogy, not stock microstructure prediction; corrected pre-existing intraday justification; no method for daily RF/VADER 5-day task
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; LOB analogy for matching markets/preferences/compensation, Threshold Impossibility Theorem, no equity data; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0536 — Evaluate paper: Continual Reinforcement Learning deployed in Real-life using Policy Distillation and Sim2Real Tra...
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.56s
+- **Cambios:** docs/knowledge/papers/1906.04452v1.md
+- **Decisiones:** Discard: supervised RF on fixed >2pct-in-5d target retrained walk-forward has no catastrophic forgetting of task policies and nothing to distill; robot navigation state/actions absent from inversion/rl and inversion/trading
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; continual RL policy distillation for sequential 2D robot navigation tasks; no task-policy sequence in project; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0660 — Evaluate paper: Better to stay apart: asset commonality, bipartite network centrality, and investment strategies
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.48s
+- **Cambios:** docs/knowledge/papers/1811.01624v1.md
+- **Decisiones:** Discard: ACC needs bipartite fund-holdings network absent from inversion/ (grep no matches) and 7 mega-caps all popular; no map to RF >2%/5d, VADER, evaluation/backtest/risk/rl/trading
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; mutual-fund holdings ACC network predicts fund performance, no holdings data in project; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0661 — Evaluate paper: Measurement of D0 -> pilnu (Klnu) and their form factors
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.78s
+- **Cambios:** docs/knowledge/papers/hep-ex_0510003v3.md
+- **Decisiones:** Discard: hadronic form factors != financial factors; no application to RF/VADER/features/evaluation/backtest/risk/rl/trading pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Belle D0 semileptonic form factors particle physics; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0600 — Evaluate paper: An Impulse Control Approach to Market Making in a Hawkes LOB Market
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.77s
+- **Cambios:** docs/knowledge/papers/2510.26438v2.md
+- **Decisiones:** Discard: LOB market-making/quoting with Hawkes simulator and PPO; inversion/rl/ checked - numpy DQN/DDQN directional trader on daily prices, no PPO/LOB/quoting, and project runs no market-making strategy.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; impulse-control market making in Hawkes LOB via PPO/HJB-QVI deep RL; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0537 — Evaluate paper: TROFI: Trajectory-Ranked Offline Inverse Reinforcement Learning
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.68s
+- **Cambios:** docs/knowledge/papers/2506.22008v1.md
+- **Decisiones:** Discard: project reward/target is defined directly (binary >2pct-in-5d label; equity change in RL toy) and no human preference rankings over trajectories exist to learn a reward from; IRL would recover a known quantity
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; TROFI offline inverse RL learns reward from trajectory rankings when reward unavailable (D4RL/games); decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0617 — Evaluate paper: Statistical properties of the phase transitions in a spin model for market microstructure
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.54s
+- **Cambios:** docs/knowledge/papers/math_0501244v1.md
+- **Decisiones:** Discard: theoretical Poisson phase-transition result offers no observable mapping to regime_detection/build_features/train_model on 7 tickers.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; uncalibrated spin-model phase-transition theory with unobserved connectivity, no estimable feature for daily equity RF; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0618 — Evaluate paper: Risk-Sensitive Compact Decision Trees for Autonomous Execution in Presence of Simulated Market Re...
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.71s
+- **Cambios:** docs/knowledge/papers/1906.02312v2.md
+- **Decisiones:** Adapt (narrowed): port only risk-sensitive (variance-penalised) reward and compact decision-tree policy distillation to inversion/rl/drl_trading.py & advanced_dqn.py; discard LOB execution simulator - no order-book data, RL is daily directional/educational, core RF+VADER pipeline unchanged.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; RL-for-LOB-execution needs LOB simulator absent here, but inversion/rl exists so risk-sensitive reward + tree distillation narrowly adaptable; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0641 — Evaluate paper: Long Term Optimal Investment in Matrix Valued Factor Models
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.70s
+- **Cambios:** docs/knowledge/papers/1408.7010v1.md
+- **Decisiones:** Discard: PDE/utility theory with matrix state variables and infinite-horizon limit; no feature/classifier/backtest method usable in 5-day RF pipeline, no Wishart estimation in project
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; long-term optimal investment in matrix-valued factor models, Wishart/PDE turnpike convergence; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0681 — Evaluate paper: Sequential optimizing investing strategy with neural networks
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.86s
+- **Cambios:** docs/knowledge/papers/1002.2265v1.md
+- **Decisiones:** Discard: NN expert-switching allocation differs from RF binary 5-day target; walk-forward select_best/ensemble already cover model selection
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; sequential NN follow-the-leader investing Shafer-Vovk; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0563 — Evaluate paper: The Anatomy of a Decentralized Prediction Market: Microstructure Evidence from the Polymarket Ord...
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.64s
+- **Cambios:** docs/knowledge/papers/2604.24366v2.md
+- **Decisiones:** Discard: crypto prediction-market measurement study, no equity forecasting method; daily RF pipeline has no tick feed/trade-direction/spread estimation; verified pre-existing discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Polymarket tick order-book microstructure, trade-direction inference ~59% vs on-chain truth; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0564 — Evaluate paper: Optimal execution with nonlinear transient market impact
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.26s
+- **Cambios:** docs/knowledge/papers/1412.4839v1.md
+- **Decisiones:** Discard: execution scheduling not prediction; daily signal backtest uses flat bps costs with no child-order/impact-kernel calibration to adapt; verified pre-existing discard after checking backtest/realistic.py
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; optimal large-trade execution under nonlinear transient impact via homotopy/brute force; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0538 — Evaluate paper: Iterative Policy-Space Expansion in Reinforcement Learning
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.82s
+- **Cambios:** docs/knowledge/papers/1912.02532v1.md
+- **Decisiones:** Discard: RF trained supervised on all labelled rows at once, no constrained RL policy space or curriculum stage; Tetris dynamics have no counterpart in 7-ticker daily classification
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; iterative policy-space expansion curriculum on Tetris; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0577 — Evaluate paper: Can Agent-Based Models Probe Market Microstructure?
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.28s
+- **Cambios:** docs/knowledge/papers/1611.08510v3.md
+- **Decisiones:** Discard: no ABM matching-engine calibration in project; reduced-form RF+VADER already matches paper's suggested direction
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ABM double-auction calibration degeneracy paper, project has only simple RL env (inversion/rl/drl_trading.py) and reduced-form RF which paper endorses; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0578 — Evaluate paper: Consistency of MLE for partially observed diffusions, with application in market microstructure m...
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.32s
+- **Cambios:** docs/knowledge/papers/2201.07656v3.md
+- **Decisiones:** Discard: pure MLE-consistency theory for partially observed diffusions with no applicable estimator in the daily RF+VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MLE consistency theory for latent-price diffusions, no diffusion/latent estimation in inversion/ (grep clean), supervised RF on daily features; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0619 — Evaluate paper: Market Microstructure Knowledge Needed for Controlling an Intra-Day Trading Process
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.73s
+- **Cambios:** docs/knowledge/papers/1302.4592v1.md
+- **Decisiones:** Discard: execution scheduling/routing synthesis has no feature/label/evaluation role in daily 5-day RF pipeline; project places no large parent orders.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; intraday optimal liquidation/routing for large orders, not a daily directional signal method; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0601 — Evaluate paper: Properties of the wealth process in a market microstructure model
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.81s
+- **Cambios:** docs/knowledge/papers/math_0502105v2.md
+- **Decisiones:** Discard: theoretical agent-based martingale/strategic-stability analysis, no fitted estimator; project lacks network/holdings/order data and uses daily RF+VADER, RL is numpy DQN not spin simulator.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; spin-model wealth process with local-majority herding vs global-minority contrarian agents on random networks; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0539 — Evaluate paper: Distributional Robustness and Regularization in Reinforcement Learning
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.78s
+- **Cambios:** docs/knowledge/papers/2003.02894v2.md
+- **Decisiones:** Discard: robustness handled supervised via walk-forward, conformal/calibration and conservative sizing (probability_lower_bound, robust Kelly); no estimated MDP transition ambiguity set, only educational linear-Q RL value functions exist
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Wasserstein distributionally robust MDP regularizer for RL value functions; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0540 — Evaluate paper: Surprise-Adaptive Intrinsic Motivation for Unsupervised Reinforcement Learning
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.41s
+- **Cambios:** docs/knowledge/papers/2405.17243v2.md
+- **Decisiones:** Discard: no unsupervised exploration problem, labelled history exists for supervised >2pct-in-5d target with VADER features; no intrinsic-reward agent in inversion/rl or elsewhere
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; surprise-adaptive intrinsic motivation bandit for unsupervised RL entropy control; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0662 — Evaluate paper: The mean and variance of the reciprocal merit factor of four classes of binary sequences
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.26s
+- **Cambios:** docs/knowledge/papers/1911.11246v2.md
+- **Decisiones:** Discard: merit factor is autocorrelation of +/-1 sequences, not financial factor; no method for RF/features/sentiment/evaluation/backtest/risk/rl/trading
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; merit factor of binary sequences math.NT theorem for comms; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0663 — Evaluate paper: Corrections to Friis noise factor formulas for cascade networks
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.72s
+- **Cambios:** docs/knowledge/papers/2506.09900v1.md
+- **Decisiones:** Discard: electronics noise factor != financial factor; no cascade analogue in RF/VADER/features/evaluation/backtest/risk/rl/trading
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Friis noise factor cascade electronics correction; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0602 — Evaluate paper: SHIFT: A Highly Realistic Financial Market Simulation Platform
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.84s
+- **Cambios:** docs/knowledge/papers/2002.11158v3.md
+- **Decisiones:** Discard: exchange-simulator infrastructure; project already has trading/backtest.py, replay.py, paper.py and rl/drl_trading.py env, core is supervised RF forecasting - no transferable feature/model/evaluation from SHIFT.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; SHIFT order-driven multi-agent US-equity simulator with FIFO market/limit orders and crash stress scenario; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0620 — Evaluate paper: Stylized Facts and Market Microstructure: An In-Depth Exploration of German Bond Futures Market
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.69s
+- **Cambios:** docs/knowledge/papers/2401.10722v1.md
+- **Decisiones:** Discard: order-flow/inter-arrival statistics require tick LOB data not collected; realism metrics target market simulators absent from daily backtests.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; tick LOB stylized facts for German bond futures + simulator realism metrics, no tick data/simulator in daily equity pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0579 — Evaluate paper: The Privacy Subsidy in Market Microstructure
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 6.39s
+- **Cambios:** docs/knowledge/papers/2609.10543v1.md
+- **Decisiones:** Discard: mechanism-design impossibility/subsidy for privacy exchanges inapplicable to prediction/backtest pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; privacy-preserving exchange/Kyle-Glosten-Milgrom subsidy theory, project is daily price-taker RF+VADER with no exchange/fee/pricing design surface; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0621 — Evaluate paper: SoK: Decentralized Exchanges (DEX) with Automated Market Maker (AMM) Protocols
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.07s
+- **Cambios:** docs/knowledge/papers/2103.12732v7.md
+- **Decisiones:** Discard: AMM conservation-function pricing applies to DeFi pools, not CLOB-traded cash equities predicted daily by RF/VADER.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; DEX/AMM peer-to-pool DeFi systematization, no AMM instruments or on-chain pools in equity pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0622 — Evaluate paper: A simple microstructural explanation of the concavity of price impact
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 358 passed, 1 skipped, 4 warnings in 7.50s
+- **Cambios:** docs/knowledge/papers/2001.01860v2.md
+- **Decisiones:** Discard: concavity-of-impact explanation is execution mechanics for large parent orders; project is a daily price-taking signal model with fixed-bps backtest costs.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; metaorder impact concavity theory/testable quote-volume prediction requires metaorders and bid/ask data absent from daily pipeline; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0682 — Evaluate paper: $\sin^2θ_W$ and neutrino electromagnetic interactions in CE$\barν_e$NS with different quenching f...
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 414 passed, 1 skipped, 4 warnings in 23.53s
+- **Cambios:** docs/knowledge/papers/2203.08892v2.md
+- **Decisiones:** Discard: particle physics CEvNS/quenching factors, no finance method applicable to RF/VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; CEvNS neutrino weak mixing angle quenching factors hep-ph; decision=discard; gate green (retry after unrelated parallel test fixed)
+```
+
+</details>
+
+## PAPER-0580 — Evaluate paper: What Happens When Institutional Liquidity Enters Prediction Markets: Identification, Measurement,...
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 434 passed, 1 skipped, 4 warnings in 19.55s
+- **Cambios:** docs/knowledge/papers/2604.10005v3.md
+- **Decisiones:** Discard: prediction-market microstructure measurement has no data or counterpart in equity daily prediction pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; prediction-market institutional-liquidity research design + synthetic lab, project has no prediction-market/quotes/MM activity, equity daily RF; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0664 — Evaluate paper: Neutrino Mass, Dark Energy, and the Linear Growth Factor
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 29.85s
+- **Cambios:** docs/knowledge/papers/0709.0253v2.md
+- **Decisiones:** Discard: cosmological growth factor != financial factor; nothing for RF/VADER/features/evaluation/backtest/risk/rl/trading
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; neutrino mass/dark energy linear growth factor cosmology; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0623 — Evaluate paper: An approximate solution for options market-making in high dimension
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 28.65s
+- **Cambios:** docs/knowledge/papers/2009.00907v1.md
+- **Decisiones:** Discard: options market-maker stochastic control does not map to directional cash-equity RF prediction or Kelly-style position sizing in inversion/risk/.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; high-dimensional options market-making inventory control, project has no options book/quoting; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0603 — Evaluate paper: Adaptive Agents and Data Quality in Agent-Based Financial Markets
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 31.56s
+- **Cambios:** docs/knowledge/papers/2311.15974v1.md
+- **Decisiones:** Discard: ABFM simulator infrastructure for design/policy; inversion/rl/ checked is single numpy DQN directional trader, no NMS population simulator, and RF+VADER forecasting/backtest pipeline gains no feature/model from it.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ABMMS agent-based NMS simulator with fragmented venues, delays, auctions and meta-RL agents vs stylized facts; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0565 — Evaluate paper: Market Microstructure of Non Fungible Tokens
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 28.32s
+- **Cambios:** docs/knowledge/papers/2112.03172v1.md
+- **Decisiones:** Discard: NFT-specific illiquid-token survey, no equity forecasting method; fungible listed tickers daily RF/VADER pipeline has no NFT minting/wash-sale counterpart; verified pre-existing discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; NFT microstructure survey: price formation, wash sales, due diligence; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0624 — Evaluate paper: Models for the impact of all order book events
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 31.05s
+- **Cambios:** docs/knowledge/papers/1107.3364v1.md
+- **Decisiones:** Discard: event-level temporary/history-dependent impact estimation impossible without order-book event data; daily RF features cannot use it.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; TIM/HDIM impact models for all LOB event types need full event stream absent from daily bars; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0604 — Evaluate paper: The critical transaction cost in market impact games: a proof for convex decay kernels, and count...
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 40.43s
+- **Cambios:** docs/knowledge/papers/2612.01403v1.md
+- **Decisiones:** Discard: execution-game theory/Lean proof, no multi-trader execution or impact-kernel estimation; trading/backtest.py uses flat configurable cost+slippage for single daily signal strategy, RF+VADER forecasting unaffected.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; proof of critical quadratic transaction costs in transient-impact multi-trader games for convex decay kernels; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0541 — Evaluate paper: Reinforcement Learning in System Identification
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 38.18s
+- **Cambios:** docs/knowledge/papers/2212.07123v1.md
+- **Decisiones:** Discard: trader actions do not drive price transitions so forward model reduces to return prediction already done supervised (train_regression); production target is classification not multi-step dynamics rollout
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; RL for system identification/forward transition models with bootstrapping error accumulation; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0541 — Evaluate paper: Reinforcement Learning in System Identification
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 42.01s
+- **Cambios:** docs/knowledge/papers/2212.07123v1.md
+- **Decisiones:** Discard: market price transition is exogenous to buy/sell/hold (not a controllable plant), forward-model learning collapses to supervised return prediction already in train_regression.py; core is RF classification
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; RL for system identification/forward transition models; decision=discard (prefilled verified); gate green
+```
+
+</details>

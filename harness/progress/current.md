@@ -1,13 +1,13 @@
 # Tarea actual
 
-**Feature:** PAPER-0607
+**Feature:** PAPER-0566
 **Estado:** in_progress
 **Iniciada:** 2026-12-15
 **Responsable:** implementer
 
 ## Objetivo
 
-Academic paper ingested for RAG/knowledge. arXiv 2407.11918v1; topic 'market microstructure'; published 2024-07-16T17:09:55Z; authors Desheng Hu, Muhammad Abu Bakar Aziz, Jeffrey Gleason. Knowledge note: docs/knowledge/papers/2407.11918v1.md. Assess whether it adds value to the project.
+Academic paper ingested for RAG/knowledge. arXiv 1909.07748v5; topic 'market microstructure'; published 2019-09-17T12:28:27Z; authors J. Lussange, I. Lazarevich, S. Bourgeois-Gironde. Knowledge note: docs/knowledge/papers/1909.07748v5.md. Assess whether it adds value to the project.
 
 ## Criterios de aceptación
 
