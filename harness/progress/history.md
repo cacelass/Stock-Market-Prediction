@@ -45590,3 +45590,35 @@ Reviewed abstract; translation invariance of investment, optimal proportion inte
 ```
 
 </details>
+
+## PAPER-0678 — Evaluate paper: Financial Markets and ESG: How Big Data is Transforming Sustainable Investing in Developing count...
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 525 passed, 2 skipped, 4 warnings in 9.83s
+- **Cambios:** docs/knowledge/papers/2503.06696v1.md
+- **Decisiones:** Discard: outcome is ESG investment uptake not price direction; no ESG/inflation/GDP/FDI features in build_features/constants (macro is VIX/sector/Treasury/USD), no replicable big-data feature, IV causal design inapplicable to RF temporal prediction; checked evaluation/backtest/risk/rl/trading exist but operate on 5-day target
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ESG/big-data IV study in developing countries (inflation negative, GDP/FDI ns) vs 5-day >2% RF+VADER pipeline for 7 tickers; decision=discard; gate green
+```
+
+</details>
+
+## FUND-001 — Mandato de fondo: universo, horizonte, benchmark y limites de riesgo
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 539 passed, 2 skipped, 4 warnings in 9.75s
+- **Cambios:** docs/research/fund_mandate.md
+- **Decisiones:** Mandate adopted as PROPOSED limits pending user decisions D1-D11; system remains research/decision-support, 0% real capital under current OOS evidence
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Mandate doc docs/research/fund_mandate.md created (commit e528fa3): benchmark B&H EW 7 tickers, quantitative limits (risk <=2% NAV, Kelly<=0.25 cap 10%, DD -15% kill, vol-target 10% proposed), promotion gates (WF>=5 folds net>benchmark, Sharpe>=0.80, AUC>=0.60, calibration [0.7,1.3], paper>=12w/100 signals); current status NOT PROMOTED per model_improvement_report.md (60.79% vs B&H 281.23%, slope 0.162); init.sh --quick ENTORNO LISTO by implementer; harness gate runs on finish
+```
+
+</details>
