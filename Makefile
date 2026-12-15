@@ -163,7 +163,7 @@ TICKERS ?=
 
 #  Estructura esperada:
 #    $(MODULE)/data/make_dataset.py        → lee data/raw/, escribe data/processed/
-#    $(MODULE)/features/build_features.py  → lee data/processed/, escribe data/interim/
+#    inversion.data.build_interim_features → lee data/processed/, escribe data/interim/
 #    $(MODULE)/models/train_model.py       → lee data/interim/, escribe models/
 #    $(MODULE)/models/predict_model.py     → lee models/ + data/interim/, escribe reports/
 # ─────────────────────────────────────────────────────────────────────────────
@@ -173,7 +173,7 @@ data:
 
 features: data
 	@echo "▶  Construyendo features → data/interim/"
-	$(PY) $(MODULE)/features/build_features.py
+	$(PY) -m inversion.data.build_interim_features
 
 train: features
 	@echo "▶  Entrenando modelo → models/"
