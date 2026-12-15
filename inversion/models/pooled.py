@@ -25,6 +25,7 @@ import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.preprocessing import StandardScaler
 
+from inversion.features.neutralization import neutralize_cross_section
 from inversion.models.train_model import available_feature_cols
 from inversion.utils import paths
 
@@ -58,10 +59,18 @@ def _artifact_paths() -> dict[str, Any]:
     }
 
 
-def load_pooled() -> pd.DataFrame:
+def load_pooled(
+    neutralize: bool = False,
+    neutralize_method: str = "demean",
+) -> pd.DataFrame:
     """Pool de todos los tickers con features scale-free + one-hot de ticker.
 
     Ordenado por fecha global: los folds y el cutoff respetan el tiempo.
+
+    Con ``neutralize=True`` (PAPER-0632) se añaden variantes ``*_neut`` de
+    cada feature neutralizadas contra la cross-section del mismo día
+    (``inversion/features/neutralization.py``); las columnas originales se
+    conservan. Por defecto ``False``: comportamiento idéntico al previo.
     """
     frames = []
     for csv in sorted(paths.INTERIM_DATA_DIR.glob("features_*_ml_ready.csv")):
@@ -75,6 +84,15 @@ def load_pooled() -> pd.DataFrame:
         raise FileNotFoundError("No hay features en data/interim/. Ejecuta make features.")
     pooled = pd.concat(frames, ignore_index=True).dropna()
     pooled["timestamp"] = pd.to_datetime(pooled["timestamp"])
+    if neutralize:
+        feature_cols = [c for c in pooled.columns if c not in ("timestamp", "target", "ticker")]
+        pooled = neutralize_cross_section(
+            pooled,
+            feature_cols,
+            group_col="timestamp",
+            ticker_col="ticker",
+            method=neutralize_method,
+        )
     dummies = pd.get_dummies(pooled["ticker"], prefix="tkr", drop_first=True).astype(int)
     return pd.concat([pooled, dummies], axis=1).sort_values("timestamp").reset_index(drop=True)
 
@@ -98,14 +116,22 @@ def _derive_routing(individual_wf_csv: pd.DataFrame, pooled_cmp_csv: pd.DataFram
     return routing
 
 
-def train_and_save() -> dict[str, Any]:
+def train_and_save(
+    neutralize: bool = False,
+    neutralize_method: str = "demean",
+) -> dict[str, Any]:
     """Entrena el modelo global, guarda artefactos y deriva el routing.
 
     Requiere reports/walk_forward.csv y reports/pooled_vs_individual.csv
     (productos de IMP-003/IMP-005): el routing se deriva de evidencia, nunca
     se codifica a mano.
+
+    ``neutralize``/``neutralize_method`` se propagan a ``load_pooled``
+    (PAPER-0632); por defecto no neutraliza y el entrenamiento es el previo.
+    La lista de features guardada (``global_features_GLOBAL.json``) deja
+    constancia de si el modelo lleva las columnas ``*_neut``.
     """
-    pooled = load_pooled()
+    pooled = load_pooled(neutralize=neutralize, neutralize_method=neutralize_method)
     cols = global_feature_cols(pooled)
     X, y = pooled[cols], pooled["target"]
     split = int(len(X) * TRAIN_CUTOFF_FRAC)
