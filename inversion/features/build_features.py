@@ -29,6 +29,19 @@ try:
 except ImportError:
     pass
 
+# ── Temporal clustering (PAPER-0377, arXiv 1508.04900v3) ──────────────────
+# Import guardado: si el módulo (o sklearn) no está disponible el builder
+# sigue funcionando sin las columnas tc_*/market_state (skip documentado en
+# add_temporal_clustering_features y cubierto por test).
+_TEMPORAL_CLUSTERING_AVAILABLE = False
+try:
+    from inversion.regime.temporal_clustering import TemporalMarketStateClusterer, rolling_correlation_vectors
+
+    _TEMPORAL_CLUSTERING_AVAILABLE = True
+except ImportError:
+    TemporalMarketStateClusterer = None  # type: ignore[assignment]
+    rolling_correlation_vectors = None  # type: ignore[assignment]
+
 from inversion.features.contextual_factors import add_contextual_features
 from inversion.features.feature_availability import CONTRACT  # noqa: F401 — re-exported para tests
 from inversion.features.feature_impl import (  # noqa: F401 — re-exported for tests & CLI
@@ -79,6 +92,10 @@ __all__ = [
     "build_features",
     "add_zone_specific_features",
     "get_feature_columns",
+    # Temporal clustering (PAPER-0377)
+    "add_temporal_clustering_features",
+    "TEMPORAL_CLUSTERING_PROXY_COLUMNS",
+    "TEMPORAL_CLUSTERING_PANEL_COLUMNS",
     # Stock TA (soportes/resistencias/pivots/tendencia)
     "add_technical_analysis_features",
     "add_support_resistance_features",
@@ -985,12 +1002,259 @@ def _apply_logcols(df: pd.DataFrame, cols: list[str]) -> pd.DataFrame:
     return df
 
 
-def add_derived_features(df):
+# ══════════════════════════════════════════════════════════════════════════════
+# TEMPORAL CLUSTERING (PAPER-0377, arXiv 1508.04900v3 — adaptación diaria)
+# ══════════════════════════════════════════════════════════════════════════════
+# Idea del paper: ventana rodante de retornos → matriz de correlación →
+# vector (triángulo superior) → estados clusterizados (firmas) → detección
+# online por distancia al centroide asignado. En
+# inversion/regime/temporal_clustering.py eso ya existe como
+# TemporalMarketStateClusterer con salidas market_state/state_distance,
+# pero NO estaba cableado al builder de acciones. Aquí se cablea con dos
+# modos honestos (ver docstring de add_temporal_clustering_features):
+#   - Panel multi-activo (>=2 tickers): columnas reales del clusterer.
+#   - Single-ticker (caso habitual de add_derived_features): el builder no
+#     recibe otros tickers, así que emitir market_state sería fingir un
+#     clustering cross-asset inexistente; se emiten proxies por-ticker tc_*.
+TEMPORAL_CLUSTERING_PROXY_COLUMNS = [
+    "tc_corr_return_oc_range",
+    "tc_corr_return_volume",
+    "tc_corr_absreturn_hl_range",
+    "tc_state_distance",
+]
+TEMPORAL_CLUSTERING_PANEL_COLUMNS = ["market_state", "state_distance"]
+
+
+def _is_wide_returns_panel(df: pd.DataFrame) -> bool:
+    """True si `df` parece un panel ancho de retornos (sin OHLCV single-ticker)."""
+    if not isinstance(df, pd.DataFrame) or df.shape[1] < 2:
+        return False
+    single_cols = {"open", "high", "low", "close", "volume", "return", "timestamp", "date"}
+    if single_cols & set(df.columns):
+        return False
+    return all(pd.api.types.is_numeric_dtype(df[c]) for c in df.columns)
+
+
+def _add_temporal_clustering_proxy_features(df: pd.DataFrame, window: int) -> pd.DataFrame:
+    """Proxy single-ticker de los vectores de correlación rodante del paper.
+
+    Sustituye la correlación cross-asset (imposible con un solo ticker) por
+    correlaciones rodantes entre dinámicas del propio activo, todas con
+    ventana [t-window+1, t] (past-only, misma convención que el resto del
+    builder):
+
+    - tc_corr_return_oc_range: corr20(return, oc_range) — alineamiento
+      close-to-close vs intradía open->close.
+    - tc_corr_return_volume: corr20(return, Δlog_volume) — precio/volumen.
+    - tc_corr_absreturn_hl_range: corr20(|return|, hl_range) — magnitud/rango.
+
+    tc_state_distance es la distancia euclídea del vector de correlaciones
+    en t al centroide EXPANDING de los vectores estrictamente anteriores
+    (mean hasta t-1): el análogo causal de state_distance. No se ajusta
+    ningún scaler sobre la muestra completa (las correlaciones ya están en
+    [-1, 1] y son comparables), así que ningún dato futuro afecta a t.
+    No se emite market_state discreto: sin panel no hay clustering real.
+    """
+    out = df.copy()
+
+    if "return" in out.columns:
+        ret = out["return"]
+    elif "close" in out.columns:
+        ret = out["close"].pct_change()
+    else:
+        raise ValueError("temporal clustering proxy: falta 'return' o 'close' en el df")
+
+    if "oc_range" in out.columns:
+        oc_range = out["oc_range"]
+    elif {"close", "open"} <= set(out.columns):
+        oc_range = (out["close"] - out["open"]) / out["open"].replace(0, np.nan)
+    else:
+        raise ValueError("temporal clustering proxy: falta 'oc_range' o ('close' y 'open')")
+
+    if "hl_range" in out.columns:
+        hl_range = out["hl_range"]
+    elif {"high", "low", "close"} <= set(out.columns):
+        hl_range = (out["high"] - out["low"]) / out["close"].replace(0, np.nan)
+    else:
+        raise ValueError("temporal clustering proxy: falta 'hl_range' o ('high', 'low' y 'close')")
+
+    if "log_volume" in out.columns:
+        vol_change = out["log_volume"].diff()
+    elif "volume" in out.columns:
+        vol_change = np.log1p(out["volume"]).diff()
+    else:
+        raise ValueError("temporal clustering proxy: falta 'log_volume' o 'volume'")
+
+    out["tc_corr_return_oc_range"] = ret.rolling(window).corr(oc_range)
+    out["tc_corr_return_volume"] = ret.rolling(window).corr(vol_change)
+    out["tc_corr_absreturn_hl_range"] = ret.abs().rolling(window).corr(hl_range)
+
+    vecs = out[TEMPORAL_CLUSTERING_PROXY_COLUMNS[:3]]
+    past_centroid = vecs.expanding(min_periods=1).mean().shift(1)
+    # skipna=False: sin vector válido en t (warmup) la distancia es NaN, no 0.
+    out["tc_state_distance"] = np.sqrt(((vecs - past_centroid) ** 2).sum(axis=1, skipna=False))
+    return out
+
+
+def _attach_panel_features(df: pd.DataFrame, feats: pd.DataFrame) -> pd.DataFrame:
+    """Coloca market_state/state_distance (indexados por el panel) sobre `df`.
+
+    Alineación por: índice idéntico → columna timestamp/date contra un
+    índice DatetimeIndex del panel → posicional si las longitudes coinciden.
+    La asignación es siempre posicional (.to_numpy()) para no depender de
+    las etiquetas del índice de `df`.
+    """
+    out = df.copy()
+    aligned: pd.DataFrame | None = None
+    date_col = next((c for c in ("timestamp", "date") if c in out.columns), None)
+    if feats.index.equals(out.index):
+        aligned = feats
+    elif date_col is not None and isinstance(feats.index, pd.DatetimeIndex):
+        aligned = feats.reindex(pd.to_datetime(out[date_col].reset_index(drop=True)))
+    elif len(out) == len(feats):
+        aligned = feats
+    if aligned is None:
+        raise ValueError(
+            f"temporal clustering: no se puede alinear el panel ({len(feats)} filas) "
+            f"con el df ({len(out)} filas) sin índice/timestamp común; "
+            "pasa un panel con el mismo índice o la misma columna de fechas"
+        )
+    out["market_state"] = aligned["market_state"].to_numpy()
+    out["market_state"] = out["market_state"].astype("Int64")
+    out["state_distance"] = aligned["state_distance"].to_numpy()
+    return out
+
+
+def _add_temporal_clustering_panel_features(
+    df: pd.DataFrame,
+    panel: pd.DataFrame,
+    *,
+    window: int,
+    n_states: int,
+    min_fit_windows: int,
+    random_state: int,
+) -> pd.DataFrame:
+    """Columnas reales market_state/state_distance desde un panel de retornos.
+
+    Causalidad (la parte delicada): TemporalMarketStateClusterer.fit()
+    ajusta scaler+KMeans con todo lo que recibe, así que ajustar sobre el
+    panel completo contaminaría el pasado con datos futuros. Siguiendo el
+    esquema ex-ante→online del paper, aquí el clusterer se ajusta SOLO con
+    las primeras `min_fit_windows` ventanas de correlación válidas (segmento
+    de calibración) y se aplica online al resto. Además las filas del
+    segmento de calibración se emiten como NaN (son in-sample), con lo que
+    para toda fila emitida t, ningún dato posterior a t puede cambiarla:
+    ni el ajuste (segmento inicial fijo) ni el vector de correlación de t
+    (rolling_correlation_vectors usa [t-window+1, t], verificado en el
+    módulo) miran al futuro.
+    """
+    if not isinstance(panel, pd.DataFrame):
+        raise ValueError("temporal clustering: el panel de retornos debe ser un DataFrame")
+    numeric_cols = [c for c in panel.columns if pd.api.types.is_numeric_dtype(panel[c])]
+    if len(numeric_cols) < 2:
+        raise ValueError(
+            "temporal clustering: el panel necesita >= 2 columnas numéricas de retornos "
+            f"(recibidas: {len(numeric_cols)}); rolling_correlation_vectors exige >= 2 activos"
+        )
+    if n_states > min_fit_windows:
+        raise ValueError(
+            f"temporal clustering: n_states ({n_states}) > min_fit_windows ({min_fit_windows}); "
+            "KMeans no puede tener más estados que ventanas de calibración"
+        )
+    panel = panel[numeric_cols]
+    if isinstance(panel.index, pd.DatetimeIndex):
+        panel = panel.sort_index()
+
+    vecs = rolling_correlation_vectors(panel, window)
+    valid_pos = np.flatnonzero(vecs.notna().all(axis=1).to_numpy())
+
+    if len(valid_pos) <= min_fit_windows:
+        logger.warning(
+            "temporal clustering: solo %d ventanas de correlación válidas (<= %d de calibración); "
+            "market_state/state_distance quedan en NaN (warmup)",
+            len(valid_pos),
+            min_fit_windows,
+        )
+        feats = pd.DataFrame(index=panel.index)
+        feats["market_state"] = pd.Series(index=panel.index, dtype="Int64")
+        feats["state_distance"] = np.nan
+        return _attach_panel_features(df, feats)
+
+    fit_end_pos = int(valid_pos[min_fit_windows - 1])
+    clusterer = TemporalMarketStateClusterer(n_states=n_states, window=window, random_state=random_state)
+    clusterer.fit(panel.iloc[: fit_end_pos + 1])
+    clustered = clusterer.transform_to_features(panel)
+    # Segmento de calibración (in-sample): no emitir features ahí.
+    clustered.iloc[: fit_end_pos + 1] = np.nan
+    return _attach_panel_features(df, clustered)
+
+
+def add_temporal_clustering_features(
+    df: pd.DataFrame,
+    returns: pd.DataFrame | None = None,
+    *,
+    window: int = 20,
+    n_states: int = 4,
+    min_fit_windows: int = 50,
+    random_state: int = 42,
+) -> pd.DataFrame:
+    """Añade features de temporal clustering (PAPER-0377) sin lookahead.
+
+    Dos modos, según lo que el llamante pueda suministrar:
+
+    - Panel (columnas reales ``market_state``/``state_distance``): si se
+      pasa `returns` (DataFrame ancho índice-fecha × tickers con retornos)
+      o si el propio `df` ES ese panel ancho, se usa
+      TemporalMarketStateClusterer de inversion.regime.temporal_clustering,
+      ajustado solo en el segmento inicial ex-ante y aplicado online
+      (ver _add_temporal_clustering_panel_features).
+    - Single-ticker (proxies ``tc_*``): si no hay panel — el caso de
+      add_derived_features, que trabaja con OHLCV de un solo activo y no
+      puede fabricar correlaciones cross-asset — se emiten las proxies
+      por-ticker documentadas en _add_temporal_clustering_proxy_features.
+
+    Si el módulo de temporal clustering no pudo importarse
+    (_TEMPORAL_CLUSTERING_AVAILABLE=False), se devuelve `df` sin cambios
+    y con un warning: el builder nunca se rompe por esta feature opcional.
+    Todas las columnas previas y el nº de filas se preservan (solo añade).
+    """
+    if not _TEMPORAL_CLUSTERING_AVAILABLE or TemporalMarketStateClusterer is None:
+        logger.warning(
+            "temporal clustering no disponible (import de inversion.regime.temporal_clustering falló); "
+            "se omite la feature sin romper el builder (PAPER-0377)"
+        )
+        return df
+    if window < 2:
+        raise ValueError(f"temporal clustering: window debe ser >= 2 (recibido: {window})")
+    if n_states < 1:
+        raise ValueError(f"temporal clustering: n_states debe ser >= 1 (recibido: {n_states})")
+
+    panel = returns
+    if panel is None and _is_wide_returns_panel(df):
+        panel = df
+    if panel is not None:
+        return _add_temporal_clustering_panel_features(
+            df,
+            panel,
+            window=window,
+            n_states=n_states,
+            min_fit_windows=min_fit_windows,
+            random_state=random_state,
+        )
+    return _add_temporal_clustering_proxy_features(df, window=window)
+
+
+def add_derived_features(df, returns_panel=None):
     """Calcula indicadores técnicos y lags sobre el DataFrame (pipeline de acciones).
 
     Genera el esquema común usado por los datasets interim (features_*_ml_ready).
     Las columnas macro/sentiment se añaden en otros pasos y pueden estar ausentes;
     available_feature_cols() filtra por presencia.
+
+    PAPER-0377 (temporal clustering): al final se añaden las features de
+    add_temporal_clustering_features(). Sin `returns_panel` (caso habitual
+    single-ticker) son los proxies tc_*; pasándole un panel ancho de
+    retornos multi-ticker (opt-in) son market_state/state_distance reales.
     """
     import numpy as np
     import pandas as pd
@@ -1084,6 +1348,10 @@ def add_derived_features(df):
 
     # Soportes/resistencias, pivots y estructura de tendencia (past-only).
     df = add_technical_analysis_features(df)
+
+    # PAPER-0377: temporal clustering (correlation-state). Single-ticker ->
+    # proxies tc_*; con returns_panel multi-ticker -> market_state/state_distance.
+    df = add_temporal_clustering_features(df, returns=returns_panel)
 
     return df
 
