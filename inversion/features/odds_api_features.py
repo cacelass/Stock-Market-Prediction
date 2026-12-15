@@ -1,3 +1,5 @@
+# DEPRECATED: Sports-specific feature. Use inversion.features.market_features instead.
+
 """
 edgebet/features/odds_api_features.py — Features from The Odds API data.
 

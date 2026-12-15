@@ -1,3 +1,5 @@
+# DEPRECATED: Sports-specific feature. Use inversion.features.market_features instead.
+
 """
 Métricas ajustadas por calidad del rival + Strength Ratings MLE vectorizado.
 v2.0 — corrección de leakage confirmado empíricamente

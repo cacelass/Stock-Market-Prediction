@@ -1,3 +1,5 @@
+# DEPRECATED: Sports-specific feature. Use inversion.features.market_features instead.
+
 """
 Modelo de set pieces — xG de balón parado separado del juego abierto.
 

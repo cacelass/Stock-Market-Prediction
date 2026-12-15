@@ -1,3 +1,5 @@
+# DEPRECATED: Sports-specific feature. Use inversion.features.market_features instead.
+
 """
 edgebet/features/feature_selector.py
 Feature audit: ~300 → ~230 features.

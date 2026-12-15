@@ -1,3 +1,5 @@
+# DEPRECATED: Sports-specific feature. Use inversion.features.market_features instead.
+
 """Features de lesiones para el pipeline de scan.
 
 Usa los datos de `data/external/injuries_fpl.json` (descargados por

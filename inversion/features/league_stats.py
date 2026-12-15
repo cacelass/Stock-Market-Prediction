@@ -1,3 +1,5 @@
+# DEPRECATED: Sports-specific feature. Use inversion.features.market_features instead.
+
 """
 league_stats.py — Estadísticas de liga calculadas dinámicamente desde datos históricos.
 

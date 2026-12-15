@@ -1,3 +1,5 @@
+# DEPRECATED: Sports-specific feature. Use inversion.features.market_features instead.
+
 """
 ElasticNet feature selection con validacion temporal (TimeSeriesSplit).
 

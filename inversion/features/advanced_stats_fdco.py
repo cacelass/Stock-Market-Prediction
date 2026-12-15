@@ -1,3 +1,5 @@
+# DEPRECATED: Sports-specific feature. Use inversion.features.market_features instead.
+
 """
 edgebet/features/advanced_stats_fdco.py
 Features from football-data.co.uk CSVs — zero external API needed.

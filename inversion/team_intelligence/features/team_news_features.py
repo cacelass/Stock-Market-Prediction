@@ -1,3 +1,5 @@
+# DEPRECATED: Sports-specific module. Use inversion.features.market_features for stock market data.
+
 """Feature generator for team intelligence data."""
 
 from __future__ import annotations

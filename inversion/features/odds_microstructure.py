@@ -1,3 +1,5 @@
+# DEPRECATED: Sports-specific feature. Use inversion.features.market_features instead.
+
 """edgebet/features/odds_microstructure.py
 
 Features de microestructura de mercado pre-partido a partir de los snapshots

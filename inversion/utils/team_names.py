@@ -1,3 +1,6 @@
+# DEPRECATED: Sports-specific team name normalization (Understat, football-data.co.uk).
+# Use inversion.features.market_features for stock market data.
+
 """Normalización unificada de nombres de equipos.
 
 Tres funciones con nombres distintos para tres propósitos distintos:

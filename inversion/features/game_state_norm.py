@@ -1,3 +1,5 @@
+# DEPRECATED: Sports-specific feature. Use inversion.features.market_features instead.
+
 """Game-State Normalization.
 
 Normalizes statistics (xG, shots, corners) by match context.

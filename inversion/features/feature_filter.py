@@ -1,3 +1,5 @@
+# DEPRECATED: Sports-specific feature. Use inversion.features.market_features instead.
+
 """Filtro de features: elimina las 130 features de ruido identificadas por feature selection.
 
 Basado en el análisis de importancia de LightGBM (reports/feature_selection_laliga2.json):

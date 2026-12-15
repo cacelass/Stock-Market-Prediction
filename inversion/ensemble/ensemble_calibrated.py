@@ -1,3 +1,6 @@
+# DEPRECATED: References to sports column names (home_goals, away_goals, etc.)
+# These are data column references from the edgebet pipeline.
+# For stock market data, replace with stock-specific columns.
 """Complete Ensemble with Uncertainty for Edgebet.
 
 Features:
@@ -270,12 +273,12 @@ def main() -> None:
     print("=" * 60)
 
     # Load data
-    df = pd.read_parquet("data/processed/matches_laliga_features.parquet")
+    df = pd.read_parquet("data/processed/metrics_sector_features.parquet")
     num_cols = [
         c for c in df.select_dtypes(include=[np.number]).columns
         if c not in [
-            "match_id", "sector_id", "season", "date",
-            "home_goals", "away_goals", "goals_home", "goals_away", "Div",
+            "asset_id", "sector_id", "date", "timestamp",
+            "return_actual", "return_expected", "volume", "volatility",
         ]
     ]
     pri = [c for c in num_cols if any(x in c for x in ["xg", "elo", "form", "market", "prob"])]
@@ -283,7 +286,7 @@ def main() -> None:
 
     X = np.nan_to_num(df[sel].values.astype(np.float32), nan=0.0)
     y = np.array(
-        [{"H": 2, "D": 1, "A": 0}[str(r)] for r in df["result"].values],
+        [{"H": 2, "D": 1, "A": 0}[str(r)] for r in df["signal"].values],
         dtype=np.int32,
     )
 

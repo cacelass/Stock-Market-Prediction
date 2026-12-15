@@ -1,3 +1,5 @@
+# DEPRECATED: Sports-specific feature. Use inversion.features.market_features instead.
+
 """Overreaction del mercado a la forma reciente (odds vs form).
 
 Referencia de la campaña literaria LIT-013:

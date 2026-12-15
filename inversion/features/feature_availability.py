@@ -1,3 +1,5 @@
+# DEPRECATED: Sports-specific feature. Use inversion.features.market_features instead.
+
 """
 edgebet/features/feature_availability.py — Contrato de disponibilidad temporal.
 
