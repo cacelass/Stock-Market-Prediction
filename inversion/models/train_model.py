@@ -4,10 +4,12 @@ from pathlib import Path
 from typing import Any
 
 import joblib
+import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.metrics import accuracy_score, classification_report, roc_auc_score
+from sklearn.model_selection import TimeSeriesSplit
 
 from inversion.features.build_features import fit_and_save_scaler
 from inversion.utils import paths
@@ -93,14 +95,18 @@ def train_calibrated_rf(
 ) -> CalibratedClassifierCV:
     """Train a RandomForest with isotonic probability calibration.
 
-    Calibration is done on the validation set via CalibratedClassifierCV.
-    This improves probability estimates without changing the decision boundary
-    of the base model.
+    Calibration uses temporal folds (``TimeSeriesSplit``) over the
+    training block followed, in chronological order, by the validation
+    block, so every calibration fold is fitted only on rows that precede
+    its test segment. This improves probability estimates without
+    changing the decision boundary of the base model.
 
     Parameters
     ----------
-    X_train, y_train : training data (used for the base RF)
-    X_val, y_val : validation data (used for calibration)
+    X_train, y_train : training data (earlier segment)
+    X_val, y_val : validation data chronologically after ``X_train``
+        (used for calibration; appended after the training block —
+        previously this block was passed but ignored)
     filename : optional save path
     random_state : seed
     params : hyperparameters for the base RF (defaults to same as train_rf)
@@ -127,8 +133,38 @@ def train_calibrated_rf(
         n_jobs=-1,
     )
 
-    calibrated = CalibratedClassifierCV(base_rf, method="isotonic", cv=5)
-    calibrated.fit(X_train, y_train)
+    # Temporal calibration: the validation block follows the training
+    # block in time (train_ticker(calibrated=True) carves it as the last
+    # 20% of the train block), so both are concatenated in that order and
+    # calibrated with expanding-window temporal folds. The previous
+    # cv=5 used shuffled/stratified folds — future rows leaking into
+    # past calibration folds — and ignored X_val/y_val entirely.
+    if X_val is None or len(X_val) == 0:
+        X_all, y_all = X_train, y_train
+    elif isinstance(X_train, pd.DataFrame) and isinstance(X_val, pd.DataFrame):
+        X_all = pd.concat([X_train, X_val], ignore_index=True)
+        y_all = (
+            pd.concat([y_train, y_val], ignore_index=True)
+            if isinstance(y_train, pd.Series) and isinstance(y_val, pd.Series)
+            else np.concatenate([np.asarray(y_train), np.asarray(y_val)])
+        )
+    else:
+        X_all = np.vstack([np.asarray(X_train), np.asarray(X_val)])
+        y_all = np.concatenate([np.asarray(y_train), np.asarray(y_val)])
+
+    # Keep the old 5-fold ensemble size when the data sustain it: a
+    # TimeSeriesSplit partitions the series into n_splits + 1 contiguous
+    # segments, so require >= 2 rows per segment and reduce n_splits
+    # (down to 2) for smaller datasets. Below 6 combined rows even
+    # TimeSeriesSplit(2) is not viable — documented fallback: cv=2.
+    n_samples = len(y_all)
+    n_splits = 5
+    while n_splits > 2 and n_samples < 2 * (n_splits + 1):
+        n_splits -= 1
+    cv: Any = TimeSeriesSplit(n_splits=n_splits) if n_samples >= 2 * (2 + 1) else 2
+
+    calibrated = CalibratedClassifierCV(base_rf, method="isotonic", cv=cv)
+    calibrated.fit(X_all, y_all)
 
     save_path = paths.MODEL_FILE if filename is None else paths.MODELS_DIR / filename
     save_path.parent.mkdir(parents=True, exist_ok=True)
