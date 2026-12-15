@@ -45254,3 +45254,147 @@ Reviewed abstract; RRQR latent factor order detection from autocovariances with 
 ```
 
 </details>
+
+## PAPER-0695 — Evaluate paper: Elastic Enhancement Factor: from Mesoscopic Systems to Macroscopic Analogous Devices
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 475 passed, 1 skipped, 4 warnings in 10.63s
+- **Cambios:** docs/knowledge/papers/1411.6211v3.md
+- **Decisiones:** Discard: nuclear/mesoscopic scattering factor, no market application in abstract for RF/VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; elastic enhancement factor RMT resonance scattering nuclei quantum billiards; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0634 — Evaluate paper: Banning short-haul flights and investing in high-speed railways for a sustainable future?
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 475 passed, 1 skipped, 4 warnings in 10.95s
+- **Cambios:** docs/knowledge/papers/2502.05192v1.md
+- **Decisiones:** Discard: transport LCA with no financial variable/method; 'investing' is public infrastructure, factor-investing tag is misclassification; no link to features/RF/sentiment/evaluation/risk/trading
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; LCA of Paris-Bordeaux HSR vs plane/coach/car, carbon payback 60y vs 10y with flight ban; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0655 — Evaluate paper: The Applications of Graph Theory to Investing
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 481 passed, 1 skipped, 4 warnings in 9.39s
+- **Cambios:** docs/knowledge/papers/1902.00786v1.md
+- **Decisiones:** Discard: paper's own timing test failed; portfolio selection not per-ticker prediction, 7 tickers make clique trivial, risk/portfolio_engine correlation limits + black_litterman covariance optimisation already dominate heuristic
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; correlation-matrix binary graph, largest clique as diversified portfolio, lagged price-shift timing fails to improve returns per paper itself; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0656 — Evaluate paper: Frozen Factor or Spectral Band? In LoRA, the Factor Matters More at Low Rank
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 481 passed, 1 skipped, 4 warnings in 9.92s
+- **Cambios:** docs/knowledge/papers/2610.06621v2.md
+- **Decisiones:** Discard: LLM LoRA ablation, 'factor' is matrix factor not factor investing; no LoRA/fine-tuning in inversion/ (grep empty), exaone_finance is sklearn MLP surrogate, sentiment is VADER lexicon, predictor is RF
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; LoRA MiCA/PiCa frozen A-vs-B factor x singular-band ablation at ranks 1-8 on LLM format/OpenBookQA/GSM8K tasks; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0570 — Evaluate paper: The Inelastic Market Hypothesis: A Microstructural Interpretation
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 481 passed, 1 skipped, 4 warnings in 9.43s
+- **Cambios:** docs/knowledge/papers/2108.00242v5.md
+- **Decisiones:** Discard: aggregate flow-impact theory with no 5-day predictive estimator; vol/turnover already RF features and project trades are not market-moving aggregate flows; verified pre-existing discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; IMH reconciled with Latent Liquidity Theory, multiplier M~unity rising with vol and falling with traded fraction; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0571 — Evaluate paper: High frequency market microstructure noise estimates and liquidity measures
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 488 passed, 1 skipped, 4 warnings in 9.59s
+- **Cambios:** docs/knowledge/papers/0906.1444v1.md
+- **Decisiones:** Discard: tick-frequency noise estimators irrecoverable from daily bars and irrelevant at 5-day horizon for highly liquid tickers; daily vol/liquidity features already present; verified pre-existing discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; HF tick econometrics separating fundamental vs microstructure noise, liquidity relation, common noise factor; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0696 — Evaluate paper: ChatGPT-based Investment Portfolio Selection
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 488 passed, 1 skipped, 4 warnings in 8.99s
+- **Cambios:** docs/knowledge/papers/2308.06260v1.md
+- **Decisiones:** Discard: LLM universe selection moot for fixed 7 tickers/no-LLM VADER pipeline, weighting already in risk/trading; hallucination/leakage risks
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ChatGPT S&P500 universe selection + quant portfolio optimization hybrid q-fin.PM; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0697 — Evaluate paper: Phase Space Factor for Two-Body Decay if One Product is a Stable Tachyon
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 488 passed, 1 skipped, 4 warnings in 8.81s
+- **Cambios:** docs/knowledge/papers/0801.1957v3.md
+- **Decisiones:** Discard: theoretical tachyon decay kinematics, no finance method applicable to RF/VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; two-body decay phase space stable tachyon Lorentz breaking hep-th; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0698 — Evaluate paper: Optimal Investment-Consumption-Insurance with Partial Information and Correlation Between Assets ...
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 488 passed, 1 skipped, 4 warnings in 8.74s
+- **Cambios:** docs/knowledge/papers/2304.11825v1.md
+- **Decisiones:** Discard: theoretical continuous-time filtering/control with insurance utility, no 5-day signal; daily regime/vol estimation already in regime/volatility modules
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; optimal investment-consumption-insurance partial information Zakai nonlinear filter HJB-BSDE CRRA; decision=discard; gate green
+```
+
+</details>

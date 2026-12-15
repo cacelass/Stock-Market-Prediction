@@ -1,13 +1,13 @@
 # Tarea actual
 
-**Feature:** PAPER-0695
+**Feature:** PAPER-0657
 **Estado:** in_progress
 **Iniciada:** 2026-12-15
 **Responsable:** implementer
 
 ## Objetivo
 
-Academic paper ingested for RAG/knowledge. arXiv 1411.6211v3; topic 'factor investing'; published 2014-11-23T08:46:28Z; authors Valentin V. Sokolov, Oleg V. Zhirov. Knowledge note: docs/knowledge/papers/1411.6211v3.md. Assess whether it adds value to the project.
+Academic paper ingested for RAG/knowledge. arXiv 1806.01223v1; topic 'factor investing'; published 2018-06-04T17:06:02Z; authors Matteo Brachetta, Claudia Ceci. Knowledge note: docs/knowledge/papers/1806.01223v1.md. Assess whether it adds value to the project.
 
 ## Criterios de aceptación
 
