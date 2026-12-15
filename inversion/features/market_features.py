@@ -185,3 +185,55 @@ def add_mean_reversion_features(
         half_life.loc[positive] = -np.log(2.0) / np.log(phi.loc[positive])
         out[f"mr_half_life_{w}d"] = half_life.clip(lower=1.0, upper=float(w))
     return out
+
+
+def add_expma_slope_features(
+    df: pd.DataFrame,
+    price_col: str = "close",
+    spans: tuple[int, ...] = (12, 26, 50),
+) -> pd.DataFrame:
+    """Trailing EXPMA trend-line level, tangent slope and rate of change.
+
+    Narrowed adaptation of Han et al. (2306.07928v1): the paper's Price
+    Portfolio Forecasting Model plots a long-term EXPMA trend line and uses
+    its tangent slope / rate of change to forecast direction. Only those
+    features are taken here — the mean-variance Monte Carlo allocation with
+    transaction costs is out of scope (this project classifies per-ticker
+    direction; allocation lives elsewhere). Default spans mirror the MACD
+    fast/slow EMAs (12/26) plus a long 50-bar trend line, to be validated
+    against the existing EMA/MACD/trend features and dropped if no lift.
+
+    Per span ``s`` (all trailing — bar ``t`` only uses data up to ``t``):
+
+    - ``expma_{s}``: EXPMA (EWMA) level of price.
+    - ``expma_slope_{s}``: 1-bar tangent slope ``expma - expma.shift(1)``.
+    - ``expma_slope_price_{s}``: slope normalized by price (relative slope).
+    - ``expma_slope_std_{s}``: slope normalized by the rolling std of price
+      over ``s`` bars (slope in vol units).
+    - ``expma_roc_{s}``: rate of change of the EXPMA over ``s`` bars,
+      ``(expma - expma.shift(s)) / expma.shift(s)``.
+
+    Zero denominators degrade to NaN (never inf), so warmup/flat segments
+    stay finite-safe for downstream models.
+    """
+    out = df.copy()
+    if price_col not in out.columns:
+        return out
+    p = pd.to_numeric(out[price_col], errors="coerce")
+    for s in spans:
+        expma = p.ewm(span=s).mean()
+        slope = expma.diff()
+        out[f"expma_{s}"] = expma
+        out[f"expma_slope_{s}"] = slope
+        out[f"expma_slope_price_{s}"] = (
+            slope / p.replace(0.0, np.nan)
+        ).replace([np.inf, -np.inf], np.nan)
+        rolling_std = p.rolling(s).std()
+        out[f"expma_slope_std_{s}"] = (
+            slope / rolling_std.replace(0.0, np.nan)
+        ).replace([np.inf, -np.inf], np.nan)
+        lagged = expma.shift(s)
+        out[f"expma_roc_{s}"] = (
+            (expma - lagged) / lagged.replace(0.0, np.nan)
+        ).replace([np.inf, -np.inf], np.nan)
+    return out
