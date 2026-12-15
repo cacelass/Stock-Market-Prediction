@@ -25,6 +25,7 @@ import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.preprocessing import StandardScaler
 
+from inversion.features.factor_rrqr import RRQRFactors
 from inversion.features.neutralization import neutralize_cross_section
 from inversion.models.train_model import available_feature_cols
 from inversion.utils import paths
@@ -59,9 +60,87 @@ def _artifact_paths() -> dict[str, Any]:
     }
 
 
+def _add_rrqr_features(pooled: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Añade features RRQR (brazo adopt-candidate del A/B de paneles) al pool.
+
+    Definición del ajuste (train-fit only, loadings congelados): el panel
+    ancho de retornos se construye desde la columna ``return`` del pool
+    (retorno diario ya calculado aguas arriba; ``close`` no viaja en el pool)
+    pivotada por (timestamp, ticker), y se descartan las fechas incompletas
+    —inner join: solo fechas presentes y finitas para TODOS los tickers—.
+    ``RRQRFactors`` (defaults del módulo) se ajusta únicamente sobre el
+    primer bloque cronológico de esas fechas completas: las primeras
+    ``int(n_fechas_completas * TRAIN_CUTOFF_FRAC)``. El split de
+    ``train_and_save`` es por filas (80% tras ordenar por timestamp, puede
+    cortar a mitad de una fecha); este corte por fechas difiere de él como
+    mucho en el redondeo de una fecha, y garantiza que ninguna fila de
+    test comparte fecha con el ajuste. El transform se aplica congelado a
+    todas las fechas completas, pasadas y futuras.
+
+    Columnas añadidas (las mismas que el brazo RRQR del A/B): las
+    market-wide ``rrqr_factor_{j}`` y, por fila, ``rrqr_common`` /
+    ``rrqr_residual`` con los valores de ``rrqr_common__{ticker propio}`` /
+    ``rrqr_residual__{ticker propio}`` del ``transform`` para esa fila.
+    Las filas en fechas incompletas se conservan con NaN en estas columnas
+    (nº de filas intacto).
+
+    Degradación con gracia: si no hay columna ``return``, hay <2 tickers,
+    el bloque de train no supera las filas que exige ``fit`` (>2 con los
+    lags por defecto) o el rango elegido es 0, devuelve el pool intacto y
+    un status declarado ``skipped:<motivo>`` en el dict de info (que
+    ``load_pooled`` deja en ``df.attrs``). Éxito: ``included`` + rango y
+    fecha de corte del ajuste.
+    """
+    skipped: dict[str, Any] = {"rrqr_rank": 0, "rrqr_train_cutoff": None}
+    if "return" not in pooled.columns:
+        return pooled, {**skipped, "rrqr_status": "skipped:missing_return_column"}
+    tickers = sorted(pooled["ticker"].unique().tolist())
+    if len(tickers) < 2:
+        return pooled, {**skipped, "rrqr_status": "skipped:single_ticker"}
+
+    wide = pooled.pivot_table(index="timestamp", columns="ticker", values="return", aggfunc="first").reindex(columns=tickers)
+    complete = wide.dropna().sort_index()
+    n_train = int(len(complete) * TRAIN_CUTOFF_FRAC)
+    if n_train <= 2:
+        return pooled, {**skipped, "rrqr_status": "skipped:too_few_train_rows"}
+
+    estimator = RRQRFactors().fit(complete.iloc[:n_train])  # type: ignore[no-untyped-call]
+    cutoff = pd.Timestamp(complete.index[n_train - 1])
+    if estimator.rank_ == 0:
+        return pooled, {
+            "rrqr_status": "skipped:rank_zero",
+            "rrqr_rank": 0,
+            "rrqr_train_cutoff": cutoff.isoformat(),
+        }
+
+    transformed = estimator.transform(complete)
+    out = pooled.copy()
+    ts = out["timestamp"]
+    factor_cols = [c for c in transformed.columns if c.startswith("rrqr_factor_")]
+    for col in factor_cols:
+        out[col] = ts.map(transformed[col]).to_numpy()
+    common_col = pd.Series(np.nan, index=out.index, dtype=float)
+    residual_col = pd.Series(np.nan, index=out.index, dtype=float)
+    for ticker in tickers:
+        mask = (out["ticker"] == ticker).to_numpy()
+        dates_t = ts[mask]
+        if f"rrqr_common__{ticker}" in transformed.columns:
+            common_col.loc[mask] = dates_t.map(transformed[f"rrqr_common__{ticker}"]).to_numpy()
+        residual_col.loc[mask] = dates_t.map(transformed[f"rrqr_residual__{ticker}"]).to_numpy()
+    out["rrqr_common"] = common_col.to_numpy()
+    out["rrqr_residual"] = residual_col.to_numpy()
+    info = {
+        "rrqr_status": "included",
+        "rrqr_rank": int(estimator.rank_),
+        "rrqr_train_cutoff": cutoff.isoformat(),
+    }
+    return out, info
+
+
 def load_pooled(
     neutralize: bool = False,
     neutralize_method: str = "demean",
+    include_rrqr: bool = False,
 ) -> pd.DataFrame:
     """Pool de todos los tickers con features scale-free + one-hot de ticker.
 
@@ -71,6 +150,12 @@ def load_pooled(
     cada feature neutralizadas contra la cross-section del mismo día
     (``inversion/features/neutralization.py``); las columnas originales se
     conservan. Por defecto ``False``: comportamiento idéntico al previo.
+
+    Con ``include_rrqr=True`` se añaden las features RRQR del A/B de
+    paneles (ver ``_add_rrqr_features``: ajuste solo en el primer bloque
+    cronológico); entran en ``global_feature_cols`` como las ``*_neut``.
+    El resultado lleva ``rrqr_status``/``rrqr_rank``/``rrqr_train_cutoff``
+    en ``attrs``. Por defecto ``False``: comportamiento idéntico al previo.
     """
     frames = []
     for csv in sorted(paths.INTERIM_DATA_DIR.glob("features_*_ml_ready.csv")):
@@ -93,8 +178,14 @@ def load_pooled(
             ticker_col="ticker",
             method=neutralize_method,
         )
+    rrqr_info: dict[str, Any] | None = None
+    if include_rrqr:
+        pooled, rrqr_info = _add_rrqr_features(pooled)
     dummies = pd.get_dummies(pooled["ticker"], prefix="tkr", drop_first=True).astype(int)
-    return pd.concat([pooled, dummies], axis=1).sort_values("timestamp").reset_index(drop=True)
+    out = pd.concat([pooled, dummies], axis=1).sort_values("timestamp").reset_index(drop=True)
+    if rrqr_info is not None:
+        out.attrs.update(rrqr_info)
+    return out
 
 
 def global_feature_cols(df: pd.DataFrame) -> list[str]:
@@ -119,6 +210,7 @@ def _derive_routing(individual_wf_csv: pd.DataFrame, pooled_cmp_csv: pd.DataFram
 def train_and_save(
     neutralize: bool = False,
     neutralize_method: str = "demean",
+    include_rrqr: bool = False,
 ) -> dict[str, Any]:
     """Entrena el modelo global, guarda artefactos y deriva el routing.
 
@@ -130,8 +222,13 @@ def train_and_save(
     (PAPER-0632); por defecto no neutraliza y el entrenamiento es el previo.
     La lista de features guardada (``global_features_GLOBAL.json``) deja
     constancia de si el modelo lleva las columnas ``*_neut``.
+
+    ``include_rrqr`` se propaga igual (ver ``_add_rrqr_features``); por
+    defecto no añade nada. El ``rrqr_status`` ("included", "skipped:<motivo>"
+    o "not_requested") queda en el routing guardado y en el retorno.
     """
-    pooled = load_pooled(neutralize=neutralize, neutralize_method=neutralize_method)
+    pooled = load_pooled(neutralize=neutralize, neutralize_method=neutralize_method, include_rrqr=include_rrqr)
+    rrqr_status = str(pooled.attrs.get("rrqr_status", "not_requested"))
     cols = global_feature_cols(pooled)
     X, y = pooled[cols], pooled["target"]
     split = int(len(X) * TRAIN_CUTOFF_FRAC)
@@ -169,6 +266,8 @@ def train_and_save(
                 "regla": "ticker→GLOBAL si wf_auc individual < umbral y el pool le gana",
                 "routing": routing,
                 "params": POOLED_PARAMS,
+                "include_rrqr": include_rrqr,
+                "rrqr_status": rrqr_status,
                 "test_metrics_cutoff80": test_metrics,
                 "n_train": int(split),
                 "n_test": int(len(X) - split),
@@ -179,7 +278,7 @@ def train_and_save(
     )
     print(f"   ✔ GLOBAL entrenado ({split:,} filas, {len(cols)} features): test acc={test_metrics['accuracy']} auc={test_metrics['auc']}")
     print(f"   ✔ Routing: {routing or '— (nadie desviado al pool)'} → {artifacts['routing'].name}")
-    return {"routing": routing, "metrics": test_metrics}
+    return {"routing": routing, "metrics": test_metrics, "rrqr_status": rrqr_status}
 
 
 def global_artifacts_available() -> bool:
