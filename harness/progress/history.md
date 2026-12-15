@@ -45062,3 +45062,131 @@ Reviewed abstract; scale factor duality conformal cyclic cosmology dilaton gravi
 ```
 
 </details>
+
+## PAPER-0692 — Evaluate paper: Crosswashing in Sustainable Investing: Unveiling Strategic Practices Impacting ESG Scores
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 9.34s
+- **Cambios:** docs/knowledge/papers/2407.00751v1.md
+- **Decisiones:** Discard: ESG score manipulation concept/regulation, no ESG features or 5-day return signal for RF/VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ESG crosswashing MCDM sustainable investing econ.GN; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0674 — Evaluate paper: Nucleon Form Factors '99
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 9.85s
+- **Cambios:** docs/knowledge/papers/hep-ph_9909468v1.md
+- **Decisiones:** Discard: nucleon form factors != financial factors; no application to RF/VADER/features/evaluation/backtest/risk/rl/trading
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; nucleon form factors review hep-ph/QCD; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0675 — Evaluate paper: Investment Timing and Technological Breakthroughs
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 10.20s
+- **Cambios:** docs/knowledge/papers/2106.05112v1.md
+- **Decisiones:** Discard: corporate capex optimal stopping, no estimable price/return method; trading signals already probability-threshold based, historic-max proxied by rolling features; nothing for RF/VADER/evaluation/backtest/risk/rl
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; firm optimal investment timing vs technological breakthrough real-options theory; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0676 — Evaluate paper: Collectivised Pension Investment with Homogeneous Epstein-Zin Preferences
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 475 passed, 1 skipped, 4 warnings in 9.46s
+- **Cambios:** docs/knowledge/papers/1911.10047v1.md
+- **Decisiones:** Discard: pension/mortality/consumption setting absent from discrete 5-day trading pipeline; risk sizing already in risk/ Kelly etc; nothing for RF/VADER/features/evaluation/backtest/rl/trading
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; collectivised pension optimal investment-consumption Epstein-Zin Black-Scholes; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0569 — Evaluate paper: Evolution of Market Microstructure in the Age of AI
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 475 passed, 1 skipped, 4 warnings in 9.32s
+- **Cambios:** docs/knowledge/papers/2609.33058v1.md
+- **Decisiones:** Discard: descriptive market-design survey with no forecasting method; project consumes daily equity data in RF pipeline and designs no venue/auction/protocol; verified pre-existing discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey of microstructure design evolution floor->LOB/HFT->auctions/AMM/MEV->AI resource agents; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0677 — Evaluate paper: Navigating Uncertainty in ESG Investing
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 475 passed, 1 skipped, 4 warnings in 9.11s
+- **Cambios:** docs/knowledge/papers/2310.02163v3.md
+- **Decisiones:** Discard: RL exists in inversion/rl (drl_trading/advanced_dqn, price-only educational) and trading/, but no ESG scores/data/objective in inversion/ (grep none) and paper optimizes ESG+return portfolios for investor profiles, not RF >2%/5d classifier with VADER features
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; ESG uncertainty ensembles + ESG RL portfolio + Double-Mean-Variance + ESG CAPM; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0693 — Evaluate paper: On the optimal investment-consumption and life insurance selection problem with an external stoch...
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 475 passed, 1 skipped, 4 warnings in 9.39s
+- **Cambios:** docs/knowledge/papers/1808.04608v1.md
+- **Decisiones:** Discard: theoretical utility optimal control with insurance/consumption, no 5-day predictive signal; risk sizing already via Kelly/portfolio modules
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; optimal investment-consumption life insurance stochastic control maximum principle jump-diffusion; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0700 — Evaluate paper: How important is choice of the scaling factor in standardizing citations?
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 475 passed, 1 skipped, 4 warnings in 9.44s
+- **Cambios:** docs/knowledge/papers/1810.13288v1.md
+- **Decisiones:** Discard confirmed: cited-only mean denominator for non-negative citation counts has no analogue for signed returns/VADER scores; RF in train_model.py is invariant to monotonic per-feature scaling, and build_features.py already provides train-fit Standard/MinMax/Robust scalers (preprocess_data/fit_and_save_scaler) - paper adds no scaler, feature or evaluation for >2%-in-5d target in features/sentiment/evaluation/backtest/risk/rl/trading
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Bibliometric sensitivity of researcher rankings to citation scaling factor (mean of cited-only) in Italy 2004-2008; decision=discard; gate green
+```
+
+</details>
