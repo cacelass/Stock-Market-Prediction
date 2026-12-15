@@ -164,4 +164,106 @@ def validate_no_lookahead(
     return {"ok": True, "n_periods": int(len(results)), "violations": []}
 
 
-__all__ = ["walk_forward_validate", "summarize", "validate_no_lookahead"]
+def evaluate_feature_adoption(
+    baseline_scores,
+    candidate_scores,
+    *,
+    min_mean_delta: float = 0.0,
+    max_worst_fold_drop: float = 0.0,
+    min_periods: int = 3,
+    rationale: str | None = None,
+) -> dict:
+    """Gate for adopting a new feature, disciplined by paired OOS folds.
+
+    Adapted from Huang & Fan (arXiv 2603.14288v2): the self-evolving LLM
+    factor engine does not transfer to this project, but its anti-snooping
+    discipline does — no feature enters train/walk-forward usage on
+    in-sample importance alone. The candidate (with the feature) must beat
+    the baseline (without it) out-of-sample on the *same* walk-forward
+    folds, must not collapse on its worst fold, and must carry an explicit
+    economic rationale.
+
+    This is a gate only: the caller runs walk-forward validation (e.g.
+    ``walk_forward_validate``) for baseline and candidate and passes the
+    per-period scores here. It trains nothing and changes no training code.
+
+    Paired comparison: ``baseline_scores[i]`` and ``candidate_scores[i]``
+    must come from the same fold. Pairs where either score is non-finite
+    (NaN/inf) are dropped before computing deltas; mismatched lengths raise
+    ``ValueError``.
+
+    Adoption requires all of:
+    - ``n_periods`` (finite pairs) >= ``min_periods``
+    - mean delta > 0 and >= ``min_mean_delta``
+    - worst-fold delta >= ``-max_worst_fold_drop``
+    - ``rationale`` is a non-empty string (missing rationale caps the
+      verdict at reject, with the reason recorded)
+
+    Returns a dict with ``verdict`` (``"adopt"``/``"reject"``), ``adopt``
+    (bool), ``deltas``/``per_period_deltas``, ``mean_delta``,
+    ``median_delta``, ``worst_fold_delta``, ``n_periods``,
+    ``n_dropped_nonfinite``, the stripped ``rationale`` (or ``None``), and
+    ``reasons`` (empty on adopt; every failed gate on reject).
+    """
+    if min_periods < 1:
+        raise ValueError(f"min_periods must be >= 1, got {min_periods!r}")
+    if max_worst_fold_drop < 0 or not np.isfinite(max_worst_fold_drop):
+        raise ValueError(f"max_worst_fold_drop must be a finite number >= 0, got {max_worst_fold_drop!r}")
+    if not np.isfinite(min_mean_delta):
+        raise ValueError(f"min_mean_delta must be finite, got {min_mean_delta!r}")
+
+    baseline = np.asarray(baseline_scores, dtype=float)
+    candidate = np.asarray(candidate_scores, dtype=float)
+    if baseline.ndim != 1 or candidate.ndim != 1:
+        raise ValueError("baseline_scores and candidate_scores must be 1-D per-period scores")
+    if len(baseline) != len(candidate):
+        raise ValueError(f"baseline_scores and candidate_scores must have the same length (paired per-period scores), got {len(baseline)} != {len(candidate)}")
+
+    finite = np.isfinite(baseline) & np.isfinite(candidate)
+    deltas_arr = candidate[finite] - baseline[finite]
+    n_periods = int(len(deltas_arr))
+    n_dropped = int(len(baseline) - n_periods)
+    deltas = [float(d) for d in deltas_arr]
+
+    mean_delta = float(np.mean(deltas_arr)) if n_periods else None
+    median_delta = float(np.median(deltas_arr)) if n_periods else None
+    worst_fold_delta = float(np.min(deltas_arr)) if n_periods else None
+
+    clean_rationale = rationale.strip() if isinstance(rationale, str) and rationale.strip() else None
+
+    reasons: list[str] = []
+    if n_periods < min_periods:
+        reasons.append(f"insufficient paired periods: n_periods={n_periods} < min_periods={min_periods}")
+    if n_periods:
+        if mean_delta <= 0:
+            reasons.append(f"no positive mean out-of-sample delta: mean_delta={mean_delta}")
+        elif mean_delta < min_mean_delta:
+            reasons.append(f"mean delta {mean_delta} below min_mean_delta={min_mean_delta}")
+        if worst_fold_delta < -max_worst_fold_drop:
+            reasons.append(f"worst fold delta {worst_fold_delta} drops more than max_worst_fold_drop={max_worst_fold_drop}")
+    if clean_rationale is None:
+        reasons.append("missing economic rationale: adoption requires a non-empty rationale")
+
+    adopt = not reasons
+    return {
+        "verdict": "adopt" if adopt else "reject",
+        "adopt": adopt,
+        "deltas": deltas,
+        "per_period_deltas": deltas,
+        "mean_delta": mean_delta,
+        "median_delta": median_delta,
+        "worst_fold_delta": worst_fold_delta,
+        "worst_delta": worst_fold_delta,
+        "n_periods": n_periods,
+        "n_dropped_nonfinite": n_dropped,
+        "rationale": clean_rationale,
+        "reasons": reasons,
+    }
+
+
+__all__ = [
+    "walk_forward_validate",
+    "summarize",
+    "validate_no_lookahead",
+    "evaluate_feature_adoption",
+]
