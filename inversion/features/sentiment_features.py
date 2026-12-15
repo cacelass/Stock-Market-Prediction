@@ -281,3 +281,344 @@ def add_emotion_features(
         else:
             out[c] = 0.0
     return out
+
+
+# --- Co-mention centrality (PAPER-0402, arXiv 1406.7752v2) -------------------
+# EXPLORATORY / low-priority candidate features only. The paper builds bank
+# networks from news co-occurrences and ranks nodes by information centrality
+# as a systemic-risk/discourse descriptor — NOT as a directional predictor.
+# Nothing here is wired into training defaults (constants.FEATURE_COLS /
+# SENTIMENT_COLS); screen any column in walk-forward before promotion. With
+# only 7 nodes centrality is sparse/near-degenerate, so expected value is low.
+
+DEFAULT_COMENTION_TICKERS = ("AAPL", "MSFT", "GOOGL", "AMZN", "META", "TSLA", "NVDA")
+
+# Company-name aliases so real headlines ("Apple earnings") count as mentions
+# of the ticker, not only bare symbols. Keys/values are matched case-insensitively
+# on word boundaries.
+_COMENTION_ALIASES = {
+    "AAPL": ("apple",),
+    "MSFT": ("microsoft",),
+    "GOOGL": ("google", "alphabet"),
+    "AMZN": ("amazon",),
+    "META": ("meta", "facebook"),
+    "TSLA": ("tesla",),
+    "NVDA": ("nvidia",),
+}
+
+
+def _extract_comention_articles(
+    news_df: Optional[pd.DataFrame],
+    tickers: tuple[str, ...],
+    *,
+    date_col: str,
+    text_col: str,
+    ticker_col: str,
+) -> list[tuple[pd.Timestamp, frozenset[int]]]:
+    """Collapse news rows into articles -> (day, frozenset[ticker indices]).
+
+    Mentions per article = tickers found in the text (symbol or company alias,
+    word-boundary, case-insensitive) UNION the row's ``ticker_col`` value.
+    Rows describing the same article (same ``article_id``/``url`` if present,
+    else identical normalized text on the same day — e.g. the per-ticker
+    duplicates produced by per-ticker fetching) are merged so an article is
+    counted once. Rows with an unparseable day or no recognized mention are
+    dropped.
+    """
+    import re
+
+    if news_df is None or news_df.empty:
+        return []
+    day_source = next(
+        (c for c in (date_col, "fecha", "day", "timestamp") if c in news_df.columns),
+        None,
+    )
+    if day_source is None:
+        return []
+    days = _to_naive_day(news_df[day_source])
+
+    if text_col in news_df.columns:
+        texts = news_df[text_col]
+    elif "titulo" in news_df.columns:
+        texts = news_df["titulo"].fillna("").astype(str)
+        if "cuerpo" in news_df.columns:
+            texts = texts + " " + news_df["cuerpo"].fillna("").astype(str)
+    elif "cuerpo" in news_df.columns:
+        texts = news_df["cuerpo"]
+    else:
+        texts = pd.Series([""] * len(news_df), index=news_df.index)
+
+    ticker_values = (
+        news_df[ticker_col].tolist() if ticker_col in news_df.columns else [None] * len(news_df)
+    )
+    id_col = next((c for c in ("article_id", "url") if c in news_df.columns), None)
+    id_values = news_df[id_col].tolist() if id_col is not None else [None] * len(news_df)
+
+    patterns = []
+    for ticker in tickers:
+        alts = [re.escape(ticker)] + [
+            re.escape(a) for a in _COMENTION_ALIASES.get(ticker, ()) if a.upper() != ticker
+        ]
+        patterns.append(re.compile(r"\b(?:" + "|".join(alts) + r")\b", re.IGNORECASE))
+    ticker_index = {t: i for i, t in enumerate(tickers)}
+
+    articles: dict[object, list] = {}
+    for pos, (day, raw_text, raw_ticker, raw_id) in enumerate(
+        zip(days.tolist(), texts.tolist(), ticker_values, id_values)
+    ):
+        if pd.isna(day):
+            continue
+        text = "" if raw_text is None or (isinstance(raw_text, float) and pd.isna(raw_text)) else str(raw_text)
+        mentions: set[int] = {i for i, pat in enumerate(patterns) if pat.search(text)}
+        if raw_ticker is not None and not (isinstance(raw_ticker, float) and pd.isna(raw_ticker)):
+            idx = ticker_index.get(str(raw_ticker).strip().upper())
+            if idx is not None:
+                mentions.add(idx)
+        if not mentions:
+            continue
+        if id_col is not None and raw_id is not None and not (
+            isinstance(raw_id, float) and pd.isna(raw_id)
+        ):
+            key: object = ("id", id_col, str(raw_id))
+        elif " ".join(text.lower().split()):
+            key = ("text", day, " ".join(text.lower().split()))
+        else:
+            key = ("row", pos)
+        if key in articles:
+            articles[key][1] |= mentions
+            articles[key][0] = min(articles[key][0], day)
+        else:
+            articles[key] = [day, set(mentions)]
+    return [(day, frozenset(idxs)) for day, idxs in articles.values() if idxs]
+
+
+def _daily_comention_counts(
+    articles: list[tuple[pd.Timestamp, frozenset[int]]], n_tickers: int
+) -> tuple[pd.DatetimeIndex, np.ndarray, np.ndarray]:
+    """Per-day mention counts and symmetric co-mention matrices, days sorted."""
+    days = sorted({day for day, _ in articles})
+    day_pos = {d: i for i, d in enumerate(days)}
+    mentions = np.zeros((len(days), n_tickers), dtype=float)
+    co = np.zeros((len(days), n_tickers, n_tickers), dtype=float)
+    for day, idxs in articles:
+        row = day_pos[day]
+        ordered = sorted(idxs)
+        for i in ordered:
+            mentions[row, i] += 1.0
+        for a_pos, i in enumerate(ordered):
+            for j in ordered[a_pos + 1 :]:
+                co[row, i, j] += 1.0
+                co[row, j, i] += 1.0
+    return pd.DatetimeIndex(days), mentions, co
+
+
+def _information_centrality(weights: np.ndarray) -> np.ndarray:
+    """Stephenson-Zelen information centrality of a weighted undirected graph.
+
+    Equivalent to current-flow closeness: ``(m-1) / sum_j R_ij`` over the
+    node's connected component (``R`` = effective resistance from the
+    Laplacian pseudoinverse), scaled by ``(m-1)/(n-1)`` so small components
+    rank below a fully connected hub. Isolated nodes score 0. Result in [0, 1].
+    """
+    n = weights.shape[0]
+    scores = np.zeros(n, dtype=float)
+    if n <= 1 or float(weights.sum()) <= 0.0:
+        return scores
+    visited: set[int] = set()
+    for start in range(n):
+        if start in visited:
+            continue
+        component, stack = [], [start]
+        visited.add(start)
+        while stack:
+            node = stack.pop()
+            component.append(node)
+            for neighbour in np.flatnonzero(weights[node] > 0):
+                neighbour = int(neighbour)
+                if neighbour not in visited:
+                    visited.add(neighbour)
+                    stack.append(neighbour)
+        m = len(component)
+        if m < 2:
+            continue
+        sub = weights[np.ix_(component, component)]
+        laplacian = np.diag(sub.sum(axis=1)) - sub
+        lap_plus = np.linalg.pinv(laplacian, hermitian=True)
+        diag = np.diag(lap_plus)
+        resistance = np.maximum(diag[:, None] + diag[None, :] - 2.0 * lap_plus, 0.0)
+        sums = resistance.sum(axis=1)
+        closeness = np.divide(m - 1, sums, out=np.zeros(m), where=sums > 0)
+        scores[component] = closeness * ((m - 1) / (n - 1))
+    return np.clip(scores, 0.0, 1.0)
+
+
+def _comention_arrays_for_days(
+    articles: list[tuple[pd.Timestamp, frozenset[int]]],
+    tickers: tuple[str, ...],
+    target_days: pd.DatetimeIndex,
+    window_days: Optional[int],
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """(information centrality, degree, mention count) per target day x ticker.
+
+    Past-only: the window for day ``t`` is ``(t - window_days, t]`` (expanding
+    from the first article when ``window_days is None``), so news strictly
+    after ``t`` can never change the values at or before ``t``.
+    """
+    n = len(tickers)
+    info = np.zeros((len(target_days), n), dtype=float)
+    degree = np.zeros((len(target_days), n), dtype=float)
+    counts = np.zeros((len(target_days), n), dtype=float)
+    if not articles or len(target_days) == 0 or n == 0:
+        return info, degree, counts
+    days, mention_daily, co_daily = _daily_comention_counts(articles, n)
+    mention_prefix = np.vstack([np.zeros((1, n)), np.cumsum(mention_daily, axis=0)])
+    co_prefix = np.vstack([np.zeros((1, n, n)), np.cumsum(co_daily, axis=0)])
+    for row, day in enumerate(target_days):
+        hi = int(days.searchsorted(day, side="right"))
+        if window_days is None:
+            lo = 0
+        else:
+            lo = int(days.searchsorted(day - pd.Timedelta(days=window_days), side="right"))
+        if hi <= lo:
+            continue
+        counts[row] = mention_prefix[hi] - mention_prefix[lo]
+        weights = co_prefix[hi] - co_prefix[lo]
+        weights = 0.5 * (weights + weights.T)
+        info[row] = _information_centrality(weights)
+        strength = weights.sum(axis=1)
+        if strength.max() > 0:
+            degree[row] = strength / strength.max()
+    return info, degree, counts
+
+
+def _check_window_days(window_days: Optional[int]) -> None:
+    if window_days is not None and window_days <= 0:
+        raise ValueError("window_days must be a positive int or None")
+
+
+def compute_comention_centrality(
+    news_df: Optional[pd.DataFrame],
+    tickers: tuple[str, ...] = DEFAULT_COMENTION_TICKERS,
+    window_days: Optional[int] = 20,
+    date_col: str = "date",
+    text_col: str = "text",
+    ticker_col: str = "ticker",
+) -> pd.DataFrame:
+    """Long per-(day, ticker) co-mention centrality frame from raw news.
+
+    Exploratory candidate features (arXiv 1406.7752v2 adaptation — see the
+    section banner above); NOT wired into training defaults. One row per
+    (news day, ticker) for every ticker in ``tickers`` (zeros included), with
+    centrality computed over the trailing ``window_days`` calendar days
+    including that day (past-only; ``None`` = expanding). Missing/empty news
+    yields an empty frame with the same columns instead of raising.
+
+    Columns: ``date_col``, ``ticker_col``, ``comention_centrality``
+    (information centrality, [0,1]), ``comention_degree`` (weighted strength
+    normalized by the day's max), ``comention_mention_count`` (articles in
+    the window mentioning the ticker).
+    """
+    _check_window_days(window_days)
+    tickers = tuple(dict.fromkeys(str(t).strip().upper() for t in tickers if str(t).strip()))
+    cols = [date_col, ticker_col, "comention_centrality", "comention_degree", "comention_mention_count"]
+    articles = _extract_comention_articles(news_df, tickers, date_col=date_col, text_col=text_col, ticker_col=ticker_col)
+    if not articles or not tickers:
+        return pd.DataFrame(columns=cols)
+    days = pd.DatetimeIndex(sorted({day for day, _ in articles}))
+    info, degree, counts = _comention_arrays_for_days(articles, tickers, days, window_days)
+    n = len(tickers)
+    return pd.DataFrame(
+        {
+            date_col: np.repeat(days.values, n),
+            ticker_col: np.tile(np.asarray(tickers, dtype=object), len(days)),
+            "comention_centrality": info.ravel(),
+            "comention_degree": degree.ravel(),
+            "comention_mention_count": counts.ravel(),
+        }
+    )
+
+
+def add_comention_centrality_features(
+    df: pd.DataFrame,
+    news_df: Optional[pd.DataFrame] = None,
+    tickers: tuple[str, ...] = DEFAULT_COMENTION_TICKERS,
+    window_days: Optional[int] = 20,
+    date_col: str = "date",
+    text_col: str = "text",
+    ticker_col: str = "ticker",
+) -> pd.DataFrame:
+    """Add rolling co-mention centrality features to a frame (exploratory).
+
+    Adaptation of arXiv 1406.7752v2 (bank networks from news co-occurrences +
+    information centrality): the co-mention graph is built from the raw news
+    corpus BEFORE per-ticker VADER aggregation, and each day's centrality
+    uses only news up to that day (trailing ``window_days`` window, current
+    day included; ``None`` = expanding). Exploratory/low-priority candidate
+    features only — screen in walk-forward before any promotion; do not add
+    to training defaults.
+
+    Two modes:
+
+    - Merge mode (``news_df`` given): ``df`` is a price/panel frame. If it
+      has ``ticker_col``, each row gets its own ticker's values in columns
+      ``comention_centrality``, ``comention_degree``,
+      ``comention_mention_count``. Without a ticker column, wide per-ticker
+      columns ``comention_centrality_<TICKER>`` (and ``_degree_`` /
+      ``_mention_count_`` variants) are added instead.
+    - Standalone mode (``news_df is None`` and ``df`` itself looks like news:
+      has the text and date columns): returns
+      :func:`compute_comention_centrality` for ``df``.
+
+    Missing/empty news (or a missing date column in ``df``) adds zero-filled
+    columns rather than raising.
+    """
+    _check_window_days(window_days)
+    tickers = tuple(dict.fromkeys(str(t).strip().upper() for t in tickers if str(t).strip()))
+    if news_df is None and (text_col in df.columns or "titulo" in df.columns) and (
+        date_col in df.columns or "fecha" in df.columns
+    ):
+        return compute_comention_centrality(
+            df, tickers=tickers, window_days=window_days,
+            date_col=date_col, text_col=text_col, ticker_col=ticker_col,
+        )
+
+    out = df.copy()
+    n_rows = len(out)
+    n = len(tickers)
+    info = np.zeros((n_rows, n), dtype=float)
+    degree = np.zeros((n_rows, n), dtype=float)
+    counts = np.zeros((n_rows, n), dtype=float)
+
+    articles = _extract_comention_articles(
+        news_df, tickers, date_col=date_col, text_col=text_col, ticker_col=ticker_col
+    )
+    day_col_out = next((c for c in (date_col, "fecha") if c in out.columns), None)
+    if articles and day_col_out is not None and n_rows > 0:
+        target = _to_naive_day(out[day_col_out])
+        unique_days = pd.DatetimeIndex(sorted({d for d in target.tolist() if not pd.isna(d)}))
+        u_info, u_degree, u_counts = _comention_arrays_for_days(articles, tickers, unique_days, window_days)
+        day_pos = {d: i for i, d in enumerate(unique_days)}
+        row_source = np.array([day_pos.get(d, -1) for d in target.tolist()], dtype=int)
+        valid = row_source >= 0
+        if valid.any():
+            info[valid] = u_info[row_source[valid]]
+            degree[valid] = u_degree[row_source[valid]]
+            counts[valid] = u_counts[row_source[valid]]
+
+    if ticker_col in out.columns:
+        ticker_index = {t: i for i, t in enumerate(tickers)}
+        row_ticker = (
+            out[ticker_col].astype(str).str.strip().str.upper().map(ticker_index)
+        )
+        known = row_ticker.notna().to_numpy()
+        col_pos = row_ticker.fillna(0).astype(int).to_numpy()
+        rows = np.arange(n_rows)
+        out["comention_centrality"] = np.where(known, info[rows, col_pos], 0.0)
+        out["comention_degree"] = np.where(known, degree[rows, col_pos], 0.0)
+        out["comention_mention_count"] = np.where(known, counts[rows, col_pos], 0.0)
+    else:
+        for j, ticker in enumerate(tickers):
+            out[f"comention_centrality_{ticker}"] = info[:, j]
+            out[f"comention_degree_{ticker}"] = degree[:, j]
+            out[f"comention_mention_count_{ticker}"] = counts[:, j]
+    return out
