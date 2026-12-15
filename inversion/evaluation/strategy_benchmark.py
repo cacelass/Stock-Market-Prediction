@@ -203,3 +203,110 @@ def timing_expected_value(
         raise ValueError("avg_win debe ser > 0 y avg_loss >= 0")
     return float(hit_rate * avg_win - (1.0 - hit_rate) * avg_loss - cost_per_trade)
 
+
+def _validated_equity(equity: pd.Series) -> pd.Series:
+    """Equity como float, sin NaN; exige valores estrictamente positivos."""
+    s = pd.Series(equity, dtype=float).dropna()
+    if (s <= 0).any():
+        raise ValueError("la curva de equity debe ser estrictamente positiva")
+    return s
+
+
+def drawdown_series(equity: pd.Series) -> pd.Series:
+    """Drawdown (<= 0) de una curva de equity frente a su máximo histórico.
+
+    ``dd_t = equity_t / max_{s<=t}(equity_s) - 1``; vale 0 en cada máximo.
+    Se descartan los NaN. Una entrada vacía devuelve una serie vacía.
+    Lanza ``ValueError`` si algún valor de equity es <= 0.
+    """
+    s = _validated_equity(equity)
+    if s.empty:
+        return pd.Series(dtype=float, index=s.index)
+    return s / s.cummax() - 1.0
+
+
+def max_drawdown(equity: pd.Series) -> float:
+    """Máximo drawdown como fracción positiva (0.20 equivale a un -20 %).
+
+    Un solo punto devuelve 0.0 (aún no se ha observado caída). Lanza
+    ``ValueError`` si la equity está vacía (tras descartar NaN) o tiene
+    valores <= 0.
+    """
+    s = _validated_equity(equity)
+    if s.empty:
+        raise ValueError("equity vacío: no hay drawdown que calcular")
+    return float(-drawdown_series(s).min())
+
+
+def _annualized_return(s: pd.Series, periods_per_year: float) -> float:
+    """CAGR de una equity ya validada con >= 2 puntos."""
+    intervals = len(s) - 1
+    return float((s.iloc[-1] / s.iloc[0]) ** (periods_per_year / intervals) - 1.0)
+
+
+def calmar_ratio(equity: pd.Series, *, periods_per_year: float = 252) -> float:
+    """Ratio de Calmar: retorno anualizado (CAGR) / máximo drawdown.
+
+    Convenciones: el primer punto de ``equity`` es la base y hay
+    ``len(equity) - 1`` intervalos, así que el retorno anualizado es
+    ``(equity[-1] / equity[0]) ** (periods_per_year / (len(equity) - 1)) - 1``
+    y el denominador es ``max_drawdown(equity)`` (fracción positiva).
+
+    Guardia de drawdown cero: si el máximo drawdown es 0 (curva plana o
+    monótona creciente) el ratio es indefinido y se devuelve ``nan``
+    (nunca ``inf``), para que el valor no se propague como un número
+    gigante en agregaciones posteriores.
+
+    Lanza ``ValueError`` si quedan < 2 puntos tras descartar NaN, si hay
+    valores <= 0 o si ``periods_per_year`` <= 0.
+    """
+    if periods_per_year <= 0:
+        raise ValueError("periods_per_year debe ser > 0")
+    s = _validated_equity(equity)
+    if len(s) < 2:
+        raise ValueError("se necesitan >= 2 puntos de equity para el ratio de Calmar")
+    mdd = max_drawdown(s)
+    if mdd == 0.0:
+        return float("nan")
+    return float(_annualized_return(s, periods_per_year) / mdd)
+
+
+def calmar_ratio_from_returns(returns: pd.Series, *, periods_per_year: float = 252) -> float:
+    """Ratio de Calmar a partir de retornos por periodo.
+
+    La equity equivalente es ``(1 + returns).cumprod()`` con una base
+    implícita de 1.0 antes del primer retorno, así que el número de
+    intervalos anualizados es ``len(returns)``. Misma guardia de
+    drawdown cero (``nan``) y mismos ``ValueError`` que
+    :func:`calmar_ratio`; un retorno <= -1 deja la equity en <= 0 y
+    también lanza ``ValueError``.
+    """
+    r = pd.Series(returns, dtype=float).dropna()
+    equity_values = np.concatenate([[1.0], np.cumprod(1.0 + r.to_numpy(dtype=float))])
+    return calmar_ratio(pd.Series(equity_values), periods_per_year=periods_per_year)
+
+
+def drawdown_summary(equity: pd.Series, *, periods_per_year: float = 252) -> Dict[str, float]:
+    """Resumen de drawdown y Calmar de una curva de equity.
+
+    Devuelve ``max_drawdown`` (fracción positiva), ``current_drawdown``
+    (último valor de :func:`drawdown_series`, <= 0), ``annualized_return``
+    (CAGR según las convenciones de :func:`calmar_ratio`) y
+    ``calmar_ratio`` (``nan`` si el drawdown máximo es 0). Lanza
+    ``ValueError`` en las mismas condiciones que :func:`calmar_ratio`.
+    """
+    if periods_per_year <= 0:
+        raise ValueError("periods_per_year debe ser > 0")
+    s = _validated_equity(equity)
+    if len(s) < 2:
+        raise ValueError("se necesitan >= 2 puntos de equity para el resumen")
+    dd = drawdown_series(s)
+    mdd = float(-dd.min())
+    calmar = float("nan") if mdd == 0.0 else float(_annualized_return(s, periods_per_year) / mdd)
+    return {
+        "max_drawdown": mdd,
+        "current_drawdown": float(dd.iloc[-1]),
+        "annualized_return": _annualized_return(s, periods_per_year),
+        "calmar_ratio": calmar,
+    }
+
