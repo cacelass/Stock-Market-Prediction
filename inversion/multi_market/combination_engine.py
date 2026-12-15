@@ -1,3 +1,5 @@
+# DEPRECATED: Sports-specific market logic (goals, settlement, etc.)
+# Adapted from edgebet. For stock market data, use inversion.risk/ and inversion.features/ instead.
 """Motor de combinaciones para el sistema multi-market.
 
 Genera candidatos de combinación de forma controlada, evitando redundancias

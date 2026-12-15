@@ -1,3 +1,5 @@
+# DEPRECATED: Multi-market module contains sports-specific logic.
+# Use inversion.risk/ for Kelly/portfolio and inversion.features/ for features.
 """Multi-market and combination betting engine for EdgeBet."""
 
 from .market_registry import (

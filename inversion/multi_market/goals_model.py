@@ -1,3 +1,5 @@
+# DEPRECATED: Sports-specific market logic (goals, settlement, etc.)
+# Adapted from edgebet. For stock market data, use inversion.risk/ and inversion.features/ instead.
 """Modelo de goles para el sistema multi-market.
 
 Aprovecha la matriz de marcadores existente (bivariate Poisson / Dixon-Coles)

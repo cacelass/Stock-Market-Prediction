@@ -1,3 +1,5 @@
+# DEPRECATED: Market registry with sports-specific market types.
+# Replace with stock market instrument types.
 """Registro de mercados para el sistema multi-market de EdgeBet.
 
 Define todos los mercados soportados, sus identificadores, categorías,

@@ -1,3 +1,5 @@
+# DEPRECATED: Sports-specific market logic (goals, settlement, etc.)
+# Adapted from edgebet. For stock market data, use inversion.risk/ and inversion.features/ instead.
 """Motor de probabilidad conjunta para el sistema multi-market.
 
 Estima P(selección) y P(combinación) usando distribuciones conjuntas
