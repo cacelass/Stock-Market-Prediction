@@ -18,6 +18,22 @@ quedan ausentes a propósito — ``inversion.models.constants``
 ``available_feature_cols()`` las filtra por presencia — y el resumen de la
 CLI lo declara por ticker.
 
+Sentiment — **opcional y OFF por defecto** (sin cambio de comportamiento si
+no se pide): solo si el llamante pasa ``sentiment_dir=`` (API) /
+``--sentiment-dir`` (CLI; ``--enrich-sentiment`` = ``data/raw``) y existe
+``news_<TICKER>_daily_sentiment.csv`` (salida diaria del live pipeline),
+se mergea **tras** las features vía
+``inversion.sentiment.pipeline.enrich_dataset_with_sentiment`` (left join
+por fecha de trading, relleno neutro 0 sin noticias) y se añaden los alias
+legacy ``sentiment_score`` (= ``sentiment_compound``) / ``sentiment_ma5`` /
+``sentiment_vol`` (ventanas sobre el pasado estricto, como
+``build_features.add_sentiment_features``) para el contrato
+``constants.SENTIMENT_COLS``. Si el directorio se da pero el fichero del
+ticker no existe, se declara *absent/skipped* por ticker en la CLI y la
+salida queda idéntica a la de sin enriquecer. La cobertura histórica live
+es ~0 (ver ``docs/research/live_sentiment_smoke.md``): en histórico el
+merge rellenará casi todo a neutro, y así se declara; no se fingen datos.
+
 Si la entrada no trae ``target``, se construye igual que
 ``make_dataset.build_ml_ready`` (sube > ``TARGET_THRESHOLD`` en
 ``TARGET_HORIZON_DAYS`` días; se descartan las últimas filas sin futuro).
@@ -28,6 +44,7 @@ Uso::
     uv run python -m inversion.data.build_interim_features
     uv run python -m inversion.data.build_interim_features --tickers AAPL NVDA
     uv run python -m inversion.data.build_interim_features --macro-dir data/macro
+    uv run python -m inversion.data.build_interim_features --sentiment-dir data/raw
 """
 
 from __future__ import annotations
@@ -41,6 +58,7 @@ from inversion.data.make_dataset import TARGET_HORIZON_DAYS, TARGET_THRESHOLD
 from inversion.features.build_features import add_derived_features
 from inversion.features.macro_features import MACRO_COLUMNS, add_macro_features
 from inversion.models.constants import FEATURE_COLS
+from inversion.sentiment.pipeline import DAILY_SENTIMENT_COLUMNS, enrich_dataset_with_sentiment
 from inversion.utils import paths
 
 REQUIRED_COLUMNS = ["timestamp", "open", "high", "low", "close", "volume"]
@@ -49,6 +67,12 @@ REQUIRED_COLUMNS = ["timestamp", "open", "high", "low", "close", "volume"]
 COMMON_FEATURE_COLS: list[str] = [c for c in FEATURE_COLS if c not in MACRO_COLUMNS]
 
 MACRO_ABSENT_NOTE = "ausentes a propósito: sin fuente macro local no se descarga de la red ni se rellenan ceros; available_feature_cols() las omite de forma segura"
+
+# Columnas sentiment_* que añade enrich_dataset_with_sentiment (pipeline live):
+# DAILY_SENTIMENT_COLUMNS sin la clave de join (date) ni el ticker.
+SENTIMENT_FEATURE_COLS: list[str] = [c for c in DAILY_SENTIMENT_COLUMNS if c not in {"date", "ticker"}]
+
+SENTIMENT_ABSENT_NOTE = "ausentes a propósito: sin --sentiment-dir no se lee ningún fichero diario ni se rellenan ceros; available_feature_cols() las omite"
 
 _MACRO_GROUPS: dict[str, list[str]] = {
     "vix": ["vix_level", "vix_ma20", "vix_change"],
@@ -74,6 +98,17 @@ def macro_status(df: pd.DataFrame) -> str:
         absent = [c for c in MACRO_COLUMNS if c not in df.columns]
         return f"macro: partial ({len(present)}/{len(MACRO_COLUMNS)} present={present} absent={absent})"
     return f"macro: absent (0/{len(MACRO_COLUMNS)}) — {MACRO_ABSENT_NOTE}"
+
+
+def sentiment_status(df: pd.DataFrame) -> str:
+    """Declara el estado sentiment de un interim: present/partial/absent."""
+    present = [c for c in SENTIMENT_FEATURE_COLS if c in df.columns]
+    if len(present) == len(SENTIMENT_FEATURE_COLS):
+        return f"sentiment: present ({len(present)}/{len(SENTIMENT_FEATURE_COLS)})"
+    if present:
+        absent = [c for c in SENTIMENT_FEATURE_COLS if c not in df.columns]
+        return f"sentiment: partial ({len(present)}/{len(SENTIMENT_FEATURE_COLS)} present={present} absent={absent})"
+    return f"sentiment: absent (0/{len(SENTIMENT_FEATURE_COLS)}) — {SENTIMENT_ABSENT_NOTE}"
 
 
 def _apply_macro(df: pd.DataFrame, macro: dict[str, pd.DataFrame | None] | None) -> pd.DataFrame:
@@ -105,10 +140,44 @@ def _apply_macro(df: pd.DataFrame, macro: dict[str, pd.DataFrame | None] | None)
     return out.drop(columns=drop) if drop else out
 
 
+def _resolve_ticker(df: pd.DataFrame, ticker: str | None, daily: pd.DataFrame | None = None) -> str:
+    """Ticker efectivo: el explícito o el único en ``daily``/``df``; ``""`` si no hay."""
+    if ticker:
+        return str(ticker).strip().upper()
+    for frame in (daily, df):
+        if frame is not None and "ticker" in frame.columns and not frame.empty:
+            values = sorted({str(v).strip().upper() for v in pd.unique(frame["ticker"].dropna())})
+            if len(values) == 1:
+                return values[0]
+    return ""
+
+
+def _apply_sentiment(df: pd.DataFrame, daily: pd.DataFrame, ticker: str) -> pd.DataFrame:
+    """Mergea el sentimiento diario (pipeline live) y añade el alias legacy.
+
+    El merge es el de ``enrich_dataset_with_sentiment`` (left join por fecha
+    de trading, neutro 0 sin noticias). Después se derivan
+    ``sentiment_score`` (= ``sentiment_compound``, mismo alias que
+    ``build_features.add_sentiment_features``), ``sentiment_ma5`` y
+    ``sentiment_vol`` sobre el pasado estricto (``shift(1)``) para el
+    contrato ``constants.SENTIMENT_COLS``.
+    """
+    out = enrich_dataset_with_sentiment(df, ticker=ticker, sentiment_daily_df=daily)
+    out = out.sort_values("timestamp").reset_index(drop=True)
+    out["sentiment_score"] = out["sentiment_compound"]
+    past = out["sentiment_score"].shift(1)
+    out["sentiment_ma5"] = past.rolling(5, min_periods=1).mean().fillna(0.0)
+    out["sentiment_vol"] = past.rolling(7, min_periods=1).std().fillna(0.0)
+    return out
+
+
 def build_interim_features(
     df: pd.DataFrame,
     *,
     macro: dict[str, pd.DataFrame | None] | None = None,
+    sentiment_dir: Path | str | None = None,
+    ticker: str | None = None,
+    sentiment_daily: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
     """Construye el interim de un ticker desde su ``*_ml_ready`` procesado.
 
@@ -116,6 +185,14 @@ def build_interim_features(
     macro solo si hay fuentes reales en ``macro``, conserva el ``target``
     entrante o lo construye como ``make_dataset.build_ml_ready``, y devuelve
     el resultado ordenado por fecha con índice limpio. No toca la red.
+
+    Sentiment (opcional, OFF por defecto): solo si se pasa
+    ``sentiment_daily`` (frame diario del pipeline live) o ``sentiment_dir``
+    (directorio con ``news_<ticker>_daily_sentiment.csv``; requiere
+    ``ticker=`` o una columna ``ticker`` única en ``df``) se mergea el
+    sentimiento tras las features vía ``enrich_dataset_with_sentiment``.
+    Si ``sentiment_dir`` no trae el fichero del ticker, no se toca nada:
+    la salida es idéntica a la de sin enriquecer.
     """
     missing = [c for c in REQUIRED_COLUMNS if c not in df.columns]
     if missing:
@@ -131,7 +208,36 @@ def build_interim_features(
         out = out.loc[has_future].copy()
         out["target"] = (future_return[has_future] > TARGET_THRESHOLD).astype(int)
 
+    daily = sentiment_daily
+    if daily is None and sentiment_dir is not None:
+        if not _resolve_ticker(out, ticker):
+            raise ValueError("sentiment_dir requiere ticker= (o una columna ticker única en df) para localizar news_<TICKER>_daily_sentiment.csv")
+        daily = load_sentiment_daily(Path(sentiment_dir), _resolve_ticker(out, ticker))
+    if daily is not None:
+        resolved = _resolve_ticker(out, ticker, daily)
+        if "ticker" in daily.columns and not daily.empty and not resolved:
+            raise ValueError("sentiment_daily con varios tickers y sin ticker=: pasa ticker= para elegir uno")
+        out = _apply_sentiment(out, daily, resolved)
+
     return out.sort_values("timestamp").reset_index(drop=True)
+
+
+def load_sentiment_daily(sentiment_dir: Path, ticker: str) -> pd.DataFrame | None:
+    """Carga ``news_<T>_daily_sentiment.csv`` de ``sentiment_dir`` (sin red).
+
+    Devuelve ``None`` si el fichero del ticker no existe (skip declarado
+    por el llamante); lanza si el directorio no existe o el CSV no trae
+    la columna de fecha que espera el pipeline live.
+    """
+    if not sentiment_dir.is_dir():
+        raise FileNotFoundError(f"No existe el directorio sentiment: {sentiment_dir}")
+    path = sentiment_dir / f"news_{str(ticker).strip().upper()}_daily_sentiment.csv"
+    if not path.exists():
+        return None
+    daily = pd.read_csv(path)
+    if "date" not in daily.columns and "news_date" not in daily.columns:
+        raise ValueError(f"{path} sin columna de fecha ('date'/'news_date'); se esperaban {DAILY_SENTIMENT_COLUMNS}")
+    return daily
 
 
 def load_macro_dir(macro_dir: Path) -> dict[str, pd.DataFrame | None]:
@@ -159,13 +265,21 @@ def build_interim_file(
     output_path: Path,
     *,
     macro: dict[str, pd.DataFrame | None] | None = None,
+    sentiment_dir: Path | str | None = None,
 ) -> tuple[Path, int, str]:
-    """Genera un ``features_*_ml_ready.csv``; devuelve (ruta, filas, macro)."""
+    """Genera un ``features_*_ml_ready.csv``; devuelve (ruta, filas, macro · sentiment)."""
     df = pd.read_csv(input_path, parse_dates=["timestamp"])
-    interim = build_interim_features(df, macro=macro)
+    ticker = input_path.name.removesuffix("_ml_ready.csv").removeprefix("features_").upper()
+    interim = build_interim_features(df, macro=macro, sentiment_dir=sentiment_dir, ticker=ticker)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     interim.to_csv(output_path, index=False)
-    return output_path, len(interim), macro_status(interim)
+    if sentiment_dir is None:
+        sentiment_decl = "sentiment: off (default; sin --sentiment-dir)"
+    elif (Path(sentiment_dir) / f"news_{ticker}_daily_sentiment.csv").exists():
+        sentiment_decl = f"sentiment: present (merged news_{ticker}_daily_sentiment.csv)"
+    else:
+        sentiment_decl = f"sentiment: absent/skipped (sin news_{ticker}_daily_sentiment.csv en {sentiment_dir})"
+    return output_path, len(interim), f"{macro_status(interim)} · {sentiment_decl}"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -176,7 +290,22 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--macro-dir", type=Path, default=None, help="Fuentes macro locales opcionales (vix/sector/treasury/usd.csv). Sin esto, macro queda ausente declarado."
     )
+    parser.add_argument(
+        "--sentiment-dir",
+        type=Path,
+        default=None,
+        help="Directorio con news_<TICKER>_daily_sentiment.csv (pipeline live). Sin esto, sentiment queda OFF y la salida no cambia.",
+    )
+    parser.add_argument(
+        "--enrich-sentiment",
+        action="store_true",
+        help="Igual que --sentiment-dir data/raw (donde escribe el pipeline live).",
+    )
     args = parser.parse_args(argv)
+
+    sentiment_dir = args.sentiment_dir
+    if sentiment_dir is None and args.enrich_sentiment:
+        sentiment_dir = paths.RAW_DATA_DIR
 
     try:
         macro = load_macro_dir(args.macro_dir) if args.macro_dir is not None else None
@@ -186,7 +315,7 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         for input_path in inputs:
             output_path = args.output_dir / f"features_{input_path.name}"
-            written, rows, status = build_interim_file(input_path, output_path, macro=macro)
+            written, rows, status = build_interim_file(input_path, output_path, macro=macro, sentiment_dir=sentiment_dir)
             print(f"   ✔ {input_path.name} → {written} ({rows} filas · {status})")
     except (FileNotFoundError, ValueError) as exc:
         print(f"❌ Error construyendo features interim: {exc}")
@@ -194,6 +323,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if macro is None:
         print(f"   ℹ Macro: {MACRO_ABSENT_NOTE}.")
+    if sentiment_dir is None:
+        print("   ℹ Sentiment: OFF por defecto (sin --sentiment-dir ni --enrich-sentiment); la salida es idéntica a la actual.")
     return 0
 
 

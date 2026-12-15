@@ -14,13 +14,17 @@ import pytest
 
 from inversion.data.build_interim_features import (
     COMMON_FEATURE_COLS,
+    SENTIMENT_FEATURE_COLS,
     build_interim_features,
     macro_status,
     main,
+    sentiment_status,
 )
 from inversion.data.make_dataset import TARGET_HORIZON_DAYS, TARGET_THRESHOLD
 from inversion.features.macro_features import MACRO_COLUMNS
-from inversion.models.constants import FEATURE_COLS
+from inversion.models.constants import FEATURE_COLS, SENTIMENT_COLS
+from inversion.sentiment.pipeline import DAILY_SENTIMENT_COLUMNS
+from inversion.utils import paths as utils_paths
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SPECIFIC_COMMON = ["bb_upper", "atr_14", "month", "rolling_max"]
@@ -61,6 +65,19 @@ def synthetic_macro(df: pd.DataFrame) -> dict[str, pd.DataFrame]:
         "treasury": pd.DataFrame({"timestamp": dates, "treasury_yield": 3 + 0.01 * np.sin(t / 7)}),
         "usd": pd.DataFrame({"timestamp": dates, "usd_index": 100 + 0.05 * np.cos(t / 3)}),
     }
+
+
+def synthetic_daily_sentiment(entries: list[tuple[pd.Timestamp, float, int]], ticker: str = "AAPL") -> pd.DataFrame:
+    """Frame diario sintético con el esquema del pipeline live (DAILY_SENTIMENT_COLUMNS)."""
+    rows = []
+    for timestamp, compound, count in entries:
+        row: dict[str, object] = {col: 0.0 for col in DAILY_SENTIMENT_COLUMNS}
+        row["date"] = timestamp
+        row["ticker"] = ticker
+        row["sentiment_compound"] = compound
+        row["sentiment_news_count"] = float(count)
+        rows.append(row)
+    return pd.DataFrame(rows, columns=DAILY_SENTIMENT_COLUMNS)
 
 
 def test_common_schema_contract() -> None:
@@ -177,3 +194,121 @@ def test_makefile_features_points_to_interim_builder() -> None:
     makefile = (PROJECT_ROOT / "Makefile").read_text(encoding="utf-8")
     assert "$(PY) -m inversion.data.build_interim_features" in makefile
     assert "$(PY) $(MODULE)/features/build_features.py" not in makefile
+
+
+# --- Sentiment opcional (OFF por defecto): sin param, salida idéntica ---
+
+
+def test_sentiment_off_by_default_adds_no_columns() -> None:
+    out = build_interim_features(synthetic_prices(with_target=True))
+    for col in SENTIMENT_FEATURE_COLS + SENTIMENT_COLS:
+        assert col not in out.columns, f"Sentiment OFF pero aparece: {col}"
+    assert "absent" in sentiment_status(out)
+
+
+def test_sentiment_dir_merges_daily_and_neutral_fills(tmp_path: Path) -> None:
+    df = synthetic_prices(with_target=True)
+    daily = synthetic_daily_sentiment([(df["timestamp"].iloc[0], 0.5, 3), (df["timestamp"].iloc[2], -0.25, 1)])
+    daily.to_csv(tmp_path / "news_AAPL_daily_sentiment.csv", index=False)
+
+    out = build_interim_features(df, sentiment_dir=tmp_path, ticker="AAPL")
+    base = build_interim_features(df)
+
+    assert len(out) == len(base)
+    for col in SENTIMENT_FEATURE_COLS + SENTIMENT_COLS:
+        assert col in out.columns, f"Falta columna de sentimiento: {col}"
+    assert out["sentiment_compound"].iloc[0] == pytest.approx(0.5)
+    assert out["sentiment_score"].iloc[0] == pytest.approx(0.5)
+    assert out["sentiment_news_count"].iloc[0] == 3
+    # Fecha sin noticias: neutro 0.
+    assert out["sentiment_compound"].iloc[1] == 0.0
+    assert out["sentiment_news_count"].iloc[1] == 0
+    assert out["sentiment_score"].iloc[1] == 0.0
+    assert out["sentiment_compound"].iloc[2] == pytest.approx(-0.25)
+    # ma5/vol miran solo el pasado estricto (shift 1): en la fila 2 promedia 0.5 y 0.
+    assert out["sentiment_ma5"].iloc[2] == pytest.approx(0.25)
+    assert out["sentiment_vol"].notna().all()
+    assert "present" in sentiment_status(out)
+
+
+def test_sentiment_absent_file_leaves_frame_unchanged(tmp_path: Path) -> None:
+    df = synthetic_prices(with_target=True)
+    out = build_interim_features(df, sentiment_dir=tmp_path, ticker="AAPL")
+    pd.testing.assert_frame_equal(out, build_interim_features(df))
+
+
+def test_sentiment_daily_frame_param_merges_without_ticker_arg() -> None:
+    df = synthetic_prices(with_target=True)
+    daily = synthetic_daily_sentiment([(df["timestamp"].iloc[0], 0.8, 2)])
+    out = build_interim_features(df, sentiment_daily=daily)
+    assert out["sentiment_score"].iloc[0] == pytest.approx(0.8)
+    assert out["sentiment_score"].iloc[1] == 0.0
+
+
+def test_cli_with_sentiment_dir_merges_and_declares(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    processed = tmp_path / "processed"
+    interim = tmp_path / "interim"
+    sentiment_dir = tmp_path / "sentiment"
+    processed.mkdir()
+    sentiment_dir.mkdir()
+    df = synthetic_prices(with_target=True)
+    df.to_csv(processed / "AAPL_ml_ready.csv", index=False)
+    synthetic_daily_sentiment([(df["timestamp"].iloc[0], 0.5, 3)]).to_csv(sentiment_dir / "news_AAPL_daily_sentiment.csv", index=False)
+
+    assert main(["--input-dir", str(processed), "--output-dir", str(interim), "--sentiment-dir", str(sentiment_dir)]) == 0
+
+    out = pd.read_csv(interim / "features_AAPL_ml_ready.csv", parse_dates=["timestamp"])
+    assert len(out) == len(df)
+    for col in SENTIMENT_FEATURE_COLS + SENTIMENT_COLS:
+        assert col in out.columns, f"Falta columna de sentimiento: {col}"
+    assert out["sentiment_compound"].iloc[0] == pytest.approx(0.5)
+    assert "sentiment: present (merged news_AAPL_daily_sentiment.csv)" in capsys.readouterr().out
+
+
+def test_cli_sentiment_absent_file_declared_and_output_unchanged(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    processed = tmp_path / "processed"
+    interim_off = tmp_path / "interim_off"
+    interim_sent = tmp_path / "interim_sent"
+    sentiment_dir = tmp_path / "sentiment"
+    processed.mkdir()
+    sentiment_dir.mkdir()
+    synthetic_prices(with_target=True).to_csv(processed / "AAPL_ml_ready.csv", index=False)
+
+    assert main(["--input-dir", str(processed), "--output-dir", str(interim_off)]) == 0
+    capsys.readouterr()
+    assert (
+        main(
+            [
+                "--input-dir",
+                str(processed),
+                "--output-dir",
+                str(interim_sent),
+                "--sentiment-dir",
+                str(sentiment_dir),
+            ]
+        )
+        == 0
+    )
+    assert "sentiment: absent/skipped" in capsys.readouterr().out
+
+    off = pd.read_csv(interim_off / "features_AAPL_ml_ready.csv", parse_dates=["timestamp"])
+    sent = pd.read_csv(interim_sent / "features_AAPL_ml_ready.csv", parse_dates=["timestamp"])
+    pd.testing.assert_frame_equal(sent, off)
+
+
+def test_cli_enrich_sentiment_flag_uses_raw_dir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    processed = tmp_path / "processed"
+    interim = tmp_path / "interim"
+    raw_dir = tmp_path / "raw"
+    processed.mkdir()
+    raw_dir.mkdir()
+    df = synthetic_prices(with_target=True)
+    df.to_csv(processed / "AAPL_ml_ready.csv", index=False)
+    synthetic_daily_sentiment([(df["timestamp"].iloc[0], -0.4, 1)]).to_csv(raw_dir / "news_AAPL_daily_sentiment.csv", index=False)
+    monkeypatch.setattr(utils_paths, "RAW_DATA_DIR", raw_dir)
+
+    assert main(["--input-dir", str(processed), "--output-dir", str(interim), "--enrich-sentiment"]) == 0
+
+    out = pd.read_csv(interim / "features_AAPL_ml_ready.csv")
+    assert out["sentiment_score"].iloc[0] == pytest.approx(-0.4)
+    assert "merged news_AAPL_daily_sentiment.csv" in capsys.readouterr().out
