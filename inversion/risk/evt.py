@@ -12,9 +12,12 @@ from dataclasses import dataclass
 from math import log
 
 import numpy as np
+from scipy.optimize import minimize_scalar
+from scipy.special import logsumexp
 from scipy.stats import genpareto
 
-__all__ = ["EVTFit", "fit_evt", "empirical_var_es", "scale_var_es_horizon"]
+__all__ = ["EVTFit", "fit_evt", "empirical_var_es", "scale_var_es_horizon",
+           "empirical_evar", "empirical_evar_from_returns", "empirical_expectile"]
 
 
 @dataclass(frozen=True)
@@ -129,3 +132,121 @@ def scale_var_es_horizon(
             raise ValueError("es_1d debe ser finito y >= 0")
         out["es_h"] = float(es_1d * factor)
     return out
+
+
+def _finite_sample(values: np.ndarray) -> np.ndarray:
+    x = np.asarray(values, dtype=float)
+    return x[np.isfinite(x)]
+
+
+def empirical_evar(losses: np.ndarray, confidence: float = 0.95) -> float:
+    """EVaR entrópico empírico de ``losses`` (paper 1708.05713v1; diagnóstico).
+
+    Definición dual/Chernoff, con ``alpha = confidence`` y pérdida ``X``::
+
+        EVaR_alpha(X) = inf_{t>0} (log E[exp(t X)] - log(1-alpha)) / t
+
+    ``E`` es la media muestral (``logsumexp(t*X) - log(n)``). El mínimo es
+    determinista: rejilla logarítmica fija en ``t`` (tras reescalar ``X`` por
+    su desviación típica, por homogeneidad positiva) refinada con Brent acotado
+    en el intervalo entre vecinos del mejor punto de la rejilla. Como todo
+    ``t`` evaluado es una cota de Chernoff, el valor devuelto es una
+    aproximación por exceso del ínfimo.
+
+    Convención de signo (la misma que el resto del módulo): ``losses`` son
+    pérdidas, positivas = pérdida. Valores negativos (ganancias si se pasa
+    ``-returns``) NO se descartan —a diferencia de ``empirical_var_es``, que
+    filtra ``>= 0``— porque la mgf empírica requiere la distribución completa;
+    para comparar con VaR/ES hay que calcularlos sobre la misma muestra sin
+    filtrar. Usar ``empirical_evar_from_returns`` si se tienen retornos.
+
+    Propiedades (sobre la medida empírica): EVaR >= CVaR >= VaR al mismo nivel,
+    creciente en ``confidence``, homogéneo y trasladable (``EVaR(X+c) =
+    EVaR(X)+c``). Es una cota superior coherente, no un sustituto: ES sigue
+    siendo la métrica primaria y EVaR un diagnóstico complementario (en
+    colas pesadas la mgf empírica lo hace muy conservador y sensible al máximo).
+
+    Raises:
+        ValueError: si ``confidence`` no está en (0, 1) o no hay observaciones
+            finitas. Con una sola observación (o muestra constante) devuelve
+            ese valor: EVaR de una degenerada es la propia constante.
+    """
+    if not np.isfinite(confidence) or not 0.0 < confidence < 1.0:
+        raise ValueError("confidence debe estar en (0, 1)")
+    x = _finite_sample(losses)
+    if len(x) == 0:
+        raise ValueError("sin observaciones finitas")
+    if len(x) == 1 or float(np.ptp(x)) == 0.0:
+        return float(x[0])
+    scale = float(np.std(x))
+    y = x / scale
+    log_one_minus = log(1.0 - confidence)
+
+    def objective(u: float) -> float:
+        return float((logsumexp(u * y) - log(len(y)) - log_one_minus) / u)
+
+    grid = np.logspace(-4.0, 4.0, 801)
+    values = np.array([objective(float(u)) for u in grid])
+    i = int(np.argmin(values))
+    best = float(values[i])
+    if 0 < i < len(grid) - 1:
+        res = minimize_scalar(
+            objective,
+            bounds=(float(grid[i - 1]), float(grid[i + 1])),
+            method="bounded",
+            options={"xatol": 1e-10},
+        )
+        if np.isfinite(res.fun) and float(res.fun) < best:
+            best = float(res.fun)
+    return float(scale * best)
+
+
+def empirical_evar_from_returns(returns: np.ndarray, confidence: float = 0.95) -> float:
+    """EVaR entrópico de ``returns`` vía ``losses = -returns``.
+
+    Retorno positivo = pérdida negativa (ganancia). Misma definición y
+    garantías que ``empirical_evar``; atajo para no negar la serie a mano.
+    """
+    return empirical_evar(-np.asarray(returns, dtype=float), confidence)
+
+
+def empirical_expectile(losses: np.ndarray, tau: float = 0.95) -> float:
+    """Expectile empírico de ``losses`` (paper 2507.13391v1; diagnóstico).
+
+    Ojo: ese paper llama «EVaR» a su VaR basado en expectiles; aquí se nombra
+    ``empirical_expectile`` para no confundirlo con el EVaR entrópico de
+    1708.05713v1. El expectile ``e_tau`` es la localización por mínimos
+    cuadrados asimétricos: resuelve ::
+
+        tau * E[(X - e)+] = (1 - tau) * E[(e - X)+]
+
+    con ``X = losses`` (positiva = pérdida, misma convención que
+    ``empirical_evar``). Para ``tau = 0.5`` es la media; para ``tau > 0.5``
+    queda por encima de la media y tiende al máximo cuando ``tau -> 1``, por
+    lo que es sensible a la cola sin ser un cuantil. Se resuelve por bisección
+    determinista sobre [min, max] (la condición de primer orden es decreciente
+    en ``e``). Diagnóstico complementario: ES sigue siendo la métrica primaria
+    y no se garantiza orden frente a ES para un ``tau`` dado.
+
+    Raises:
+        ValueError: si ``tau`` no está en (0, 1) o no hay observaciones finitas.
+    """
+    if not np.isfinite(tau) or not 0.0 < tau < 1.0:
+        raise ValueError("tau debe estar en (0, 1)")
+    x = _finite_sample(losses)
+    if len(x) == 0:
+        raise ValueError("sin observaciones finitas")
+    if len(x) == 1 or float(np.ptp(x)) == 0.0:
+        return float(x[0])
+    lo, hi = float(x.min()), float(x.max())
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        foc = tau * float(np.mean(np.maximum(x - mid, 0.0))) \
+            - (1.0 - tau) * float(np.mean(np.maximum(mid - x, 0.0)))
+        if foc > 0.0:
+            lo = mid
+        else:
+            hi = mid
+        if hi - lo <= 1e-12 * (1.0 + abs(mid)):
+            break
+    return float(0.5 * (lo + hi))
