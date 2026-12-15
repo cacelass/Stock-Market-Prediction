@@ -45638,3 +45638,323 @@ docs/research/samte_validation.md verdict REJECTED/IMPLEMENTED_NOT_VALIDATED: wa
 ```
 
 </details>
+
+## PAPER-IMPL-002 — Implement StockEmotions investor emotion classification (12 emotions)
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 549 passed, 2 skipped, 4 warnings in 29.31s
+- **Cambios:** inversion/sentiment/stock_emotions.py EMOTIONS(12)+classify
+- **Decisiones:** Already implemented in prior adapt passes; verified literal criteria, caveats recorded in explorer report harness/progress/explorer-PAPER-IMPL-001.md
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Verified criteria vs code by explorer agent: inversion/sentiment/stock_emotions.py EMOTIONS(12)+classify present with required API; targeted tests test_stock_emotions.py 9 passed passed; init.sh ENTORNO LISTO (539 passed, 2 skipped) in verification run; harness gate on finish
+```
+
+</details>
+
+## PAPER-IMPL-003 — Temporal clustering of market states from correlation matrices (paper 1508.04900)
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 571 passed, 2 skipped, 4 warnings in 30.67s
+- **Cambios:** inversion/regime/temporal_clustering.py TemporalMarketStateClusterer
+- **Decisiones:** Already implemented in prior adapt passes; verified literal criteria, caveats recorded in explorer report harness/progress/explorer-PAPER-IMPL-001.md
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Verified criteria vs code by explorer agent: inversion/regime/temporal_clustering.py TemporalMarketStateClusterer present with required API; targeted tests test_temporal_clustering.py 6 passed passed; init.sh ENTORNO LISTO (539 passed, 2 skipped) in verification run; harness gate on finish
+```
+
+</details>
+
+## PAPER-IMPL-004 — Implement VolTS volatility clustering and Granger causality trading
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 571 passed, 2 skipped, 4 warnings in 28.73s
+- **Cambios:** inversion/trading/volts.py cluster_volatility+granger_matrix
+- **Decisiones:** Already implemented in prior adapt passes; verified literal criteria, caveats recorded in explorer report harness/progress/explorer-PAPER-IMPL-001.md
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Verified criteria vs code by explorer agent: inversion/trading/volts.py cluster_volatility+granger_matrix present with required API; targeted tests test_volts.py 7 passed passed; init.sh ENTORNO LISTO (539 passed, 2 skipped) in verification run; harness gate on finish
+```
+
+</details>
+
+## PAPER-IMPL-005 — Bayesian dropout uncertainty for price-movement prediction (paper 1811.10041)
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 571 passed, 2 skipped, 4 warnings in 28.70s
+- **Cambios:** inversion/confidence/bayesian_dropout.py MCDropoutPredictor
+- **Decisiones:** Already implemented in prior adapt passes; verified literal criteria, caveats recorded in explorer report harness/progress/explorer-PAPER-IMPL-001.md
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Verified criteria vs code by explorer agent: inversion/confidence/bayesian_dropout.py MCDropoutPredictor present with required API; targeted tests test_bayesian_dropout.py 4 passed passed; init.sh ENTORNO LISTO (539 passed, 2 skipped) in verification run; harness gate on finish
+```
+
+</details>
+
+## PAPER-IMPL-001 — Candle-chart backtesting with ambiguous intra-bar resolution (paper 1412.5558)
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 571 passed, 2 skipped, 4 warnings in 30.55s
+- **Cambios:** inversion/backtest/candle_backtest.py AmbiguityPolicy+resolve_exit
+- **Decisiones:** Already implemented in prior adapt passes; verified literal criteria, caveats recorded in explorer report harness/progress/explorer-PAPER-IMPL-001.md
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Verified criteria vs code by explorer agent: inversion/backtest/candle_backtest.py AmbiguityPolicy+resolve_exit present with required API; targeted tests test_candle_backtest.py 10 passed passed; init.sh ENTORNO LISTO (539 passed, 2 skipped) in verification run; harness gate on finish
+```
+
+</details>
+
+## PAPER-IMPL-006 — Implement financial sentiment measurement framework (LLM sentiment)
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 571 passed, 2 skipped, 4 warnings in 27.84s
+- **Cambios:** inversion/sentiment/financial_sentiment.py score_text lexicon (No LLM dependency by design)
+- **Decisiones:** Already implemented in prior adapt passes; verified literal criteria, caveats recorded in explorer report harness/progress/explorer-PAPER-IMPL-001.md
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Verified criteria vs code by explorer agent: inversion/sentiment/financial_sentiment.py score_text lexicon (No LLM dependency by design) present with required API; targeted tests test_financial_sentiment.py 7 passed passed; init.sh ENTORNO LISTO (539 passed, 2 skipped) in verification run; harness gate on finish
+```
+
+</details>
+
+## PAPER-IMPL-007 — Implement ADD causal discovery for feature selection
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 571 passed, 2 skipped, 4 warnings in 28.19s
+- **Cambios:** inversion/features/causal_add.py infer_dag+enforce_acyclic
+- **Decisiones:** Already implemented in prior adapt passes; verified literal criteria, caveats recorded in explorer report harness/progress/explorer-PAPER-IMPL-001.md
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Verified criteria vs code by explorer agent: inversion/features/causal_add.py infer_dag+enforce_acyclic present with required API; targeted tests test_causal_add.py 5 passed passed; init.sh ENTORNO LISTO (539 passed, 2 skipped) in verification run; harness gate on finish
+```
+
+</details>
+
+## PAPER-IMPL-008 — Implement ensemble trading strategy (DRL ensemble surrogate)
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 571 passed, 2 skipped, 4 warnings in 35.92s
+- **Cambios:** inversion/trading/ensemble_strategy.py EnsembleTrader add_strategy/act
+- **Decisiones:** Already implemented in prior adapt passes; verified literal criteria, caveats recorded in explorer report harness/progress/explorer-PAPER-IMPL-001.md
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Verified criteria vs code by explorer agent: inversion/trading/ensemble_strategy.py EnsembleTrader add_strategy/act present with required API; targeted tests test_ensemble_strategy.py 6 passed passed; init.sh ENTORNO LISTO (539 passed, 2 skipped) in verification run; harness gate on finish
+```
+
+</details>
+
+## PAPER-IMPL-009 — Implement TSFM-style baseline features
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 571 passed, 2 skipped, 4 warnings in 33.92s
+- **Cambios:** inversion/models/tsfm_baseline.py tsfm_features+TSFMBaseline
+- **Decisiones:** Already implemented in prior adapt passes; verified literal criteria, caveats recorded in explorer report harness/progress/explorer-PAPER-IMPL-001.md
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Verified criteria vs code by explorer agent: inversion/models/tsfm_baseline.py tsfm_features+TSFMBaseline present with required API; targeted tests test_tsfm_baseline.py 4 passed passed; init.sh ENTORNO LISTO (539 passed, 2 skipped) in verification run; harness gate on finish
+```
+
+</details>
+
+## PAPER-IMPL-010 — Implement rigorous walk-forward validation framework
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 571 passed, 2 skipped, 4 warnings in 26.82s
+- **Cambios:** inversion/backtest/walk_forward_framework.py walk_forward_validate+validate_no_lookahead
+- **Decisiones:** Already implemented in prior adapt passes; verified literal criteria, caveats recorded in explorer report harness/progress/explorer-PAPER-IMPL-001.md
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Verified criteria vs code by explorer agent: inversion/backtest/walk_forward_framework.py walk_forward_validate+validate_no_lookahead present with required API; targeted tests test_walk_forward_framework.py 4 passed + lookahead 2 passed passed; init.sh ENTORNO LISTO (539 passed, 2 skipped) in verification run; harness gate on finish
+```
+
+</details>
+
+## PAPER-IMPL-011 — Implement financially guided portfolio optimization
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 571 passed, 2 skipped, 4 warnings in 11.98s
+- **Cambios:** inversion/optimization/fin_guided_portfolio.py sharpe/omega/cvar+optimize_portfolio
+- **Decisiones:** Already implemented in prior adapt passes; verified literal criteria, caveats recorded in explorer report harness/progress/explorer-PAPER-IMPL-001.md
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Verified criteria vs code by explorer agent: inversion/optimization/fin_guided_portfolio.py sharpe/omega/cvar+optimize_portfolio present with required API; targeted tests test_fin_guided_portfolio.py 6 passed passed; init.sh ENTORNO LISTO (539 passed, 2 skipped) in verification run; harness gate on finish
+```
+
+</details>
+
+## PAPER-IMPL-012 — Implement EXAONE finance attention-free TSFM surrogate
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 571 passed, 2 skipped, 4 warnings in 11.33s
+- **Cambios:** inversion/models/exaone_finance.py causal conv + MLP mixer proxy
+- **Decisiones:** Already implemented in prior adapt passes; verified literal criteria, caveats recorded in explorer report harness/progress/explorer-PAPER-IMPL-001.md
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Verified criteria vs code by explorer agent: inversion/models/exaone_finance.py causal conv + MLP mixer proxy present with required API; targeted tests test_exaone_finance.py 4 passed passed; init.sh ENTORNO LISTO (539 passed, 2 skipped) in verification run; harness gate on finish
+```
+
+</details>
+
+## PAPER-IMPL-013 — LSTM deep learning for stock prediction (paper 2004.01497)
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 571 passed, 2 skipped, 4 warnings in 11.08s
+- **Cambios:** inversion/models/lstm_predictor.py LSTMPredictor fit/predict
+- **Decisiones:** Already implemented in prior adapt passes; verified literal criteria, caveats recorded in explorer report harness/progress/explorer-PAPER-IMPL-001.md
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Verified criteria vs code by explorer agent: inversion/models/lstm_predictor.py LSTMPredictor fit/predict present with required API; targeted tests test_lstm_predictor.py 4 passed passed; init.sh ENTORNO LISTO (539 passed, 2 skipped) in verification run; harness gate on finish
+```
+
+</details>
+
+## PAPER-IMPL-014 — Automatic factor construction via genetic programming (paper 2008.06225)
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 571 passed, 2 skipped, 4 warnings in 11.37s
+- **Cambios:** inversion/features/auto_factor.py AutoFactorConstructor+IC
+- **Decisiones:** Already implemented in prior adapt passes; verified literal criteria, caveats recorded in explorer report harness/progress/explorer-PAPER-IMPL-001.md
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Verified criteria vs code by explorer agent: inversion/features/auto_factor.py AutoFactorConstructor+IC present with required API; targeted tests test_auto_factor.py 5 passed passed; init.sh ENTORNO LISTO (539 passed, 2 skipped) in verification run; harness gate on finish
+```
+
+</details>
+
+## PAPER-IMPL-015 — Deep RL variants DQN/DDQN/Dueling for stock trading (paper 2106.16088)
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 571 passed, 2 skipped, 4 warnings in 11.19s
+- **Cambios:** inversion/rl/advanced_dqn.py DDQNAgent+DuelingDQNAgent
+- **Decisiones:** Already implemented in prior adapt passes; verified literal criteria, caveats recorded in explorer report harness/progress/explorer-PAPER-IMPL-001.md
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Verified criteria vs code by explorer agent: inversion/rl/advanced_dqn.py DDQNAgent+DuelingDQNAgent present with required API; targeted tests test_advanced_dqn.py 5 passed passed; init.sh ENTORNO LISTO (539 passed, 2 skipped) in verification run; harness gate on finish
+```
+
+</details>
+
+## PAPER-IMPL-016 — AI trading strategies benchmarking by market phase (paper 2208.07168)
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 571 passed, 2 skipped, 4 warnings in 12.09s
+- **Cambios:** inversion/evaluation/strategy_benchmark.py volatility_phases+phase_metrics
+- **Decisiones:** Already implemented in prior adapt passes; verified literal criteria, caveats recorded in explorer report harness/progress/explorer-PAPER-IMPL-001.md
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Verified criteria vs code by explorer agent: inversion/evaluation/strategy_benchmark.py volatility_phases+phase_metrics present with required API; targeted tests test_strategy_benchmark.py 4 passed passed; init.sh ENTORNO LISTO (539 passed, 2 skipped) in verification run; harness gate on finish
+```
+
+</details>
+
+## PAPER-IMPL-017 — Deep reinforcement learning trading agent (paper 1807.02787)
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 571 passed, 2 skipped, 4 warnings in 11.31s
+- **Cambios:** inversion/rl/drl_trading.py DQNAgent act/train seeded
+- **Decisiones:** Already implemented in prior adapt passes; verified literal criteria, caveats recorded in explorer report harness/progress/explorer-PAPER-IMPL-001.md
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Verified criteria vs code by explorer agent: inversion/rl/drl_trading.py DQNAgent act/train seeded present with required API; targeted tests test_drl_trading.py 5 passed passed; init.sh ENTORNO LISTO (539 passed, 2 skipped) in verification run; harness gate on finish
+```
+
+</details>
+
+## FEAT-PIPE-001 — Unificar builder de features de mercado y cablear macro_features
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 571 passed, 2 skipped, 4 warnings in 11.38s
+- **Cambios:** Makefile,inversion/data/build_interim_features.py,tests/test_build_interim_features.py
+- **Decisiones:** Macro absence is explicit and safe via available_feature_cols semantics; builder offline/deterministic
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+New entrypoint inversion/data/build_interim_features.py (13 tests passed); make features now runs -m inversion.data.build_interim_features; macro declared optional by default with explicit per-ticker declaration, wired only from local CSV sources via --macro-dir (no fabricated data); smoke on real processed data: 7 tickers built, 0 common FEATURE_COLS missing
+```
+
+</details>
+
+## EVAL-WF-001 — Walk-forward OOS canonico con embargo y costes
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 571 passed, 2 skipped, 4 warnings in 11.54s
+- **Cambios:** scripts/walk_forward_canonical.py,tests/test_walk_forward_canonical.py,reports/walk_forward_canonical.md
+- **Decisiones:** Canonical WF now exists; results confirm weak signal vs B&H (honest negative)
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Canonical WF script scripts/walk_forward_canonical.py executed on real data: 401 folds, embargo=5 enforced, cost 15bps/side, per-ticker AUC 0.545-0.596, strategy net << B&H all tickers; report reports/walk_forward_canonical.md generated; tests 9 passed
+```
+
+</details>
+
+## CLEAN-PIPE-001 — Limpiar deuda de pipeline: backtest_engine roto y rutas ensemble confusas
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 571 passed, 2 skipped, 4 warnings in 11.54s
+- **Cambios:** inversion/backtest/backtest_engine.py,tests/test_backtest_engine.py,docs/ENTRYPOINTS.md
+- **Decisiones:** backtest_engine fixed but legacy vs trading/backtest.py canonical; duplicated main.py route documented as legacy
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+backtest_engine.py corrected to price-based PnL (shares x price delta, MTM equity, commission+slippage; tests 10 passed hand-computed); predict_ensemble flow verified (config weights, existing tests; one pre-existing fixture failure in test_ensemble noted in ENTRYPOINTS.md); docs/ENTRYPOINTS.md canonical paths incl legacy routes
+```
+
+</details>

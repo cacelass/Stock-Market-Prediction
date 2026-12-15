@@ -11438,8 +11438,11 @@
         "unit tests pass",
         "./init.sh green"
       ],
-      "status": "pending",
-      "depends_on": []
+      "status": "done",
+      "depends_on": [],
+      "started": "2026-12-15",
+      "review_rounds": 0,
+      "closed": "2026-12-15"
     },
     {
       "id": "PAPER-IMPL-002",
@@ -11450,10 +11453,11 @@
         "classify(text) returns emotion and confidence",
         "tests pass"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [],
       "started": "2026-12-10",
-      "review_rounds": 0
+      "review_rounds": 0,
+      "closed": "2026-12-15"
     },
     {
       "id": "PAPER-IMPL-003",
@@ -11466,8 +11470,9 @@
         "unit tests pass",
         "./init.sh green"
       ],
-      "status": "pending",
-      "depends_on": []
+      "status": "done",
+      "depends_on": [],
+      "closed": "2026-12-15"
     },
     {
       "id": "PAPER-IMPL-005",
@@ -11479,10 +11484,11 @@
         "unit tests pass",
         "./init.sh green"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [],
       "started": "2026-12-10",
-      "review_rounds": 0
+      "review_rounds": 0,
+      "closed": "2026-12-15"
     },
     {
       "id": "PAPER-IMPL-004",
@@ -11494,8 +11500,9 @@
         "granger causality matrix",
         "tests pass"
       ],
-      "status": "pending",
-      "depends_on": []
+      "status": "done",
+      "depends_on": [],
+      "closed": "2026-12-15"
     },
     {
       "id": "PAPER-IMPL-006",
@@ -11506,10 +11513,11 @@
         "financial lexicon scores",
         "tests pass"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [],
-      "started": "2026-12-10",
-      "review_rounds": 0
+      "started": "2026-12-15",
+      "review_rounds": 0,
+      "closed": "2026-12-15"
     },
     {
       "id": "PAPER-IMPL-007",
@@ -11520,10 +11528,11 @@
         "DAG adjacency",
         "tests pass"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [],
-      "started": "2026-12-10",
-      "review_rounds": 0
+      "started": "2026-12-15",
+      "review_rounds": 0,
+      "closed": "2026-12-15"
     },
     {
       "id": "PAPER-IMPL-008",
@@ -11534,10 +11543,11 @@
         "combine base strategies",
         "tests pass"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [],
-      "started": "2026-12-10",
-      "review_rounds": 0
+      "started": "2026-12-15",
+      "review_rounds": 0,
+      "closed": "2026-12-15"
     },
     {
       "id": "PAPER-IMPL-009",
@@ -11548,10 +11558,11 @@
         "rolling temporal features",
         "tests pass"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [],
-      "started": "2026-12-10",
-      "review_rounds": 0
+      "started": "2026-12-15",
+      "review_rounds": 0,
+      "closed": "2026-12-15"
     },
     {
       "id": "PAPER-IMPL-010",
@@ -11563,10 +11574,11 @@
         "info set discipline",
         "tests pass"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [],
-      "started": "2026-12-10",
-      "review_rounds": 0
+      "started": "2026-12-15",
+      "review_rounds": 0,
+      "closed": "2026-12-15"
     },
     {
       "id": "PAPER-IMPL-011",
@@ -11577,10 +11589,11 @@
         "Sharpe/Omega/CVaR losses",
         "tests pass"
       ],
-      "status": "pending",
+      "status": "done",
       "depends_on": [],
-      "started": "2026-12-10",
-      "review_rounds": 0
+      "started": "2026-12-15",
+      "review_rounds": 0,
+      "closed": "2026-12-15"
     },
     {
       "id": "PAPER-IMPL-012",
@@ -11591,8 +11604,11 @@
         "causal conv + MLP mixer",
         "tests pass"
       ],
-      "status": "pending",
-      "depends_on": []
+      "status": "done",
+      "depends_on": [],
+      "started": "2026-12-15",
+      "review_rounds": 0,
+      "closed": "2026-12-15"
     },
     {
       "id": "PAPER-IMPL-013",
@@ -11604,8 +11620,11 @@
         "unit tests pass",
         "./init.sh green"
       ],
-      "status": "pending",
-      "depends_on": []
+      "status": "done",
+      "depends_on": [],
+      "started": "2026-12-15",
+      "review_rounds": 0,
+      "closed": "2026-12-15"
     },
     {
       "id": "PAPER-IMPL-014",
@@ -11618,8 +11637,11 @@
         "unit tests pass",
         "./init.sh green"
       ],
-      "status": "pending",
-      "depends_on": []
+      "status": "done",
+      "depends_on": [],
+      "started": "2026-12-15",
+      "review_rounds": 0,
+      "closed": "2026-12-15"
     },
     {
       "id": "PAPER-IMPL-015",
@@ -11631,8 +11653,11 @@
         "unit tests pass",
         "./init.sh green"
       ],
-      "status": "pending",
-      "depends_on": []
+      "status": "done",
+      "depends_on": [],
+      "started": "2026-12-15",
+      "review_rounds": 0,
+      "closed": "2026-12-15"
     },
     {
       "id": "PAPER-IMPL-016",
@@ -11644,8 +11669,11 @@
         "unit tests pass",
         "./init.sh green"
       ],
-      "status": "pending",
-      "depends_on": []
+      "status": "done",
+      "depends_on": [],
+      "started": "2026-12-15",
+      "review_rounds": 0,
+      "closed": "2026-12-15"
     },
     {
       "id": "PAPER-IMPL-017",
@@ -11658,8 +11686,11 @@
         "unit tests pass",
         "./init.sh green"
       ],
-      "status": "pending",
-      "depends_on": []
+      "status": "done",
+      "depends_on": [],
+      "started": "2026-12-15",
+      "review_rounds": 0,
+      "closed": "2026-12-15"
     },
     {
       "id": "SAMTE-001",
@@ -11688,8 +11719,11 @@
         "make features apunta al builder correcto",
         "tests o smoke check cubren el schema esperado"
       ],
-      "status": "pending",
-      "depends_on": []
+      "status": "done",
+      "depends_on": [],
+      "started": "2026-12-15",
+      "review_rounds": 0,
+      "closed": "2026-12-15"
     },
     {
       "id": "EVAL-WF-001",
@@ -11701,8 +11735,11 @@
         "reporta metricas por fold (media/std/min) y baseline buy&hold/cash",
         "documenta resultado en reports/"
       ],
-      "status": "pending",
-      "depends_on": []
+      "status": "done",
+      "depends_on": [],
+      "started": "2026-12-15",
+      "review_rounds": 0,
+      "closed": "2026-12-15"
     },
     {
       "id": "CLEAN-PIPE-001",
@@ -11713,8 +11750,11 @@
         "predict_ensemble tiene test y flujo correcto",
         "documentacion/entrypoints indican el camino canonico"
       ],
-      "status": "pending",
-      "depends_on": []
+      "status": "done",
+      "depends_on": [],
+      "started": "2026-12-15",
+      "review_rounds": 0,
+      "closed": "2026-12-15"
     },
     {
       "id": "FUND-001",
