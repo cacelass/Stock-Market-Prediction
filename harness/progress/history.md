@@ -45446,3 +45446,147 @@ Reviewed abstract; 524M generative Transformer on billions of trade events/>9K e
 ```
 
 </details>
+
+## PAPER-0646 — Evaluate paper: Finite-Horizon Reversible Investment under Multi-Factor Dynamics
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 500 passed, 1 skipped, 4 warnings in 8.76s
+- **Cambios:** docs/knowledge/papers/2609.36405v1.md
+- **Decisiones:** Discard: corporate capacity control theory vs 5-day equity RF classifier; no capacity/salvage control problem or PDE solver in pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; finite-horizon reversible firm capacity investment, singular control double-obstacle PDE under multi-factor GBM; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0647 — Evaluate paper: Lattice QCD and the Timelike Pion Form Factor
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 509 passed, 2 skipped, 4 warnings in 9.41s
+- **Cambios:** docs/knowledge/papers/1105.1892v2.md
+- **Decisiones:** Discard: hep-lat physics mis-tagged factor investing via form factor keyword; no financial data/method for RF+VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; lattice QCD timelike pion form factor, two-pion vacuum polarization, muon g-2; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0648 — Evaluate paper: Optimal Investment and Consumption in a Stochastic Factor Model
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 509 passed, 2 skipped, 4 warnings in 9.09s
+- **Cambios:** docs/knowledge/papers/2509.09452v2.md
+- **Decisiones:** Discard: stochastic control/consumption theory vs discrete 5-day RF classification; no consumption/HJB problem in project, Kelly sizing is discrete
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; infinite-horizon optimal investment/consumption power utility incomplete stochastic factor model, HJB ODE theory incl Heston; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0649 — Evaluate paper: Stability number and f-factors in graphs
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 525 passed, 2 skipped, 4 warnings in 9.01s
+- **Cambios:** docs/knowledge/papers/1011.0636v1.md
+- **Decisiones:** Discard: cs.DM graph theory mis-tagged via f-factor keyword; no graph layer or financial method applicable to RF+VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; stability number/toughness sufficient condition for f-factor in graphs; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0650 — Evaluate paper: Impact of Investing Characteristics on Financial Performance of Individual Investors: An Explorat...
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 525 passed, 2 skipped, 4 warnings in 8.79s
+- **Cambios:** docs/knowledge/papers/2311.00384v1.md
+- **Decisiones:** Discard: investor-personality questionnaire factors not computable as ticker-day features; project uses OHLCV+VADER, no investor trait or per-investor return data
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; survey of 403 individual investors, 13 exploratory behavioral investing-characteristic factors regressed on investor excess returns; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0651 — Evaluate paper: A multi-country dynamic factor model with stochastic volatility for euro area business cycle anal...
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 525 passed, 2 skipped, 4 warnings in 9.10s
+- **Cambios:** docs/knowledge/papers/2001.03935v1.md
+- **Decisiones:** Discard: EA output/inflation latent-factor estimation vs project macro_features (VIX/yields/USD market series); no EA panel/state-space DFM, macro-frequency mismatch for 5-day RF
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; multi-country DFM with stochastic volatility for euro-area output gap/inflation forecasting; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0652 — Evaluate paper: Factor-of-iid Schreier decorations of lattices in Euclidean spaces
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 525 passed, 2 skipped, 4 warnings in 8.97s
+- **Cambios:** docs/knowledge/papers/2101.12577v2.md
+- **Decisiones:** Discard: math.PR combinatorics mis-tagged factor investing; no finance data/method applicable to RF+VADER equity pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; factor-of-iid Schreier decorations of Euclidean lattices, balanced orientations; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0653 — Evaluate paper: Investing Is Compression
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 525 passed, 2 skipped, 4 warnings in 9.04s
+- **Cambios:** docs/knowledge/papers/2604.10758v5.md
+- **Decisiones:** Discard: sizing theory already implemented as fractional/risk-constrained/multi-asset Kelly in inversion/risk; decomposition does not improve RF prediction, winner-fraction has no estimator/backtest in project
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Kelly criterion/universal portfolio compression decomposition money-entropy-divergence plus winner-fraction allocator; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0654 — Evaluate paper: Translation Invariance of Investment
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 525 passed, 2 skipped, 4 warnings in 8.74s
+- **Cambios:** docs/knowledge/papers/math_0703078v1.md
+- **Decisiones:** Discard: abstract game sizing theory vs concrete Kelly stack already in inversion/risk; no feature/model/backtest for 5-day RF prediction
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; translation invariance of investment, optimal proportion integral equation for translated-profit games; decision=discard; gate green
+```
+
+</details>
