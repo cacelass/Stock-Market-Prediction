@@ -90,6 +90,10 @@ logger = logging.getLogger(__name__)
 __all__ = [
     # Main pipeline
     "build_features",
+    "build_features_pipeline",
+    "add_sentiment_features",
+    "add_regime_column",
+    "ENHANCED_SENTIMENT_COLUMNS",
     "add_zone_specific_features",
     "get_feature_columns",
     # Temporal clustering (PAPER-0377)
@@ -1377,3 +1381,186 @@ def fit_and_save_scaler(X, filename=None):
     joblib.dump(scaler, save_path)
 
     return scaler
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# SENTIMENT + MACRO + REGIME (pipeline de acciones, restaurado del histórico)
+# ══════════════════════════════════════════════════════════════════════════════
+ENHANCED_SENTIMENT_COLUMNS = [
+    "sentiment_score", "sentiment_ma5", "sentiment_vol",
+    "sentiment_ma20", "sentiment_ma60", "sentiment_zscore",
+    "sentiment_trend", "sentiment_rsi", "sentiment_vol_ratio",
+    "sentiment_crown", "news_volume", "news_volume_ma5",
+    "sentiment_extreme", "sentiment_change", "sentiment_change_ma5",
+]
+
+_SENTIMENT_BASE_COLUMNS = [
+    "sentiment_compound", "sentiment_pos", "sentiment_neg", "sentiment_std",
+    "sentiment_pos_ratio", "sentiment_neg_ratio", "sentiment_news_count",
+]
+
+
+def add_sentiment_features(
+    df: pd.DataFrame,
+    ticker: str = "",
+    news_df: pd.DataFrame | None = None,
+) -> pd.DataFrame:
+    """Añade las 15 features de sentimiento mejoradas a un frame de precios.
+
+    Wrapper fino sobre ``inversion.features.sentiment_features.add_sentiment_features``:
+    carga ``data/raw/news_<TICKER>_live.csv`` (+ ``_gdelt`` si existe; fallback
+    ``news_<TICKER>.csv``) cuando se pasa ``ticker=`` y delega el scoring VADER
+    y la agregación diaria en la función subyacente. Sin ``ticker`` ni
+    ``news_df``, o si no existe fichero de noticias para el ticker, devuelve
+    el ``df`` sin cambios y sin columnas de sentimiento.
+
+    Semántica temporal (sin lookahead): ``sentiment_score``/``sentiment_noticias``
+    (y su alias ``news_volume``) son la agregación del MISMO día (merge por
+    fecha exacta, como la función subyacente); las 13 features derivadas
+    restantes se calculan sobre ``sentiment_score.shift(1)`` (y
+    ``return.shift(1)`` para ``sentiment_crown``), es decir, solo miran días
+    estrictamente anteriores — p. ej. ``sentiment_ma5`` en t es la media de
+    los días t-5..t-1.
+    """
+    if news_df is not None:
+        frames = [news_df]
+    elif ticker:
+        from inversion.utils import paths
+
+        tick = str(ticker).upper()
+        primary = [
+            paths.RAW_DATA_DIR / f"news_{tick}_live.csv",
+            paths.RAW_DATA_DIR / f"news_{tick}_gdelt.csv",
+        ]
+        existing = [f for f in primary if f.exists()]
+        fallback = paths.RAW_DATA_DIR / f"news_{tick}.csv"
+        if not existing and fallback.exists():
+            existing = [fallback]
+        if not existing:
+            return df
+        frames = [pd.read_csv(f) for f in existing]
+    else:
+        return df
+
+    news = pd.concat(frames, ignore_index=True) if len(frames) > 1 else frames[0]
+    if "titulo" in news.columns:
+        news = news.drop_duplicates(subset=["titulo"])
+
+    date_col = next((c for c in ("timestamp", "date") if c in df.columns), None)
+    if date_col is None:
+        return df
+
+    from inversion.features.sentiment_features import add_sentiment_features as _base_add_sentiment
+
+    out = _base_add_sentiment(df.copy(), news_df=news, date_col=date_col, join_on=[date_col])
+    if len(out) == len(df):
+        # La subyacente normaliza la columna de fecha a medianoche para el
+        # merge; se restaura el valor original posicionalmente.
+        out[date_col] = df[date_col].to_numpy()
+
+    out["sentiment_score"] = (
+        pd.to_numeric(out["sentiment_compound"], errors="coerce").fillna(0.0)
+        if "sentiment_compound" in out.columns else 0.0
+    )
+    out["sentiment_noticias"] = (
+        pd.to_numeric(out["sentiment_news_count"], errors="coerce").fillna(0).astype(int)
+        if "sentiment_news_count" in out.columns else 0
+    )
+    out = out.drop(columns=[c for c in _SENTIMENT_BASE_COLUMNS if c in out.columns])
+
+    # Derivadas: solo pasado estricto (shift(1) antes de cualquier ventana).
+    past = out["sentiment_score"].shift(1)
+    out["sentiment_ma5"] = past.rolling(5, min_periods=1).mean()
+    out["sentiment_vol"] = past.rolling(7, min_periods=1).std().fillna(0.0)
+    out["sentiment_ma20"] = past.rolling(20, min_periods=1).mean()
+    out["sentiment_ma60"] = past.rolling(60, min_periods=1).mean()
+
+    _m20 = past.rolling(20, min_periods=1).mean()
+    _s20 = past.rolling(20, min_periods=1).std()
+    out["sentiment_zscore"] = ((past - _m20) / (_s20 + 1e-9)).fillna(0.0)
+
+    def _trend_slope(arr: np.ndarray) -> float:
+        return float(np.polyfit(np.arange(len(arr)), arr, 1)[0])
+
+    out["sentiment_trend"] = past.rolling(10, min_periods=10).apply(_trend_slope, raw=True).fillna(0.0)
+
+    _ds = past.diff()
+    _gain = _ds.where(_ds > 0, 0.0).rolling(14, min_periods=1).mean()
+    _loss = (-_ds.where(_ds < 0, 0.0)).rolling(14, min_periods=1).mean()
+    out["sentiment_rsi"] = (100 - (100 / (1 + _gain / (_loss + 1e-9)))).fillna(50.0)
+
+    out["sentiment_vol_ratio"] = (out["sentiment_vol"] / (out["sentiment_ma20"].abs() + 1e-9)).fillna(0.0)
+
+    _ret_past = out["return"].shift(1) if "return" in out.columns else pd.Series(0.0, index=out.index)
+    out["sentiment_crown"] = (past * _ret_past).rolling(5, min_periods=1).sum().fillna(0.0)
+
+    out["news_volume"] = out["sentiment_noticias"]
+    out["news_volume_ma5"] = out["sentiment_noticias"].shift(1).rolling(5, min_periods=1).mean()
+
+    out["sentiment_extreme"] = past.abs().gt(0.5).rolling(20, min_periods=1).sum().astype(float)
+    out["sentiment_change"] = past.diff().fillna(0.0)
+    out["sentiment_change_ma5"] = out["sentiment_change"].rolling(5, min_periods=1).mean().fillna(0.0)
+
+    return out
+
+
+def add_regime_column(df: pd.DataFrame) -> pd.DataFrame:
+    """Añade la columna ``regime`` (bull/bear/neutral) vía detect_regimes."""
+    if "regime" in df.columns:
+        return df
+    from inversion.features.regime_detection import detect_regimes
+
+    out = df.copy()
+    out["regime"] = detect_regimes(out, lookback=60)
+    return out
+
+
+def build_features_pipeline(macro: dict[str, pd.DataFrame | None] | None = None) -> list[Path]:
+    """Lee ``data/processed/*_ml_ready.csv`` y escribe ``data/interim/features_<nombre>.csv``.
+
+    Reproducible: mismo input → mismo output byte a byte (sin aleatoriedad,
+    ordenado por timestamp, sin red). Por fichero aplica, en orden:
+    ``add_derived_features`` → ``add_sentiment_features(df, ticker=<ticker
+    del fichero>)`` → macro → ``add_regime_column``.
+
+    Macro (offline-solo): nunca se descarga de la red (``use_yf_fetch=False``).
+    Si el llamante pasa ``macro={"vix": df, "sector": df, "treasury": df,
+    "usd": df}`` con fuentes locales, se cablean vía
+    ``inversion.features.macro_features.add_macro_features``; sin fuentes,
+    ese helper emite sus columnas macro a 0.0 declaradas (el contrato
+    testeado de ``add_macro_features`` sin datos). La ruta canónica
+    ``make features`` (``inversion.data.build_interim_features``) no usa
+    este pipeline y sigue descartando los grupos macro sin fuente local.
+    """
+    from inversion.utils import paths
+
+    paths.PROCESSED_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    paths.INTERIM_DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+    from inversion.features.macro_features import add_macro_features
+
+    macro = macro or {}
+    written: list[Path] = []
+    for csv_file in sorted(paths.PROCESSED_DATA_DIR.glob("*_ml_ready.csv")):
+        ticker = csv_file.stem.split("_ml_ready")[0].upper()
+        df = pd.read_csv(csv_file, parse_dates=["timestamp"])
+        df = add_derived_features(df)
+        if "timestamp" in df.columns:
+            df = df.sort_values("timestamp").reset_index(drop=True)
+        df = add_sentiment_features(df, ticker=ticker)
+        df = add_macro_features(
+            df,
+            vix_data=macro.get("vix"),
+            sector_data=macro.get("sector"),
+            treasury_data=macro.get("treasury"),
+            usd_data=macro.get("usd"),
+            use_yf_fetch=False,
+        )
+        df = add_regime_column(df)
+        out_path = paths.INTERIM_DATA_DIR / f"features_{csv_file.name}"
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        df.to_csv(out_path, index=False)
+        written.append(out_path)
+        print(f"   ✔ {csv_file.name} → {out_path.name} ({df.shape[0]}f × {df.shape[1]}c)")
+
+    return written
