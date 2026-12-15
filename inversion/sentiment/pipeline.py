@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Optional
 
@@ -68,6 +69,67 @@ DAILY_SENTIMENT_COLUMNS = [
 
 def _empty_daily_sentiment() -> pd.DataFrame:
     return pd.DataFrame(columns=DAILY_SENTIMENT_COLUMNS)
+
+
+class _HTMLTextExtractor(HTMLParser):
+    """Acumula el texto visible de un fragmento HTML (descarta tags/atributos)."""
+
+    _BLOCK_TAGS = {
+        "address", "article", "blockquote", "div", "figure", "footer", "header",
+        "h1", "h2", "h3", "h4", "h5", "h6", "li", "ol", "p", "pre", "section",
+        "table", "tr", "ul",
+    }
+
+    def __init__(self) -> None:
+        # convert_charrefs=True: &amp; / &nbsp; / &#39; llegan ya desescapados en data.
+        super().__init__(convert_charrefs=True)
+        self.parts: list[str] = []
+        self._skip_depth = 0  # dentro de <script>/<style>: su texto no es noticia
+
+    def handle_starttag(self, tag, attrs):
+        if tag in {"script", "style"}:
+            self._skip_depth += 1
+        elif tag == "br" or tag in self._BLOCK_TAGS:
+            self.parts.append(" ")
+
+    def handle_endtag(self, tag):
+        if tag in {"script", "style"}:
+            self._skip_depth = max(0, self._skip_depth - 1)
+        elif tag in self._BLOCK_TAGS:
+            self.parts.append(" ")
+
+    def handle_data(self, data):
+        if not self._skip_depth:
+            self.parts.append(data)
+
+
+def strip_html(text: object) -> str:
+    """Devuelve el texto visible de `text` sin markup HTML, con espacios colapsados.
+
+    El `cuerpo` del RSS de Google News no es texto de artículo: es HTML de
+    anchors (`<a href="https://news.google.com/rss/articles/…">titular</a>
+    &nbsp;<font>Fuente</font>`), así que sin limpiar, VADER/LM puntúan la
+    sopa de tags/atributos en vez de la noticia (bug B2 de
+    `docs/research/live_sentiment_smoke.md`). Aquí se convierte cada
+    `<a …>texto</a>` en su texto, se descartan el resto de tags y atributos,
+    se desescapan las entidades HTML y se colapsa el whitespace (incl. los
+    `&nbsp;`). `None`/`NaN`/vacío -> `""`; texto plano queda intacto salvo
+    el colapso de espacios.
+    """
+    if text is None:
+        return ""
+    try:
+        if pd.isna(text):
+            return ""
+    except (TypeError, ValueError):
+        pass  # p. ej. un array: no escalar, se trata como texto más abajo
+    raw = str(text)
+    if not raw.strip():
+        return ""
+    parser = _HTMLTextExtractor()
+    parser.feed(raw)
+    parser.close()
+    return " ".join("".join(parser.parts).replace("\xa0", " ").split())
 
 
 def normalize_news_timestamps(
@@ -138,11 +200,22 @@ def score_news(
       - 'vader': compound/pos/neg/neu/label (VADER + léxico financiero ligero)
       - 'lm'   : polarity/intensity/uncertainty/net_tone (Loughran-McDonald)
       - 'both' : ambas (recomendado)
+
+    Decisión de scoring (bug B2): se mantiene el comportamiento previo de
+    puntuar título+cuerpo combinados en un solo texto — el título no se
+    puntúa por separado —, pero antes de puntuar se limpia el HTML de
+    título/cuerpo con `strip_html` (el `cuerpo` RSS es sopa de anchors de
+    Google News). La limpieza se aplica en esta frontera de scoring, sobre
+    una copia: el DataFrame de entrada (y el CSV crudo en disco) no se
+    modifica; el DataFrame devuelto lleva titulo/cuerpo ya limpios.
     """
     if method not in {"vader", "lm", "both"}:
         raise ValueError("method debe ser 'vader', 'lm' o 'both'")
 
     out = df.copy()
+    for col in (title_col, body_col):
+        if col in out.columns:
+            out[col] = out[col].apply(strip_html)
     text = (
         out.get(title_col, pd.Series("", index=out.index)).fillna("").astype(str)
         + " "

@@ -7,6 +7,7 @@ from inversion.sentiment.pipeline import (
     enrich_dataset_with_sentiment,
     normalize_news_timestamps,
     score_news,
+    strip_html,
 )
 from inversion.sentiment.social import social_csv_to_daily_sentiment
 
@@ -189,3 +190,78 @@ def test_normalize_no_weekend_news_date_over_weekend_span():
         pd.Timestamp("2025-01-13"),  # lun (vie post-close + fin de semana + lun pre-close)
         pd.Timestamp("2025-01-14"),  # mar (lun post-close)
     }
+
+
+# --- Bug B2: el `cuerpo` RSS de Google News es HTML de anchors; VADER/LM no
+# deben puntuar el markup, solo el texto visible (título + cuerpo limpio). ---
+
+# Forma real del RSS de Google News (data/raw/news_AAPL.csv).
+_GOOGLE_ANCHOR_BODY = (
+    '<a href="https://news.google.com/rss/articles/CBMi123?oc=5" target="_blank">'
+    "Apple Stock (AAPL) Falls Despite New Chapter</a>"
+    '&nbsp;&nbsp;<font color="#6f6f6f">TipRanks</font>'
+)
+
+
+def test_strip_html_google_anchor_exact_text():
+    assert strip_html(_GOOGLE_ANCHOR_BODY) == "Apple Stock (AAPL) Falls Despite New Chapter TipRanks"
+
+
+def test_strip_html_entities_and_nested_tags():
+    assert strip_html("Fish &amp; Chips &lt;great&gt; &#39;good&#39;") == "Fish & Chips <great> 'good'"
+    assert strip_html("<p>Strong <b>profit</b></p><p>growth &amp; rally</p>") == "Strong profit growth & rally"
+    # texto plano (sin markup) queda intacto salvo colapso de espacios
+    assert strip_html("NVDA  surges\non strong earnings") == "NVDA surges on strong earnings"
+
+
+def test_strip_html_empty_none_nan_safe():
+    assert strip_html(None) == ""
+    assert strip_html("") == ""
+    assert strip_html("   ") == ""
+    assert strip_html(float("nan")) == ""
+    assert strip_html(np.nan) == ""
+
+
+def _html_body_df(cuerpo):
+    return pd.DataFrame(
+        {
+            "fecha": ["2025-01-10 14:30:00+00:00"],
+            "titulo": ["NVDA surges on strong earnings"],
+            "cuerpo": [cuerpo],
+            "fuente": ["rss"],
+        }
+    )
+
+
+def test_score_news_strips_html_before_scoring_both_paths():
+    raw = _html_body_df(_GOOGLE_ANCHOR_BODY)
+    scored_html = score_news(raw, method="both")
+    # el texto que llega al scoring ya no contiene markup
+    assert scored_html.loc[0, "cuerpo"] == "Apple Stock (AAPL) Falls Despite New Chapter TipRanks"
+    assert "<" not in scored_html.loc[0, "cuerpo"]
+    assert "href" not in scored_html.loc[0, "cuerpo"].lower()
+    assert "google" not in scored_html.loc[0, "cuerpo"].lower()
+    # el DataFrame de entrada no se muta (el CSV crudo en disco tampoco)
+    assert raw.loc[0, "cuerpo"] == _GOOGLE_ANCHOR_BODY
+
+    # VADER y LM puntúan el texto limpio: mismos scores que con el cuerpo ya limpio
+    scored_clean = score_news(_html_body_df(strip_html(_GOOGLE_ANCHOR_BODY)), method="both")
+    assert scored_html.loc[0, "compound"] == scored_clean.loc[0, "compound"]
+    assert scored_html.loc[0, "lm_polarity"] == scored_clean.loc[0, "lm_polarity"]
+    assert scored_html.loc[0, "lm_pos_count"] == scored_clean.loc[0, "lm_pos_count"]
+    assert scored_html.loc[0, "lm_neg_count"] == scored_clean.loc[0, "lm_neg_count"]
+
+
+def test_score_news_empty_and_none_body_safe():
+    news = pd.DataFrame(
+        {
+            "fecha": ["2025-01-10 14:30:00+00:00"] * 3,
+            "titulo": ["NVDA surges on strong earnings", "NVDA crash loss fears", "NVDA news"],
+            "cuerpo": [None, "", np.nan],
+            "fuente": ["rss"] * 3,
+        }
+    )
+    scored = score_news(news, method="both")
+    assert list(scored["cuerpo"].fillna("")) == ["", "", ""]
+    assert scored["compound"].notna().all()
+    assert scored["lm_polarity"].notna().all()
