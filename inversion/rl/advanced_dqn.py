@@ -7,17 +7,67 @@ Extiende el DQN básico con las dos mejoras canónicas:
 - Penalización informacional opcional en Dueling (arXiv:1708.01867v5):
   resta ``lambda * KL(softmax(q_next/T) || uniforme)`` al bootstrap,
   frenando el sobreestimado de Q; con ``lambda=0`` se recupera el DQN plano.
+- Reward sensible al riesgo opcional en Dueling (arXiv:1906.02312v2,
+  adaptado y recortado: solo este componente, sin simulador LOB):
+  ``reward - lambda * max(objetivo - reward, 0)`` penaliza el downside;
+  con ``lambda=0`` (defecto) la recompensa queda intacta.
 
 Implementación numpy autocontenida.
 """
 
 from __future__ import annotations
 
+import math
+
 from typing import List
 
 import numpy as np
 
 from inversion.rl.drl_trading import DQNAgent, TradingEnv
+
+
+def downside_deviation(returns: np.ndarray | list[float] | tuple[float, ...], target: float = 0.0) -> float:
+    """Desviación por downside: ``sqrt(mean(min(r - target, 0)**2))``.
+
+    Solo cuentan los retornos por debajo de ``target``. Devuelve 0.0 si
+    ningún retorno queda por debajo del objetivo.
+    """
+    if not math.isfinite(target):
+        raise ValueError("target debe ser finito")
+    try:
+        arr = np.asarray(returns, dtype=float).ravel()
+    except (TypeError, ValueError) as exc:
+        raise ValueError("returns debe ser numérico") from exc
+    if arr.size == 0:
+        raise ValueError("returns no puede estar vacío")
+    if not np.all(np.isfinite(arr)):
+        raise ValueError("returns debe ser finito")
+    shortfall = np.minimum(arr - float(target), 0.0)
+    return float(np.sqrt(np.mean(shortfall**2)))
+
+
+def downside_penalized_reward(reward: float, risk_lambda: float = 0.0, target: float = 0.0) -> float:
+    """``reward - risk_lambda * max(target - reward, 0)``.
+
+    Transformación monótona creciente en ``reward`` (pendiente
+    ``1 + risk_lambda`` bajo el objetivo y 1 sobre él): conserva el orden
+    de las recompensas pero castiga proporcionalmente el downside.
+    Con ``risk_lambda=0`` devuelve ``reward`` tal cual (identidad exacta).
+    """
+    if not math.isfinite(risk_lambda) or risk_lambda < 0:
+        raise ValueError("risk_lambda debe ser finito y >= 0")
+    if not math.isfinite(target):
+        raise ValueError("target debe ser finito")
+    try:
+        value = np.asarray(reward, dtype=float)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("reward debe ser un escalar numérico") from exc
+    if value.ndim != 0 or not math.isfinite(float(value)):
+        raise ValueError("reward debe ser un escalar finito")
+    r = float(value)
+    if risk_lambda == 0.0:
+        return r
+    return r - float(risk_lambda) * max(float(target) - r, 0.0)
 
 
 class DDQNAgent(DQNAgent):
@@ -69,6 +119,14 @@ class DuelingDQNAgent(DQNAgent):
     ``done=True`` no hay bootstrap ni penalización. El parámetro keyword-only
     ``info_penalty`` de :meth:`train_step` permite programar ``lambda`` por
     paso (scheduling) sin mutar el agente; ``None`` usa el del constructor.
+
+    Reward sensible al riesgo opcional (Vyetrenko & Xu, arXiv:1906.02312v2,
+    adaptado solo en este componente): el reward que entra en ``train_step``
+    se transforma con :func:`downside_penalized_reward` usando ``risk_lambda``
+    (0.0 por defecto: identidad exacta, comportamiento histórico bit a bit)
+    y ``risk_target`` (0.0 por defecto) como objetivo bajo el cual se
+    penaliza el downside. El parámetro keyword-only ``risk_lambda`` de
+    :meth:`train_step` permite programarlo por paso sin mutar el agente.
     """
 
     def __init__(
@@ -78,15 +136,23 @@ class DuelingDQNAgent(DQNAgent):
         hidden: int = 0,
         info_penalty: float = 0.0,
         info_penalty_temperature: float = 1.0,
+        risk_lambda: float = 0.0,
+        risk_target: float = 0.0,
         **kwargs,
     ):
         if info_penalty < 0:
             raise ValueError("info_penalty (lambda) debe ser >= 0")
         if info_penalty_temperature <= 0:
             raise ValueError("info_penalty_temperature debe ser > 0")
+        if not math.isfinite(risk_lambda) or risk_lambda < 0:
+            raise ValueError("risk_lambda debe ser finito y >= 0")
+        if not math.isfinite(risk_target):
+            raise ValueError("risk_target debe ser finito")
         super().__init__(state_dim=state_dim, n_actions=n_actions, **kwargs)
         self.info_penalty = float(info_penalty)
         self.info_penalty_temperature = float(info_penalty_temperature)
+        self.risk_lambda = float(risk_lambda)
+        self.risk_target = float(risk_target)
         # value stream weights
         rng = np.random.default_rng(kwargs.get("seed", 0) + 1)
         self.Vw = rng.normal(0, 0.01, size=(1, state_dim))
@@ -117,16 +183,37 @@ class DuelingDQNAgent(DQNAgent):
         kl = float(np.sum(p * (log_p + np.log(q.size))))
         return float(coeff * max(kl, 0.0))
 
-    def train_step(self, s, a, r, s_next, done: bool, *, info_penalty: float | None = None) -> float:
+    def risk_adjusted_reward(self, reward: float, *, coefficient: float | None = None) -> float:
+        """``reward`` penalizado por su downside bajo ``risk_target``.
+
+        ``coefficient=None`` usa el ``risk_lambda`` del constructor; con
+        coeficiente 0 devuelve ``reward`` sin tocar (identidad exacta).
+        """
+        coeff = self.risk_lambda if coefficient is None else float(coefficient)
+        return downside_penalized_reward(reward, risk_lambda=coeff, target=self.risk_target)
+
+    def train_step(
+        self,
+        s,
+        a,
+        r,
+        s_next,
+        done: bool,
+        *,
+        info_penalty: float | None = None,
+        risk_lambda: float | None = None,
+    ) -> float:
         s = np.asarray(s, dtype=float)
         s_next = np.asarray(s_next, dtype=float)
+        # validación antes de cualquier mutación; con lambda=0 es identidad
+        r_adj = self.risk_adjusted_reward(r, coefficient=risk_lambda)
         q = self.q_values(s)
         q_next = self.q_values(s_next)
         if done:
-            target = r
+            target = r_adj
         else:
             penalty = self.information_penalty(q_next, coefficient=info_penalty)
-            target = r + self.gamma * (np.max(q_next) - penalty)
+            target = r_adj + self.gamma * (np.max(q_next) - penalty)
         td = target - q[a]
         # update advantage row and value
         self.AdvW[a] += self.lr * td * s
