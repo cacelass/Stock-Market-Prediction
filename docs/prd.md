@@ -1,6 +1,6 @@
 # Product Requirements Document
 
-> Documento **generado** (`documentation update_prd`) desde el estado del proyecto: `references/00-objetivo.md`, `harness/featureslist.json` y `features/*.feature`. No lo edites a mano — se sobrescribe. Actualizado: 2026-12-09
+> Documento **generado** (`documentation update_prd`) desde el estado del proyecto: `references/00-objetivo.md`, `harness/featureslist.json` y `features/*.feature`. No lo edites a mano — se sobrescribe. Actualizado: 2026-12-15
 
 ## Objetivo
 
@@ -36,7 +36,7 @@ Senales debiles en direccion (probado: AUC~0.55); pocos datos efectivos por tick
 
 ## Alcance
 
-**Backlog:** 761 done · 1 in_progress
+**Backlog:** 784 done
 
 | Feature | Estado | Título |
 |---------|--------|--------|
@@ -801,7 +801,27 @@ Senales debiles en direccion (probado: AUC~0.55); pocos datos efectivos por tick
 | PAPER-0698 | done | Evaluate paper: Optimal Investment-Consumption-Insurance with Partial Information and Correlation Between Assets ... |
 | PAPER-0699 | done | Evaluate paper: Investing for Discovery in Astronomy |
 | PAPER-0700 | done | Evaluate paper: How important is choice of the scaling factor in standardizing citations? |
-| CAL-009 | in_progress | Calibración condicional por régimen: pendientes por segmento con bootstrap clusterizado |
-
-**Pendiente de cerrar:** CAL-009
+| CAL-009 | done | Calibración condicional por régimen: pendientes por segmento con bootstrap clusterizado |
+| PAPER-IMPL-001 | done | Candle-chart backtesting with ambiguous intra-bar resolution (paper 1412.5558) |
+| PAPER-IMPL-002 | done | Implement StockEmotions investor emotion classification (12 emotions) |
+| PAPER-IMPL-003 | done | Temporal clustering of market states from correlation matrices (paper 1508.04900) |
+| PAPER-IMPL-005 | done | Bayesian dropout uncertainty for price-movement prediction (paper 1811.10041) |
+| PAPER-IMPL-004 | done | Implement VolTS volatility clustering and Granger causality trading |
+| PAPER-IMPL-006 | done | Implement financial sentiment measurement framework (LLM sentiment) |
+| PAPER-IMPL-007 | done | Implement ADD causal discovery for feature selection |
+| PAPER-IMPL-008 | done | Implement ensemble trading strategy (DRL ensemble surrogate) |
+| PAPER-IMPL-009 | done | Implement TSFM-style baseline features |
+| PAPER-IMPL-010 | done | Implement rigorous walk-forward validation framework |
+| PAPER-IMPL-011 | done | Implement financially guided portfolio optimization |
+| PAPER-IMPL-012 | done | Implement EXAONE finance attention-free TSFM surrogate |
+| PAPER-IMPL-013 | done | LSTM deep learning for stock prediction (paper 2004.01497) |
+| PAPER-IMPL-014 | done | Automatic factor construction via genetic programming (paper 2008.06225) |
+| PAPER-IMPL-015 | done | Deep RL variants DQN/DDQN/Dueling for stock trading (paper 2106.16088) |
+| PAPER-IMPL-016 | done | AI trading strategies benchmarking by market phase (paper 2208.07168) |
+| PAPER-IMPL-017 | done | Deep reinforcement learning trading agent (paper 1807.02787) |
+| SAMTE-001 | done | Sentiment-Adaptive Markov Transition Engine (SAMTE) research & validation |
+| FEAT-PIPE-001 | done | Unificar builder de features de mercado y cablear macro_features |
+| EVAL-WF-001 | done | Walk-forward OOS canonico con embargo y costes |
+| CLEAN-PIPE-001 | done | Limpiar deuda de pipeline: backtest_engine roto y rutas ensemble confusas |
+| FUND-001 | done | Mandato de fondo: universo, horizonte, benchmark y limites de riesgo |
 
