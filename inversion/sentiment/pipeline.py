@@ -81,13 +81,21 @@ def normalize_news_timestamps(
 
     - Parsea la fecha como UTC (si viene naive, se asume UTC).
     - Convierte a `market_tz`.
-    - Si la hora es >= cierre del mercado, la noticia se desplaza al día
-      siguiente (disponible para la decisión del día siguiente, no la de hoy).
+    - Si la hora es >= cierre del mercado, la noticia se desplaza al siguiente
+      día HÁBIL (`pd.tseries.offsets.BDay`), no +1 día natural: una noticia de
+      viernes por la tarde cuenta para el lunes, nunca para el sábado.
+    - Las noticias de sábado/domingo (antes o después del cierre) se ruedan
+      al lunes, de modo que `news_date` nunca cae en fin de semana y sí puede
+      unirse a un calendario de trading Lun–Vie.
     - Devuelve columna `news_date` (datetime64[ns] normalizada a medianoche,
       naive, representando el día de trading) y conserva la original.
 
     Esto evita leakage: una noticia publicada tras el cierre no puede influir
     en la predicción de ese mismo día.
+
+    Aproximación: `BDay` ignora festivos de la Bolsa (el repo no tiene un
+    calendario NYSE); si un festivo cae entre semana podría colarse como
+    día de trading. La dirección anti-leakage no se ve afectada.
     """
     out = df.copy()
     if date_col not in out.columns:
@@ -105,12 +113,14 @@ def normalize_news_timestamps(
     local_minutes = local.dt.hour * 60 + local.dt.minute
     after_close = local_minutes >= close_minutes
 
-    # Fecha de trading efectiva en la zona del mercado.
-    effective = local.dt.normalize()
-    # Post-cierre -> disponible el siguiente día.
-    effective = effective.where(~after_close, effective + pd.Timedelta(days=1))
-    # Guardar como fecha naive (YYYY-MM-DD) para joins deterministas.
-    out["news_date"] = pd.to_datetime(effective.dt.date)
+    # Fecha de trading efectiva en la zona del mercado (naive, medianoche).
+    effective = pd.to_datetime(local.dt.date)
+    # Post-cierre -> siguiente día HÁBIL (BDay), no +1 día natural: la noticia
+    # de un viernes noche cuenta para el lunes, nunca para el sábado (bug B1:
+    # las fechas de fin de semana quedaban huérfanas al unirse a los precios).
+    shifted = effective.where(~after_close, effective + pd.tseries.offsets.BDay(1))
+    # Rueda fin de semana al lunes (BDay(0) = rollforward); día laborable no cambia.
+    out["news_date"] = shifted + pd.tseries.offsets.BDay(0)
     # Mantener la fecha original parseada (UTC) para trazabilidad.
     out["news_ts_utc"] = ts
     return out

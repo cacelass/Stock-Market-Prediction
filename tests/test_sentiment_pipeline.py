@@ -17,9 +17,9 @@ def _news_df():
     return pd.DataFrame(
         {
             "fecha": [
-                "2025-01-10 14:30:00+00:00",  # pre-close -> 2025-01-10
-                "2025-01-10 21:30:00+00:00",  # post-close -> 2025-01-11
-                "2025-01-11 15:00:00+00:00",  # pre-close -> 2025-01-11
+                "2025-01-10 14:30:00+00:00",  # vie pre-close 09:30 ET -> 2025-01-10
+                "2025-01-10 21:30:00+00:00",  # vie post-close 16:30 ET -> 2025-01-13 (lun)
+                "2025-01-11 15:00:00+00:00",  # sáb 10:00 ET -> 2025-01-13 (lun, rueda fin de semana)
             ],
             "titulo": [
                 "NVDA surges on strong earnings",
@@ -38,10 +38,12 @@ def test_normalize_news_timestamps_post_close_moves_to_next_day():
 
     # pre-close 14:30 UTC (09:30 ET en enero) -> mismo día
     assert out.loc[0, "news_date"] == pd.Timestamp("2025-01-10")
-    # post-close 21:30 UTC (16:30 ET) -> siguiente día (no leakage en barra del 10)
-    assert out.loc[1, "news_date"] == pd.Timestamp("2025-01-11")
-    # pre-close 15:00 UTC (10:00 ET) -> mismo día
-    assert out.loc[2, "news_date"] == pd.Timestamp("2025-01-11")
+    # post-close 21:30 UTC (16:30 ET, viernes) -> siguiente día HÁBIL: lunes 13.
+    # (Antes: +1 día natural = sábado 11, huérfano en el join con precios — bug B1.)
+    assert out.loc[1, "news_date"] == pd.Timestamp("2025-01-13")
+    # sábado 15:00 UTC (10:00 ET): fin de semana rueda al lunes 13
+    # (antes se quedaba en sábado 11 con la regla de +1 día natural).
+    assert out.loc[2, "news_date"] == pd.Timestamp("2025-01-13")
 
 
 def test_normalize_news_timestamps_timezone_safe_naive_assumed_utc():
@@ -69,17 +71,23 @@ def test_score_and_aggregate_daily_sentiment_deterministic():
     # columnas del esquema estable presentes
     for col in DAILY_SENTIMENT_COLUMNS:
         assert col in daily.columns
-    # 2025-01-10 solo tiene la noticia pre-close; la post-close se fue al 11
+    # 2025-01-10 (vie) solo tiene la pre-close; la post-close del vie y la del
+    # sábado ruedan al lunes 13 (antes caían en sábado 11 con +1 día natural).
     day10 = daily[daily["date"] == pd.Timestamp("2025-01-10")].iloc[0]
-    day11 = daily[daily["date"] == pd.Timestamp("2025-01-11")].iloc[0]
+    day13 = daily[daily["date"] == pd.Timestamp("2025-01-13")].iloc[0]
     assert day10["sentiment_news_count"] == 1
-    assert day11["sentiment_news_count"] == 2  # la post-close del 10 + la del 11
+    assert day13["sentiment_news_count"] == 2  # post-close del vie 10 + sábado
+    assert pd.Timestamp("2025-01-11") not in set(daily["date"])
 
 
 def test_enrich_dataset_with_sentiment_no_leakage_and_neutral_fill():
+    # Barras en días de trading reales (vie/lun/mar). Antes el fixture usaba
+    # sáb/dom (11/12) porque la regla vieja +1 día natural asignaba ahí la
+    # noticia post-close; ahora esa noticia rueda al lunes 13, así que el
+    # fixture sigue las barras reales para preservar la intención del test.
     price = pd.DataFrame(
         {
-            "timestamp": pd.to_datetime(["2025-01-10", "2025-01-11", "2025-01-12"]),
+            "timestamp": pd.to_datetime(["2025-01-10", "2025-01-13", "2025-01-14"]),
             "close": [100.0, 101.0, 102.0],
         }
     )
@@ -88,14 +96,14 @@ def test_enrich_dataset_with_sentiment_no_leakage_and_neutral_fill():
 
     # La noticia post-close del 10 NO debe contaminar la barra del 10
     row10 = enriched[enriched["timestamp"] == pd.Timestamp("2025-01-10")].iloc[0]
-    row11 = enriched[enriched["timestamp"] == pd.Timestamp("2025-01-11")].iloc[0]
-    row12 = enriched[enriched["timestamp"] == pd.Timestamp("2025-01-12")].iloc[0]
+    row13 = enriched[enriched["timestamp"] == pd.Timestamp("2025-01-13")].iloc[0]
+    row14 = enriched[enriched["timestamp"] == pd.Timestamp("2025-01-14")].iloc[0]
 
     assert row10["sentiment_news_count"] == 1  # solo pre-close
-    assert row11["sentiment_news_count"] == 2  # post-close del 10 + pre-close del 11
+    assert row13["sentiment_news_count"] == 2  # post-close del vie 10 + noticia del sábado
     # día sin noticias -> neutro/0
-    assert row12["sentiment_news_count"] == 0
-    assert row12["sentiment_compound"] == 0.0
+    assert row14["sentiment_news_count"] == 0
+    assert row14["sentiment_compound"] == 0.0
 
 
 def test_enrich_without_news_adds_neutral_columns():
@@ -122,5 +130,62 @@ def test_social_csv_to_daily_sentiment(tmp_path):
     # mismo esquema que noticias
     for col in DAILY_SENTIMENT_COLUMNS:
         assert col in daily.columns
-    # post-close se mueve al día siguiente
-    assert set(daily["date"]) == {pd.Timestamp("2025-01-10"), pd.Timestamp("2025-01-11")}
+    # post-close del viernes se mueve al siguiente día hábil (lunes 13;
+    # antes +1 día natural = sábado 11)
+    assert set(daily["date"]) == {pd.Timestamp("2025-01-10"), pd.Timestamp("2025-01-13")}
+
+
+def _normalize_fechas(fechas):
+    news = pd.DataFrame(
+        {
+            "fecha": list(fechas),
+            "titulo": ["x"] * len(fechas),
+            "cuerpo": [""] * len(fechas),
+            "fuente": ["rss"] * len(fechas),
+        }
+    )
+    return normalize_news_timestamps(news, date_col="fecha", market_tz="America/New_York")
+
+
+def test_normalize_friday_post_close_goes_to_monday():
+    # Enero = EST (UTC-5): viernes 17:00 ET = 22:00 UTC.
+    out = _normalize_fechas(["2025-01-10 22:00:00+00:00"])
+    assert out.loc[0, "news_date"] == pd.Timestamp("2025-01-13")  # lunes, no sábado
+
+
+def test_normalize_weekend_news_rolls_to_monday():
+    out = _normalize_fechas(
+        [
+            "2025-01-11 22:00:00+00:00",  # sábado 17:00 ET (post-close-equivalente)
+            "2025-01-11 15:00:00+00:00",  # sábado 10:00 ET (diurna de fin de semana)
+            "2025-01-12 15:00:00+00:00",  # domingo 10:00 ET
+            "2025-01-12 04:00:00+00:00",  # sábado 23:00 ET
+        ]
+    )
+    for i in range(4):
+        assert out.loc[i, "news_date"] == pd.Timestamp("2025-01-13")
+
+
+def test_normalize_weekday_post_close_and_pre_close():
+    out = _normalize_fechas(
+        [
+            "2025-01-13 14:30:00+00:00",  # lunes 09:30 ET pre-close -> mismo día
+            "2025-01-13 22:00:00+00:00",  # lunes 17:00 ET post-close -> martes
+            "2025-01-10 21:00:00+00:00",  # viernes 16:00 ET, justo en el cierre (>=) -> lunes
+        ]
+    )
+    assert out.loc[0, "news_date"] == pd.Timestamp("2025-01-13")
+    assert out.loc[1, "news_date"] == pd.Timestamp("2025-01-14")
+    assert out.loc[2, "news_date"] == pd.Timestamp("2025-01-13")
+
+
+def test_normalize_no_weekend_news_date_over_weekend_span():
+    # Una noticia cada hora desde el viernes 00:00 ET hasta el martes 00:00 ET.
+    fechas = pd.date_range("2025-01-10 05:00:00+00:00", periods=96, freq="h")
+    out = _normalize_fechas(list(fechas))
+    assert (out["news_date"].dt.weekday < 5).all()  # nunca sáb (5) ni dom (6)
+    assert set(out["news_date"]) <= {
+        pd.Timestamp("2025-01-10"),  # vie pre-close
+        pd.Timestamp("2025-01-13"),  # lun (vie post-close + fin de semana + lun pre-close)
+        pd.Timestamp("2025-01-14"),  # mar (lun post-close)
+    }
