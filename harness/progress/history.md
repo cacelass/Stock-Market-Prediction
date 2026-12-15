@@ -45414,3 +45414,35 @@ Reviewed abstract; optimal proportional reinsurance+investment maximising expone
 ```
 
 </details>
+
+## PAPER-0645 — Evaluate paper: Projected Estimation for Large-dimensional Matrix Factor Models
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 488 passed, 1 skipped, 4 warnings in 9.11s
+- **Cambios:** docs/knowledge/papers/2003.10285v3.md
+- **Decisiones:** Discard: matrix factor-model estimation theory for large panels vs 7 univariate ticker series RF; no factor-extraction step, PCA util is not projected loading estimation
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; projected estimation for large-dimensional matrix factor models, spiked eigenvalues loading convergence; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0572 — Evaluate paper: TradeFM: A Generative Foundation Model for Trade-flow and Market Microstructure
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 488 passed, 1 skipped, 4 warnings in 8.77s
+- **Cambios:** docs/knowledge/papers/2602.23784v1.md
+- **Decisiones:** Discard: foundation-model scale/data mismatch (tick order flow vs daily 7-ticker bars), distributional validation only, no demonstrated downstream 5-day prediction gain for RF pipeline; verified pre-existing discard
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; 524M generative Transformer on billions of trade events/>9K equities, simulator rollouts match stylized facts, no forecast validation; decision=discard; gate green
+```
+
+</details>

@@ -1,13 +1,13 @@
 # Tarea actual
 
-**Feature:** PAPER-0645
+**Feature:** PAPER-0646
 **Estado:** in_progress
 **Iniciada:** 2026-12-15
 **Responsable:** implementer
 
 ## Objetivo
 
-Academic paper ingested for RAG/knowledge. arXiv 2003.10285v3; topic 'factor investing'; published 2020-03-23T14:07:28Z; authors Long Yu, Yong He, Xin-bing Kong. Knowledge note: docs/knowledge/papers/2003.10285v3.md. Assess whether it adds value to the project.
+Academic paper ingested for RAG/knowledge. arXiv 2609.36405v1; topic 'factor investing'; published 2026-09-29T00:00:16Z; authors Junkee Jeon, Takwon Kim, Jinwan Park. Knowledge note: docs/knowledge/papers/2609.36405v1.md. Assess whether it adds value to the project.
 
 ## Criterios de aceptación
 
