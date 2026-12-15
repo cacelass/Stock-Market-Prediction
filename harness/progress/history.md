@@ -45190,3 +45190,67 @@ Reviewed abstract; Bibliometric sensitivity of researcher rankings to citation s
 ```
 
 </details>
+
+## PAPER-0644 — Evaluate paper: Continuous-Time Portfolio Choice Under Monotone Mean-Variance Preferences-Stochastic Factor Case
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 475 passed, 1 skipped, 4 warnings in 9.63s
+- **Cambios:** docs/knowledge/papers/1403.3212v2.md
+- **Decisiones:** Discard: continuous-time incomplete-market game theory vs discrete 5-day RF classifier; no stochastic factor/HJBI solver in project, risk layer is Kelly/BlackLitterman on probabilities
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; continuous-time portfolio choice under monotone mean-variance preferences, stochastic differential game/HJBI, square-root factor Markowitz strategies; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0613 — Evaluate paper: Price impact without order book: A study of the OTC credit index market
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 475 passed, 1 skipped, 4 warnings in 9.56s
+- **Cambios:** docs/knowledge/papers/1609.04620v1.md
+- **Decisiones:** Discard: per-transaction propagator needs signed tick trades + buy/sell classification; project daily OHLCV only, execution-level question vs 5-day directional target, cannot calibrate backtest slippage from credit-index dealers
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; propagator price-impact estimation from signed transactions in OTC credit-index market, mainly permanent impact; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0694 — Evaluate paper: Learning from the past in an irreversible investment problem
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 475 passed, 1 skipped, 4 warnings in 11.02s
+- **Cambios:** docs/knowledge/papers/2508.21731v3.md
+- **Decisiones:** Discard: irreversible corporate project timing under incomplete information, not reversible liquid-equity 5-day prediction
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; irreversible investment learning-from-past recursive stopping boundaries real options; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0665 — Evaluate paper: A QR Decomposition Approach to Factor Modelling: A Thesis Report
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 475 passed, 1 skipped, 4 warnings in 10.71s
+- **Cambios:** docs/knowledge/papers/1811.11302v1.md
+- **Decisiones:** Adapt (narrowed): test RRQR-rank common factor across 7 tickers as RF feature in features/market_features+train_model, train-window only, benchmark vs existing PCA/EVD, walk-forward validate in evaluation/backtest; no direct adoption, irrelevant to VADER/risk/rl/trading
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; RRQR latent factor order detection from autocovariances with S&P application; decision=adapt; gate green (re-close after concurrent-write status loss)
+```
+
+</details>
