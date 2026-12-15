@@ -4,6 +4,12 @@ CLI usage:
     .venv/bin/python inversion/models/predict_ensemble.py --ticker AAPL
 
 If a model file doesn't exist, it is skipped gracefully.
+
+Audit W4: by default the ensemble averages with EQUAL weights
+(``weight_shrinkage=1.0``). The saved ``ensemble_config_<T>.json`` weights
+were measured WORSE than equal averaging in Pass 3 (mean dAUC -0.033;
+AMZN/META much worse), so they are only applied when a caller explicitly
+opts in with ``weight_shrinkage < 1.0``.
 """
 
 from __future__ import annotations
@@ -28,6 +34,7 @@ def predict_ensemble(
     df: pd.DataFrame,
     ticker: str,
     models: Optional[List[str]] = None,
+    weight_shrinkage: float = 1.0,
 ) -> Tuple[np.ndarray, np.ndarray]:
     """Load ensemble models and return (predictions, probabilities).
 
@@ -36,12 +43,36 @@ def predict_ensemble(
     df : DataFrame with features
     ticker : Ticker symbol
     models : List of model names to use (default: all available — rf_tech, hgb, rf_sent)
+    weight_shrinkage : float in [0, 1], default 1.0 — AUDIT W4, DEFAULT CHANGED.
+        Saved config weights are shrunk toward equal weights over the models
+        actually available: ``w' = (1 - s) * w_norm + s * (1 / n_available)``,
+        renormalized. ``s=0.0`` reproduces the legacy pure-config behaviour;
+        ``s=1.0`` is a plain equal average. The DEFAULT is ``1.0`` (equal
+        weights, config ignored) because Pass 3 measured the saved config
+        weights WORSE than equal averaging (mean dAUC -0.033, AMZN -0.095,
+        META -0.054; ``docs/research/model_improvement_report.md``), so config
+        weights require an explicit opt-in (``weight_shrinkage < 1.0``) and
+        nested revalidation before being trusted again. A missing/invalid
+        config falls back to equal weights for every ``s`` — that path is
+        unaffected by shrinkage. Values outside [0, 1] or non-finite raise
+        ``ValueError``.
 
     Returns
     -------
     (predictions, probabilities) where probabilities are averaged across
     available models. ``probabilities[0]`` is the mean P(up) across models.
     """
+    if isinstance(weight_shrinkage, bool) or isinstance(weight_shrinkage, (str, bytes)):
+        raise ValueError(f"weight_shrinkage must be a number in [0, 1], got {weight_shrinkage!r}")
+    try:
+        shrinkage = float(weight_shrinkage)
+    except (TypeError, ValueError, OverflowError):
+        raise ValueError(
+            f"weight_shrinkage must be a number in [0, 1], got {weight_shrinkage!r}"
+        ) from None
+    if not np.isfinite(shrinkage) or not 0.0 <= shrinkage <= 1.0:
+        raise ValueError(f"weight_shrinkage must be in [0, 1] and finite, got {weight_shrinkage!r}")
+
     ticker = ticker.upper()
     if models is None:
         models = ["rf_tech", "hgb", "rf_sent"]
@@ -113,16 +144,30 @@ def predict_ensemble(
     if not model_probas:
         return np.array([]), np.array([])
 
-    # Adaptive Ensemble (AE, Yang & Lucas 2110.11156): use saved optimized
-    # weights from ensemble_config when available; fall back to equal average.
-    weights = _load_ensemble_weights(ticker, list(model_probas.keys()))
-    weighted_sum = 0.0
-    weight_total = 0.0
-    for name, p in model_probas.items():
-        w = float(weights.get(name, 1.0))
-        weighted_sum += w * p
-        weight_total += w
-    avg_proba = weighted_sum / weight_total if weight_total > 0 else float(np.mean(list(model_probas.values())))
+    # Audit W4: shrink saved config weights toward equal weights over the
+    # AVAILABLE models (default s=1.0 -> equal weights; s=0.0 -> legacy
+    # config weights). Normalized effective weights are computed exactly as
+    # the legacy loop did (config weight, defaulting to 1.0), so s=0.0
+    # reproduces the pre-W4 result and the missing-config fallback (all 1.0,
+    # normalized to equal) is unchanged for every s.
+    names = list(model_probas.keys())
+    raw_weights = _load_ensemble_weights(ticker, names)
+    legacy = {name: float(raw_weights.get(name, 1.0)) for name in names}
+    legacy_total = sum(legacy.values())
+    if legacy_total > 0:
+        w_norm = {name: legacy[name] / legacy_total for name in names}
+    else:  # defensive: _load_ensemble_weights only returns positive weights
+        w_norm = {name: 1.0 / len(names) for name in names}
+    equal_w = 1.0 / len(names)
+    shrunk = {
+        name: (1.0 - shrinkage) * w_norm[name] + shrinkage * equal_w for name in names
+    }
+    shrunk_total = sum(shrunk.values())
+    if shrunk_total > 0:
+        shrunk = {name: w / shrunk_total for name, w in shrunk.items()}
+        avg_proba = sum(shrunk[name] * p for name, p in model_probas.items())
+    else:  # defensive, unreachable for a convex combination of distributions
+        avg_proba = float(np.mean(list(model_probas.values())))
     predictions = np.array([1 if avg_proba >= 0.5 else 0])
     return predictions, np.array([avg_proba])
 
@@ -170,6 +215,15 @@ def _load_ensemble_weights(ticker: str, available: List[str]) -> Dict[str, float
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description="Predicci\u00f3n con ensemble de modelos.")
     parser.add_argument("--ticker", default="NVDA", help="Activo del cat\u00e1logo")
+    parser.add_argument(
+        "--weight-shrinkage",
+        type=float,
+        default=1.0,
+        help=(
+            "Shrinkage of saved config weights toward equal weights in [0, 1] "
+            "(audit W4; default 1.0 = equal weights, 0.0 = pure config weights)"
+        ),
+    )
     args = parser.parse_args(argv)
 
     ticker = args.ticker.upper()
@@ -179,7 +233,11 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(f"\u274c {exc}")
         return 1
 
-    preds, probas = predict_ensemble(df, ticker=ticker)
+    try:
+        preds, probas = predict_ensemble(df, ticker=ticker, weight_shrinkage=args.weight_shrinkage)
+    except ValueError as exc:
+        print(f"\u274c {exc}")
+        return 2
 
     if len(preds) == 0:
         print(f"\u274c No se encontraron modelos de ensemble para '{ticker}'.")

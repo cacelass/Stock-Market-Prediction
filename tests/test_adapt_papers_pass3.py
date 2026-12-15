@@ -101,7 +101,12 @@ def test_predict_weighted_ensemble_normalizes_by_weight_sum():
 
 
 def test_predict_ensemble_uses_config_weights(monkeypatch, tmp_path):
-    """AE (2110.11156): saved optimized weights are applied at prediction time."""
+    """AE (2110.11156): saved optimized weights applied at prediction time.
+
+    Audit W4 changed the default to equal weights (weight_shrinkage=1.0)
+    because config weights measured worse than equal in Pass 3; pure config
+    weights are now opt-in via weight_shrinkage=0.0, exercised here.
+    """
     import inversion.models.predict_ensemble as pe
 
     class PModel:
@@ -142,8 +147,11 @@ def test_predict_ensemble_uses_config_weights(monkeypatch, tmp_path):
     df = pd.DataFrame({"close": [100, 101, 102], "feat": [1.0, 2.0, 3.0]})
     monkeypatch.setattr(pe, "available_feature_cols", lambda _df: ["feat"])
 
-    preds, probas = predict_ensemble(df, ticker="AAPL", models=["rf_tech", "hgb"])
-    # Weighted: 0.1*0.9 + 0.9*0.1 = 0.18
+    preds, probas = predict_ensemble(
+        df, ticker="AAPL", models=["rf_tech", "hgb"], weight_shrinkage=0.0
+    )
+    # Pure config weights (opt-in shrinkage=0.0): 0.1*0.9 + 0.9*0.1 = 0.18.
+    # The default (no shrinkage argument) is now the equal average (0.5).
     assert len(preds) == 1
     assert np.isclose(probas[0], 0.18, atol=1e-6)
     assert preds[0] == 0
