@@ -45398,3 +45398,19 @@ Reviewed abstract; optimal investment-consumption-insurance partial information 
 ```
 
 </details>
+
+## PAPER-0657 — Evaluate paper: Optimal proportional reinsurance and investment for stochastic factor models
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 488 passed, 1 skipped, 4 warnings in 9.03s
+- **Cambios:** docs/knowledge/papers/1806.01223v1.md
+- **Decisiones:** Discard: insurance surplus/HJB result inseparable from claims/premia/reinsurance which do not exist here; 'factor' is claims-intensity not factor investing; no CARA/reinsurance in inversion/, Kelly sizing in risk/ already covers sizing, no link to 5-day RF target
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; optimal proportional reinsurance+investment maximising exponential utility, Cramer-Lundberg with Cox-process stochastic factor, HJB/PDE verification; decision=discard; gate green
+```
+
+</details>
