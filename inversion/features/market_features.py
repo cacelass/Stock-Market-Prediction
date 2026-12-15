@@ -137,3 +137,51 @@ def add_predictability_features(
         vark = rk.rolling(w, min_periods=minp).var()
         out[f"variance_ratio_{w}d"] = (vark / (k * var1.replace(0.0, np.nan))).replace([np.inf, -np.inf], np.nan)
     return out
+
+
+def add_mean_reversion_features(
+    df: pd.DataFrame,
+    windows: tuple[int, ...] = (20, 60),
+    price_col: str = "close",
+) -> pd.DataFrame:
+    """Rolling mean-reversion descriptors (no look-ahead).
+
+    Lightweight adaptation of Yoon (2406.17155v1): the paper builds a sparse
+    mean-reverting portfolio via SDP, which is *not* adopted here — this
+    project classifies per-ticker direction, it does not trade baskets. What
+    transfers is the premise that distance from a rolling mean and the speed
+    of reversion (OU-style half-life) describe a regime an RF can use.
+    Features per window: residual vs the rolling mean, relative distance to
+    that mean, z-score, the lag-1 autocorrelation (AR(1) proxy) of the
+    residual, and the implied half-life ``-ln(2)/ln(phi)`` clamped to
+    ``[1, w]`` (phi <= 0 -> fastest reversion, phi >= 1 -> window cap).
+    All windows are trailing: bar ``t`` only uses data up to ``t``.
+    """
+    out = df.copy()
+    if price_col not in out.columns:
+        return out
+    p = pd.to_numeric(out[price_col], errors="coerce")
+    for w in windows:
+        rolling_mean = p.rolling(w).mean()
+        rolling_std = p.rolling(w).std()
+        residual = p - rolling_mean
+        out[f"mr_residual_{w}d"] = residual
+        out[f"mr_distance_to_mean_{w}d"] = (
+            residual / rolling_mean.replace(0.0, np.nan)
+        ).replace([np.inf, -np.inf], np.nan)
+        out[f"mr_zscore_{w}d"] = (
+            residual / rolling_std.replace(0.0, np.nan)
+        ).replace([np.inf, -np.inf], np.nan)
+        # AR(1) proxy of the residual: lag-1 autocorrelation over the window.
+        # residual.shift(1) keeps every pair at or before bar t (past-only).
+        phi = residual.rolling(w, min_periods=max(10, w // 2)).corr(residual.shift(1))
+        out[f"mr_ar1_{w}d"] = phi.replace([np.inf, -np.inf], np.nan)
+        # OU half-life from phi, clamped to [1, w] so it is always finite
+        # where phi is defined (trending phi>=1 saturates at the cap).
+        half_life = pd.Series(np.nan, index=out.index, dtype=float)
+        half_life.loc[phi <= 0] = 1.0
+        half_life.loc[phi >= 1] = float(w)
+        positive = (phi > 0) & (phi < 1)
+        half_life.loc[positive] = -np.log(2.0) / np.log(phi.loc[positive])
+        out[f"mr_half_life_{w}d"] = half_life.clip(lower=1.0, upper=float(w))
+    return out
