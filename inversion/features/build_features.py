@@ -1334,7 +1334,9 @@ def add_derived_features(df, returns_panel=None):
     # OBV y su variación (5 periodos)
     direction = np.sign(close.diff()).fillna(0.0)
     df["obv"] = (direction * volume).cumsum()
-    df["obv_change"] = df["obv"].pct_change(5)
+    # pct_change sobre un OBV que cruza/c parte de 0 (fila 0 o vueltas a 0 del
+    # cumsum) produce ±inf; inf no es un valor utilizable por RF/scalers → NaN.
+    df["obv_change"] = df["obv"].pct_change(5).replace([np.inf, -np.inf], np.nan)
 
     vol_ma20 = volume.rolling(20).mean()
     df["volume_ratio"] = volume / vol_ma20.replace(0, np.nan)
@@ -1353,6 +1355,9 @@ def add_derived_features(df, returns_panel=None):
     # proxies tc_*; con returns_panel multi-ticker -> market_state/state_distance.
     df = add_temporal_clustering_features(df, returns=returns_panel)
 
+    # Guarda final: ningún ±inf puede filtrarse a los modelos (RF/Scaler los
+    # rechazan); un inf de división por 0 equivale a dato ausente → NaN.
+    df = df.replace([np.inf, -np.inf], np.nan)
     return df
 
 

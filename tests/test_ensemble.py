@@ -40,6 +40,22 @@ def _make_xy(n=200, seed=42):
     return X, y
 
 
+def _dropna_on_available(df):
+    """dropna solo sobre las columnas que consumen los modelos (+target).
+
+    Un dropna() pelado sobre TODAS las columnas vacía fixtures deterministas:
+    las proxies tc_* (PAPER-0377) son toda-NaN con close/open constantes o
+    volumen constante (correlación indefinida), y el CSV quedaba con 0 filas
+    (→ StandardScaler/walk-forward sobre shape (0, 36)).
+    """
+    from inversion.models.train_model import available_feature_cols
+
+    subset = [c for c in available_feature_cols(df) if c in df.columns]
+    if "target" in df.columns:
+        subset.append("target")
+    return df.dropna(subset=subset).reset_index(drop=True)
+
+
 def test_train_weighted_ensemble_returns_dict():
     X, y = _make_xy()
     r = train_weighted_ensemble(X, y, X, y)
@@ -193,7 +209,8 @@ def test_train_ensemble_ticker_saves_models(patch_paths):
     )
     df = add_derived_features(df)
     df["target"] = (np.sin(np.arange(len(df)) * 0.3) > 0).astype(int)
-    df = df.dropna().reset_index(drop=True)
+    df = _dropna_on_available(df)
+    assert len(df) > 0, "dropna(subset=available cols) vació el fixture ENS"
 
     csv_path = patch_paths["INTERIM_DATA_DIR"] / "features_ENS.csv"
     csv_path.parent.mkdir(parents=True, exist_ok=True)
@@ -229,7 +246,8 @@ def test_train_ensemble_ticker_reproducible(patch_paths):
     )
     df = add_derived_features(df)
     df["target"] = (np.sin(np.arange(len(df)) * 0.3) > 0).astype(int)
-    df = df.dropna().reset_index(drop=True)
+    df = _dropna_on_available(df)
+    assert len(df) > 0, "dropna(subset=available cols) vació el fixture ENS2"
 
     csv_path = patch_paths["INTERIM_DATA_DIR"] / "features_ENS2.csv"
     csv_path.parent.mkdir(parents=True, exist_ok=True)
@@ -552,7 +570,8 @@ def test_hgb_tune_ticker_structure(patch_paths):
     df = add_derived_features(df)
     # Balanced target so both classes present (needed for AUC)
     df["target"] = (np.arange(n) % 2).astype(int)
-    df = df.dropna().reset_index(drop=True)
+    df = _dropna_on_available(df)
+    assert len(df) > 0, "dropna(subset=available cols) vació el fixture HGB"
 
     csv_path = patch_paths["INTERIM_DATA_DIR"] / "features_HGB_ml_ready.csv"
     csv_path.parent.mkdir(parents=True, exist_ok=True)
@@ -608,7 +627,8 @@ def test_select_best_model_returns_dict(patch_paths):
     df = add_derived_features(df)
     # Balanced target so both classes present (needed for AUC + stacking meta-learner)
     df["target"] = (np.arange(n) % 2).astype(int)
-    df = df.dropna().reset_index(drop=True)
+    df = _dropna_on_available(df)
+    assert len(df) > 0, "dropna(subset=available cols) vació el fixture SB"
 
     csv_path = patch_paths["INTERIM_DATA_DIR"] / "features_SB_ml_ready.csv"
     csv_path.parent.mkdir(parents=True, exist_ok=True)
@@ -640,7 +660,8 @@ def test_select_best_model_saves_config(patch_paths):
     df = add_derived_features(df)
     # Balanced target so both classes present
     df["target"] = (np.arange(n) % 2).astype(int)
-    df = df.dropna().reset_index(drop=True)
+    df = _dropna_on_available(df)
+    assert len(df) > 0, "dropna(subset=available cols) vació el fixture SBC"
 
     csv_path = patch_paths["INTERIM_DATA_DIR"] / "features_SBC_ml_ready.csv"
     csv_path.parent.mkdir(parents=True, exist_ok=True)
@@ -921,7 +942,8 @@ def test_train_ticker_with_calibration(patch_paths):
     })
     df = add_derived_features(df)
     df["target"] = (np.arange(n) % 2).astype(int)
-    df = df.dropna().reset_index(drop=True)
+    df = _dropna_on_available(df)
+    assert len(df) > 0, "dropna(subset=available cols) vació el fixture CAL"
 
     csv_path = patch_paths["INTERIM_DATA_DIR"] / "features_CAL_ml_ready.csv"
     csv_path.parent.mkdir(parents=True, exist_ok=True)
