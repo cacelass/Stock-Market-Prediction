@@ -45622,3 +45622,19 @@ Mandate doc docs/research/fund_mandate.md created (commit e528fa3): benchmark B&
 ```
 
 </details>
+
+## SAMTE-001 — Sentiment-Adaptive Markov Transition Engine (SAMTE) research & validation
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 539 passed, 2 skipped, 4 warnings in 9.16s
+- **Cambios:** docs/research/samte_validation.md,docs/research/samte_validation.py,docs/research/samte_validation_folds.csv
+- **Decisiones:** Rejected: sentiment data too sparse/misaligned to test; no measurable improvement; per ticket criteria, rejection report substitutes production implementation
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+docs/research/samte_validation.md verdict REJECTED/IMPLEMENTED_NOT_VALIDATED: walk-forward 7 tickers/109 folds/26716 transitions, sentiment coverage 0.00-0.09%, M1==M0 (dLogLoss=0.000000 dBrier=0.000000); baseline Markov + sentiment-adaptive beta learned on TRAIN only per report; code kept only as research validation docs/research/samte_validation.py, no production module; harness gate green on finish
+```
+
+</details>
