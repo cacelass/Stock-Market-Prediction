@@ -44166,3 +44166,131 @@ Reviewed abstract; RL for system identification/forward transition models; decis
 ```
 
 </details>
+
+## PAPER-0665 — Evaluate paper: A QR Decomposition Approach to Factor Modelling: A Thesis Report
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 41.12s
+- **Cambios:** docs/knowledge/papers/1811.11302v1.md
+- **Decisiones:** Adapt (narrowed): test RRQR-rank common factor across 7 tickers as RF feature in features/market_features+train_model, train-window only, benchmark vs existing PCA/EVD, walk-forward validate in evaluation/backtest; no direct adoption, irrelevant to VADER/risk/rl/trading
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; RRQR latent factor order detection from autocovariances with S&P application; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0566 — Evaluate paper: Stock market microstructure inference via multi-agent reinforcement learning
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 46.97s
+- **Cambios:** docs/knowledge/papers/1909.07748v5.md
+- **Decisiones:** Discard: generative MAS simulator for microstructure emulation, not 5-day equity forecasting; needs tick LOB + multi-agent platform project lacks (single-agent educational RL only, daily RF); corrected pre-existing vague adapt
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; MAS order-book simulator with RL agents calibrated to LSE 2007-2018 ticks, reproduces autocorrelation metrics; decision=discard (corrected from adapt); gate green
+```
+
+</details>
+
+## PAPER-0625 — Evaluate paper: Microstructure under the Microscope: Tools to Survive and Thrive in The Age of (Too Much) Informa...
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 41.75s
+- **Cambios:** docs/knowledge/papers/1703.08812v1.md
+- **Decisiones:** Discard: distribution-similarity tool for diversification has no demonstrated link to directional prediction; drift monitoring is performance-based and simpler distances would dominate if needed.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; Bhattacharyya+JL distribution-comparison essay is descriptive with no predictive validation for 5-day RF; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0666 — Evaluate paper: Soft factors from classical scattering on the Reissner-Nordström spacetime
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 43.10s
+- **Cambios:** docs/knowledge/papers/2005.03613v2.md
+- **Decisiones:** Discard: scattering soft factor != financial factor; no application to RF/VADER/features/evaluation/backtest/risk/rl/trading
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; soft factors from Reissner-Nordstrom scattering GR/hep-th; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0683 — Evaluate paper: Follow The Money: Exploring the Key Factors Influencing Investment in African Startups
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 35.40s
+- **Cambios:** docs/knowledge/papers/2401.05760v1.md
+- **Decisiones:** Discard: private VC deal-size determinants, no listed-equity 5-day features/model transfer to RF/VADER pipeline
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; African startup VC funding determinants 2521 deals gender/experience/YC; decision=discard; gate green
+```
+
+</details>
+
+## PAPER-0626 — Evaluate paper: The Mathematics of Market Timing
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 40.99s
+- **Cambios:** docs/knowledge/papers/1712.05031v1.md
+- **Decisiones:** Discard (overturns pre-filled adapt): 2-asset quarterly timing median formula inapplicable to single-ticker 5-day classification; evaluation already has phase benchmarks and PBO/DSR stronger than random-timing Monte Carlo null.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; quarterly stock/bond switching feasible-set math superseded by existing strategy_benchmark + PBO/DSR overfitting diagnostics, no bond leg in per-ticker RF; decision=discard (corrects pre-filled adapt); gate green
+```
+
+</details>
+
+## PAPER-0684 — Evaluate paper: Predictive Modeling: An Optimized and Dynamic Solution Framework for Systematic Value Investing
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 43.34s
+- **Cambios:** docs/knowledge/papers/1709.03226v1.md
+- **Decisiones:** Adapt narrowly: value metrics as slow fundamentals features in build_features if feed added; BH already in stats/multiple_testing.py, 5-day horizon mismatch
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; systematic value predictive modeling Gray&Carlisle/Buffett&Clark 31y backtest Sak ratio BH; decision=adapt; gate green
+```
+
+</details>
+
+## PAPER-0590 — Evaluate paper: Steady coexistence of the subjects of the market representing the private and state capital
+
+- **Cerrada:** 2026-12-15
+- **Verificación:** ./init.sh en verde · 449 passed, 1 skipped, 4 warnings in 34.31s
+- **Cambios:** docs/knowledge/papers/0812.4028v1.md
+- **Decisiones:** Discard: macro ownership-mix dynamical theory only, no feature/model/estimator for 7-ticker daily RF+VADER task in features/models/trading/backtest.
+- **Pendiente:** _(nada)_
+
+<details><summary>Evidencia</summary>
+
+```
+Reviewed abstract; nonlinear private/state capital coexistence dynamics and crisis cascades; decision=discard; gate green (re-finish after backlog revert)
+```
+
+</details>
