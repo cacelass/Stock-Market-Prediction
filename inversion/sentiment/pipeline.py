@@ -21,6 +21,9 @@ Uso rápido (CLI):
   # Enriquecer un dataset ml_ready con sentimiento diario ya calculado
   python -m inversion.sentiment.pipeline --ticker NVDA --enrich data/processed/NVDA_ml_ready.csv --no-fetch
 
+  # Fetch sin archivo diario de crudos (solo el CSV canónico acumulado)
+  python -m inversion.sentiment.pipeline --ticker NVDA --source rss --no-archive
+
 Notas de leakage/timezone:
   - Las fechas de noticias se interpretan como UTC (RSS/GDELT).
   - Se convierten a la zona del mercado (por defecto America/New_York) y se
@@ -34,6 +37,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Optional
@@ -401,6 +405,47 @@ def enrich_dataset_with_sentiment(
     return merged
 
 
+def _utc_now() -> datetime:
+    """Reloj del pipeline (monkeypatcheable en tests para fechas deterministas)."""
+    return datetime.now(timezone.utc)
+
+
+def _dedupe_news(df: pd.DataFrame) -> pd.DataFrame:
+    """Quita noticias duplicadas conservando la primera aparición.
+
+    Clave: `url` si el CSV la trae; si no (RSS/GDELT solo traen
+    fecha/titulo/cuerpo/fuente), título + fecha normalizada a UTC.
+    """
+    out = df.reset_index(drop=True)
+    if "url" in out.columns:
+        keys = out["url"].fillna("").astype(str)
+    else:
+        keys = out.get("titulo", pd.Series("", index=out.index)).fillna("").astype(str)
+        if "fecha" in out.columns:
+            fechas = pd.to_datetime(out["fecha"], errors="coerce", utc=True).astype(str)
+            keys = keys + "|" + fechas
+    return out.loc[~keys.duplicated()].reset_index(drop=True)
+
+
+def _accumulate_news_csv(path: Path, new_rows: pd.DataFrame) -> int:
+    """Acumula `new_rows` en `path` sin duplicar y devuelve el total de filas.
+
+    Nunca pisa lo ya acumulado: una descarga vacía no borra el histórico.
+    """
+    frames = []
+    if path.exists():
+        old = pd.read_csv(path)
+        if not old.empty:
+            frames.append(old)
+    if new_rows is not None and not new_rows.empty:
+        frames.append(new_rows)
+    if not frames:
+        return 0
+    merged = _dedupe_news(pd.concat(frames, ignore_index=True))
+    merged.to_csv(path, index=False)
+    return len(merged)
+
+
 def run_sentiment_pipeline(
     ticker: str,
     source: str = "rss",
@@ -411,8 +456,15 @@ def run_sentiment_pipeline(
     fetch: bool = True,
     score_method: str = "both",
     market_tz: str = "America/New_York",
+    archive: bool = True,
 ) -> dict:
     """Ejecuta el pipeline de sentimiento y guarda artefactos.
+
+    Con `fetch=True` la descarga no pisa el histórico (bug B3): las noticias
+    nuevas se acumulan con dedupe en `news_<T>.csv` (dataset canónico
+    acumulado) y, si `archive=True`, también en un archivo por día de
+    ejecución `news_archive/news_<T>_<YYYYMMDD>.csv` (idempotente dentro del
+    día: relanzar el cron varias veces no duplica filas).
 
     Devuelve un dict con rutas y conteos (útil para CLI/tests).
     """
@@ -423,18 +475,35 @@ def run_sentiment_pipeline(
     raw_path = Path(news_csv) if news_csv else (out_dir / f"news_{ticker}.csv")
     scored_path = out_dir / f"news_{ticker}_scored.csv"
     daily_path = out_dir / f"news_{ticker}_daily_sentiment.csv"
+    archive_path: Optional[Path] = None
 
     if fetch:
-        if source == "gdelt":
-            from inversion.sentiment.fetch import fetch_historical_gdelt
+        fetched_path = out_dir / f".news_{ticker}_fetched.csv"
+        try:
+            if source == "gdelt":
+                from inversion.sentiment.fetch import fetch_historical_gdelt
 
-            fetch_historical_gdelt(ticker, start_date=start_date, end_date=end_date, out_path=raw_path)
-        elif source == "rss":
-            from inversion.sentiment.fetch import fetch_news
+                fetch_historical_gdelt(ticker, start_date=start_date, end_date=end_date, out_path=fetched_path)
+            elif source == "rss":
+                from inversion.sentiment.fetch import fetch_news
 
-            fetch_news(ticker, out_path=raw_path)
-        else:
-            raise ValueError("source debe ser 'rss' o 'gdelt'")
+                fetch_news(ticker, out_path=fetched_path)
+            else:
+                raise ValueError("source debe ser 'rss' o 'gdelt'")
+            fetched = pd.read_csv(fetched_path) if fetched_path.exists() else pd.DataFrame(columns=NEWS_COLUMNS)
+        finally:
+            fetched_path.unlink(missing_ok=True)
+
+        # B3: se archiva por día y se acumula al CSV canónico con dedupe,
+        # en vez de sobrescribirlo con el snapshot del último run.
+        if archive:
+            archive_dir = raw_path.parent / "news_archive"
+            archive_dir.mkdir(parents=True, exist_ok=True)
+            archive_path = archive_dir / f"news_{ticker}_{_utc_now():%Y%m%d}.csv"
+            _accumulate_news_csv(archive_path, fetched)
+        _accumulate_news_csv(raw_path, fetched)
+        if not raw_path.exists():
+            pd.DataFrame(columns=NEWS_COLUMNS).to_csv(raw_path, index=False)
     else:
         if not raw_path.exists():
             raise FileNotFoundError(f"No existe el CSV de noticias: {raw_path}")
@@ -443,7 +512,15 @@ def run_sentiment_pipeline(
     if news.empty:
         daily = _empty_daily_sentiment()
         daily.to_csv(daily_path, index=False)
-        return {"ticker": ticker, "raw_path": str(raw_path), "scored_path": str(scored_path), "daily_path": str(daily_path), "news_rows": 0, "daily_rows": 0}
+        return {
+            "ticker": ticker,
+            "raw_path": str(raw_path),
+            "scored_path": str(scored_path),
+            "daily_path": str(daily_path),
+            "archive_path": str(archive_path) if archive_path else None,
+            "news_rows": 0,
+            "daily_rows": 0,
+        }
 
     news = normalize_news_timestamps(news, date_col="fecha", market_tz=market_tz)
     scored = score_news(news, method=score_method)
@@ -458,6 +535,7 @@ def run_sentiment_pipeline(
         "raw_path": str(raw_path),
         "scored_path": str(scored_path),
         "daily_path": str(daily_path),
+        "archive_path": str(archive_path) if archive_path else None,
         "news_rows": int(len(scored)),
         "daily_rows": int(len(daily)),
     }
@@ -472,6 +550,7 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     p.add_argument("--news-csv", default=None, help="CSV de noticias ya descargado (usar con --no-fetch)")
     p.add_argument("--out-dir", default=None, help="Directorio de salida (default: data/raw)")
     p.add_argument("--no-fetch", action="store_true", help="No descargar; usar --news-csv o data/raw/news_<TICKER>.csv")
+    p.add_argument("--no-archive", action="store_true", help="No archivar los crudos por día en news_archive/ (solo el CSV canónico acumulado)")
     p.add_argument("--score", choices=["vader", "lm", "both"], default="both", help="Método de scoring")
     p.add_argument("--market-tz", default="America/New_York", help="Zona horaria del mercado para el cutoff de cierre")
     p.add_argument("--enrich", default=None, help="CSV de precios a enriquecer con sentimiento diario (output *_sentiment.csv)")
@@ -492,6 +571,7 @@ def main(argv: list[str] | None = None) -> dict:
         fetch=not args.no_fetch,
         score_method=args.score,
         market_tz=args.market_tz,
+        archive=not args.no_archive,
     )
 
     if args.enrich:

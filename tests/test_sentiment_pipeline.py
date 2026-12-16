@@ -1,11 +1,17 @@
+from datetime import datetime, timezone
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
+from inversion.sentiment import pipeline as pipeline_mod
 from inversion.sentiment.pipeline import (
     DAILY_SENTIMENT_COLUMNS,
+    _build_arg_parser,
     aggregate_daily_sentiment,
     enrich_dataset_with_sentiment,
     normalize_news_timestamps,
+    run_sentiment_pipeline,
     score_news,
     strip_html,
 )
@@ -265,3 +271,113 @@ def test_score_news_empty_and_none_body_safe():
     assert list(scored["cuerpo"].fillna("")) == ["", "", ""]
     assert scored["compound"].notna().all()
     assert scored["lm_polarity"].notna().all()
+
+
+# --- Bug B3: la ruta RSS sobrescribía news_<T>.csv en cada run. Ahora el CSV
+# canónico acumula con dedupe y cada día de ejecución tiene su archivo. ---
+
+
+def _article(fecha, titulo):
+    return {"fecha": fecha, "titulo": titulo, "cuerpo": "", "fuente": "rss"}
+
+
+def _patch_fetch(monkeypatch, runs):
+    """Sustituye fetch_news por una secuencia de snapshots (sin red)."""
+    pending = [list(run) for run in runs]
+
+    def fake_fetch_news(ticker, out_path=None):
+        out = Path(out_path)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        pd.DataFrame(pending.pop(0), columns=["fecha", "titulo", "cuerpo", "fuente"]).to_csv(out, index=False)
+        return out
+
+    monkeypatch.setattr("inversion.sentiment.fetch.fetch_news", fake_fetch_news)
+
+
+def _patch_clock(monkeypatch, *days):
+    pending = iter(datetime(y, m, d, 12, 0, tzinfo=timezone.utc) for y, m, d in days)
+    monkeypatch.setattr(pipeline_mod, "_utc_now", lambda: next(pending))
+
+
+def test_fetch_runs_accumulate_union_and_archive_per_day(tmp_path, monkeypatch):
+    run1 = [
+        _article("2025-01-10 14:30:00+00:00", "NVDA surges"),
+        _article("2025-01-10 15:30:00+00:00", "NVDA dips"),
+    ]
+    run2 = [
+        _article("2025-01-10 15:30:00+00:00", "NVDA dips"),  # solapa con run1
+        _article("2025-01-10 16:30:00+00:00", "NVDA lawsuit"),
+    ]
+    _patch_fetch(monkeypatch, [run1, run2])
+    _patch_clock(monkeypatch, (2025, 1, 10), (2025, 1, 11))
+
+    run_sentiment_pipeline("NVDA", source="rss", out_dir=tmp_path)
+    result = run_sentiment_pipeline("NVDA", source="rss", out_dir=tmp_path)
+
+    raw = pd.read_csv(tmp_path / "news_NVDA.csv")
+    assert len(raw) == 3  # unión de ambos runs, no el último snapshot
+    assert set(raw["titulo"]) == {"NVDA surges", "NVDA dips", "NVDA lawsuit"}
+    # El diario también acumula: las 3 noticias caen en el mismo día de trading.
+    assert result["news_rows"] == 3
+    daily = pd.read_csv(Path(result["daily_path"]))
+    assert daily["sentiment_news_count"].sum() == 3
+
+    archive = sorted((tmp_path / "news_archive").glob("news_NVDA_*.csv"))
+    assert [p.name for p in archive] == ["news_NVDA_20250110.csv", "news_NVDA_20250111.csv"]
+    assert len(pd.read_csv(archive[0])) == 2  # run 1
+    assert len(pd.read_csv(archive[1])) == 2  # run 2 (el solape se deduplica)
+
+
+def test_rerun_same_articles_is_idempotent(tmp_path, monkeypatch):
+    articles = [
+        _article("2025-01-10 14:30:00+00:00", "NVDA surges"),
+        _article("2025-01-10 15:30:00+00:00", "NVDA dips"),
+    ]
+    _patch_fetch(monkeypatch, [articles, articles])
+    _patch_clock(monkeypatch, (2025, 1, 10), (2025, 1, 10))
+
+    run_sentiment_pipeline("NVDA", source="rss", out_dir=tmp_path)
+    first = pd.read_csv(tmp_path / "news_NVDA.csv")
+    run_sentiment_pipeline("NVDA", source="rss", out_dir=tmp_path)
+    second = pd.read_csv(tmp_path / "news_NVDA.csv")
+
+    assert len(first) == len(second) == 2
+    archive = tmp_path / "news_archive" / "news_NVDA_20250110.csv"
+    assert len(pd.read_csv(archive)) == 2  # mismo día: se reescribe sin duplicar
+
+
+def test_empty_fetch_does_not_wipe_history(tmp_path, monkeypatch):
+    _patch_fetch(
+        monkeypatch,
+        [[_article("2025-01-10 14:30:00+00:00", "NVDA surges")], []],
+    )
+    _patch_clock(monkeypatch, (2025, 1, 10), (2025, 1, 11))
+
+    run_sentiment_pipeline("NVDA", source="rss", out_dir=tmp_path)
+    run_sentiment_pipeline("NVDA", source="rss", out_dir=tmp_path)
+
+    raw = pd.read_csv(tmp_path / "news_NVDA.csv")
+    assert len(raw) == 1
+    assert raw.loc[0, "titulo"] == "NVDA surges"
+
+
+def test_no_archive_writes_only_canonical_but_still_accumulates(tmp_path, monkeypatch):
+    _patch_fetch(
+        monkeypatch,
+        [
+            [_article("2025-01-10 14:30:00+00:00", "NVDA surges")],
+            [_article("2025-01-10 15:30:00+00:00", "NVDA dips")],
+        ],
+    )
+    result = run_sentiment_pipeline("NVDA", source="rss", out_dir=tmp_path, archive=False)
+    run_sentiment_pipeline("NVDA", source="rss", out_dir=tmp_path, archive=False)
+
+    assert result["archive_path"] is None
+    assert not (tmp_path / "news_archive").exists()
+    assert len(pd.read_csv(tmp_path / "news_NVDA.csv")) == 2
+
+
+def test_cli_no_archive_flag():
+    parser = _build_arg_parser()
+    assert parser.parse_args(["--ticker", "NVDA"]).no_archive is False
+    assert parser.parse_args(["--ticker", "NVDA", "--no-archive"]).no_archive is True
