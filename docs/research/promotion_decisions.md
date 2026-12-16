@@ -33,3 +33,22 @@ promotion gates in `fund_mandate.md`.
   stage, promotion thresholds, TZ/deadline, costs, benchmark convention, mandate
   concentration, technical details, monetisation path).
 - Fundamentals data feed (blocks the 0679/0684 adaptations).
+
+## Recommended values for D1–D11 (leader's evidence-based recommendation)
+
+The user delegated these decisions ("do what you think is optimal"). These are my recommendations with the
+evidence behind each; the mandate document keeps them as PROPOSED until approved.
+
+| D | Question | Recommended | Evidence |
+|---|---|---|---|
+| D1 | Drawdown tolerance | **−15% for the strategy** (warning −10%), not for B&H: B&H EW itself has worst-fold −0.23..−0.28 and the band strategy was −0.075; historical per-ticker MaxDD to −61% (TSLA) means per-ticker limit must be separate and wider | `fund_mandate.md` §2; `topk_risk_ab_report.md`; `model_improvement_report.md` |
+| D2 | Vol target | **Keep 10% annualized only as a risk cap for any capital deployment** — H2 showed vol-targeting improves Sharpe (1.22→1.35) and tail (−0.24→−0.19) but costs 58–147 bps/fold of mean; it is a risk tool, not a return enhancer | `regime_overlay_ab_report.md` |
+| D3 | Kelly cap | **Keep 0.25× with 10% NAV cap and Kelly=0 while calibration slope outside [0.7, 1.3]** — current slope 0.16 forces Kelly≈0, which is the honest consequence | `calibration_nested_ab_report.md` |
+| D4 | Capital stage | **0% real capital; paper trading only**, and only with a promoted strategy | `promotion_decisions.md`; all A/Bs |
+| D5 | Promotion thresholds | **Keep the mandate's gate** (WF≥5 folds net>benchmark; Sharpe≥benchmark+0.10 and ≥0.80; AUC≥0.60 in ≥4/7; slope [0.7,1.3] with ≥500 resolved; ≥12 weeks/100 signals paper) — nothing measured in this campaign comes close, so the gate is not the binding constraint, the signal is | `fund_mandate.md` §4 |
+| D6 | TZ/deadline | **16:00 ET close with BDay approximation** (as implemented, holidays not modelled); add a NYSE holiday calendar **before** forward collection starts | `pipeline.py`; `live_sentiment_smoke.md` |
+| D7 | Costs | **15 bps/side** (0.1% commission + 0.05% slippage) everywhere | canonical reports |
+| D8 | Benchmark | **B&H EW of the same 7, daily-rebalanced compounded as primary** (0.0940 on 39 folds), no-rebalance (0.0951) as secondary | `topk_allocation_ab_report.md` |
+| D9 | Concentration | Document 100% mega-cap tech as a known mandate risk; no sector cap until the universe grows | `fund_mandate.md` |
+| D10 | Technical details | **embargo=5** (equals label horizon), 20d realized vol, vol-percentile regime phases | canonical framework |
+| D11 | Monetisation | **Tooling/research B2B + audited forward track record**; no return claims until D5 gate passes | `orientacion_fondos_inversion.md` |
