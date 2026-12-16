@@ -19,14 +19,34 @@ import json
 import warnings
 from typing import Any
 
-import optuna
 import pandas as pd
 
 from inversion.models.train_model import available_feature_cols
 from inversion.utils import paths
 
 warnings.filterwarnings("ignore")
-optuna.logging.set_verbosity(optuna.logging.WARNING)
+
+# Optuna es un extra OPCIONAL ([project.optional-dependencies] optuna): el
+# import va guardado para que el módulo se pueda importar sin él. Las funciones
+# de tuning lanzan RuntimeError con la instrucción de instalación.
+_OPTUNA_IMPORT_ERROR: ImportError | None
+try:
+    import optuna
+
+    _OPTUNA_IMPORT_ERROR = None
+except ImportError as _exc:  # pragma: no cover - depende del entorno
+    _OPTUNA_IMPORT_ERROR = _exc
+else:
+    optuna.logging.set_verbosity(optuna.logging.WARNING)
+
+
+def _require_optuna() -> None:
+    """Falla con la instrucción de instalación si falta el extra opcional ``optuna``."""
+    if _OPTUNA_IMPORT_ERROR is not None:
+        raise RuntimeError(
+            "tune_model requiere Optuna, un extra opcional del proyecto "
+            f"(import falló: {_OPTUNA_IMPORT_ERROR}). Instálalo con: uv sync --extra optuna"
+        )
 
 OPTUNA_TRIALS = 30
 RANDOM_STATE = 42
@@ -94,7 +114,11 @@ def tune_ticker(ticker: str, n_trials: int = OPTUNA_TRIALS, n_folds: int = WF_FO
     Objetivo (IMP-003): media de AUC sobre `n_folds` expanding-window — el
     mismo protocolo honesto con el que después se reporta. `best_value` en el
     JSON es esa media, NO la accuracy de un split único (como antes).
+
+    Raises:
+        RuntimeError: si falta el extra opcional ``optuna``.
     """
+    _require_optuna()
     from sklearn.ensemble import RandomForestClassifier
     from sklearn.metrics import roc_auc_score
 
@@ -136,6 +160,7 @@ def tune_ticker(ticker: str, n_trials: int = OPTUNA_TRIALS, n_folds: int = WF_FO
 
 def tune_all(n_trials: int = OPTUNA_TRIALS) -> None:
     """Optimiza todos los tickers del catálogo con features y escribe tuning_results.csv."""
+    _require_optuna()
     rows = []
     for csv_path in sorted(paths.INTERIM_DATA_DIR.glob("features_*_ml_ready.csv")):
         ticker = csv_path.name.split("_")[1]

@@ -8,13 +8,24 @@ granularidad:
   * **Season**: separado por liga + temporada.
 
 El nested walk-forward tiene un bucle exterior (walk-forward por temporada,
-usando ``season_folds`` de ``edgebet.models.compare_goal_models``) y un bucle
-interior (selección del mejor calibrador en el fold de test, probando todos los
+usando ``season_folds`` de ``inversion.calibration.compare_goal_models``) y un
+bucle interior (selección del mejor calibrador en el fold de test, probando todos los
 calibradores en todos los niveles jerárquicos).
 
 Los intervalos de confianza se calculan con bootstrap (100 repeticiones) sobre
 los folds. La selección es "reproducible" si el mismo calibrador/jerarquía
 gana en ≥70 % de los folds.
+
+Estado
+------
+DEPRECATED: depende de módulos retirados. ``inversion.models.benchmark_metrics``
+(import top-level de ``classwise_ece_1x2``/``logloss_1x2``) e
+``inversion.calibration.compare_goal_models`` (``season_folds`` y
+``outcome_index``, imports perezosos) ya no existen en el árbol. El módulo
+importa igualmente (el import top-level está guardado); los helpers puros
+(calibradores, dataclasses, ``_fit_at_level``, ``_predict_at_level``) siguen
+funcionando, y ``nested_walk_forward``/``evaluate_calibration`` lanzan
+``RuntimeError`` con un mensaje explícito al llamarse.
 
 API:
 
@@ -41,10 +52,20 @@ from inversion.calibration.calibrate import (
     brier_score,
     expected_calibration_error,
 )
-from inversion.models.benchmark_metrics import (
-    classwise_ece_1x2,
-    logloss_1x2,
-)
+
+# DEPRECATED: depende de 'inversion.models.benchmark_metrics', retirado del
+# árbol. El import está guardado para que el módulo siga importándose; solo lo
+# usa evaluate_calibration(), que falla con RuntimeError si falta.
+_BENCHMARK_METRICS_IMPORT_ERROR: ImportError | None
+try:
+    from inversion.models.benchmark_metrics import (
+        classwise_ece_1x2,
+        logloss_1x2,
+    )
+
+    _BENCHMARK_METRICS_IMPORT_ERROR = None
+except ImportError as _exc:  # pragma: no cover - el módulo ya no existe en el árbol
+    _BENCHMARK_METRICS_IMPORT_ERROR = _exc
 
 try:
     from sklearn.isotonic import IsotonicRegression
@@ -268,7 +289,7 @@ def nested_walk_forward(
     """Nested walk-forward para evaluar calibración jerárquica.
 
     Outer loop: walk-forward por temporada (misma función ``season_folds`` de
-    ``edgebet.models.compare_goal_models``).
+    ``inversion.calibration.compare_goal_models``, módulo ya retirado).
 
     Inner loop: para cada fold, probar todos los calibradores en todos los
     niveles jerárquicos, seleccionar el mejor por Brier en el fold de test.
@@ -284,8 +305,20 @@ def nested_walk_forward(
 
     Returns:
         ``HierarchySelection`` con el calibrador/jerarquía ganador.
+
+    Raises:
+        RuntimeError: si falta el módulo retirado
+            ``inversion.calibration.compare_goal_models``
+            (``season_folds``/``outcome_index``).
     """
-    from inversion.calibration.compare_goal_models import season_folds, outcome_index
+    try:
+        from inversion.calibration.compare_goal_models import outcome_index, season_folds
+    except ImportError as exc:
+        raise RuntimeError(
+            "nested_walk_forward está DEPRECATED y requiere el módulo retirado "
+            "'inversion.calibration.compare_goal_models' (season_folds/outcome_index) "
+            f"(import falló: {exc})."
+        ) from exc
 
     folds = season_folds(df, min_train_seasons=min_train_seasons)
     if len(folds) == 0:
@@ -464,8 +497,28 @@ def evaluate_calibration(
     Returns:
         Dict con ``brier``, ``logloss``, ``ece``, ``n_folds`` y ``folds``
         (lista de dicts con métricas por fold).
+
+    Raises:
+        RuntimeError: si faltan los módulos retirados
+            ``inversion.calibration.compare_goal_models``
+            (``season_folds``/``outcome_index``) o
+            ``inversion.models.benchmark_metrics`` (``logloss_1x2``,
+            ``classwise_ece_1x2``).
     """
-    from inversion.calibration.compare_goal_models import season_folds, outcome_index
+    if _BENCHMARK_METRICS_IMPORT_ERROR is not None:
+        raise RuntimeError(
+            "evaluate_calibration está DEPRECATED y requiere el módulo retirado "
+            "'inversion.models.benchmark_metrics' (logloss_1x2/classwise_ece_1x2) "
+            f"(import falló: {_BENCHMARK_METRICS_IMPORT_ERROR})."
+        )
+    try:
+        from inversion.calibration.compare_goal_models import outcome_index, season_folds
+    except ImportError as exc:
+        raise RuntimeError(
+            "evaluate_calibration está DEPRECATED y requiere el módulo retirado "
+            "'inversion.calibration.compare_goal_models' (season_folds/outcome_index) "
+            f"(import falló: {exc})."
+        ) from exc
 
     if calibrator not in CALIBRATORS:
         raise ValueError(

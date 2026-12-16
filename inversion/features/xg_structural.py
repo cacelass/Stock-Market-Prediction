@@ -31,6 +31,14 @@ Este módulo expone:
 Política verde (LIT-005/006/007): las columnas NO entran en
 ``get_feature_columns()`` (contrato de entrenamiento) ni en defaults; la
 ganancia OOS se mide side-by-side antes de decidir nada.
+
+Estado
+------
+DEPRECATED y sin dependencia viva: ``inversion.betting`` (``asian_handicap``,
+``ev_calculator``, ``odds_conversion``) ya no existe en el árbol. El código se
+conserva como referencia; el import está guardado y las funciones que lo
+necesitan lanzan ``RuntimeError`` con un mensaje explícito en vez de romper el
+import del módulo. La vía viva es ``inversion.features.market_features``.
 """
 from __future__ import annotations
 
@@ -40,15 +48,37 @@ from typing import Mapping
 import numpy as np
 import pandas as pd
 
-from inversion.betting.asian_handicap import devig_ah_odds
-from inversion.betting.ev_calculator import implied_prob_shin
-from inversion.betting.odds_conversion import (
-    _DC_LAM_MAX,
-    _DC_LAM_MIN,
-    _dc_1x2_from_matrix,
-    _dc_joint_matrix,
-    devig_optimizado,
-)
+# DEPRECATED: depende de 'inversion.betting', retirado del árbol. Si el import
+# falla, el módulo sigue importándose y las funciones dependientes lanzan
+# RuntimeError (ver _require_betting).
+_BETTING_IMPORT_ERROR: ImportError | None
+try:
+    from inversion.betting.asian_handicap import devig_ah_odds
+    from inversion.betting.ev_calculator import implied_prob_shin
+    from inversion.betting.odds_conversion import (
+        _DC_LAM_MAX,
+        _DC_LAM_MIN,
+        _dc_1x2_from_matrix,
+        _dc_joint_matrix,
+        devig_optimizado,
+    )
+
+    _BETTING_IMPORT_ERROR = None
+    _LAM_MIN, _LAM_MAX = float(_DC_LAM_MIN), float(_DC_LAM_MAX)
+except ImportError as _exc:  # pragma: no cover - el módulo ya no existe en el árbol
+    _BETTING_IMPORT_ERROR = _exc
+    _LAM_MIN, _LAM_MAX = float("nan"), float("nan")
+
+
+def _require_betting() -> None:
+    """Falla con un error claro si falta la dependencia retirada ``inversion.betting``."""
+    if _BETTING_IMPORT_ERROR is not None:
+        raise RuntimeError(
+            "xg_structural está DEPRECATED y requiere el módulo retirado "
+            f"'inversion.betting' (import falló: {_BETTING_IMPORT_ERROR}). "
+            "Usa inversion.features.market_features en su lugar."
+        )
+
 
 logger = logging.getLogger(__name__)
 
@@ -66,7 +96,6 @@ DEFAULT_AH_KEYS: tuple[str, str] = ("AvgAHH", "AvgAHA")
 DEFAULT_ODDS_1X2_KEYS: tuple[str, str, str] = ("mkt_pinn_h", "mkt_pinn_d", "mkt_pinn_a")
 DEFAULT_HANDICAP_KEY = "AHh"
 
-_LAM_MIN, _LAM_MAX = float(_DC_LAM_MIN), float(_DC_LAM_MAX)
 _ODDS_EPS = 1e-9
 
 
@@ -93,6 +122,7 @@ def structural_ah_cover(lh: float, la: float, rho: float, handicap: float, n: in
     Las líneas quarter (±0.25, ±0.75) promedian sus dos mitades
     (h-0.25, h+0.25), coherente con AH_QUARTER_SPLIT y con LIT-003.
     """
+    _require_betting()
     M = _dc_joint_matrix(lh, la, rho, n=n)
     diff_grid = np.arange(n)[:, None] - np.arange(n)[None, :]
 
@@ -149,8 +179,10 @@ def xG_structural_from_odds(
 
     Raises:
         ValueError: si el 1X2 pre-match no es finito/>1 (no hay base estructural).
+        RuntimeError: si falta la dependencia retirada ``inversion.betting``.
         Con AH ausente/inválido degrada al fit 1X2-only (ah_used=False), sin error.
     """
+    _require_betting()
     o1 = tuple(float(x) for x in odds_1x2)
     if not _valid_odds(*o1):
         raise ValueError(
@@ -241,10 +273,15 @@ def derive_xg_features(
     """Features xG estructurales de una fila (dict/Series) → dict.
 
     Devuelve las 5 columnas OFF-CONTRACT de ``XG_FEATURE_COLUMNS``. Nunca
-    lanza: cualquier input inválido (cuotas NaN/ausentes, fit fallido)
-    produce NaN en las 5 features. Solo usa cuotas de APERTURA; las de
-    cierre no forman parte del contrato (sin leakage estructural).
+    lanza por inputs inválidos (cuotas NaN/ausentes, fit fallido): producen NaN
+    en las 5 features. Solo usa cuotas de APERTURA; las de cierre no forman
+    parte del contrato (sin leakage estructural).
+
+    Raises:
+        RuntimeError: si falta la dependencia retirada ``inversion.betting``
+            (no se enmascara como NaN: el módulo entero está DEPRECATED).
     """
+    _require_betting()
     nan_feats = {k: float("nan") for k in XG_FEATURE_COLUMNS}
     try:
         odds_h = _to_float(row.get(ah_keys[0]))
@@ -281,6 +318,7 @@ def add_xg_structural_features(df: pd.DataFrame, *, ah_keys: tuple[str, str] = D
 
     NaN-safe por fila: las filas sin cuotas de apertura válidas quedan NaN.
     """
+    _require_betting()
     out = df.copy()
     for k in XG_FEATURE_COLUMNS:
         out[k] = np.nan
