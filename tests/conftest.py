@@ -30,7 +30,6 @@ collect_ignore = [
     'test_portfolio_fixes.py',
     'test_make_dataset.py',
     'test_paths.py',
-    'test_sentiment.py',
     'test_visualize.py',
     'test_improvements.py',
     'test_proba.py',

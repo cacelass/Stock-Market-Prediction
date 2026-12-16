@@ -19,14 +19,25 @@ Uso:
     
     # Agregar por día/ticker
     daily = compute_daily_sentiment(scores, ticker="laliga")
+
+API SENT-002 (analyze_ticker / score_text / score_news_df / daily_sentiment):
+    from inversion.sentiment.analyzer import analyze_ticker
+
+    daily = analyze_ticker("NVDA")  # puntúa data/raw/news_NVDA.csv por día
 """
 from __future__ import annotations
 
+import copy
+import json
 import logging
+from pathlib import Path
 from typing import Dict
 
 import pandas as pd
 from nltk.sentiment.vader import SentimentIntensityAnalyzer
+
+from inversion.sentiment.fetch import fetch_news
+from inversion.utils import paths
 
 logger = logging.getLogger(__name__)
 
@@ -57,6 +68,32 @@ for word in _FINANCIAL_POSITIVE:
 for word in _FINANCIAL_NEGATIVE:
     _FINANCIAL_SENTIMENT[word.lower()] = -1.5  # -1.5
 
+# ── Léxico SENT-002 ────────────────────────────────────────────────────────────
+# Jerga de mercados con score VADER explícito (positivo = alcista) y léxico
+# Loughran-McDonald del repo, superpuestos sobre el analizador base de la API
+# SENT-002 (analyze_ticker / score_news_df), sin tocar el de analyze_news.
+FINANCIAL_LEXICON: dict[str, float] = {
+    "bullish": 2.5, "bearish": -2.5, "outperform": 2.2, "underperform": -2.2,
+    "upgrade": 2.0, "downgrade": -2.0, "beat": 1.8, "miss": -1.8,
+    "rally": 2.3, "selloff": -2.0, "surge": 2.0, "plunge": -2.2,
+    "soar": 2.2, "tumble": -2.0, "skyrocket": 2.5, "crash": -3.0,
+    "boom": 2.0, "slump": -2.0, "record": 1.5, "weakness": -1.2,
+    "strong": 1.5, "weak": -1.2, "profit": 1.5, "loss": -1.5,
+    "growth": 1.5, "decline": -1.5, "exceed": 1.5, "fell": -1.5,
+    "raised": 1.3, "cut": -1.3, "guidance": 0.4, "earnings": 0.3,
+    "revenue": 0.3, "eps": 0.3,
+}
+
+# Ruta al léxico Loughran-McDonald embebido en el repo.
+LM_LEXICON_PATH = Path(__file__).resolve().parent / "loughran_mcdonald.json"
+
+# Scores moderados para LM (no dominan VADER, solo matizan).
+LM_POSITIVE_SCORE = 1.0
+LM_NEGATIVE_SCORE = -1.0
+
+# Analizador SENT-002 con caché (se construye una sola vez).
+_SENTIMENT_ANALYZER: SentimentIntensityAnalyzer | None = None
+
 
 def _get_vader_analyzer() -> SentimentIntensityAnalyzer:
     """
@@ -76,6 +113,26 @@ def _get_vader_analyzer() -> SentimentIntensityAnalyzer:
     analyzer.lexicon.update(_FINANCIAL_SENTIMENT)
 
     return analyzer
+
+
+def _get_sentiment_analyzer() -> SentimentIntensityAnalyzer:
+    """Analizador de la API SENT-002: VADER base + léxico financiero + LM.
+
+    Se construye una sola vez sobre una *copia* del analizador base para no
+    mutarlo: analyze_news conserva exactamente su comportamiento.
+    """
+    global _SENTIMENT_ANALYZER
+    if _SENTIMENT_ANALYZER is None:
+        analyzer = copy.deepcopy(_get_vader_analyzer())
+        analyzer.lexicon.update(FINANCIAL_LEXICON)
+        if LM_LEXICON_PATH.exists():
+            lm_data = json.loads(LM_LEXICON_PATH.read_text(encoding="utf-8"))
+            for word in lm_data.get("positive", []):
+                analyzer.lexicon[word] = LM_POSITIVE_SCORE
+            for word in lm_data.get("negative", []):
+                analyzer.lexicon[word] = LM_NEGATIVE_SCORE
+        _SENTIMENT_ANALYZER = analyzer
+    return _SENTIMENT_ANALYZER
 
 
 def analyze_news(
@@ -218,6 +275,82 @@ def compute_overall_sentiment(
         "neutral_ratio": neutral_ratio,
         "count": len(df),
     }
+
+
+# ── API SENT-002: scoring y agregado diario por ticker ────────────────────────
+# Funciones públicas históricas (analyze_ticker/score_text/score_news_df/
+# daily_sentiment), consumidas por agents/agents/sentiment_agent.py. Comparten
+# un único núcleo de scoring (_get_sentiment_analyzer).
+
+
+def score_text(text: str) -> float:
+    """Score compuesto de un texto con el léxico SENT-002, acotado en [-1, 1]."""
+    return float(_get_sentiment_analyzer().polarity_scores(text)["compound"])
+
+
+def score_news_df(df: pd.DataFrame, text_cols: list[str] | None = None) -> pd.DataFrame:
+    """Añade columnas neg/neu/pos/compound (VADER) al DataFrame de noticias.
+
+    El texto se forma concatenando las columnas indicadas (por defecto
+    titulo y cuerpo). No modifica el DataFrame original ni sus columnas
+    (p. ej. conserva la etiqueta manual 'label').
+    """
+    analyzer = _get_sentiment_analyzer()
+    cols = text_cols or ["titulo", "cuerpo"]
+    out = df.copy()
+    text = out[cols].fillna("").astype(str).agg(" ".join, axis=1)
+    scores = text.map(analyzer.polarity_scores)
+    out["neg"] = scores.map(lambda s: float(s["neg"]))
+    out["neu"] = scores.map(lambda s: float(s["neu"]))
+    out["pos"] = scores.map(lambda s: float(s["pos"]))
+    out["compound"] = scores.map(lambda s: float(s["compound"]))
+    return out
+
+
+def daily_sentiment(df: pd.DataFrame, ticker: str = "") -> pd.DataFrame:
+    """Agrega el score compuesto medio por (fecha, ticker). Sin aleatoriedad.
+
+    Si el DataFrame no trae columna 'ticker', se usa el parámetro ticker.
+    Añade 'noticias' (número de titulares por grupo) para verificar a mano
+    la media: compound = mean de los compound de cada noticia.
+    """
+    out = df.copy()
+    if "ticker" not in out.columns:
+        out["ticker"] = ticker
+    out["fecha"] = pd.to_datetime(out["fecha"], utc=True).dt.date
+    return (
+        out.groupby(["fecha", "ticker"], sort=True)["compound"]
+        .agg(["mean", "size"])
+        .reset_index()
+        .rename(columns={"mean": "compound", "size": "noticias"})
+    )
+
+
+def analyze_ticker(ticker: str) -> pd.DataFrame:
+    """Puntúa las noticias de <ticker> y devuelve el agregado diario.
+
+    Busca data/raw/news_<TICKER>_live.csv y _gdelt.csv (y de fallback
+    news_<TICKER>.csv); si no existe ninguno, descarga RSS con fetch_news.
+    """
+    ticker_upper = ticker.upper()
+    csv_path_live = paths.RAW_DATA_DIR / f"news_{ticker_upper}_live.csv"
+    csv_path_gdelt = paths.RAW_DATA_DIR / f"news_{ticker_upper}_gdelt.csv"
+    csv_path_fallback = paths.RAW_DATA_DIR / f"news_{ticker_upper}.csv"
+    if csv_path_live.exists() and csv_path_gdelt.exists():
+        df = pd.concat(
+            [pd.read_csv(csv_path_live), pd.read_csv(csv_path_gdelt)],
+            ignore_index=True,
+        ).drop_duplicates(subset=["titulo"])
+    elif csv_path_live.exists():
+        df = pd.read_csv(csv_path_live)
+    elif csv_path_gdelt.exists():
+        df = pd.read_csv(csv_path_gdelt)
+    elif csv_path_fallback.exists():
+        df = pd.read_csv(csv_path_fallback)
+    else:
+        fetch_news(ticker)
+        df = pd.read_csv(csv_path_fallback)
+    return daily_sentiment(score_news_df(df), ticker=ticker_upper)
 
 
 def main():
