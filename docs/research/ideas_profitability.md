@@ -176,3 +176,19 @@ Web (fetched):
 - https://arxiv.org/abs/2606.00060
 - https://arxiv.org/abs/2502.04284
 - https://arxiv.org/abs/2607.19385
+
+---
+
+## Outcomes (Dec 2026) — every idea tested
+
+| # | Idea | Experiment report | Verdict |
+|---|------|-------------------|---------|
+| 1 | Meta-labeling filter/sizer | `meta_label_ab_report.md` | **Fail** — filtered −0.0253/fold (t=−1.02); keeps worse entries than it drops |
+| 2 | Cross-sectional top-k allocation | `topk_allocation_ab_report.md`, `topk_risk_ab_report.md` | **Nominal only** — top2_weekly 0.0860 vs 0.0093 baseline (t=2.88) and 90.6% of B&H gap, but MC random-rotation p=0.070 and worst-fold −0.466 vs B&H −0.232; risk overlays de-risk proportionally, no fix |
+| 3 | Economic threshold / always-invested | `threshold_regime_ab_report.md`, `tilt_exposure_ab_report.md` | **Fail** — threshold passes bar narrowly but fragile (2× turnover, 1/7 t≥2); tilt never beats equal weight; cross-sectional Spearman 0.0046 (t=0.54) = no ranking signal |
+| 4 | Stability-path feature selection | `stability_selection_ab_report.md` | **No-lift** — ΔAUC +0.0002 (p=0.98), net slightly worse despite −52% features |
+| 5 | Label-uniqueness weights | `uniqueness_weights_ab_report.md` | **No-lift** — ESS 497.5/500 unchanged; overlap not fixable by these weights |
+
+RRQR follow-up (`rrqr_pooled_profit_ab_report.md`): pooled AUC +0.0096 (t=1.99) does **not** translate to net return (−0.77%/fold, t=−1.48). AUC is not a sufficient adoption criterion.
+
+Conclusion: none of the ranked ideas robustly makes the system more profitable than the current model. `TopKAllocator` (top-k) remains opt-in, not promoted; `include_rrqr` remains opt-in, not default. Promotion of either is a user decision.
