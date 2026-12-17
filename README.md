@@ -6,7 +6,7 @@ Exploración técnica de Machine Learning aplicado a series temporales financier
 
 [![Version](https://img.shields.io/badge/Version-0.1.34-green)](https://github.com/cacelass/Stock-Market-Prediction)
 
-**Versión:** 0.1.33
+**Versión:** 0.1.34
 
 > CI: al publicar el repositorio, sustituye la URL del badge por la de tu fork.
 > [![CI](https://github.com/cacelass/dskit/actions/workflows/ci.yml/badge.svg)](https://github.com/cacelass/dskit/actions/workflows/ci.yml)
@@ -182,8 +182,9 @@ espectaculares son sobreajuste y no deben usarse para decidir nada.
 ## Resultados Honestos
 
 La métrica que cuenta es el **walk-forward** (reentrenamiento expanding-window,
-5 folds sobre el último 40% del histórico): el split único 80/20 resultó ser
-optimista (56.6% → 52.8% de accuracy real antes del tuning correcto).
+3 folds con purga de 5 sesiones sobre el último 40% del histórico): el split
+único 80/20 resultó ser optimista (56.6% → 52.8% de accuracy real antes del
+tuning correcto).
 
 Estado tras el ciclo de mejora (detalle completo en
 [`references/05-model-improvement.md`](references/05-model-improvement.md)):
@@ -222,6 +223,11 @@ capital real (mandato en [`docs/research/fund_mandate.md`](docs/research/fund_ma
 decisiones en [`docs/research/promotion_decisions.md`](docs/research/promotion_decisions.md)).
 Asignación top-k semanal y factores RRQR quedan habilitados por decisión del
 usuario, solo en paper.
+
+**Aviso:** [`reports/backtest/VIABILIDAD.md`](reports/backtest/VIABILIDAD.md)
+quedó invalidado por las correcciones de lookahead y de calibración del umbral
+(ejecución T+1, umbral elegido con predicciones out-of-fold); se está
+regenerando con `make viabilidad` y sus cifras actuales no deben citarse.
 
 **Los rendimientos pasados no garantizan rendimientos futuros.**
 Este proyecto es un ejercicio académico, no una herramienta de inversión.
