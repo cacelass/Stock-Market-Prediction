@@ -1,9 +1,9 @@
 # Mandato de fondo (FUND-001): universo, horizonte, benchmark y límites de riesgo
 
-Fecha: 2026-12-15
-Estado: **PROPUESTO — pendiente de aprobación del usuario.** Ningún límite de
-este documento está vigente hasta que el usuario apruebe explícitamente la
-sección 7.
+Fecha: 2026-12-15 (D1–D11 aprobadas 2026-12-17)
+Estado: **APROBADO por el usuario** (2026-12-17): la sección 7 recoge D1–D11
+en vigor. Los valores siguen siendo revisables con una nueva decisión
+explícita del usuario.
 Ticket: `FUND-001` en `harness/featureslist.json` («Documento de mandato con
 benchmark y limites cuantitativos»; «criterio de promocion/no-promocion
 definido»; «alineado con reportes OOS existentes»).
@@ -333,10 +333,52 @@ como registro nuevo que referencia al anterior.
 
 ---
 
-## 7. Decisiones abiertas para el usuario
+## 7. Decisiones del usuario (D1–D11) — **APROBADAS** (2026-12-17)
 
-Este documento no entra en vigor hasta que el usuario responda, al menos,
-a D1–D5. Son PROPUESTAS; el usuario puede sustituir cualquier número.
+El usuario delegó («haz lo que creas más óptimo») y después **aprobó las
+recomendaciones** (D1–D11) registradas en
+`docs/research/promotion_decisions.md`. Los valores de abajo son ahora
+DECISIONES EN VIGOR; cualquier número puede sustituirse con una nueva
+decisión explícita del usuario.
+
+- **D1 (APROBADA):** drawdown de estrategia −15 % (halt, constante de
+  `kill_switches.py`), aviso −10 %. Es límite de la *estrategia*, no de
+  B&H (cuyo worst-fold histórico es −0,23/−0,28). Límite por ticker:
+  separado y más amplio (MaxDD por ticker observados hasta −61 % TSLA).
+- **D2 (APROBADA):** vol-target 10 % anualizada solo como **tope de
+  riesgo** en despliegue de capital; halt de entradas a 15 % realizada
+  20d. Evidencia (`regime_overlay_ab_report.md`): mejora Sharpe y cola,
+  no la media.
+- **D3 (APROBADA):** cap 0,25×Kelly con techo 10 % NAV; **Kelly=0
+  mientras la calibración esté fuera de [0,7; 1,3]** (slope actual 0,16 →
+  prohibición activa).
+- **D4 (APROBADA):** capital real = **0 %** hasta superar la puerta;
+  paper trading con NAV ficticio (tamaño inicial a definir en la primera
+  sesión de paper); primera etapa de capital real, si algún día se
+  promociona, ≤ 10 % del patrimonio disponible.
+- **D5 (APROBADA):** puerta de promoción sin cambios: WF ≥ 5 folds con
+  neto > benchmark; Sharpe ≥ benchmark + 0,10 y ≥ 0,80; AUC ≥ 0,60 en
+  ≥ 4/7; slope ∈ [0,7; 1,3] con ≥ 500 desenlaces; ≥ 12 semanas / 100
+  señales paper.
+- **D6 (APROBADA):** cierre 16:00 ET; aproximación BDay aceptada de
+  momento, con calendario de festivos NYSE **antes** de arrancar
+  colección forward.
+- **D7 (APROBADA):** costes de referencia **15 bps/lado** (0,1 %
+  comisión + 0,05 % slippage); si el broker real excede, rigen los
+  reales.
+- **D8 (APROBADA):** benchmark primario = B&H EW de los mismos 7,
+  **rebalanceado diario compuesto** (0,0940 en 39 folds); sin
+  rebalanceo (0,0951) como secundario.
+- **D9 (APROBADA):** se acepta el universo 100 % mega-cap tech de momento;
+  el riesgo queda documentado y el cap sectorial se revisará al ampliar
+  universo.
+- **D10 (APROBADA):** embargo walk-forward = 5 (igual al horizonte),
+  vol realizada 20d como método de vol, fases de régimen por percentil de
+  volatilidad; taxonomía de regímenes y suelo Sortino/Calmar quedan como
+  detalles revisables.
+- **D11 (APROBADA):** vía de monetización primaria = **tooling/research
+  B2B con track-record forward auditado**; sin claims de retorno hasta
+  pasar D5.
 
 - **D1. Tolerancia a drawdown.** ¿Se aprueba el −15 % de cartera de 2.3
   (constante ya existente en `kill_switches.py`), o se prefiere otro suelo?
