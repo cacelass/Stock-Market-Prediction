@@ -4,7 +4,7 @@
 
 Exploración técnica de Machine Learning aplicado a series temporales financieras. El objetivo no fue buscar rentabilidad, sino enfrentarse a un problema real con alta incertidumbre y aprender de los errores — especialmente del **overfitting** y del **data leakage**.
 
-[![Version](https://img.shields.io/badge/Version-0.1.33-green)](https://github.com/cacelass/Stock-Market-Prediction)
+[![Version](https://img.shields.io/badge/Version-0.1.34-green)](https://github.com/cacelass/Stock-Market-Prediction)
 
 **Versión:** 0.1.33
 
@@ -213,6 +213,15 @@ Decisiones metodológicas validadas con experimentos:
   sobreconfiadas), pero condicionar por régimen/liquidez **no** mejora el
   Brier frente a Platt global (+0.00115, IC bootstrap [+0.00060, +0.00164]).
   Detalle en [`reports/calibracion_condicional.md`](reports/calibracion_condicional.md).
+
+Campaña de rentabilidad dic-2026 (700 papers revisados uno a uno, todas las
+familias experimentales medidas en walk-forward con embargo y costes): el AUC
+canónico queda en **0,545–0,607** por ticker y la estrategia neta sigue por
+debajo de buy & hold en los 7; el sistema queda **no promocionado** para
+capital real (mandato en [`docs/research/fund_mandate.md`](docs/research/fund_mandate.md),
+decisiones en [`docs/research/promotion_decisions.md`](docs/research/promotion_decisions.md)).
+Asignación top-k semanal y factores RRQR quedan habilitados por decisión del
+usuario, solo en paper.
 
 **Los rendimientos pasados no garantizan rendimientos futuros.**
 Este proyecto es un ejercicio académico, no una herramienta de inversión.

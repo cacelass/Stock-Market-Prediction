@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.1.34] — 2026-12-17
+
+### Añadido
+
+- Revisión individual de los 700 papers ingeridos (backlog 784/784 cerrado): decisiones adopt/adapt/discard por nota, decenas de decisiones prefijadas por keyword corregidas contra el código real.
+- Módulos opt-in derivados de papers: `models/meta_label.py`, `trading/topk_strategy.py`, `trading/log_optimal_rebalance.py`, `risk/worst_case_cvar.py`, `features/trend_ratios.py`, `features/relative_strength.py`, `features/range_volatility.py`, `features/candle_features.py`, `features/market_embedding.py`, `features/factor_rrqr.py`, `features/neutralization.py`, entre otros.
+- Pipeline de noticias/sentimiento usable en vivo: `sentiment/pipeline.py` (TZ-safe, sin fuga post-cierre, HTML stripping, archivo diario acumulativo), interfaz social CSV.
+- Mandato de fondo `docs/research/fund_mandate.md` con D1–D11 aprobadas.
+
+### Cambiado
+
+- `predict_ensemble` usa pesos iguales por defecto (shrinkage opt-in); `include_rrqr=True` por defecto en entrenamiento pooled; asignación top-k semanal como default en `allocate_capital` cuando hay probabilidades (aprobado por el usuario, paper-only).
+- `train_calibrated_rf` usa TimeSeriesSplit (antes cv=5 barajado) y cablea el bloque de validación.
+
+### Corregido
+
+- Fugas `inf` en `obv_change`; Bollinger degeneradas (`bb_upper==ma_50`); `oc_range` duplicado de `return`.
+- Imports muertos de módulos deportivos desaparecidos; `optuna` opcional blindado en `inversion/tuning/`; API SENT-002 restaurada en `sentiment/analyzer.py`.
+
 ## [0.1.33] — 2026-12-09
 
 ### Añadido
