@@ -5,6 +5,11 @@ las probabilidades históricas en señales con signals.py. Métricas: retorno
 total, CAGR, Sharpe anualizado, max drawdown y win rate, comparadas contra
 buy&hold (mantener el activo todo el periodo).
 
+Ejecución T+1 (P0-1): la señal se decide con la información del cierre t y se
+ejecuta en la sesión siguiente (apertura si hay `opens`, si no el cierre
+siguiente). `execution="same_close"` reproduce el comportamiento antiguo, que
+es lookahead y solo se conserva para reproducir informes previos.
+
 CLI: .venv/bin/python inversion/trading/backtest.py --ticker AAPL
 """
 
@@ -66,6 +71,8 @@ def run_backtest(
     cost_per_trade: float = 0.0,
     slippage: float = 0.0,
     signal_fn: Callable[[int, float, float], Signal] | None = None,
+    execution: str = "next_open",
+    opens: pd.Series | None = None,
 ) -> BacktestResult:
     """Simula la estrategia long/out sobre un histórico.
 
@@ -84,46 +91,95 @@ def run_backtest(
             prices/probs. Por defecto usa signal_from_probability; permite
             inyectar señales que dependen de más datos por día (p.ej. la
             híbrida modelo+sentimiento de TRADE-006).
+        execution : cuándo se ejecuta la señal decidida con la información del
+            cierre t.
+            - "next_open" (por defecto, sin lookahead): la orden se ejecuta en
+              la sesión siguiente, al precio de apertura de `opens` si se pasa,
+              o al cierre siguiente si no. Una señal en la última sesión no
+              tiene sesión siguiente y no se ejecuta.
+            - "same_close" (legacy): se ejecuta al cierre del MISMO día t que
+              produjo la señal. Es lookahead (en vivo no se puede operar a un
+              cierre que aún no ha ocurrido cuando se decide) y solo se
+              conserva para reproducir informes antiguos.
+        opens : serie de precios de apertura alineada con prices. En
+            "next_open", si falta (o hay NaN en un día), se usa el cierre de
+            esa sesión: con datos solo de cierre es el equivalente conservador
+            (sigue eliminando el lookahead de operar al cierre que produjo la
+            señal).
 
-    Reglas de la simulación:
-        - BUY  → entrar en largo al cierre del día si no hay posición.
-        - SELL → cerrar la posición al cierre del día.
+    Reglas de la simulación (execution="next_open", por defecto):
+        - La señal se decide con el cierre t (lo que ve el modelo) y se
+          ejecuta en t+1: a la apertura de t+1, o al cierre de t+1 sin opens.
+        - BUY  → entrar en largo en la sesión siguiente si no hay posición.
+        - SELL → cerrar la posición en la sesión siguiente.
         - HOLD → mantener la posición actual (o seguir en cash).
     La equity se valora al cierre de cada día; cuando hay posición es
     cash * precio_dia / precio_entrada. Con costes, comprar ejecuta a
-    close * (1 + cost + slippage) y vender cobra equity * (1 - cost - slippage).
+    precio_ejecucion * (1 + cost + slippage) y vender cobra
+    equity * (1 - cost - slippage).
 
-    win_rate: % de días con señal (BUY o SELL) en los que el precio subió.
+    win_rate: % de días con señal (BUY o SELL) en los que el precio subió
+    (mide la señal, no la ejecución).
     """
     n = len(prices)
     if n == 0:
         raise ValueError("prices no puede estar vacío")
     if len(probs) != n:
         raise ValueError("prices y probs deben tener la misma longitud")
+    if execution not in ("next_open", "same_close"):
+        raise ValueError(f"execution debe ser 'next_open' o 'same_close', no {execution!r}")
 
     if signal_fn is None:
         signals = [signal_from_probability(float(p), threshold) for p in probs]
     else:
         signals = [signal_fn(i, float(p), threshold) for i, p in enumerate(probs)]
+    exec_prices = prices if opens is None else opens.reindex(prices.index).fillna(prices)
     equity = np.empty(n, dtype=float)
     cash = float(initial_capital)
     entry_price: float | None = None
+    pending: Signal | None = None  # orden decidida al cierre t-1, ejecutada en t
     n_trades = 0
 
     for t in range(n):
         sig = signals[t]
         close = float(prices.iloc[t])
-        if sig is Signal.BUY and entry_price is None:
-            entry_price = close * (1.0 + cost_per_trade + slippage)
+        if execution == "same_close":
+            # Legacy (lookahead): se opera al cierre que produjo la señal.
+            if sig is Signal.BUY and entry_price is None:
+                entry_price = close * (1.0 + cost_per_trade + slippage)
+                n_trades += 1
+            if sig is Signal.SELL and entry_price is not None:
+                equity[t] = cash * close * (1.0 - cost_per_trade - slippage) / entry_price
+                cash = equity[t]
+                entry_price = None
+            elif entry_price is not None:
+                equity[t] = cash * close / entry_price
+            else:
+                equity[t] = cash
+            continue
+
+        # T+1: ejecuta a precio de hoy la orden decidida al cierre de ayer.
+        exec_price = float(exec_prices.iloc[t])
+        if pending is Signal.BUY and entry_price is None:
+            entry_price = exec_price * (1.0 + cost_per_trade + slippage)
             n_trades += 1
-        if sig is Signal.SELL and entry_price is not None:
-            equity[t] = cash * close * (1.0 - cost_per_trade - slippage) / entry_price
+        elif pending is Signal.SELL and entry_price is not None:
+            equity[t] = cash * exec_price * (1.0 - cost_per_trade - slippage) / entry_price
             cash = equity[t]
             entry_price = None
-        elif entry_price is not None:
+        pending = None
+
+        # Valoración al cierre de la sesión.
+        if entry_price is not None:
             equity[t] = cash * close / entry_price
         else:
             equity[t] = cash
+
+        # Decisión con la información del cierre t, para la sesión t+1.
+        if sig is Signal.BUY and entry_price is None:
+            pending = Signal.BUY
+        elif sig is Signal.SELL and entry_price is not None:
+            pending = Signal.SELL
 
     equity_series = pd.Series(equity, index=prices.index)
     final_equity = float(equity_series.iloc[-1])
@@ -184,8 +240,11 @@ def backtest_ticker(
     X = df.loc[mask, feature_cols]
     probs = pd.Series(model.predict_proba(scaler.transform(X))[:, 1], index=df.index[mask])
     prices = df["close"].reindex(probs.index)
+    # P0-1: la probabilidad usa el cierre de t; la orden se ejecuta en t+1 a la
+    # apertura siguiente (T+1), no al mismo cierre que produjo la señal.
+    opens = df["open"].reindex(probs.index) if "open" in df.columns else None
 
-    return run_backtest(prices, probs, initial_capital, threshold, risk_free_rate)
+    return run_backtest(prices, probs, initial_capital, threshold, risk_free_rate, opens=opens)
 
 
 def main(argv: list[str] | None = None) -> int:
