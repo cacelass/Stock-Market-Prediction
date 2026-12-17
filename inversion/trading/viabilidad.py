@@ -13,14 +13,17 @@ evaluación honesta?
 
 Costes y calibración (TRADE-004): la simulación aplica 0.1% de comisión +
 0.05% de slippage por operación, y el umbral de señal se calibra por ticker
-en un segmento de validación (último 20% del train): se prueba la rejilla
-0.51-0.70 y se elige el umbral con mejor Sharpe. El test nunca participa en
-la calibración.
+en un segmento de validación (último 20% del train) con predicciones
+out-of-fold: se prueba la rejilla 0.51-0.70 y se elige el umbral con mejor
+Sharpe. Ni el test ni las filas que ya vio cada modelo participan en la
+calibración.
 
 Se eligió un split simple 70/30 en vez de walk-forward por simplicidad y
-coste: un solo retrain por ticker (segundos) y un test de ~30% del histórico
-(~5 años). El walk-forward re-entrenaría en cada ventana y añade poco a la
-pregunta de viabilidad que responde este informe.
+coste: unos pocos retrains por ticker (segundos) y un test de ~30% del
+histórico (~5 años). El walk-forward re-entrenaría en cada ventana y añade
+poco a la pregunta de viabilidad que responde este informe; la calibración
+del umbral sí usa folds temporales internos (expanding window con embargo)
+para que el umbral no se elija sobre predicciones in-sample.
 
 CLI: .venv/bin/python inversion/trading/viabilidad.py [--ticker T [T ...]]
 (make viabilidad → todo el catálogo)
@@ -37,6 +40,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import TimeSeriesSplit
 from sklearn.preprocessing import StandardScaler
 
 from inversion.models.predict_model import _load_ticker_data
@@ -50,6 +54,8 @@ TEST_FRACTION = 0.3  # último 30% cronológico = segmento test out-of-sample
 VALIDATION_FRACTION = 0.2  # último 20% del train = segmento de validación (calibración)
 DEFAULT_CAPITAL = 10_000.0
 RANDOM_STATE = 42
+OOF_FOLDS = 5  # folds temporales para las predicciones out-of-fold de calibración
+EMBARGO = 5  # filas purgadas entre train y test de cada fold (horizonte del target)
 
 # Costes realistas por operación (entrada y salida), broker retail típico.
 COST_PER_TRADE = 0.001  # 0.1% comisión
@@ -162,6 +168,42 @@ def _train_oos_model(X_train: np.ndarray, y_train: pd.Series) -> RandomForestCla
     return model
 
 
+def _oof_validation_probs(
+    X_train: pd.DataFrame,
+    y_train: pd.Series,
+    val_start: int,
+    n_splits: int = OOF_FOLDS,
+) -> pd.Series:
+    """Probabilidades out-of-fold del bloque de validación (expanding window).
+
+    Cada fila de validación la predice un modelo entrenado SOLO con filas
+    anteriores a ella, separadas por EMBARGO filas (purga del horizonte de 5
+    días del target). ``TimeSeriesSplit`` garantiza train < test en cada fold,
+    así que ninguna fila de validación está en el fit de su propia predicción:
+    el umbral no se elige sobre predicciones in-sample.
+
+    Devuelve una Serie indexada por la posición de la fila en ``X_train``; las
+    filas sin fold aplicable (histórico insuficiente) quedan NaN y el llamador
+    las descarta antes de calibrar.
+    """
+    probs = pd.Series(np.nan, index=pd.RangeIndex(val_start, len(X_train)), dtype=float)
+    if len(X_train) < 2:
+        return probs
+    n_splits = max(1, min(n_splits, len(X_train) - 1))
+    for fold_train, fold_test in TimeSeriesSplit(n_splits=n_splits, gap=EMBARGO).split(X_train):
+        fold_test = fold_test[fold_test >= val_start]
+        if len(fold_train) == 0 or len(fold_test) == 0:
+            continue
+        # Scaler por fold: se ajusta solo con el train del fold, nunca con las
+        # filas que se van a predecir.
+        scaler = StandardScaler()
+        X_fit = scaler.fit_transform(X_train.iloc[fold_train])
+        model = _train_oos_model(X_fit, y_train.iloc[fold_train])
+        X_pred = scaler.transform(X_train.iloc[fold_test])
+        probs.iloc[fold_test - val_start] = model.predict_proba(X_pred)[:, 1]
+    return probs
+
+
 def _calibrate_threshold(
     prices: pd.Series,
     probs: pd.Series,
@@ -204,8 +246,9 @@ def backtest_oos_ticker(
     Entrena con el primero (1 - test_fraction) del histórico y simula SOLO
     sobre el último test_fraction (segmento test temporal). El umbral de
     señal se calibra por ticker en el último VALIDATION_FRACTION del train
-    (maximizando Sharpe) y nunca toca el test. Reutiliza run_backtest
-    (TRADE-001) para la simulación y las métricas.
+    (maximizando Sharpe) con predicciones OUT-OF-FOLD: cada fila de
+    validación la predice un modelo que no la entrenó. Nunca toca el test.
+    Reutiliza run_backtest (TRADE-001) para la simulación y las métricas.
     """
     try:
         df = _load_ticker_data(ticker)
@@ -227,12 +270,18 @@ def backtest_oos_ticker(
     X_train = scaler.fit_transform(train[feature_cols])
     model = _train_oos_model(X_train, train["target"])
 
-    # Segmento de validación: último VALIDATION_FRACTION del train.
+    # Segmento de validación: último VALIDATION_FRACTION del train. El umbral
+    # se calibra SOLO con predicciones out-of-fold: el modelo final ha visto
+    # todo el train (incluido el bloque), así que sus probabilidades ahí son
+    # in-sample y elegirían un umbral degenerado. Cada fila OOF la predice un
+    # modelo entrenado solo con filas anteriores (menos el embargo).
     val_start = int(len(train) * (1.0 - VALIDATION_FRACTION))
-    val = train.iloc[val_start:]
-    X_val = scaler.transform(val[feature_cols])
-    val_probs = pd.Series(model.predict_proba(X_val)[:, 1], index=val.index)
-    best_threshold = _calibrate_threshold(val["close"], val_probs, initial_capital, cost_per_trade, slippage)
+    val_probs = _oof_validation_probs(train[feature_cols], train["target"], val_start)
+    covered = val_probs.dropna()
+    if covered.empty:
+        best_threshold = DEFAULT_THRESHOLD
+    else:
+        best_threshold = _calibrate_threshold(train.loc[covered.index, "close"], covered, initial_capital, cost_per_trade, slippage)
 
     X_test = scaler.transform(test[feature_cols])
     probs = pd.Series(model.predict_proba(X_test)[:, 1], index=test.index)
@@ -501,7 +550,9 @@ def write_report(df: pd.DataFrame, out_dir: Path) -> Path:
         f"umbral de señal se **calibra por ticker** en el último "
         f"{100.0 * VALIDATION_FRACTION:.0f}% del train (rejilla "
         f"{THRESHOLD_GRID[0]:.2f}-{THRESHOLD_GRID[-1]:.2f}, se elige el de mayor "
-        f"Sharpe). El segmento test nunca participa en la calibración.",
+        f"Sharpe) sobre predicciones **out-of-fold** (cada fila la predice un "
+        f"modelo que no la entrenó). El segmento test nunca participa en la "
+        f"calibración.",
         "",
     ]
     lines += _conclusion_lines(df)
