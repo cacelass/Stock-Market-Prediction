@@ -30,14 +30,17 @@ class TopKAllocator:
     cross-sectional top-k experiment in
     ``docs/research/topk_allocation_ab_report.md``.
 
-    **NOT promoted to production.** The experiment found no variant that
-    cleared its pre-stated materiality bar: the best variant
+    **Promoted by user decision (2026-12-17).** The experiment found no
+    variant that cleared its pre-stated materiality bar: the best variant
     (``top2_weekly``) improved the mean net/fold (0.0860 vs baseline 0.0093)
     but not the tail - worst fold -0.4659 vs -0.2321 for equal-weight buy &
     hold - and the ranking did not clear the random top-k control (minimum
     Monte-Carlo p-value 0.070 against the p95 line), so the gap closure is
-    concentration beta, not demonstrated selection skill. Opt-in only:
-    nothing in this project wires this class into a pipeline.
+    concentration beta, not demonstrated selection skill. The user accepted
+    that risk explicitly: ``inversion.trading.portfolio.allocate_capital``
+    now uses this allocator by default when probabilities are supplied
+    (equal-weight fallback otherwise). Treat any capital use as paper-only
+    until the promotion gate in ``docs/research/fund_mandate.md`` passes.
 
     Weights ``w_t`` are formed with information up to date ``t`` only and are
     meant to earn the ``t -> t+1`` return.

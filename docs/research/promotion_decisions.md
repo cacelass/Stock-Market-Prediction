@@ -5,13 +5,15 @@ search + every ranked idea tested). Each decision cites the report that evidence
 
 ## Summary
 
-**Nothing is promoted to default.** All candidates remain opt-in. The system stays
-**NOT PROMOTED** against buy & hold, per `fund_mandate.md`.
+**User decision (2026-12-17): `top2_weekly` and `include_rrqr=True` were APPROVED for
+default use** (accepted risk, documented caveats), and **D1–D11 were approved**
+(cf. `fund_mandate.md` §7). Everything else stays opt-in. The system stays
+**NOT PROMOTED** against buy & hold for real capital, per `fund_mandate.md`.
 
 | Candidate | Decision | Evidence | What would change it |
 |---|---|---|---|
-| `TopKAllocator` top2_weekly | **Not promoted** (stays opt-in) | `topk_allocation_ab_report.md`: 0.0860 vs 0.0093 baseline net/fold (t=2.88) but random-rotation control p=0.070, worst-fold −0.466 vs B&H −0.232; `topk_risk_ab_report.md`: no overlay fixes the tail without losing the mean; `rrqr_topk_combo_ab_report.md`: in the 16-fold span top2 = 0.0259 vs B&H 0.0390 | Ranking distinguishable from random rotation (p<0.05) and worst-fold within B&H's, on fresh data |
-| `include_rrqr=True` in pooled | **Not default** (stays opt-in) | `panel_features_ab_report.md`: +0.0096 pooled AUC (t≈1.99, 5/7); `rrqr_pooled_profit_ab_report.md`: net −0.77%/fold (t=−1.48) — AUC lift does not convert into money; `rrqr_topk_combo_ab_report.md`: negative inside top-k | A decision layer where the AUC lift survives net-of-cost evaluation |
+| `TopKAllocator` top2_weekly | **PROMOTED as default allocation** (user-approved 2026-12-17; equal-weight fallback without probabilities) | `topk_allocation_ab_report.md`: 0.0860 vs 0.0093 baseline net/fold (t=2.88) but random-rotation control p=0.070, worst-fold −0.466 vs B&H −0.232; `topk_risk_ab_report.md`: no overlay fixes the tail without losing the mean; `rrqr_topk_combo_ab_report.md`: in the 16-fold span top2 = 0.0259 vs B&H 0.0390 | Ranking distinguishable from random rotation (p<0.05) and worst-fold within B&H's, on fresh data |
+| `include_rrqr=True` in pooled | **ENABLED by default** (user-approved 2026-12-17; explicit off stays byte-identical) | `panel_features_ab_report.md`: +0.0096 pooled AUC (t≈1.99, 5/7); `rrqr_pooled_profit_ab_report.md`: net −0.77%/fold (t=−1.48) — AUC lift does not convert into money; `rrqr_topk_combo_ab_report.md`: negative inside top-k | A decision layer where the AUC lift survives net-of-cost evaluation |
 | Risk-parity (7 names, inv-vol) | **Not default** | `rrqr_topk_combo_ab_report.md`: best worst-fold of the grid (−0.2917 vs B&H −0.2848) and Sharpe proxy 0.201, but Δ vs best single +0.0029 (t=0.12) and it ignores the model's probabilities entirely — it is diversification, not signal | Evidence it beats equal-weight B&H risk-adjusted on more folds |
 | `weight_shrinkage` default = equal weights | **Kept** (already default) | `model_improvement_report.md` Pass 3: config weights ΔAUC −0.033 | Revalidated nested weight optimization |
 | Temporal CV in `train_calibrated_rf` | **Kept** (fixed) | `calibration_nested_ab_report.md`: production used shuffled cv=5; TimeSeriesSplit now | — |
