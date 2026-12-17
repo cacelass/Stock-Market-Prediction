@@ -25,6 +25,11 @@ poco a la pregunta de viabilidad que responde este informe; la calibración
 del umbral sí usa folds temporales internos (expanding window con embargo)
 para que el umbral no se elija sobre predicciones in-sample.
 
+La agregación de cartera se simula de verdad: además de la media de métricas
+por ticker (CARTERA_MEDIA, la aproximación antigua), se opera UNA sola cuenta
+con capital compartido sobre las mismas operaciones out-of-sample de cada
+ticker (CARTERA_CONJUNTA) y sus métricas salen de la equity conjunta.
+
 CLI: .venv/bin/python inversion/trading/viabilidad.py [--ticker T [T ...]]
 (make viabilidad → todo el catálogo)
 """
@@ -45,9 +50,10 @@ from sklearn.preprocessing import StandardScaler
 
 from inversion.models.predict_model import _load_ticker_data
 from inversion.models.train_model import available_feature_cols
-from inversion.trading.backtest import run_backtest
+from inversion.trading.backtest import TRADING_DAYS_PER_YEAR, _daily_sharpe, run_backtest
 from inversion.trading.portfolio import load_catalog
-from inversion.trading.signals import DEFAULT_THRESHOLD, Signal, signal_from_probability_sentiment
+from inversion.trading.risk import max_drawdown
+from inversion.trading.signals import DEFAULT_THRESHOLD, Signal, signal_from_probability, signal_from_probability_sentiment
 from inversion.utils import paths
 
 TEST_FRACTION = 0.3  # último 30% cronológico = segmento test out-of-sample
@@ -92,15 +98,38 @@ LIMITATIONS: list[str] = [
     "- **Capital pequeño**: se asume que se invierte cualquier fracción del capital en cada "
     "ticker. Con capital pequeño, los costes fijos por operación y el redondeo a acciones "
     "enteras cambian materialmente el resultado.",
-    "- **Métricas de cartera aproximadas**: la fila CARTERA es la media ponderada (pesos "
-    "iguales) de las métricas por ticker, igual que en backtest_report.md; no es una simulación "
-    "conjunta de la cartera (correlaciones, rebalanceo y sus costes no se modelan).",
+    "- **Métricas de cartera**: CARTERA_MEDIA es la media (pesos iguales) de las métricas "
+    "por ticker, cada uno con su ventana test: no es una cartera real. CARTERA_CONJUNTA sí "
+    "opera una cuenta única con capital compartido, pero con convenciones propias (acciones "
+    "fraccionarias, asignador equiponderado al abrir posición, sin rebalanceo periódico ni "
+    "impacto de mercado) y sobre el tramo común de las ventanas test. Sus números son más "
+    "honestos, no exactos.",
     "- **Sesgo de supervivencia**: el catálogo (AAPL, MSFT, GOOGL, AMZN, META, TSLA, NVDA) son "
     "ganadores conocidos de los últimos 20 años. Elegir activos que ya se sabe que subieron "
-    "sobreestima lo que habría hecho la estrategia en tiempo real.",
+    "sobreestima lo que habría hecho la estrategia en tiempo real (ver la sección 'Sesgo de "
+    "supervivencia').",
     "- **Umbral de sentimiento fijo en la señal híbrida**: la señal híbrida (TRADE-006) usa "
     "sentiment_threshold = 0.0 fijo; a diferencia del umbral de probabilidad, no se calibra por "
     "ticker. Un umbral de sentimiento calibrado podría cambiar el resultado de la comparativa.",
+]
+
+# Sección explícita del informe: el sesgo de supervivencia no se corrige con
+# código, se corrige con datos que el proyecto no tiene.
+SURVIVORSHIP_BIAS: list[str] = [
+    "## Sesgo de supervivencia",
+    "",
+    "El universo son **siete tickers que hoy son mega-caps** (AAPL, MSFT, GOOGL, "
+    "AMZN, META, TSLA, NVDA): los ganadores conocidos de la última década. Medir "
+    "cualquier estrategia solo sobre ellos sesga los resultados **hacia arriba** "
+    "—tanto la estrategia como su buy&hold— porque sus precios ya incorporan que "
+    "sobrevivieron y multiplicaron; las empresas que quebraron o se quedaron "
+    "planas no están en la muestra.",
+    "",
+    "La corrección honesta exige el **universo point-in-time** (qué acciones "
+    "existían y cotizaban en cada fecha, con sus precios ajustados), y **no "
+    "existe en este proyecto**: solo hay datos del catálogo actual. Hasta tener "
+    "esos datos, los números de este informe son una **cota optimista**, no una "
+    "estimación del retorno esperado de la estrategia.",
 ]
 
 
@@ -126,6 +155,9 @@ class OOSResult:
     hybrid_return: float | None = None
     hybrid_sharpe: float | None = None
     hybrid_n_trades: int | None = None
+    # Operaciones ejecutadas en el segmento test (index timestamp, columnas
+    # close y trade), para la cartera conjunta con capital compartido.
+    schedule: pd.DataFrame | None = None
 
 
 # ── Helpers ──────────────────────────────────────────────────────────────────
@@ -297,6 +329,12 @@ def backtest_oos_ticker(
     )
     # Mismo umbral sin costes: aísla el impacto de los costes para el informe.
     result_no_costs = run_backtest(prices, probs, initial_capital, best_threshold)
+    # Operaciones ejecutadas del segmento test, para la cartera conjunta.
+    schedule = _executed_schedule(
+        pd.Series(prices.to_numpy(), index=pd.DatetimeIndex(test["timestamp"])),
+        probs,
+        best_threshold,
+    )
 
     # Señal híbrida modelo+sentimiento (TRADE-006): misma ventana test, mismo
     # umbral calibrado, pero exigiendo que el sentimiento del día apoye a la
@@ -332,6 +370,170 @@ def backtest_oos_ticker(
         hybrid_return=hybrid_return,
         hybrid_sharpe=hybrid_sharpe,
         hybrid_n_trades=hybrid_n_trades,
+        schedule=schedule,
+    )
+
+
+# ── Cartera conjunta (capital compartido) ────────────────────────────────────
+
+
+@dataclass
+class JointPortfolioResult:
+    """Métricas de la cartera conjunta sobre una única cuenta de capital compartido."""
+
+    total_return: float
+    cagr: float
+    sharpe: float
+    max_drawdown: float
+    win_rate: float
+    buy_hold_return: float
+    n_trades: int
+    n_test_days: int
+    test_start: str
+    test_end: str
+    equity: pd.Series
+
+
+def _executed_schedule(prices: pd.Series, probs: pd.Series, threshold: float) -> pd.DataFrame:
+    """Operaciones que run_backtest ejecutaría en el segmento test.
+
+    Reproduce la máquina de estados de run_backtest con ``execution="next_open"``
+    (la única que usa este módulo): la señal se decide al cierre t y se ejecuta
+    en t+1, sin lookahead. Se necesita para que la cartera conjunta opere los
+    MISMOS días que el backtest individual de cada ticker, sin duplicar su
+    lógica de valoración.
+
+    Returns:
+        DataFrame indexado como ``prices`` con columnas ``close`` (precio de
+        cierre) y ``trade`` (+1 compra ejecutada, -1 venta ejecutada, 0 nada).
+    """
+    signals = [signal_from_probability(float(p), threshold) for p in probs]
+    trades = np.zeros(len(prices), dtype=int)
+    pending: Signal | None = None
+    holding = False
+    for t in range(len(prices)):
+        if pending is Signal.BUY and not holding:
+            holding = True
+            trades[t] = 1
+        elif pending is Signal.SELL and holding:
+            holding = False
+            trades[t] = -1
+        pending = None
+        if signals[t] is Signal.BUY and not holding:
+            pending = Signal.BUY
+        elif signals[t] is Signal.SELL and holding:
+            pending = Signal.SELL
+    return pd.DataFrame({"close": prices.to_numpy(dtype=float), "trade": trades}, index=prices.index)
+
+
+def simulate_joint_portfolio(
+    schedules: dict[str, pd.DataFrame],
+    initial_capital: float = DEFAULT_CAPITAL,
+    cost_per_trade: float = COST_PER_TRADE,
+    slippage: float = SLIPPAGE,
+) -> JointPortfolioResult:
+    """Simula UNA cuenta con capital compartido sobre las operaciones OOS por ticker.
+
+    A diferencia de la media de métricas, aquí hay una sola caja: las
+    estrategias de los tickers compiten por el mismo capital y la equity es la
+    del conjunto, así que las correlaciones (simultaneidad de posiciones) y las
+    pérdidas de un ticker afectan al capital disponible de los demás.
+
+    Convenciones explícitas:
+
+    - **Asignador**: al abrir posición se asigna ``equity_actual / n_tickers``
+      (objetivo equiponderado sobre el capital vivo), recortado a la caja
+      disponible. Las pérdidas acumuladas reducen el presupuesto de las
+      siguientes entradas; no hay rebalanceo de posiciones abiertas.
+    - **Acciones fraccionarias**: permitidas (sin redondeo), igual que en
+      run_backtest. Con capital pequeño, el redondeo a acciones enteras
+      cambiaría el resultado.
+    - **Órdenes**: las mismas que el backtest individual (``_executed_schedule``,
+      T+1) y al cierre del día de ejecución. Primero se procesan las ventas
+      (liberan caja) y después las compras.
+    - **Sin cortos ni apalancamiento**: una posición es larga o no existe; la
+      caja nunca queda negativa.
+    - **Costes**: los mismos 0.1% de comisión + 0.05% de slippage por operación,
+      con los mismos sentidos que run_backtest (comprar paga de más, vender
+      cobra de menos).
+    - **Índice común**: la cuenta se evalúa en la intersección de las ventanas
+      test de todos los tickers (el tramo donde todos tienen datos OOS). La
+      cuenta empieza plana: una posición abierta antes del inicio común se
+      descarta. Las filas individuales conservan la ventana completa.
+    - **win_rate**: % de posiciones CERRADAS con P&L neto positivo; es una
+      definición distinta a la del win_rate por ticker, que mide la señal.
+      Las posiciones aún abiertas al final no cuentan.
+    - **Buy&hold**: equiponderado, sin costes, comprando al inicio común y
+      manteniendo hasta el final (la referencia de la misma ventana).
+    """
+    if not schedules:
+        raise ValueError("schedules no puede estar vacío")
+    common: pd.Index | None = None
+    for schedule in schedules.values():
+        idx = pd.Index(schedule.index)
+        common = idx if common is None else common.intersection(idx)
+    if common is None or len(common) == 0:
+        raise ValueError("las ventanas test no se solapan en ninguna fecha")
+    common = common.sort_values()
+
+    closes = {ticker: schedule["close"].reindex(common).astype(float) for ticker, schedule in schedules.items()}
+    trades = {ticker: schedule["trade"].reindex(common).fillna(0).astype(int) for ticker, schedule in schedules.items()}
+    n_tickers = float(len(schedules))
+
+    cash = float(initial_capital)
+    shares = {ticker: 0.0 for ticker in schedules}
+    cost_basis = {ticker: 0.0 for ticker in schedules}
+    equity = np.empty(len(common), dtype=float)
+    n_entries = 0
+    n_closed = 0
+    n_wins = 0
+
+    for i in range(len(common)):
+        # 1) Ventas: liberan caja antes de las compras del mismo día.
+        for ticker in schedules:
+            if trades[ticker].iloc[i] < 0 and shares[ticker] > 0.0:
+                proceeds = shares[ticker] * closes[ticker].iloc[i] * (1.0 - cost_per_trade - slippage)
+                cash += proceeds
+                if proceeds > cost_basis[ticker]:
+                    n_wins += 1
+                n_closed += 1
+                shares[ticker] = 0.0
+                cost_basis[ticker] = 0.0
+        # 2) Compras: presupuesto equiponderado sobre el capital vivo.
+        equity_now = cash + sum(shares[ticker] * closes[ticker].iloc[i] for ticker in schedules)
+        for ticker in schedules:
+            if trades[ticker].iloc[i] > 0 and shares[ticker] == 0.0:
+                budget = min(equity_now / n_tickers, cash)
+                if budget <= 0.0:
+                    continue
+                shares[ticker] = budget / (closes[ticker].iloc[i] * (1.0 + cost_per_trade + slippage))
+                cash -= budget
+                cost_basis[ticker] = budget
+                n_entries += 1
+        # 3) Valoración al cierre.
+        equity[i] = cash + sum(shares[ticker] * closes[ticker].iloc[i] for ticker in schedules)
+
+    equity_series = pd.Series(equity, index=common)
+    total_return = float(equity_series.iloc[-1] / initial_capital - 1.0)
+    n_days = len(equity_series) - 1
+    cagr = (1.0 + total_return) ** (TRADING_DAYS_PER_YEAR / n_days) - 1.0 if n_days > 0 else 0.0
+
+    bh_shares = {ticker: (initial_capital / n_tickers) / closes[ticker].iloc[0] for ticker in schedules}
+    bh_equity = sum(bh_shares[ticker] * closes[ticker] for ticker in schedules)
+    buy_hold_return = float(bh_equity.iloc[-1] / initial_capital - 1.0)
+
+    return JointPortfolioResult(
+        total_return=total_return,
+        cagr=float(cagr),
+        sharpe=_daily_sharpe(equity_series, 0.0),
+        max_drawdown=max_drawdown(equity_series),
+        win_rate=n_wins / n_closed if n_closed else 0.0,
+        buy_hold_return=buy_hold_return,
+        n_trades=n_entries,
+        n_test_days=len(equity_series),
+        test_start=str(common[0].date()),
+        test_end=str(common[-1].date()),
+        equity=equity_series,
     )
 
 
@@ -344,18 +546,32 @@ def build_report(
     initial_capital: float = DEFAULT_CAPITAL,
     threshold: float = DEFAULT_THRESHOLD,
 ) -> pd.DataFrame:
-    """Backtest out-of-sample de cada ticker → DataFrame resumen por ticker."""
+    """Backtest out-of-sample de cada ticker → DataFrame resumen por ticker.
+
+    Añade dos agregados: ``CARTERA_MEDIA`` (media de las métricas por ticker,
+    cada uno con su ventana) y ``CARTERA_CONJUNTA`` (una cuenta con capital
+    compartido operando las mismas señales out-of-sample, evaluada en la
+    ventana común de todos los tickers).
+    """
     tickers = tickers or load_catalog()
     rows = []
+    schedules: dict[str, pd.DataFrame] = {}
     for ticker in tickers:
         result = backtest_oos_ticker(ticker, test_fraction, initial_capital, threshold)
         if result is None:
             continue
         rows.append(_oos_to_row(result))
+        if result.schedule is not None:
+            schedules[result.ticker] = result.schedule
     if not rows:
         return pd.DataFrame()
     df = pd.DataFrame(rows)
-    return pd.concat([df, pd.DataFrame([_portfolio_row(df)])], ignore_index=True)
+    aggregates = [_portfolio_row(df)]
+    if schedules:
+        joint = simulate_joint_portfolio(schedules, initial_capital)
+        joint_no_costs = simulate_joint_portfolio(schedules, initial_capital, cost_per_trade=0.0, slippage=0.0)
+        aggregates.append(_joint_to_row(joint, joint_no_costs))
+    return pd.concat([df, pd.DataFrame(aggregates)], ignore_index=True)
 
 
 def _oos_to_row(result: OOSResult) -> dict[str, float | int | str | None]:
@@ -381,12 +597,12 @@ def _oos_to_row(result: OOSResult) -> dict[str, float | int | str | None]:
 
 
 def _portfolio_row(df: pd.DataFrame) -> dict[str, float | int | str]:
-    """Fila 'CARTERA': media ponderada (pesos iguales) de las métricas por ticker."""
+    """Fila 'CARTERA_MEDIA': media ponderada (pesos iguales) de las métricas por ticker."""
     n = float(len(df))
     if n == 0:
         raise ValueError("no hay filas para construir la cartera")
     return {
-        "ticker": "CARTERA",
+        "ticker": "CARTERA_MEDIA",
         "total_return": float(df["total_return"].mean()),
         "total_return_no_costs": float(df["total_return_no_costs"].mean()),
         "cagr": float(df["cagr"].mean()),
@@ -406,8 +622,31 @@ def _portfolio_row(df: pd.DataFrame) -> dict[str, float | int | str]:
     }
 
 
+def _joint_to_row(joint: JointPortfolioResult, joint_no_costs: JointPortfolioResult) -> dict[str, float | int | str]:
+    """Fila 'CARTERA_CONJUNTA': métricas de la cuenta única con capital compartido."""
+    return {
+        "ticker": "CARTERA_CONJUNTA",
+        "total_return": joint.total_return,
+        "total_return_no_costs": joint_no_costs.total_return,
+        "cagr": joint.cagr,
+        "sharpe": joint.sharpe,
+        "max_drawdown": joint.max_drawdown,
+        "win_rate": joint.win_rate,
+        "buy_hold_return": joint.buy_hold_return,
+        "threshold": "",
+        "n_trades": joint.n_trades,
+        "n_test_days": joint.n_test_days,
+        "test_start": joint.test_start,
+        "test_end": joint.test_end,
+        # La señal híbrida solo se evalúa por ticker (ver _hybrid_section_lines).
+        "hybrid_return": float("nan"),
+        "hybrid_sharpe": float("nan"),
+        "hybrid_n_trades": 0,
+    }
+
+
 def _fmt_threshold(value: float | str) -> str:
-    """Umbral formateado a 2 decimales ('' para la fila CARTERA)."""
+    """Umbral formateado a 2 decimales ('' para las filas agregadas)."""
     return "" if isinstance(value, str) else f"{value:.2f}"
 
 
@@ -416,21 +655,24 @@ def _fmt_threshold(value: float | str) -> str:
 
 def _conclusion_lines(df: pd.DataFrame) -> list[str]:
     """Conclusión con números: ¿supera la estrategia a buy&hold out-of-sample?"""
-    per_ticker = df[df["ticker"] != "CARTERA"]
-    cartera = df[df["ticker"] == "CARTERA"].iloc[0]
+    per_ticker = df[~df["ticker"].str.startswith("CARTERA")]
+    media = df[df["ticker"] == "CARTERA_MEDIA"].iloc[0]
+    conjunta = df[df["ticker"] == "CARTERA_CONJUNTA"].iloc[0]
     n = len(per_ticker)
     n_beat = int((per_ticker["total_return"] > per_ticker["buy_hold_return"]).sum())
-    cartera_ret = float(cartera["total_return"])
-    cartera_bh = float(cartera["buy_hold_return"])
-    cartera_beats = cartera_ret > cartera_bh
+    conj_ret = float(conjunta["total_return"])
+    conj_bh = float(conjunta["buy_hold_return"])
+    media_ret = float(media["total_return"])
+    conj_beats = conj_ret > conj_bh
     majority_beats = n_beat > n / 2
 
     lines = ["## Conclusión", ""]
-    if cartera_beats and majority_beats:
+    if conj_beats and majority_beats:
         lines += [
             f"**La estrategia SUPERA a buy&hold en el segmento test:** la cartera "
-            f"(pesos iguales) rinde {cartera_ret:.2%} frente a {cartera_bh:.2%} de "
-            f"buy&hold, y {n_beat} de {n} tickers superan a su buy&hold.",
+            f"conjunta (una cuenta, capital compartido) rinde {conj_ret:.2%} frente "
+            f"a {conj_bh:.2%} del buy&hold equiponderado en la misma ventana, y "
+            f"{n_beat} de {n} tickers superan a su buy&hold.",
             "",
             "La ventaja es real en esta ventana concreta, pero el backtest no modela "
             "cambios de régimen (ver Limitaciones), y el modelo se eligió mirando el "
@@ -440,9 +682,10 @@ def _conclusion_lines(df: pd.DataFrame) -> list[str]:
     else:
         lines += [
             f"**La estrategia NO supera a buy&hold en el segmento test "
-            f"(out-of-sample):** la cartera (pesos iguales) rinde {cartera_ret:.2%} "
-            f"frente a {cartera_bh:.2%} de comprar y mantener, y solo {n_beat} de "
-            f"{n} tickers superan a su buy&hold.",
+            f"(out-of-sample):** la cartera conjunta (una cuenta, capital "
+            f"compartido) rinde {conj_ret:.2%} frente a {conj_bh:.2%} de comprar y "
+            f"mantener equiponderado, y solo {n_beat} de {n} tickers superan a su "
+            f"buy&hold.",
             "",
             "Los retornos espectaculares del backtest in-sample de TRADE-002 "
             "(p. ej. AAPL 1.7M%, cartera 251k%) eran sobreajuste: el modelo se "
@@ -451,21 +694,34 @@ def _conclusion_lines(df: pd.DataFrame) -> list[str]:
             "como ejercicio académico y, como mucho, paper trading para seguir "
             "aprendiendo.",
         ]
-    cartera_ret_no_costs = float(cartera["total_return_no_costs"])
+    lines += [
+        "",
+        f"**Cartera conjunta vs media de tickers:** CARTERA_CONJUNTA rinde "
+        f"{conj_ret:.2%} (Sharpe {float(conjunta['sharpe']):.2f}, maxDD "
+        f"{float(conjunta['max_drawdown']):.2%}) frente a {media_ret:.2%} de "
+        f"CARTERA_MEDIA ({(conj_ret - media_ret) * 100:+.1f} pp). La conjunta es la "
+        f"cifra comparable: una sola cuenta, posiciones simultáneas y capital "
+        f"compartido; la media suma carteras independientes y difiere tanto por el "
+        f"efecto de compartir capital como por la ventana (la conjunta usa el tramo "
+        f"común de todos los tickers).",
+    ]
+    conj_ret_no_costs = float(conjunta["total_return_no_costs"])
+    media_ret_no_costs = float(media["total_return_no_costs"])
     lines += [
         "",
         f"**Impacto de los costes:** con costes realistas (0.1% comisión + 0.05% "
         f"slippage por operación) y el umbral calibrado por ticker, el retorno de "
-        f"la cartera baja de {cartera_ret_no_costs:.2%} a {cartera_ret:.2%}.",
+        f"la cartera conjunta baja de {conj_ret_no_costs:.2%} a {conj_ret:.2%} "
+        f"(CARTERA_MEDIA: {media_ret_no_costs:.2%} → {media_ret:.2%}).",
     ]
-    if pd.notna(cartera["hybrid_return"]):
+    if pd.notna(media["hybrid_return"]):
         lines += [
             "",
             f"**Señal híbrida (modelo + sentimiento, TRADE-006):** exigir que el "
             f"sentimiento del día apoye a la probabilidad del modelo reduce las "
             f"operaciones; en esta ventana la cartera híbrida rinde "
-            f"{float(cartera['hybrid_return']):.2%} frente a "
-            f"{cartera_ret:.2%} de solo-modelo (detalle en la sección "
+            f"{float(media['hybrid_return']):.2%} frente a "
+            f"{media_ret:.2%} de solo-modelo (detalle en la sección "
             f"'Señal híbrida vs solo-modelo').",
         ]
     return lines
@@ -473,8 +729,8 @@ def _conclusion_lines(df: pd.DataFrame) -> list[str]:
 
 def _hybrid_section_lines(df: pd.DataFrame) -> list[str]:
     """Sección 'Señal híbrida vs solo-modelo': misma ventana test, mismo umbral."""
-    per_ticker = df[df["ticker"] != "CARTERA"]
-    cartera = df[df["ticker"] == "CARTERA"].iloc[0]
+    per_ticker = df[~df["ticker"].str.startswith("CARTERA")]
+    cartera = df[df["ticker"] == "CARTERA_MEDIA"].iloc[0]
     solo = float(cartera["total_return"])
     hib = float(cartera["hybrid_return"])
     n = len(per_ticker)
@@ -497,21 +753,21 @@ def _hybrid_section_lines(df: pd.DataFrame) -> list[str]:
         delta = float(row["hybrid_return"]) - float(row["total_return"])
         lines.append(f"| {row['ticker']} | {row['total_return']:.2%} | {row['hybrid_return']:.2%} | {delta:+.2%} | {int(row['hybrid_n_trades'])} |")
     delta = hib - solo
-    lines.append(f"| **CARTERA** | **{solo:.2%}** | **{hib:.2%}** | **{delta:+.2%}** | **{int(cartera['hybrid_n_trades'])}** |")
+    lines.append(f"| **CARTERA_MEDIA** | **{solo:.2%}** | **{hib:.2%}** | **{delta:+.2%}** | **{int(cartera['hybrid_n_trades'])}** |")
     lines += [""]
     if hib > solo:
         lines.append(
-            f"**La híbrida mejora a solo-modelo en esta ventana:** la cartera rinde "
-            f"{hib:.2%} frente a {solo:.2%} de solo-modelo, y {n_beat} de {n} tickers "
-            f"mejoran. Filtrar por sentimiento descarta operaciones que habrían sido "
-            f"perdedoras."
+            f"**La híbrida mejora a solo-modelo en esta ventana:** la cartera (media "
+            f"de tickers) rinde {hib:.2%} frente a {solo:.2%} de solo-modelo, y {n_beat} "
+            f"de {n} tickers mejoran. Filtrar por sentimiento descarta operaciones que "
+            f"habrían sido perdedoras."
         )
     else:
         lines.append(
-            f"**La híbrida empeora a solo-modelo en esta ventana:** la cartera rinde "
-            f"{hib:.2%} frente a {solo:.2%} de solo-modelo, y solo {n_beat} de {n} "
-            f"tickers mejoran. Filtrar por sentimiento descarta operaciones; en este "
-            f"segmento, las descartadas habrían aportado retorno."
+            f"**La híbrida empeora a solo-modelo en esta ventana:** la cartera (media "
+            f"de tickers) rinde {hib:.2%} frente a {solo:.2%} de solo-modelo, y solo "
+            f"{n_beat} de {n} tickers mejoran. Filtrar por sentimiento descarta "
+            f"operaciones; en este segmento, las descartadas habrían aportado retorno."
         )
     if (per_ticker["hybrid_n_trades"] == 0).all():
         lines += [
@@ -554,6 +810,16 @@ def write_report(df: pd.DataFrame, out_dir: Path) -> Path:
         f"modelo que no la entrenó). El segmento test nunca participa en la "
         f"calibración.",
         "",
+        "La tabla por ticker añade dos agregados: **CARTERA_MEDIA** es la media "
+        "(pesos iguales) de las métricas por ticker, cada uno con su ventana; "
+        "**CARTERA_CONJUNTA** opera UNA sola cuenta con capital compartido sobre "
+        "las mismas operaciones out-of-sample: al abrir posición se asigna "
+        "capital/n (equiponderado, recortado a la caja disponible), las posiciones "
+        "se mantienen según la señal de cada ticker y la equity se evalúa en el "
+        "tramo común de las ventanas test. Acciones fraccionarias, sin cortos ni "
+        "apalancamiento; el win rate de la conjunta es el % de posiciones cerradas "
+        "con P&L positivo.",
+        "",
     ]
     lines += _conclusion_lines(df)
     lines += [
@@ -572,6 +838,7 @@ def write_report(df: pd.DataFrame, out_dir: Path) -> Path:
         )
     if df["hybrid_return"].notna().any():
         lines += ["", *_hybrid_section_lines(df)]
+    lines += ["", *SURVIVORSHIP_BIAS]
     lines += ["", "## Limitaciones", ""]
     lines += LIMITATIONS
 
