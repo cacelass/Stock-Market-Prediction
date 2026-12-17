@@ -27,6 +27,11 @@ MAX_POSITION_PCT:  float = 0.03   # max 3% bankroll por posicion
 MIN_POSITION_PCT:  float = 0.005  # minimo 0.5% bankroll
 MAX_EXPOSURE_PCT:  float = 0.15   # max 15% bankroll expuesto total
 
+# Stakes de apuesta consumidos por kelly_market.py. Restaurados con los
+# valores vigentes desde 5c653c4 (ver docstring de kelly_market.py):
+MAX_STAKE_PCT:     float = 0.03   # cap 3% bankroll por apuesta
+MIN_STAKE_PCT:     float = 0.005  # minimo 0.5% bankroll por apuesta activa
+
 
 def kelly_position_pct(
     p_model: float,
