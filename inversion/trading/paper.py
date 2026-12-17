@@ -49,17 +49,24 @@ class PaperState:
 
 
 class PaperPortfolio:
-    """Cartera en papel multi-ticker con presupuesto por ticker."""
+    """Cartera en papel multi-ticker con presupuesto por ticker.
+
+    `probas` (fechas x tickers, P(subida)) activa el reparto top-k promovido
+    al asignar el capital inicial; sin él (None) el reparto es a pesos
+    iguales, como siempre.
+    """
 
     def __init__(
         self,
         initial_capital: float = 100_000.0,
         weights: dict[str, float] | None = None,
         threshold: float = DEFAULT_THRESHOLD,
+        probas: pd.DataFrame | None = None,
     ) -> None:
         self.initial_capital = float(initial_capital)
         self.weights = weights
         self.threshold = threshold
+        self.probas = probas
         self.cash = self.initial_capital
         self.holdings: dict[str, float] = {}
         self.trades: list[Trade] = []
@@ -80,13 +87,16 @@ class PaperPortfolio:
             operaciones (también accesible en self.trades).
         """
         tickers = list(data)
-        budgets = allocate_capital(self.initial_capital, tickers=tickers, weights=self.weights)
+        budgets = allocate_capital(self.initial_capital, tickers=tickers, weights=self.weights, probas=self.probas)
         self.cash = self.initial_capital
         self.holdings = {}
         self.trades = []
         last_prices: dict[str, float] = {}
 
         for ticker in tickers:
+            budget = budgets.get(ticker, 0.0)
+            if budget <= 0.0:
+                continue  # no seleccionado por el top-k: sin presupuesto
             prices, probs = data[ticker]
             common = prices.index.intersection(probs.index)
             prices = prices.reindex(common)
@@ -96,7 +106,7 @@ class PaperPortfolio:
                 probs = probs.iloc[-n_days:]
             if len(prices) == 0:
                 continue
-            self._run_ticker(ticker, prices, probs, budgets[ticker])
+            self._run_ticker(ticker, prices, probs, budget)
             last_prices[ticker] = float(prices.iloc[-1])
 
         equity = self.cash + sum(sh * last_prices[t] for t, sh in self.holdings.items())
