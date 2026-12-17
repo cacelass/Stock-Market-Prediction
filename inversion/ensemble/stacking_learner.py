@@ -57,6 +57,13 @@ def train_stacking_ensemble(
     n_folds : número de folds walk-forward para generar OOS predictions
     start_frac : fracción inicial para el primer fold
 
+    Raises
+    ------
+    ValueError
+        si no hay ningún fold walk-forward (n_train demasiado pequeño): no
+        hay predicciones OOS y el meta-learner no se puede entrenar sin ver
+        etiquetas de test.
+
     Returns
     -------
     dict con claves:
@@ -97,23 +104,16 @@ def train_stacking_ensemble(
     folds = _walk_forward_folds(n_train, n_folds=n_folds, start_frac=start_frac)
 
     if not folds:
-        # Fallback: training directo sin stacking
-        final_models: Dict[str, Any] = {}
-        for name, model in base_models.items():
-            model.fit(X_train, y_train)
-            final_models[name] = model
-        test_proba_base = np.column_stack([final_models[label].predict_proba(X_test)[:, 1] for label in base_labels])
-        meta = LogisticRegression(random_state=42, max_iter=1000)
-        meta.fit(test_proba_base, y_test)
-        ens_proba = meta.predict_proba(test_proba_base)[:, 1]
-        return {
-            "meta_model": meta,
-            "base_models": final_models,
-            "oos_train_proba": test_proba_base,
-            "oos_train_auc": 0.0,
-            "ensemble_auc": float(roc_auc_score(y_test, ens_proba)),
-            "ensemble_accuracy": float(accuracy_score(y_test, (ens_proba >= 0.5).astype(int))),
-        }
+        # Sin folds no hay predicciones out-of-sample: las bases solo se
+        # podrían predecir sobre X_test, así que ajustar el meta-learner con
+        # ellas metería y_test en el entrenamiento (leak). Antes se hacía
+        # exactamente eso; ahora es un error explícito.
+        raise ValueError(
+            "datos insuficientes para el meta-training OOS del stacking: "
+            f"n_train={n_train} no produce ningún fold walk-forward. "
+            "Sin predicciones out-of-sample no se entrena el meta-learner "
+            "(usar las predicciones de test filtraría y_test)."
+        )
 
     # Walk-forward: generate OOS predictions for meta-training. NaN marca las
     # filas sin predicción honesta (antes del primer fold y el hueco de purga):
