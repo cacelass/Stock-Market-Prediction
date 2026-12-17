@@ -23,7 +23,7 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import r2_score
 
 from inversion.models.train_model import available_feature_cols
-from inversion.tuning.tune_model import _walk_forward_folds
+from inversion.tuning.tune_model import WF_PURGE, _walk_forward_folds
 from inversion.utils import paths
 
 # Horizonte del target (EXP-004: 10d maximiza R² y Spearman).
@@ -97,12 +97,13 @@ def _rf_regressor(random_state: int) -> RandomForestRegressor:
 
 
 def _walk_forward_scores(X: np.ndarray, y: np.ndarray, random_state: int) -> tuple[float, float]:
-    """(R², Spearman) fuera de muestra con expanding-window walk-forward."""
+    """(R², Spearman) fuera de muestra con expanding-window walk-forward purgado."""
     preds, truth = [], []
     for train_end, test_end in _walk_forward_folds(len(X)):
+        test_start = train_end + WF_PURGE  # hueco: la etiqueta de train mira hasta t+horizonte
         m = _rf_regressor(random_state).fit(X[:train_end], y[:train_end])
-        preds.append(m.predict(X[train_end:test_end]))
-        truth.append(y[train_end:test_end])
+        preds.append(m.predict(X[test_start:test_end]))
+        truth.append(y[test_start:test_end])
     if not preds:
         return float("nan"), float("nan")
     p = pd.Series(np.concatenate(preds))
