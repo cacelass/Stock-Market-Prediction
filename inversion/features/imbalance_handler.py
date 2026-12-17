@@ -103,19 +103,20 @@ def _smote(
     n_samples_per = max(1, n_needed // len(X_minority))
     remainder = n_needed % len(X_minority)
 
-    # Find neighbors using simple distance (KNN)
+    # Find neighbors using simple distance (KNN). Solo se usan los vecinos
+    # dentro de la minoría, así que la etiqueta es irrelevante.
     nn = KNeighborsClassifier(n_neighbors=min(k, len(X_minority) - 1))
-    nn.fit(X_minority)
+    nn.fit(X_minority, np.zeros(len(X_minority), dtype=int))
     neighbors = nn.kneighbors(X_minority, return_distance=False)
 
     synthetic = []
     for i, idx in enumerate(neighbors):
         n_gen = n_samples_per + (1 if i < remainder else 0)
         for _ in range(n_gen):
-            neighbor_idx = idx[rng.integers(1, len(idx))]  # type: ignore[attr-defined]  # skip self; RandomState no tiene integers
+            neighbor_idx = idx[rng.randint(1, len(idx))]  # skip self
             diff = X_minority[neighbor_idx] - X_minority[i]
             lambda_val = rng.uniform()
-            synthetic.append(X_minority[i] + lambda_val * diff)
+            synthetic.append((X_minority[i] + lambda_val * diff).reshape(1, -1))
 
     X_new = np.concatenate([X_majority] + synthetic, axis=0)
     y_new = np.concatenate([
@@ -143,9 +144,10 @@ def _adasyn(
 
     n_minority = len(X_minority)
 
-    # Find neighbors for each minority sample
+    # Find neighbors for each minority sample. La etiqueta es irrelevante:
+    # los vecinos se buscan solo dentro de la minoría.
     nn = KNeighborsClassifier(n_neighbors=min(k, n_minority - 1))
-    nn.fit(X_minority)
+    nn.fit(X_minority, np.zeros(n_minority, dtype=int))
     neighbors = nn.kneighbors(X_minority, return_distance=False)
 
     # Compute ratio of majority neighbors for each minority sample
@@ -167,11 +169,11 @@ def _adasyn(
 
     synthetic = []
     for i, n in enumerate(n_per):
-        neighbor_idx = neighbors[i][rng.integers(1, len(neighbors[i]))]  # type: ignore[attr-defined]  # skip self; RandomState no tiene integers
+        neighbor_idx = neighbors[i][rng.randint(1, len(neighbors[i]))]  # skip self
         for _ in range(n):
             diff = X_minority[neighbor_idx] - X_minority[i]
             lambda_val = rng.uniform()
-            synthetic.append(X_minority[i] + lambda_val * diff)
+            synthetic.append((X_minority[i] + lambda_val * diff).reshape(1, -1))
 
     X_new = np.concatenate([X_majority] + synthetic, axis=0)
     y_new = np.concatenate([

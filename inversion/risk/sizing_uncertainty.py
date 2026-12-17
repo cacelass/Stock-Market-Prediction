@@ -149,9 +149,6 @@ def simulate_stake_sensitivity(
                 p_implied = bet["p_implied"]
                 odds = bet["odds"]
                 won = bool(bet["won"])
-                sector = bet.get("sector", "") if "sector" in bets_df.columns else ""
-                if pd.isna(sector):
-                    sector = ""
                 if mode == "kelly_conservative":
                     stake_pct = kelly_pct_conservative(
                         p_model,
@@ -159,7 +156,6 @@ def simulate_stake_sensitivity(
                         odds,
                         fraction=frac,
                         max_pct=MAX_STAKE_PCT,
-                        sector=str(sector),
                     )
                 elif mode == "kelly_ic_conservative":
                     ic_lo = bet.get("ic_lo", float("nan"))
@@ -176,7 +172,6 @@ def simulate_stake_sensitivity(
                         ic_hi,
                         fraction=frac,
                         max_pct=MAX_STAKE_PCT,
-                        sector=str(sector),
                     )
                 else:
                     stake_pct = 0.0

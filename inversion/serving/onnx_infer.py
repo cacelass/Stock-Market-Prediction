@@ -3,7 +3,7 @@ import json
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict
 
 import numpy as np
 import pandas as pd
@@ -22,9 +22,13 @@ class BenchResult:
 def predict_onnx_file(
     onnx_path: str | Path,
     X: np.ndarray | pd.DataFrame,
-    providers: Optional[List[str]] = None,
 ) -> np.ndarray:
-    sess = onnx_utils.load_onnx_session(onnx_path, providers=providers)
+    """Predice con un modelo ONNX.
+
+    No se pueden elegir providers: ``load_onnx_session`` no los expone, así
+    que se usan los providers por defecto de onnxruntime.
+    """
+    sess = onnx_utils.load_onnx_session(onnx_path)
     if isinstance(X, pd.DataFrame):
         X = X.values
     return onnx_utils.predict_onnx(sess, X)
