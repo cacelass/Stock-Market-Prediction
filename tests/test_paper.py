@@ -15,34 +15,45 @@ def _single_ticker_data():
 
 
 def test_buy_signal_buys_with_budget():
-    # solo BUY: día 1 compra 100 acciones a 100 con todo el presupuesto y mantiene
+    # T+1: la BUY del cierre día 0 se ejecuta en la sesión 1 al cierre 110,
+    # no al cierre 100 que produjo la señal (eso sería lookahead).
+    # shares = 10000/110 = 90.909, cash = 0; valoradas al último cierre 120:
+    # equity = 10000/110·120 = 10909.09.
     prices = pd.Series([100.0, 110.0, 120.0])
     probs = pd.Series([0.9, 0.9, 0.9])
     state = PaperPortfolio(initial_capital=10_000.0).run({"AAPL": (prices, probs)})
-    assert state.holdings["AAPL"] == pytest.approx(100.0)
+    assert state.holdings["AAPL"] == pytest.approx(10_000.0 / 110.0)
     assert state.cash == pytest.approx(0.0)
+    assert state.equity == pytest.approx(10_000.0 / 110.0 * 120.0)
 
 
 def test_sell_signal_sells_and_realizes():
     portfolio = PaperPortfolio(initial_capital=10_000.0)
     state = portfolio.run(_single_ticker_data())
-    # día 3 SELL → vende las 100 acciones a 120
+    # T+1: BUY día 0 → entra día 1 al cierre 110 (10000/110 acciones);
+    # SELL día 2 → vende día 3 al cierre 120.
+    # cash = 10000/110·120 = 10909.09; sin posiciones, equity = cash.
     assert state.holdings == {}
-    assert state.cash == pytest.approx(12_000.0)
-    assert state.equity == pytest.approx(12_000.0)
+    assert state.cash == pytest.approx(10_000.0 / 110.0 * 120.0)
+    assert state.equity == pytest.approx(10_000.0 / 110.0 * 120.0)
 
 
 def test_trades_registry_grows_with_signal_days():
+    data = _single_ticker_data()
+    prices = data["AAPL"][0]
     portfolio = PaperPortfolio(initial_capital=10_000.0)
-    state = portfolio.run(_single_ticker_data())
+    state = portfolio.run(data)
+    # Invariante: una operación por señal ejecutable. En T+1 la BUY del día 0
+    # se ejecuta en el día 1 y la SELL del día 2 en el día 3 → siguen siendo 2.
     assert len(state.trades) == 2
     assert len(portfolio.trades) == 2
     assert state.trades[0].signal is Signal.BUY
     assert state.trades[1].signal is Signal.SELL
     trade = state.trades[0]
     assert trade.ticker == "AAPL"
-    assert trade.price == pytest.approx(100.0)
-    assert trade.shares == pytest.approx(100.0)
+    assert trade.date == prices.index[1]  # la sesión siguiente a la señal
+    assert trade.price == pytest.approx(110.0)
+    assert trade.shares == pytest.approx(10_000.0 / 110.0)
     assert trade.capital == pytest.approx(10_000.0)
 
 
@@ -61,9 +72,11 @@ def test_multi_ticker_splits_budget():
         "MSFT": (pd.Series([200.0, 210.0, 220.0, 220.0]), pd.Series([0.9, 0.5, 0.1, 0.5])),
     }
     state = PaperPortfolio(initial_capital=10_000.0).run(data)
-    # presupuesto 5000 por ticker: AAPL 50 acciones a 100 vendidas a 120 → 6000
-    # MSFT 25 acciones a 200 vendidas a 220 → 5500 → equity 11500
-    assert state.equity == pytest.approx(11_500.0)
+    # presupuesto 5000 por ticker; T+1: BUY día 0 → entra día 1 al cierre
+    # (AAPL 110, MSFT 210) y SELL día 2 → vende día 3 (120 / 220):
+    # AAPL = 5000/110·120 = 5454.55; MSFT = 5000/210·220 = 5238.10
+    # → equity = 10692.64
+    assert state.equity == pytest.approx(5_000.0 * 120.0 / 110.0 + 5_000.0 * 220.0 / 210.0)
 
 
 def test_n_days_limits_history():
