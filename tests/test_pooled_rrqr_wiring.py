@@ -1,11 +1,13 @@
-"""test_pooled_rrqr_wiring.py — RRQR opt-in en el path pooled (train-fit only).
+"""test_pooled_rrqr_wiring.py — RRQR en el path pooled (train-fit only).
 
-Contrato: include_rrqr=False (default) es byte-idéntico al previo; con True
-se añaden rrqr_factor_{j}/rrqr_common/rrqr_residual (brazo RRQR del A/B de
-paneles) con loadings ajustados SOLO sobre el primer bloque cronológico
-(80% de fechas completas) — envenenar el futuro no cambia las features de
-las filas de train. Paneles incompletos degradan con gracia (status en
-attrs), filas preservadas.
+Contrato: include_rrqr=True es el default (aprobado por el usuario: mejora
+solo en AUC, el neto no mejora — ver docs/research/promotion_decisions.md);
+con False el comportamiento es byte-idéntico al previo. Con True se añaden
+rrqr_factor_{j}/rrqr_common/rrqr_residual (brazo RRQR del A/B de paneles)
+con loadings ajustados SOLO sobre el primer bloque cronológico (80% de
+fechas completas) — envenenar el futuro no cambia las features de las filas
+de train. Paneles incompletos degradan con gracia (status en attrs), filas
+preservadas.
 """
 
 from __future__ import annotations
@@ -57,19 +59,52 @@ def _rrqr_cols(df):
     return [c for c in df.columns if c.startswith("rrqr_")]
 
 
-def test_signatures_default_include_rrqr_false():
-    assert inspect.signature(pooled.load_pooled).parameters["include_rrqr"].default is False
-    assert inspect.signature(pooled.train_and_save).parameters["include_rrqr"].default is False
+def test_signatures_default_include_rrqr_true():
+    assert inspect.signature(pooled.load_pooled).parameters["include_rrqr"].default is True
+    assert inspect.signature(pooled.train_and_save).parameters["include_rrqr"].default is True
 
 
-def test_default_off_no_rrqr_cols_and_frame_identical(patch_paths):
+def test_explicit_off_no_rrqr_cols_and_frame_identical(patch_paths, monkeypatch):
     _write_panel2(patch_paths["INTERIM_DATA_DIR"])
 
-    default = pooled.load_pooled()
     explicit_off = pooled.load_pooled(include_rrqr=False, neutralize=False)
 
-    assert _rrqr_cols(default) == []
-    pd.testing.assert_frame_equal(default, explicit_off)
+    assert _rrqr_cols(explicit_off) == []
+    assert "rrqr_status" not in explicit_off.attrs
+
+    # El path off no ejecuta el ajuste RRQR: forzarlo a fallar no cambia nada.
+    def _fail(*_args, **_kwargs):
+        raise AssertionError("_add_rrqr_features no debe ejecutarse con include_rrqr=False")
+
+    monkeypatch.setattr(pooled, "_add_rrqr_features", _fail)
+    again = pooled.load_pooled(include_rrqr=False, neutralize=False)
+    pd.testing.assert_frame_equal(explicit_off, again)
+
+
+def test_default_on_adds_rrqr_cols_when_data_allows(patch_paths):
+    _write_panel2(patch_paths["INTERIM_DATA_DIR"])
+
+    out = pooled.load_pooled()
+
+    factor_cols = [c for c in out.columns if c.startswith("rrqr_factor_")]
+    assert factor_cols and "rrqr_common" in out.columns and "rrqr_residual" in out.columns
+    assert out.attrs["rrqr_status"] == "included"
+    assert out.attrs["rrqr_rank"] >= 1
+    # El default es exactamente el brazo ON explícito.
+    pd.testing.assert_frame_equal(out, pooled.load_pooled(include_rrqr=True))
+
+
+def test_default_on_graceful_skip_on_degenerate_data(patch_paths):
+    _write_panel2(patch_paths["INTERIM_DATA_DIR"], n_dates=3)
+
+    out = pooled.load_pooled()
+    off = pooled.load_pooled(include_rrqr=False)
+
+    assert _rrqr_cols(out) == []
+    assert out.attrs["rrqr_status"] == "skipped:too_few_train_rows"
+    assert len(out) == 3 * len(TICKERS)
+    # Sin features que añadir, el default coincide con el path off.
+    pd.testing.assert_frame_equal(out, off)
 
 
 def test_include_rrqr_adds_factor_common_residual_finite(patch_paths):
@@ -122,7 +157,7 @@ def test_missing_timestamp_for_a_ticker_preserves_rows_and_yields_nan_there(patc
     interim = patch_paths["INTERIM_DATA_DIR"]
     dates = _write_panel2(interim, missing=("NVDA", 10))
 
-    baseline = pooled.load_pooled()
+    baseline = pooled.load_pooled(include_rrqr=False)
     out = pooled.load_pooled(include_rrqr=True)
 
     assert len(out) == len(baseline) == len(TICKERS) * N_DATES - 1
@@ -167,9 +202,15 @@ def test_train_and_save_propagates_include_rrqr(patch_paths, monkeypatch, tmp_pa
         reports / "pooled_vs_individual.csv", index=False
     )
 
-    result = pooled.train_and_save(include_rrqr=True)
+    result = pooled.train_and_save()  # default ON (aprobado por el usuario)
 
     assert result["rrqr_status"] == "included"
     feats = json.loads(pooled._artifact_paths()["features"].read_text(encoding="utf-8"))["features"]
     assert "rrqr_common" in feats and "rrqr_residual" in feats
     assert any(c.startswith("rrqr_factor_") for c in feats)
+
+    # El brazo off sigue disponible y no añade nada.
+    result_off = pooled.train_and_save(include_rrqr=False)
+    assert result_off["rrqr_status"] == "not_requested"
+    feats_off = json.loads(pooled._artifact_paths()["features"].read_text(encoding="utf-8"))["features"]
+    assert not any(c.startswith("rrqr_") for c in feats_off)

@@ -140,7 +140,7 @@ def _add_rrqr_features(pooled: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, An
 def load_pooled(
     neutralize: bool = False,
     neutralize_method: str = "demean",
-    include_rrqr: bool = False,
+    include_rrqr: bool = True,
 ) -> pd.DataFrame:
     """Pool de todos los tickers con features scale-free + one-hot de ticker.
 
@@ -155,7 +155,11 @@ def load_pooled(
     paneles (ver ``_add_rrqr_features``: ajuste solo en el primer bloque
     cronológico); entran en ``global_feature_cols`` como las ``*_neut``.
     El resultado lleva ``rrqr_status``/``rrqr_rank``/``rrqr_train_cutoff``
-    en ``attrs``. Por defecto ``False``: comportamiento idéntico al previo.
+    en ``attrs``. Por defecto ``True`` por aprobación explícita del usuario,
+    con la advertencia documentada del A/B: la mejora es solo en AUC
+    (+0.0096, t≈1.99, 5/7) y NO se traduce en neto (−0.77%/fold, t=−1.48);
+    combinada con top-k salió negativa. Con ``False`` el comportamiento es
+    idéntico al previo.
     """
     frames = []
     for csv in sorted(paths.INTERIM_DATA_DIR.glob("features_*_ml_ready.csv")):
@@ -210,7 +214,7 @@ def _derive_routing(individual_wf_csv: pd.DataFrame, pooled_cmp_csv: pd.DataFram
 def train_and_save(
     neutralize: bool = False,
     neutralize_method: str = "demean",
-    include_rrqr: bool = False,
+    include_rrqr: bool = True,
 ) -> dict[str, Any]:
     """Entrena el modelo global, guarda artefactos y deriva el routing.
 
@@ -224,8 +228,11 @@ def train_and_save(
     constancia de si el modelo lleva las columnas ``*_neut``.
 
     ``include_rrqr`` se propaga igual (ver ``_add_rrqr_features``); por
-    defecto no añade nada. El ``rrqr_status`` ("included", "skipped:<motivo>"
-    o "not_requested") queda en el routing guardado y en el retorno.
+    defecto ``True`` por aprobación explícita del usuario, con la misma
+    advertencia documentada: lift solo en AUC, el neto no mejora y la
+    combinación con top-k salió negativa. El ``rrqr_status`` ("included",
+    "skipped:<motivo>" o "not_requested") queda en el routing guardado y en
+    el retorno. Con ``False``, comportamiento idéntico al previo.
     """
     pooled = load_pooled(neutralize=neutralize, neutralize_method=neutralize_method, include_rrqr=include_rrqr)
     rrqr_status = str(pooled.attrs.get("rrqr_status", "not_requested"))
