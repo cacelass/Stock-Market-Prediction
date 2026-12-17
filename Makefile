@@ -1,6 +1,6 @@
 .PHONY: setup install-deps \
         data features train predict pipeline \
-        backtest paper-trading viabilidad \
+        backtest paper-trading viabilidad paper-run paper-resolve paper-cron \
         test smoke lint format typecheck security audit guardrail check lock \
         lab notebook tb \
         docs \
@@ -52,6 +52,9 @@ help:
 	@echo "  Trading"
 	@echo "    make backtest       backtest multi-ticker + cartera → reports/backtest/"
 	@echo "    make paper-trading  señales de hoy (filtro con TICKERS=\"AAPL MSFT\")"
+	@echo "    make paper-run      firma las señales del día antes del cierre → reports/paper_forward/"
+	@echo "    make paper-resolve  resuelve señales maduras + resumen + puerta de promoción"
+	@echo "    make paper-cron     imprime las líneas crontab recomendadas (no instala)"
 	@echo "    make viabilidad     evaluación honesta out-of-sample → reports/backtest/VIABILIDAD.md"
 	@echo ""
 	@echo "  Calidad"
@@ -201,6 +204,26 @@ paper-trading:
 viabilidad:
 	@echo "▶  Viabilidad: backtest out-of-sample + conclusión honesta → reports/backtest/VIABILIDAD.md"
 	$(PY) $(MODULE)/trading/viabilidad.py
+
+# D11 track-record forward: firmar las señales ANTES del cierre y resolver las
+# maduras después. El ledger es append-only y encadenado por hash.
+paper-run:
+	@echo "▶  Firmando las señales de hoy (pre-cierre, top-2) → reports/paper_forward/"
+	$(PY) scripts/paper_forward_record.py
+
+paper-resolve:
+	@echo "▶  Resolviendo señales maduras + resumen + puerta de promoción"
+	$(PY) scripts/paper_forward_resolve.py --summary --promotion-check
+
+# No instala nada: imprime las líneas para pegarlas con 'crontab -e'.
+paper-cron:
+	@echo "Líneas crontab recomendadas (instalación manual: crontab -e):"
+	@echo ""
+	@echo "CRON_TZ=America/New_York"
+	@echo "30 15 * * 1-5  cd $(CURDIR) && make paper-run      # pre-cierre (15:30 ET)"
+	@echo "30 17 * * 1-5  cd $(CURDIR) && make paper-resolve  # tras el cierre (17:30 ET)"
+	@echo ""
+	@echo "  (CRON_TZ lo soporta el cron de Linux; si el tuyo no, ajusta la hora a tu zona)"
 
 serve:
 	@echo "▶  API REST en http://localhost:8000 (TMPL-002)"

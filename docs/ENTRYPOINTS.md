@@ -59,3 +59,21 @@ predicción ensemble usa el paso 4.
   calculados a mano, sin operaciones → capital intacto, venta sin posición).
 - Backtest canónico y walk-forward: `tests/test_backtest.py`,
   `tests/test_backtest_realistic.py`, `tests/test_walk_forward_framework.py`.
+
+## Paper forward record (D11)
+
+Track-record forward en papel, sin dinero real: se firma lo que el modelo dice
+antes del cierre y se resuelve después con los precios reales.
+
+| Paso | Comando | Escribe |
+|------|---------|---------|
+| Firmar (pre-cierre) | `make paper-run` → `scripts/paper_forward_record.py` | `reports/paper_forward/ledger.jsonl` (top-2 del catálogo, hash-encadenado) |
+| Resolver (tras cierre) | `make paper-resolve` → `scripts/paper_forward_resolve.py --summary --promotion-check` | resoluciones en el mismo ledger + resumen por ticker + puerta de promoción |
+| Programar | `make paper-cron` | imprime las líneas crontab recomendadas (no las instala: `crontab -e`) |
+
+El ledger es append-only: las resoluciones se añaden enlazadas por hash y nunca
+reescriben una señal. `paper_forward_resolve.py` sale con `0` si todo fue bien
+(aunque no haya nada nuevo que resolver), `1` si el ledger no existe y `2` si
+`SignalLedger.verify()` detecta la cadena rota. Los precios salen solo de
+`data/interim/features_<TICKER>_ml_ready.csv`; un ticker sin datos se declara y
+sus señales quedan pendientes, sin precios inventados.
