@@ -483,13 +483,18 @@ def run_ticker(
         for prior in fold_records[:k]:
             m = prior["pos"] <= cutoff
             if m.sum():
-                pool_pos.append(prior["pos"][m]); pool_y.append(prior["y"][m])
-                pool_p.append(prior["p_raw"][m]); pool_vol.append(prior["vol"][m])
+                pool_pos.append(prior["pos"][m])
+                pool_y.append(prior["y"][m])
+                pool_p.append(prior["p_raw"][m])
+                pool_vol.append(prior["vol"][m])
         if pool_pos:
-            y_pool = np.concatenate(pool_y); p_pool = np.concatenate(pool_p)
+            y_pool = np.concatenate(pool_y)
+            p_pool = np.concatenate(pool_p)
             vol_pool = np.concatenate(pool_vol)
         else:
-            y_pool = np.array([]); p_pool = np.array([]); vol_pool = np.array([])
+            y_pool = np.array([])
+            p_pool = np.array([])
+            vol_pool = np.array([])
         if len(y_pool) < MIN_CALIB_N:
             info["n_excluded_early"] += 1
             continue
@@ -765,7 +770,10 @@ def build_report(
     lines.append("")
     lines.append(f"Folds pooled (evaluated): {bh_s['n']} | B&H mean/std/min: {fmt(bh_s['mean'])} / {fmt(bh_s['std'])} / {fmt(bh_s['min'])}")
     lines.append("")
-    lines.append("| strategy | net mean | net std | net min | gross mean | cost mean | trades/fold | cash frac | gap vs B&H | paired Δ vs raw (mean, t, win%) | tickers beating raw | tickers beating B&H |")
+    lines.append(
+        "| strategy | net mean | net std | net min | gross mean | cost mean | trades/fold | cash frac | "
+        "gap vs B&H | paired Δ vs raw (mean, t, win%) | tickers beating raw | tickers beating B&H |"
+    )
     lines.append("|---|---|---|---|---|---|---|---|---|---|---|---|")
     for s in STRATEGIES:
         net = stats(trade_df[f"{s}_net"])
@@ -924,7 +932,8 @@ def build_report(
         lines.append(f"- {n}")
     for inf in infos:
         t = inf["ticker"]
-        fb = inf["regime_fallback_rows"]; rr = inf["regime_rows"]
+        fb = inf["regime_fallback_rows"]
+        rr = inf["regime_rows"]
         lines.append(
             f"- {t}: {inf['n_folds_total']} folds in OOF pass, {inf['n_folds_eval']} evaluated "
             f"({inf['n_excluded_early']} early folds excluded, pool<{MIN_CALIB_N}); "

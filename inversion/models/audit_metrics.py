@@ -28,7 +28,7 @@ def bootstrap_delta_ic(
     block: int = 10,
 ) -> tuple[float, float]:
     """IC bootstrap del ΔBrier, en convención `modelo − mercado`.
-    
+
     NEGATIVO = modelo gana.
     """
     p_model = np.asarray(p_model, dtype=float)

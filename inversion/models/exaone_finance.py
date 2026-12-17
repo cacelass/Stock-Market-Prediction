@@ -94,7 +94,6 @@ class EXAONEFinance:
             target_col = df.columns[0]
         self._target_col = target_col
         vals = df.values.astype(float)
-        n_vars = vals.shape[1]
         # standardize
         self._mean = vals.mean(axis=0)
         self._std = vals.std(axis=0)

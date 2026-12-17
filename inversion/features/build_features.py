@@ -19,29 +19,6 @@ from typing import Optional
 import numpy as np
 import pandas as pd
 
-# ── Rust import ───────────────────────────────────────────────────────────
-_RUST_AVAILABLE = False
-try:
-    import build_features as _rust_build_features  # noqa: F401
-    import opponent as _rust_opponent  # noqa: F401
-
-    _RUST_AVAILABLE = True
-except ImportError:
-    pass
-
-# ── Temporal clustering (PAPER-0377, arXiv 1508.04900v3) ──────────────────
-# Import guardado: si el módulo (o sklearn) no está disponible el builder
-# sigue funcionando sin las columnas tc_*/market_state (skip documentado en
-# add_temporal_clustering_features y cubierto por test).
-_TEMPORAL_CLUSTERING_AVAILABLE = False
-try:
-    from inversion.regime.temporal_clustering import TemporalMarketStateClusterer, rolling_correlation_vectors
-
-    _TEMPORAL_CLUSTERING_AVAILABLE = True
-except ImportError:
-    TemporalMarketStateClusterer = None  # type: ignore[assignment]
-    rolling_correlation_vectors = None  # type: ignore[assignment]
-
 from inversion.features.contextual_factors import add_contextual_features
 from inversion.features.feature_availability import CONTRACT  # noqa: F401 — re-exported para tests
 from inversion.features.feature_impl import (  # noqa: F401 — re-exported for tests & CLI
@@ -84,6 +61,29 @@ from inversion.features.technical_analysis import (
     add_technical_analysis_features,
     add_trend_structure_features,
 )
+
+# ── Rust import ───────────────────────────────────────────────────────────
+_RUST_AVAILABLE = False
+try:
+    import build_features as _rust_build_features  # noqa: F401
+    import opponent as _rust_opponent  # noqa: F401
+
+    _RUST_AVAILABLE = True
+except ImportError:
+    pass
+
+# ── Temporal clustering (PAPER-0377, arXiv 1508.04900v3) ──────────────────
+# Import guardado: si el módulo (o sklearn) no está disponible el builder
+# sigue funcionando sin las columnas tc_*/market_state (skip documentado en
+# add_temporal_clustering_features y cubierto por test).
+_TEMPORAL_CLUSTERING_AVAILABLE = False
+try:
+    from inversion.regime.temporal_clustering import TemporalMarketStateClusterer, rolling_correlation_vectors
+
+    _TEMPORAL_CLUSTERING_AVAILABLE = True
+except ImportError:
+    TemporalMarketStateClusterer = None  # type: ignore[assignment]
+    rolling_correlation_vectors = None  # type: ignore[assignment]
 
 logger = logging.getLogger(__name__)
 

@@ -521,9 +521,15 @@ def render_report(
     add("")
     add("| benchmark | mean | std | worst fold |")
     add("|---|---|---|---|")
-    add(f"| B&H EW compounded (daily rebalanced) | {_fmt(bh_stats['comp']['mean'])} | {_fmt(bh_stats['comp']['std'])} | {_fmt(bh_stats['comp']['worst'], signed=True)} |")
+    add(
+        f"| B&H EW compounded (daily rebalanced) | {_fmt(bh_stats['comp']['mean'])} | "
+        f"{_fmt(bh_stats['comp']['std'])} | {_fmt(bh_stats['comp']['worst'], signed=True)} |"
+    )
     add(f"| B&H EW arithmetic | {_fmt(bh_stats['arith']['mean'])} | {_fmt(bh_stats['arith']['std'])} | {_fmt(bh_stats['arith']['worst'], signed=True)} |")
-    add(f"| B&H EW no-rebalance (equal initial capital) | {_fmt(bh_stats['hold']['mean'])} | {_fmt(bh_stats['hold']['std'])} | {_fmt(bh_stats['hold']['worst'], signed=True)} |")
+    add(
+        f"| B&H EW no-rebalance (equal initial capital) | {_fmt(bh_stats['hold']['mean'])} | "
+        f"{_fmt(bh_stats['hold']['std'])} | {_fmt(bh_stats['hold']['worst'], signed=True)} |"
+    )
     add("| _prior 39-fold report span (for scale only)_ | _0.0940_ | _0.1565_ | _-0.2321_ |")
     add("")
     add(

@@ -483,7 +483,11 @@ def build_report(
         f"Folds pooled: {bh_s['n']} | B&H mean/std/min: {fmt(bh_s['mean'])} / {fmt(bh_s['std'])} / {fmt(bh_s['min'])}"
     )
     lines.append("")
-    lines.append("| variant | net mean | net std | net min | gross mean | cost mean | turnover/fold | trades total | cash frac | gap vs B&H | paired Δ vs daily (mean, t, win%) | tickers beating daily | tickers beating B&H |")
+    lines.append(
+        "| variant | net mean | net std | net min | gross mean | cost mean | turnover/fold | trades total | "
+        "cash frac | gap vs B&H | paired Δ vs daily (mean, t, win%) | tickers beating daily | "
+        "tickers beating B&H |"
+    )
     lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|")
     verdict_lines: list[str] = []
     for v in VARIANTS:
@@ -633,7 +637,12 @@ def main(argv: list[str] | None = None) -> int:
         notes.append(f"{ticker}: {int(fold_df['fold'].nunique())} folds through the shared OOF pass.")
 
     if not all_rows:
-        report = "# Holding-period / smoothing A/B on canonical WF folds (W1 experiment)\n\n**NO FOLDS**: interim files present but no fold fitted.\n\n" + "\n".join(f"- {n}" for n in notes) + "\n"
+        report = (
+            "# Holding-period / smoothing A/B on canonical WF folds (W1 experiment)\n\n"
+            "**NO FOLDS**: interim files present but no fold fitted.\n\n"
+            + "\n".join(f"- {n}" for n in notes)
+            + "\n"
+        )
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(report, encoding="utf-8")
         print(f"no folds; report written to {args.output}")

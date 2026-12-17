@@ -227,7 +227,6 @@ def compare_variants(prices, episodes: int = 3) -> dict:
     """Entrena DQN/DDQN/Dueling sobre la misma serie y devuelve equity final."""
     from inversion.rl.drl_trading import TradingEnv
 
-    env = TradingEnv(prices=prices, window=5)
     sd = 6
     results = {}
     for name, agent in [

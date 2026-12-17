@@ -46,13 +46,13 @@ def optimal_portfolio(
 ) -> dict:
     """
     Calcula el portafolio óptimo que maximiza Sharpe ratio.
-    
+
     Args:
         expected_returns: array de rendimientos esperados por activo
         cov_matrix: matriz de covarianza de rendimientos
         max_concentration: peso máximo por activo (default 0.30)
         allow_short: si permite ventas en corto (default False)
-    
+
     Returns:
         dict con weights, expected_return, volatility, sharpe_ratio
     """
@@ -73,18 +73,18 @@ def optimal_portfolio(
         # retornos son <=0 (evitar concentración del 100% en un solo activo).
         w[np.argmax(expected_returns)] = min(1.0, max_concentration)
         ret, vol, sharpe = _portfolio_stats(w, expected_returns, cov_matrix)
-        return {"weights": w, "expected_return": ret, "volatility": vol, 
+        return {"weights": w, "expected_return": ret, "volatility": vol,
                 "sharpe_ratio": sharpe, "converged": True, "n_assets": n}
-    
+
     mc = max(max_concentration, 1.0 / n + 0.01)
     constraints = [
         {"type": "eq", "fun": lambda w: w.sum() - 1.0},
     ]
     bounds = [(0.0, mc)] * n if not allow_short else [(0.0, 1.0)] * n
-    
+
     best_result = None
     best_sharpe = -np.inf
-    
+
     for seed in range(5):
         w0 = np.random.default_rng(seed).dirichlet(np.ones(n), 1)[0]
         w0 = np.clip(w0, 0.0, mc)
@@ -100,7 +100,7 @@ def optimal_portfolio(
         if sharpe > best_sharpe:
             best_sharpe = sharpe
             best_result = result
-    
+
     w = best_result.x if best_result is not None else np.ones(n) / n
     ret, vol, sharpe = _portfolio_stats(w, expected_returns, cov_matrix)
     return {
@@ -121,28 +121,28 @@ def efficient_frontier(
 ) -> list[dict]:
     """
     Calcula la frontera eficiente del portafolio.
-    
+
     Args:
         expected_returns: array de rendimientos esperados por activo
         cov_matrix: matriz de covarianza de rendimientos
         n_points: numero de puntos en la frontera (default 20)
         max_concentration: peso máximo por activo (default 0.30)
-    
+
     Returns:
         lista de dicts con return, volatility, sharpe, weights
     """
     n = len(expected_returns)
     if n <= 1:
         return []
-    
+
     mc = max(max_concentration, 1.0 / n + 0.01)
     ret_min = expected_returns.min()
     ret_max = expected_returns.max()
     target_returns = np.linspace(ret_min, ret_max, n_points)
-    
+
     frontier = []
     bounds = [(0.0, mc)] * n
-    
+
     for target in target_returns:
         constraints = [
             {"type": "eq", "fun": lambda w: w.sum() - 1.0},
@@ -150,7 +150,7 @@ def efficient_frontier(
         ]
         best_result = None
         best_vol = np.inf
-        
+
         for seed in range(5):
             w0 = np.random.default_rng(seed + 42).dirichlet(np.ones(n), 1)[0]
             w0 = np.clip(w0, 0.0, mc)
@@ -165,14 +165,14 @@ def efficient_frontier(
                 if vol < best_vol:
                     best_vol = vol
                     best_result = result
-        
+
         if best_result is not None:
             w = best_result.x
             vol = best_vol
             sharpe = (target - RISK_FREE_RATE) / vol if vol > 1e-8 else 0.0
-            frontier.append({"return": target, "volatility": vol, 
+            frontier.append({"return": target, "volatility": vol,
                            "sharpe": sharpe, "weights": w})
-    
+
     return frontier
 
 
@@ -186,7 +186,7 @@ def portfolio_from_signals(
 ) -> dict:
     """
     Calcula asignación de capital basada en señales de trading.
-    
+
     Args:
         signals: lista de dicts con 'name', 'edge', 'p_modelo', 'price_ratio',
                  'sector' y 'date' de cada señal
@@ -195,42 +195,42 @@ def portfolio_from_signals(
         std_scale: factor de escala para volatilidad (default 1.5)
         same_sector_corr: correlación intra-sector (default 0.10)
         max_exposure_pct: exposicion maxima total (default 0.15)
-    
+
     Returns:
         dict con n_signals, weights, position_sizes, expected_return, volatility
     """
     if not signals:
-        return {"n_signals": 0, "weights": np.array([]), 
-                "position_sizes": {}, "expected_return": 0.0, 
+        return {"n_signals": 0, "weights": np.array([]),
+                "position_sizes": {}, "expected_return": 0.0,
                 "volatility": 0.0, "sharpe_ratio": 0.0}
-    
+
     n = len(signals)
     names = [s.get("name", f"asset_{i}") for i, s in enumerate(signals)]
     edges = np.array([max(s.get("edge", 0.0), 0.001) for s in signals], dtype=float)
-    
+
     # Volatilidad por activo a partir de p y ratio de precio
     p_arr = np.array([float(s.get("p_modelo", 0.5) or 0.5) for s in signals], dtype=float)
     o_arr = np.array([float(s.get("price_ratio", 1.1) or 1.1) for s in signals], dtype=float)
     stds = np.sqrt(np.maximum(p_arr * (o_arr - 1.0) ** 2 + (1.0 - p_arr), 1e-6)) * std_scale
-    
+
     mu = edges
     cov = np.diag(stds ** 2)
-    
+
     for i in range(n):
         for j in range(i + 1, n):
-            same_sector = (signals[i].get("sector") and signals[j].get("sector") and 
+            same_sector = (signals[i].get("sector") and signals[j].get("sector") and
                          signals[i]["sector"] == signals[j]["sector"])
-            same_day = (signals[i].get("date") and signals[j].get("date") and 
+            same_day = (signals[i].get("date") and signals[j].get("date") and
                        signals[i]["date"] == signals[j]["date"])
             corr = same_sector_corr if (same_sector and same_day) else 0.0
             cov[i, j] = corr * stds[i] * stds[j]
             cov[j, i] = cov[i, j]
-    
+
     opt = optimal_portfolio(mu, cov, max_concentration)
-    
-    position_sizes = {names[i]: float(opt["weights"][i] * bankroll * max_exposure_pct) 
+
+    position_sizes = {names[i]: float(opt["weights"][i] * bankroll * max_exposure_pct)
                      for i in range(n)}
-    
+
     return {
         "n_signals": n,
         "weights": opt["weights"],
@@ -249,41 +249,41 @@ def allocate_positions(
 ) -> pd.DataFrame:
     """
     Asigna posiciones a un DataFrame de senales basado en Markowitz.
-    
+
     Args:
         signals_df: DataFrame con columnas 'signal' y 'edge'
         bankroll: capital disponible
         max_concentration: peso máximo por activo (default 0.30)
-    
+
     Returns:
         DataFrame con columnas markowitz_weight y markowitz_position_size
     """
     if signals_df.empty or "signal" not in signals_df.columns:
         return signals_df
-    
+
     active = signals_df[signals_df["signal"]].copy()
     if active.empty:
         signals_df["markowitz_weight"] = 0.0
         signals_df["markowitz_position_size"] = 0.0
         return signals_df
-    
+
     # Build signals dict from columns directly — no iterrows overhead
     match_ids = [str(idx) for idx in active.index]
     edges = active["edge"].values if "edge" in active.columns else np.full(len(active), 0.0)
     price_ratios = active["price_ratio"].values if "price_ratio" in active.columns else np.full(len(active), 1.1)
     sectors = active["sector"].values if "sector" in active.columns else np.full(len(active), "")
     dates = active["date"].values if "date" in active.columns else np.full(len(active), "")
-    
+
     signals = [
-        {"name": n, "edge": float(e), "price_ratio": float(p), 
+        {"name": n, "edge": float(e), "price_ratio": float(p),
          "sector": str(sector), "date": str(d)}
         for n, e, p, sector, d in zip(match_ids, edges, price_ratios, sectors, dates)
     ]
-    
+
     result = portfolio_from_signals(signals, bankroll, max_concentration)
     active["markowitz_weight"] = result["weights"]
     active["markowitz_position_size"] = result["position_sizes"].values()
-    
+
     signals_df["markowitz_weight"] = 0.0
     signals_df["markowitz_position_size"] = 0.0
     signals_df.loc[active.index, "markowitz_weight"] = active["markowitz_weight"]

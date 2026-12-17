@@ -36,16 +36,16 @@ def kelly_position_pct(
 ) -> float:
     """
     Porcentaje del bankroll para una posicion segun Kelly fraccional.
-    
+
     En trading: price_ratio = (1 + retorno_esperado). Si p_model=0.6 y
     el retorno esperado es +10%, price_ratio=1.1, y b=0.1.
-    
+
     Args:
         p_model: probabilidad modelo de ganancia (0-1)
         price_ratio: ratio precio/retorno (equivalente a odds decimal)
         fraction: fraccion de Kelly (default 0.10 = quarter Kelly)
         confidence: nivel de confianza (ALTA/MEDIA/BAJA)
-    
+
     Returns:
         fraccion del bankroll para la posicion (0 si no hay edge)
     """
@@ -79,7 +79,7 @@ def apply_kelly_to_positions(
 ) -> pd.DataFrame:
     """
     Aplica Kelly fraccional a un DataFrame de senales de trading.
-    
+
     Args:
         positions_df: DataFrame con columnas p_model, price_ratio, signal
         bankroll: bankroll actual en euros
@@ -87,17 +87,17 @@ def apply_kelly_to_positions(
         confidence_col: columna con nivel de confianza (ALTA/MEDIA/BAJA)
     """
     df = positions_df.copy()
-    
+
     def _compute_kelly(row: pd.Series) -> float:
         if not row.get("signal", False):
             return 0.0
         p_use = row.get("p_conservative", row.get("p_model", 0.0))
         conf = row.get(confidence_col, "MEDIA")
         return kelly_position_pct(p_use, row.get("price_ratio", 0.0), fraction, conf)
-    
+
     df["kelly_pct"] = df.apply(_compute_kelly, axis=1)
     df["position_size"] = df["kelly_pct"] * bankroll
-    
+
     # Control de exposicion total del portfolio
     total = df["position_size"].sum()
     max_exp = bankroll * MAX_EXPOSURE_PCT
@@ -109,7 +109,7 @@ def apply_kelly_to_positions(
         scale = max_exp / total
         df["kelly_pct"] = df["kelly_pct"] * scale
         df["position_size"] = df["position_size"] * scale
-    
+
     # ev_per_unit calculado DESPUES del posible reescalado
     ev_col = df["ev"] if "ev" in df.columns else pd.Series(0.0, index=df.index)
     df["ev_per_unit"] = df["position_size"] * ev_col
@@ -142,37 +142,37 @@ class RiskConstrainedResult:
 def build_trading_returns(positions_df: pd.DataFrame) -> np.ndarray:
     """
     Construye vector de retornos por unidad apostada desde un DataFrame.
-    
+
     Retorno neto por unidad = won * return_factor - 1.0
     (gana return_factor-1 si gana, pierde 1 si pierde).
-    
+
     Args:
         positions_df: DataFrame con columnas 'return_factor' y 'won' (bool/int/str).
-    
+
     Returns:
         np.ndarray con los retornos netos por posicion, en orden de fila.
     """
     if positions_df.empty:
         raise ValueError("positions_df esta vacio; no se pueden calcular retornos.")
-    
+
     for col in ("return_factor", "won"):
         if col not in positions_df.columns:
             raise ValueError(f"Columna '{col}' requerida no encontrada en positions_df.")
-    
+
     ret_factor = positions_df["return_factor"].to_numpy(dtype=float)
     won_raw = positions_df["won"]
-    
+
     if won_raw.dtype == object or won_raw.dtype.name == "str":
         won = won_raw.astype(str).str.lower().isin({"true", "1", "yes"})
     else:
         won = won_raw.to_numpy(dtype=bool)
-    
+
     if np.any(ret_factor <= 1.0):
         raise ValueError(
             f"Hay retornos factor <= 1.0 en el DataFrame (minimo {ret_factor.min():.2f}). "
             "Los retornos deben ser > 1.0."
         )
-    
+
     return won * ret_factor - 1.0
 
 
@@ -187,7 +187,7 @@ def _growth_rate(f: float, ret: np.ndarray) -> float:
 def _bankroll_trajectory(ret: np.ndarray, f: float,
                          initial: float = 1000.0) -> np.ndarray:
     """Simula la trayectoria del bankroll con fraccion f constante.
-    
+
     Cada posicion: stake = f * bankroll; si gana: +stake*(return-1); si pierde: -stake.
     Equivalente: bankroll *= (1 + f * ret_i).
     """
@@ -211,17 +211,17 @@ def _cvar_drawdown(ret: np.ndarray, f: float, alpha: float = 0.10,
                    initial: float = 1000.0, n_bootstrap: int = 1000,
                    seed: int = 42) -> float:
     """CVaR (Expected Shortfall) del max drawdown por bootstrap.
-    
+
     Para una secuencia fija de retornos, el drawdown de la trayectoria es
     determinista dado f. Con bootstrap (remuestreo con reemplazo) simulamos
     trayectorias alternativas para estimar la distribucion del drawdown y
     calculamos su CVaR al nivel alpha.
-    
+
     Si n_bootstrap <= 1, retorna el max drawdown determinista (sin incertidumbre).
     """
     if n_bootstrap <= 1:
         return _max_drawdown(_bankroll_trajectory(ret, f, initial))
-    
+
     rng = np.random.default_rng(seed)
     n = len(ret)
     max_dds = np.empty(n_bootstrap, dtype=np.float64)
@@ -229,7 +229,7 @@ def _cvar_drawdown(ret: np.ndarray, f: float, alpha: float = 0.10,
         idx = rng.integers(0, n, size=n)
         sampled = ret[idx]
         max_dds[i] = _max_drawdown(_bankroll_trajectory(sampled, f, initial))
-    
+
     var_threshold = np.percentile(max_dds, (1.0 - alpha) * 100)
     tail = max_dds[max_dds >= var_threshold]
     if len(tail) == 0:
@@ -250,21 +250,21 @@ def kelly_risk_constrained(
 ) -> RiskConstrainedResult:
     """
     Kelly con restriccion de riesgo (Busseti, Ryu & Boyd 2016).
-    
+
     Resuelve:  max_f  G(f) − λ · R(f)
     donde G(f) = E[log(1 + f·X)] es la tasa de crecimiento logaritmico
     y R(f) es la medida de riesgo del drawdown del bankroll.
-    
+
     Normalizacion de riesgo:
       R_norm(f) = R(f) / R(f_kelly), donde f_kelly es la fraccion de
       Kelly clasica de la secuencia observada. Asi R_norm(f_kelly) = 1.0
       y R_norm(0) = 0. Esto hace que λ sea adimensional con significado
       claro: λ=0 → Kelly puro; λ=1 → riesgo = crecimiento; λ>1 → riesgo
       domina.
-    
+
     Referencia: Busseti, Ryu & Boyd (2016), "Risk-Constrained Kelly Gambling".
     Implementacion numerica via scipy.optimize.minimize_scalar (bounded).
-    
+
     Args:
         positions_df: DataFrame con columnas 'return_factor' y 'won'. Alternativa a returns.
         returns: Vector de retornos netos por unidad (won*return_factor - 1).
@@ -279,18 +279,18 @@ def kelly_risk_constrained(
         initial_bankroll: Bankroll inicial para simulacion.
         f_bounds: Rango de busqueda para f (min, max). Default (0.5%, 15%).
         seed: Semilla para reproducibilidad del bootstrap.
-    
+
     Returns:
         RiskConstrainedResult con fraccion optima y metricas asociadas.
-    
+
     Raises:
         ValueError: Si no se proporcionan datos o λ < 0.
     """
     from scipy.optimize import minimize_scalar
-    
+
     if lambda_risk < 0:
         raise ValueError(f"lambda_risk debe ser >= 0, recibido: {lambda_risk}")
-    
+
     # Construir vector de retornos
     if returns is not None:
         ret = np.asarray(returns, dtype=np.float64)
@@ -298,10 +298,10 @@ def kelly_risk_constrained(
         ret = build_trading_returns(positions_df)
     else:
         raise ValueError("Se requiere 'positions_df' o 'returns'.")
-    
+
     if len(ret) == 0:
         raise ValueError("El vector de retornos esta vacio.")
-    
+
     # Kelly clasico de la secuencia observada (λ=0)
     full_kelly_res = minimize_scalar(
         lambda f: -_growth_rate(f, ret),
@@ -309,7 +309,7 @@ def kelly_risk_constrained(
         method="bounded",
     )
     full_kelly = float(full_kelly_res.x)
-    
+
     if lambda_risk == 0.0:
         # Sin restriccion de riesgo: Kelly puro
         traj = _bankroll_trajectory(ret, full_kelly, initial_bankroll)
@@ -324,7 +324,7 @@ def kelly_risk_constrained(
             lambda_risk=0.0,
             risk_measure_name=risk_measure,
         )
-    
+
     # Pre-computar G(f_kelly) y R(f_kelly) para normalizar
     g_kelly = _growth_rate(full_kelly, ret)
     if risk_measure == "max_drawdown":
@@ -336,10 +336,10 @@ def kelly_risk_constrained(
             ret, full_kelly, alpha=cvar_alpha,
             initial=initial_bankroll, n_bootstrap=n_bootstrap, seed=seed,
         )
-    
+
     def _objective(f: float) -> float:
         """min -(G_norm(f) - λ·R_norm(f)) = λ·R_norm(f) - G_norm(f).
-        
+
         G_norm(f) = G(f) / G(f_kelly); R_norm(f) = R(f) / R(f_kelly).
         Asi ambas medidas estan en [0, ~1] y λ es adimensional.
         """
@@ -348,7 +348,7 @@ def kelly_risk_constrained(
             g_norm = 0.0
         else:
             g_norm = g / g_kelly
-        
+
         if risk_measure == "max_drawdown":
             r_f = _max_drawdown(_bankroll_trajectory(ret, f, initial_bankroll))
         else:
@@ -357,14 +357,14 @@ def kelly_risk_constrained(
                 initial=initial_bankroll, n_bootstrap=n_bootstrap, seed=seed,
             )
         r_norm = r_f / r_kelly if r_kelly > 1e-12 else 0.0
-        
+
         return lambda_risk * r_norm - g_norm
-    
+
     res = minimize_scalar(_objective, bounds=f_bounds, method="bounded")
-    
+
     f_opt = float(res.x)
     g_opt = _growth_rate(f_opt, ret)
-    
+
     if risk_measure == "max_drawdown":
         r_opt_raw = _max_drawdown(_bankroll_trajectory(ret, f_opt, initial_bankroll))
     else:
@@ -373,10 +373,10 @@ def kelly_risk_constrained(
             initial=initial_bankroll, n_bootstrap=n_bootstrap, seed=seed,
         )
     r_opt = r_opt_raw / r_kelly if r_kelly > 1e-12 else 0.0
-    
+
     traj_opt = _bankroll_trajectory(ret, f_opt, initial_bankroll)
     md_opt = _max_drawdown(traj_opt)
-    
+
     return RiskConstrainedResult(
         fraction_opt=f_opt,
         growth=g_opt,

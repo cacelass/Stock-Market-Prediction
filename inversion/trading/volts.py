@@ -71,8 +71,8 @@ def granger_causality(
     # unrestricted: lags of y + lags of x
     def make_lags(series, L):
         out = np.zeros((n - L, L))
-        for l in range(1, L + 1):
-            out[:, l - 1] = series[L - l : n - l]
+        for lag in range(1, L + 1):
+            out[:, lag - 1] = series[L - lag : n - lag]
         return out
 
     L = max_lag

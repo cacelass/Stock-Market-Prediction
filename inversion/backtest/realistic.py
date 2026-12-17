@@ -30,7 +30,6 @@ def backtest_realistic(
     gross_return = float(np.sum(r))
     net_return = float(np.sum(net))
 
-    cum = np.cumsum(net)
     # max drawdown from running peak (starting at 0)
     peak = 0.0
     max_dd = 0.0

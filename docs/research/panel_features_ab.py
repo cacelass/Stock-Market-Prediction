@@ -1003,7 +1003,8 @@ def main(argv: list[str] | None = None) -> int:
             f"{arm}: verdict={verdict} pooled_dAUC={_fmt(ps.get('delta_auc_mean'), signed=True)}±{_fmt(ps.get('delta_auc_std'))} "
             f"dACC={_fmt(ps.get('delta_accuracy_mean'), signed=True)} dBrier={_fmt(ps.get('delta_brier_mean'), signed=True)} "
             f"worstFold_dAUC={_fmt(ps.get('delta_auc_worst'), signed=True)} "
-            f"notWorse={ps.get('tickers_not_worse', 0)}/{ps.get('n_tickers', 0)} positive={ps.get('tickers_positive', 0)}/{ps.get('n_tickers', 0)} ({reason}; {strict_note})"
+            f"notWorse={ps.get('tickers_not_worse', 0)}/{ps.get('n_tickers', 0)} "
+            f"positive={ps.get('tickers_positive', 0)}/{ps.get('n_tickers', 0)} ({reason}; {strict_note})"
         )
         for r in ticker_summaries[arm]:
             print(

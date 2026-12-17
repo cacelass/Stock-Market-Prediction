@@ -436,7 +436,8 @@ def render_report(
     lines.append("## Headline verdicts")
     lines.append("")
     lines.append(
-        "| arm | verdict | folds paired | base AUC (pooled) | treat AUC (pooled) | ΔAUC mean±std | worst ΔAUC | Δaccuracy | Δnet/fold | Δpos.changes/fold | tickers ΔAUC>0 |"
+        "| arm | verdict | folds paired | base AUC (pooled) | treat AUC (pooled) | ΔAUC mean±std | "
+        "worst ΔAUC | Δaccuracy | Δnet/fold | Δpos.changes/fold | tickers ΔAUC>0 |"
     )
     lines.append("|---|---|---|---|---|---|---|---|---|---|---|")
     _ref_summary = next((summaries.get(a, []) for a in TREATMENT_ARMS if summaries.get(a)), [])
@@ -565,7 +566,10 @@ def render_report(
         lines.append("")
     lines.append("## Data inventory per ticker")
     lines.append("")
-    lines.append("| ticker | rows (common-valid / raw) | span | baseline cols | drop_levels | stationary_only | drop_negative_perm | step | folds/arm | corr(bb_upper,ma_50) | bb==ma_50 frac |")
+    lines.append(
+        "| ticker | rows (common-valid / raw) | span | baseline cols | drop_levels | stationary_only | "
+        "drop_negative_perm | step | folds/arm | corr(bb_upper,ma_50) | bb==ma_50 frac |"
+    )
     lines.append("|---|---|---|---|---|---|---|---|---|---|---|")
     for info in ticker_info:
         d = arm_diag_by_ticker[info["ticker"]]
@@ -610,7 +614,8 @@ def render_report(
         lines.append(f"### {arm} — verdict: **{verdicts.get(arm, ('—', []))[0]}**")
         lines.append("")
         lines.append(
-            "| ticker | folds | base AUC | treat AUC | ΔAUC mean±std | worst ΔAUC | base acc | Δacc mean±std | Δnet/fold mean±std | Δpos.changes mean±std | Δcost mean |"
+            "| ticker | folds | base AUC | treat AUC | ΔAUC mean±std | worst ΔAUC | base acc | "
+            "Δacc mean±std | Δnet/fold mean±std | Δpos.changes mean±std | Δcost mean |"
         )
         lines.append("|---|---|---|---|---|---|---|---|---|---|---|")
         for r in summary:

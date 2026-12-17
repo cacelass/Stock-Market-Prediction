@@ -110,7 +110,7 @@ def kelly_pct_ic_conservative(
     fraction: float = KELLY_EV_FRACTION,
     max_pct: float = MAX_STAKE_PCT,
     confidence: str = "MEDIA",
-    
+
 ) -> float:
     base = kelly_pct_conservative(
         p_model,
@@ -119,7 +119,7 @@ def kelly_pct_ic_conservative(
         fraction=fraction,
         max_pct=max_pct,
         confidence=confidence,
-        
+
     )
     mult = ic_confidence_multiplier(ic_lo, ic_hi)
     return float(base * mult)

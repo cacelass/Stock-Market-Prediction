@@ -523,8 +523,16 @@ def overlay_rules() -> list[tuple[str, str]]:
     rows = [
         ("`top{k}_weekly`", "starting point of the top-k experiment: top-k by p, re-ranked every 5 days, equal weight 1/k"),
         ("`_invvol`", "inside the selection, at each rebalance w_i ~ 1/sigma_i (trailing 20d realized vol, normalized); equal in between"),
-        ("`_voltarget`", "exposure e_t = clip(target_vol / trailing 20d portfolio vol, 0.25, 1.0); target_vol = median 20d vol of the base strategy on the trailing 500-day OOF history before the fold"),
-        ("`_ddstop`", "exposure 0 while base top-k drawdown from running peak > theta (95th pct of daily drawdowns on the same trailing history), re-enter above theta/2"),
+        (
+            "`_voltarget`",
+            "exposure e_t = clip(target_vol / trailing 20d portfolio vol, 0.25, 1.0); target_vol = median "
+            "20d vol of the base strategy on the trailing 500-day OOF history before the fold",
+        ),
+        (
+            "`_ddstop`",
+            "exposure 0 while base top-k drawdown from running peak > theta (95th pct of daily drawdowns on "
+            "the same trailing history), re-enter above theta/2",
+        ),
         ("`_combo`", "inv-vol weights x vol-target exposure"),
         ("_combo_dd", "inv-vol weights x vol-target exposure x drawdown stop"),
     ]
@@ -557,8 +565,6 @@ def build_report(
     net_wide = fold_df.pivot(index="fold", columns="variant", values="net")[VARIANTS]
     baseline = net_wide["baseline_band"]
     base_mean = float(baseline.mean())
-    base_std = float(baseline.std(ddof=1))
-    base_min = float(baseline.min())
     bh_series = bh_df.set_index("fold")["bh_ew_comp"].reindex(net_wide.index)
     bh_mean = float(bh_series.mean())
     bh_std = float(bh_series.std(ddof=1))
@@ -701,7 +707,10 @@ def build_report(
     lines.append("")
     lines.append("### Relative to the base variants, EW and B&H")
     lines.append("")
-    lines.append("| variant | gap vs B&H | gap closed | retention | Δ vs base (mean, t, win%) | Δ vs top2_weekly (mean, t) | Δ vs ew_all (mean, t) | Δ vs B&H (mean, t) |")
+    lines.append(
+        "| variant | gap vs B&H | gap closed | retention | Δ vs base (mean, t, win%) | "
+        "Δ vs top2_weekly (mean, t) | Δ vs ew_all (mean, t) | Δ vs B&H (mean, t) |"
+    )
     lines.append("|---|---:|---:|---:|---|---|---|---|")
     for v in VARIANTS:
         if v == "baseline_band":
@@ -782,7 +791,6 @@ def build_report(
         base = f"top{k}_weekly"
         bm = float(net_wide[base].mean())
         bmin = float(net_wide[base].min())
-        bstd = float(net_wide[base].std(ddof=1))
         lines.append(
             f"- `{base}`: net {fmt(bm)} (Sharpe proxy {fmt(sharpe(base), 2)}), worst fold {fmt(bmin)}, "
             f"gap closed {pct(gap_closed(base))}, MC p-value {fmt(float(np.mean(mc_controls[k] >= bm)), 3)}."

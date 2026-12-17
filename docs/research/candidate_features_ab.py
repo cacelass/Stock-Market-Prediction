@@ -693,7 +693,6 @@ def main(argv: list[str] | None = None) -> int:
         starts = fold_starts(len(common), train_size=args.train_size, test_size=args.test_size, embargo=embargo, step=step)
         if max_folds is not None:
             starts = starts[:max_folds]
-        planned = max_folds if max_folds is not None else len(starts)
         # Canonical runner derives its fold count from step/max_folds; planned
         # folds for coverage = starts actually selected.
         coverage = None

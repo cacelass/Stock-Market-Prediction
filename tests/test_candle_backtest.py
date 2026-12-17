@@ -12,8 +12,8 @@ from inversion.backtest.candle_backtest import (
 )
 
 
-def _candle(o, h, l, cl):
-    return Candle(open=o, high=h, low=l, close=cl)
+def _candle(o, h, low, cl):
+    return Candle(open=o, high=h, low=low, close=cl)
 
 
 def test_long_sl_only():

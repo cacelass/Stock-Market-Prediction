@@ -758,7 +758,8 @@ def render_report(
     lines.append("## Effective sample size (Kish) before/after")
     lines.append("")
     lines.append(
-        "| ticker | folds | mean concurrency (span 6) | mean concurrency (span 5) | ESS uniform | ESS uniqueness | ESS ratio | ESS recency | ESS recency ratio | w min | w max | frac |w-1|<=0.1 |"
+        "| ticker | folds | mean concurrency (span 6) | mean concurrency (span 5) | ESS uniform | "
+        "ESS uniqueness | ESS ratio | ESS recency | ESS recency ratio | w min | w max | frac |w-1|<=0.1 |"
     )
     lines.append("|---|---|---|---|---|---|---|---|---|---|---|---|")
     for _, r in ess_table.iterrows():
@@ -803,7 +804,8 @@ def render_report(
         lines.append(f"### `{arm}` - verdict: **{verdicts.get(arm, ('-', []))[0]}**")
         lines.append("")
         lines.append(
-            "| ticker | folds | AUC pairs | base AUC | treat AUC | dAUC mean±std | worst dAUC | base acc | dacc | base Brier | dBrier | dnet/fold mean±std | worst dnet | dpos.changes |"
+            "| ticker | folds | AUC pairs | base AUC | treat AUC | dAUC mean±std | worst dAUC | "
+            "base acc | dacc | base Brier | dBrier | dnet/fold mean±std | worst dnet | dpos.changes |"
         )
         lines.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
         for r in summary:

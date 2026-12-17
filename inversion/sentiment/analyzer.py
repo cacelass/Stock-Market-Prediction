@@ -4,7 +4,7 @@ Analizador de sentimiento con VADER para noticias financieras.
 Clasifica titulares y cuerpos con VADER (nltk) y produce scores:
   - Por noticia: compound, pos, neg, neu
   - Agregado por día y ticker: media, mediana, count
-  
+
 Incluye léxico financiero ligero sobre VADER base:
   - Términos de mercado: bull, bear, crash, rally, etc.
   - Términos de apuestas: odds, stake, edge, value, etc.
@@ -13,10 +13,10 @@ Uso:
     from inversion.sentiment.analyzer import (
         analyze_news, compute_daily_sentiment
     )
-    
+
     # Analizar noticias
     scores = analyze_news(df_news)
-    
+
     # Agregar por día/ticker
     daily = compute_daily_sentiment(scores, ticker="laliga")
 
@@ -98,7 +98,7 @@ _SENTIMENT_ANALYZER: SentimentIntensityAnalyzer | None = None
 def _get_vader_analyzer() -> SentimentIntensityAnalyzer:
     """
     Inicializa VADER con léxico financiero personalizado.
-    
+
     Descarga los datos de nltk si es necesario.
     """
     import nltk
@@ -143,13 +143,13 @@ def analyze_news(
 ) -> pd.DataFrame:
     """
     Analiza sentimiento de noticias con VADER.
-    
+
     Args:
         df: DataFrame con columnas 'titulo' y 'cuerpo'
         title_col: Nombre de columna del título
         body_col: Nombre de columna del cuerpo
         ticker_col: Nombre de columna del ticker
-    
+
     Returns:
         DataFrame con scores añadidos: compound, pos, neg, neu, label
     """
@@ -195,12 +195,12 @@ def compute_daily_sentiment(
 ) -> pd.DataFrame:
     """
     Agrega scores de sentimiento por día y ticker.
-    
+
     Args:
         df: DataFrame con columnas de sentimiento (compound, label, etc.)
         ticker: Ticker/liga para filtrar
         date_col: Nombre de columna de fecha
-    
+
     Returns:
         DataFrame con métricas diarias: mean_compound, median_compound, count, pos_ratio
     """
@@ -208,7 +208,12 @@ def compute_daily_sentiment(
         df = df[df["ticker"].astype(str).str.upper() == str(ticker).upper()]
 
     if df.empty:
-        return pd.DataFrame(columns=[date_col, "mean_compound", "median_compound", "std_compound", "count", "pos_count", "neg_count", "neu_count", "pos_ratio", "neg_ratio", "neutral_ratio"])
+        return pd.DataFrame(
+            columns=[
+                date_col, "mean_compound", "median_compound", "std_compound", "count",
+                "pos_count", "neg_count", "neu_count", "pos_ratio", "neg_ratio", "neutral_ratio",
+            ]
+        )
 
     work = df.copy()
     work[date_col] = pd.to_datetime(work[date_col], errors="coerce")
@@ -248,7 +253,7 @@ def compute_overall_sentiment(
 ) -> Dict[str, float]:
     """
     Calcula sentimiento global para un ticker.
-    
+
     Returns:
         dict con mean_compound, pos_ratio, neg_ratio, neutral_ratio, count
     """

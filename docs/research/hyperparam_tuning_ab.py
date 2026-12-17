@@ -108,12 +108,12 @@ import time
 from pathlib import Path
 from typing import Any
 
-sys.dont_write_bytecode = True  # never leave __pycache__ next to read-only imports
-
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import roc_auc_score
+
+sys.dont_write_bytecode = True  # never leave __pycache__ next to read-only imports
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -293,7 +293,14 @@ def positive_proba(model: RandomForestClassifier, X: pd.DataFrame) -> np.ndarray
     return np.zeros(len(X))
 
 
-def inner_fold_positions(n_rows: int, *, n_folds: int, test_size: int = TEST_SIZE, embargo: int = EMBARGO, min_train: int = MIN_INNER_TRAIN) -> list[tuple[int, int, int]]:
+def inner_fold_positions(
+    n_rows: int,
+    *,
+    n_folds: int,
+    test_size: int = TEST_SIZE,
+    embargo: int = EMBARGO,
+    min_train: int = MIN_INNER_TRAIN,
+) -> list[tuple[int, int, int]]:
     """(train_end, test_start, test_end) relative to the outer train window.
 
     Anchored at the end of the window: inner test blocks are the last
@@ -567,7 +574,11 @@ def run(args: argparse.Namespace) -> int:
 
         repro = reproduction_row(ticker, results, sink, published, prep)
         repro_rows.append(repro)
-        print(f"[{ticker}] canonical: {len(results)} folds | repro max|diff| acc={fmt(repro['max_abs_diff_acc_4dp'])} auc={fmt(repro['max_abs_diff_auc_4dp'])} (4dp) raw=({repro['max_abs_diff_acc']:.2e},{repro['max_abs_diff_auc']:.2e})")
+        print(
+            f"[{ticker}] canonical: {len(results)} folds | repro max|diff| "
+            f"acc={fmt(repro['max_abs_diff_acc_4dp'])} auc={fmt(repro['max_abs_diff_auc_4dp'])} (4dp) "
+            f"raw=({repro['max_abs_diff_acc']:.2e},{repro['max_abs_diff_auc']:.2e})"
+        )
 
         n_folds = len(results)
         once_params: dict[str, Any] | None = None
@@ -778,7 +789,10 @@ def render_report(
         "prepared frames; compared fold-by-fold with the per-fold table of "
         "`reports/walk_forward_canonical.md` (published values are rounded to 4 decimals).")
     add("")
-    add("| ticker | folds | published folds compared | max abs diff accuracy (4dp) | max abs diff AUC (4dp) | raw max diff acc | raw max diff AUC | max abs diff cost rule |")
+    add(
+        "| ticker | folds | published folds compared | max abs diff accuracy (4dp) | max abs diff AUC (4dp) | "
+        "raw max diff acc | raw max diff AUC | max abs diff cost rule |"
+    )
     add("|---|---:|---:|---:|---:|---:|---:|---:|")
     for _, r in repro_df.iterrows():
         add(f"| {r['ticker']} | {int(r['n'])} | {int(r['pub_n'])} | {fmt(r['max_abs_diff_acc_4dp'])} | "

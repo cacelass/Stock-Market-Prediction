@@ -697,7 +697,10 @@ def build_report(
         "(variant - baseline) / (B&H - baseline), i.e. how much of the baseline-to-B&H gap the variant recovers."
     )
     lines.append("")
-    lines.append("| variant | net mean | net std | worst fold | gross mean | cost mean | turnover/fold | exposure | gap vs B&H | Δ vs baseline (mean, t, win%) | Δ vs B&H (mean, t, win%) | gap closed |")
+    lines.append(
+        "| variant | net mean | net std | worst fold | gross mean | cost mean | turnover/fold | "
+        "exposure | gap vs B&H | Δ vs baseline (mean, t, win%) | Δ vs B&H (mean, t, win%) | gap closed |"
+    )
     lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---:|")
     verdicts: list[str] = []
     for v in VARIANTS:

@@ -356,7 +356,7 @@ def select_model_dms(
         return {"selected": labels[0] if labels else None, "scores": {}, "ranking": labels}
 
     labels = model_labels or list(recent_performance.columns)
-    labels = [l for l in labels if l in recent_performance.columns]
+    labels = [lbl for lbl in labels if lbl in recent_performance.columns]
     if not labels:
         return {"selected": None, "scores": {}, "ranking": []}
 
@@ -373,5 +373,5 @@ def select_model_dms(
         else:
             scores[label] = float(np.average(col[valid], weights=decay[valid]))
 
-    ranking = sorted(labels, key=lambda l: scores[l], reverse=True)
+    ranking = sorted(labels, key=lambda lbl: scores[lbl], reverse=True)
     return {"selected": ranking[0], "scores": scores, "ranking": ranking}

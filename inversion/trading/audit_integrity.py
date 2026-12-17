@@ -40,7 +40,14 @@ class Permission(StrEnum):
 _ROLE_PERMISSIONS: dict[str, set[str]] = {
     Role.VIEWER: {Permission.READ_EVENTS, Permission.READ_DECISIONS},
     Role.ANALYST: {Permission.READ_EVENTS, Permission.READ_DECISIONS, Permission.READ_LEDGER},
-    Role.ADMIN: {Permission.READ_EVENTS, Permission.READ_DECISIONS, Permission.READ_LEDGER, Permission.WRITE_EVENTS, Permission.ADMIN_ACCESS, Permission.BACKUP_RESTORE},
+    Role.ADMIN: {
+        Permission.READ_EVENTS,
+        Permission.READ_DECISIONS,
+        Permission.READ_LEDGER,
+        Permission.WRITE_EVENTS,
+        Permission.ADMIN_ACCESS,
+        Permission.BACKUP_RESTORE,
+    },
     Role.AUDITOR: {Permission.READ_EVENTS, Permission.READ_DECISIONS, Permission.READ_LEDGER, Permission.BACKUP_RESTORE},
 }
 

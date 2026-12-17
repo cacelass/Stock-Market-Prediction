@@ -147,13 +147,6 @@ class LSTMPredictor:
                 di = dc * c_tilde
                 dc_tilde = dc * i_g
                 d_c_tilde_pre = dc_tilde * (1 - c_tilde ** 2)
-                # gradient wrt concat
-                dconcat = (
-                    self.Wf.T @ (df * f * (1 - f))
-                    + self.Wi.T @ (di * i_g * (1 - i_g))
-                    + self.Wo.T @ (d_o_pre)
-                    + self.Wc.T @ (d_c_tilde_pre)
-                )
                 # update weights (only last step, crude)
                 self.Wf -= lr * np.outer(df * f * (1 - f), concat)
                 self.bf -= lr * df * f * (1 - f)

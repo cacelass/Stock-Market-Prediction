@@ -101,7 +101,7 @@ class ObservabilityHub:
 
     def get_logs(self, correlation_id: str | None = None) -> list[StructuredLog]:
         if correlation_id:
-            return [l for l in self._logs if l.correlation_id == correlation_id]
+            return [entry for entry in self._logs if entry.correlation_id == correlation_id]
         return list(self._logs)
 
     def get_metrics(self, name: str | None = None) -> list[Metric]:

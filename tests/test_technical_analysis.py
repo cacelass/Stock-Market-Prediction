@@ -77,9 +77,9 @@ def test_pivot_levels_use_previous_bar_only():
     out = add_pivot_features(df)
     # pivots de la fila 5 usan la barra 4
     i = 5
-    h, l, c = df.loc[i - 1, ["high", "low", "close"]]
-    pp = (h + l + c) / 3.0
-    r1 = 2 * pp - l
+    h, low, c = df.loc[i - 1, ["high", "low", "close"]]
+    pp = (h + low + c) / 3.0
+    r1 = 2 * pp - low
     s1 = 2 * pp - h
     assert np.isclose(out.loc[i, "pivot_pp"], pp)
     assert np.isclose(out.loc[i, "pivot_r1"], r1)

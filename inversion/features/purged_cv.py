@@ -61,8 +61,6 @@ class PurgedKFold:
         This prevents label leakage in time series with overlapping
         windows (e.g., 20-day rolling volatility features).
         """
-        n_samples = len(X)
-
         for train_idx, test_idx in self.kf.split(X):
             train_idx = np.array(train_idx)
             test_idx = np.array(test_idx)
@@ -182,7 +180,6 @@ def walk_forward_cv(
         if expand:
             train_end = initial_train_size + i * test_size
         else:
-            train_start = max(0, initial_train_size + i * test_size - test_size)
             train_end = initial_train_size + i * test_size
 
         test_start = train_end

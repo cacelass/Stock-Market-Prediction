@@ -629,7 +629,11 @@ def build_report(
     bh_s = stats(per_fold["buy_hold"])
     lines.append(f"Folds pooled: {bh_s['n']} | B&H mean/std/worst: {fmt(bh_s['mean'])} / {fmt(bh_s['std'])} / {fmt(bh_s['min'])}")
     lines.append("")
-    lines.append("| variant | net mean | net std | worst fold | gross mean | cost mean | turnover/fold | trades total | cash frac | exposure | gap vs B&H | paired Δ vs base (mean, t, win%) | tickers beating base | tickers beating B&H |")
+    lines.append(
+        "| variant | net mean | net std | worst fold | gross mean | cost mean | turnover/fold | "
+        "trades total | cash frac | exposure | gap vs B&H | paired Δ vs base (mean, t, win%) | "
+        "tickers beating base | tickers beating B&H |"
+    )
     lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|")
     verdict_lines: list[str] = []
     for name, _ in VARIANTS:

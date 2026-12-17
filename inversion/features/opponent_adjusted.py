@@ -42,8 +42,11 @@ OTRAS MEJORAS v2.0:
 
 from __future__ import annotations
 
+import hashlib as _hashlib
+import json as _json_mle
 import logging
 import warnings
+from pathlib import Path as _Path
 from typing import Optional
 
 import numpy as np
@@ -341,10 +344,6 @@ def _adjust_safe(
 # no hayan cambiado. La caché evita ~6-8s por liga en el pipeline normal.
 # Invalidación: hash SHA256 de las primeras 10K filas del DataFrame (rápido).
 # La caché se ignora si el dataset cambió (nuevos partidos o temporadas).
-
-import hashlib as _hashlib
-import json as _json_mle
-from pathlib import Path as _Path
 
 _MLE_CACHE_DIR = _Path("data/processed/.mle_cache")
 _MLE_CACHE_DIR.mkdir(parents=True, exist_ok=True)

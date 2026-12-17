@@ -172,8 +172,6 @@ def train_ensemble_ticker(ticker: str, csv_path: Path, random_state: int = 42) -
     # Scaler for sentiment features (if present)
     has_sentiment = any(c in df.columns for c in SENTIMENT_COLS)
     scaler_sent = None
-    X_train_s_sent = X_train_s
-    X_test_s_sent = X_test_s
     use_sentiment = False
 
     if has_sentiment:
@@ -241,7 +239,7 @@ def train_ensemble_ticker(ticker: str, csv_path: Path, random_state: int = 42) -
 
     # Save models and config
     ensemble_weights = results.get("metrics", {}).get("ensemble_weights", None)
-    saved = save_ensemble_models(results, ticker, scaler_tech, scaler_sent if has_sentiment else None, ensemble_weights=ensemble_weights)
+    save_ensemble_models(results, ticker, scaler_tech, scaler_sent if has_sentiment else None, ensemble_weights=ensemble_weights)
 
     # Clean model objects from results dict (not JSON-serialisable)
     metrics_only = {k: v for k, v in results.items() if k != "models"}

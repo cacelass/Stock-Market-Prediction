@@ -266,7 +266,10 @@ def main():
 
     print()
     print("=== PER-TICKER AGGREGATE (mean across folds) ===")
-    header = f"{'ticker':<6} {'folds':>5} {'M0_LL':>8} {'M1_LL':>8} {'dLL':>8} {'M0_Brier':>9} {'M1_Brier':>9} {'dBrier':>9} {'M0_acc':>7} {'M1_acc':>7} {'sent%':>7} {'b|beta|':>8}"
+    header = (
+        f"{'ticker':<6} {'folds':>5} {'M0_LL':>8} {'M1_LL':>8} {'dLL':>8} {'M0_Brier':>9} "
+        f"{'M1_Brier':>9} {'dBrier':>9} {'M0_acc':>7} {'M1_acc':>7} {'sent%':>7} {'b|beta|':>8}"
+    )
     print(header)
     print("-" * len(header))
     summary_rows = []
@@ -276,14 +279,23 @@ def main():
             continue
         dLL = agg["m1_logloss"] - agg["m0_logloss"]
         dB = agg["m1_brier"] - agg["m0_brier"]
-        print(f"{ticker:<6} {agg['n_folds']:>5} {agg['m0_logloss']:>8.4f} {agg['m1_logloss']:>8.4f} {dLL:>+8.4f} {agg['m0_brier']:>9.4f} {agg['m1_brier']:>9.4f} {dB:>+9.4f} {agg['m0_acc']:>7.4f} {agg['m1_acc']:>7.4f} {agg['test_sent_nonzero_pct']:>6.2f}% {agg['beta_norm']:>8.4f}")
+        print(
+            f"{ticker:<6} {agg['n_folds']:>5} {agg['m0_logloss']:>8.4f} {agg['m1_logloss']:>8.4f} "
+            f"{dLL:>+8.4f} {agg['m0_brier']:>9.4f} {agg['m1_brier']:>9.4f} {dB:>+9.4f} "
+            f"{agg['m0_acc']:>7.4f} {agg['m1_acc']:>7.4f} {agg['test_sent_nonzero_pct']:>6.2f}% "
+            f"{agg['beta_norm']:>8.4f}"
+        )
         summary_rows.append({"ticker": ticker, **agg, "dLL": dLL, "dBrier": dB})
 
     print()
     print("=== OVERALL (pooled across all folds/tickers) ===")
     if all_rows:
         all_df = pd.DataFrame(all_rows)
-        for col in ["m0_logloss","m1_logloss","m0_brier","m1_brier","m0_acc","m1_acc","m1_zero_logloss","m1_shuf_logloss","m1_zero_brier","m1_shuf_brier","beta_norm","test_sent_nonzero_pct"]:
+        for col in [
+            "m0_logloss", "m1_logloss", "m0_brier", "m1_brier", "m0_acc", "m1_acc",
+            "m1_zero_logloss", "m1_shuf_logloss", "m1_zero_brier", "m1_shuf_brier",
+            "beta_norm", "test_sent_nonzero_pct",
+        ]:
             print(f"  {col}: {all_df[col].mean():.6f}")
         print(f"  dLL (M1-M0): {(all_df['m1_logloss']-all_df['m0_logloss']).mean():+.6f}")
         print(f"  dBrier (M1-M0): {(all_df['m1_brier']-all_df['m0_brier']).mean():+.6f}")

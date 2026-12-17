@@ -142,7 +142,7 @@ def _log_loss(probs: np.ndarray, y: np.ndarray) -> float:
 
 def _load_sector_df(sector: str) -> pd.DataFrame:
     """Carga data/processed/metrics_{sector}_features.parquet con columnas mínimas.
-    
+
     Para datos de mercado accionarial, las columnas esperadas son:
     - date, asset_name, return_actual, return_expected
     - price_open_long, price_open_flat, price_open_short
@@ -158,7 +158,7 @@ def _load_sector_df(sector: str) -> pd.DataFrame:
         # Stock: asset_name, counterparty, signal, return_actual, return_expected
     sports_cols = ("home_team", "away_team", "result", "goals_home", "goals_away")
     stock_cols = ("asset_name", "counterparty", "signal", "return_actual", "return_expected")
-    
+
     keep = [
         c for c in (
             "date",

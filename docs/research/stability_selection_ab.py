@@ -712,7 +712,8 @@ def render_report(
     lines.append("## Headline verdicts (treatment vs baseline, same folds)")
     lines.append("")
     lines.append(
-        "| arm | verdict | active folds | AUC pairs | base AUC | treat AUC | dAUC mean±std | worst dAUC | dacc | dnet/fold | tickers dAUC>0 | mean features | reduction |"
+        "| arm | verdict | active folds | AUC pairs | base AUC | treat AUC | dAUC mean±std | "
+        "worst dAUC | dacc | dnet/fold | tickers dAUC>0 | mean features | reduction |"
     )
     lines.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
     for arm in TREATMENT_ARMS:
@@ -894,7 +895,8 @@ def render_report(
         lines.append(f"### `{arm}` - verdict: **{verdicts.get(arm, ('-', []))[0]}**")
         lines.append("")
         lines.append(
-            "| ticker | active folds | AUC pairs | base AUC | treat AUC | dAUC mean±std | worst dAUC | p (normal approx) | base acc | dacc | dnet/fold mean±std | worst dnet | dpos.changes |"
+            "| ticker | active folds | AUC pairs | base AUC | treat AUC | dAUC mean±std | worst dAUC | "
+            "p (normal approx) | base acc | dacc | dnet/fold mean±std | worst dnet | dpos.changes |"
         )
         lines.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|")
         for r in summary:
@@ -1142,7 +1144,12 @@ def main(argv: list[str] | None = None) -> int:
         notes.append(f"{ticker}: {info['n_folds']} folds, {info['n_features']} features, top-K={info['top_k']}, importance={info['importance_methods']}.")
 
     if not fold_parts:
-        report = "# Stability-path feature selection A/B (idea #4)\n\n**NO FOLDS**: interim files present but no fold fitted.\n\n" + "\n".join(f"- {n}" for n in notes) + "\n"
+        report = (
+            "# Stability-path feature selection A/B (idea #4)\n\n"
+            "**NO FOLDS**: interim files present but no fold fitted.\n\n"
+            + "\n".join(f"- {n}" for n in notes)
+            + "\n"
+        )
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(report, encoding="utf-8")
         print(f"no folds; report written to {args.output}")

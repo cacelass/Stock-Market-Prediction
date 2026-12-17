@@ -290,16 +290,27 @@ def main():
     lines.append("Date: 2026-06-10")
     lines.append("")
     lines.append("## Scope")
-    lines.append("- Pipeline inspected: `inversion/features/build_features.py` (`add_derived_features`), `inversion/data/make_dataset.py`, `inversion/models/constants.py`.")
+    lines.append(
+        "- Pipeline inspected: `inversion/features/build_features.py` (`add_derived_features`), "
+        "`inversion/data/make_dataset.py`, `inversion/models/constants.py`."
+    )
     lines.append("- Data audited (real): `data/interim/features_*_ml_ready.csv` for 7 tickers (AAPL, AMZN, GOOGL, META, MSFT, NVDA, TSLA).")
     lines.append("- Also checked: `data/processed/*_ml_ready.csv` (smaller 20-col schema) and constants-declared features.")
-    lines.append("- Target (from `make_dataset.build_ml_ready`): `target = 1` if `close[t+5]/close[t] - 1 > 0.02` else 0 (5 trading-day forward return > 2%). Last 5 rows dropped; warmup NaNs dropped.")
+    lines.append(
+        "- Target (from `make_dataset.build_ml_ready`): `target = 1` if `close[t+5]/close[t] - 1 > 0.02` else 0 "
+        "(5 trading-day forward return > 2%). Last 5 rows dropped; warmup NaNs dropped."
+    )
     lines.append("")
     lines.append("## Reproducibility")
     lines.append("```bash")
     lines.append("uv run python docs/research/feature_value_audit.py")
     lines.append("```")
-    lines.append("Outputs: `docs/research/feature_value_audit.md`, `feature_summary.csv`, `feature_missingness.csv`, `feature_constants.csv`, `feature_corr_target.csv`, `feature_redundant_pairs.csv`, `feature_redundant_groups.csv`, `feature_importance_mi_rf.csv`, `feature_leakage_check.csv`, `feature_audit_meta.json`.")
+    lines.append(
+        "Outputs: `docs/research/feature_value_audit.md`, `feature_summary.csv`, `feature_missingness.csv`, "
+        "`feature_constants.csv`, `feature_corr_target.csv`, `feature_redundant_pairs.csv`, "
+        "`feature_redundant_groups.csv`, `feature_importance_mi_rf.csv`, `feature_leakage_check.csv`, "
+        "`feature_audit_meta.json`."
+    )
     lines.append("")
     lines.append("## Dataset snapshot")
     lines.append("")
@@ -312,8 +323,15 @@ def main():
     lines.append("- Missingness: % null per feature per ticker.")
     lines.append("- Constant/near-constant: nunique/std/min/max per ticker.")
     lines.append("- Redundancy: pairwise Pearson |r|>=0.95 (reported when seen in >=5/7 tickers).")
-    lines.append("- Leakage screen: correlation of each feature with target and with future 1d/5d returns (future returns recomputed from close). Also manual code review of target/feature construction.")
-    lines.append("- Predictive value: Mutual Information (time-split train 80%) + RandomForest (200 trees, max_depth=5, min_samples_leaf=20, class_weight=balanced) feature importance on train; permutation importance (ROC-AUC, 5 repeats) on time-split test (last 20%). Stability = variation across 7 tickers.")
+    lines.append(
+        "- Leakage screen: correlation of each feature with target and with future 1d/5d returns "
+        "(future returns recomputed from close). Also manual code review of target/feature construction."
+    )
+    lines.append(
+        "- Predictive value: Mutual Information (time-split train 80%) + RandomForest (200 trees, max_depth=5, "
+        "min_samples_leaf=20, class_weight=balanced) feature importance on train; permutation importance "
+        "(ROC-AUC, 5 repeats) on time-split test (last 20%). Stability = variation across 7 tickers."
+    )
     lines.append("")
     # AUCs
     lines.append("## Model sanity (time-split RF, per ticker)")
@@ -322,7 +340,8 @@ def main():
     lines.append("|---|---:|---:|---:|")
     for t, df in frames.items():
         auc = mi_rf[mi_rf['ticker']==t]['test_auc'].iloc[0]
-        n = len(df); cut=int(n*0.8)
+        n = len(df)
+        cut = int(n * 0.8)
         lines.append(f"| {t} | {auc:.4f} | {n-cut} | {cut} |")
     lines.append("")
     lines.append("> Note: low/unstable AUC is expected for this hard target; importance is used comparatively, not as a performance claim.")
@@ -339,7 +358,10 @@ def main():
     if miss_bad.empty:
         lines.append("| (none) | 0 | 0 |")
     lines.append("")
-    lines.append("Features with structural warmup NaNs (rolling windows) show small missingness (~0.2-4.3% depending on window). `sentiment_score` is ~3.5% missing on average (max 4.31%). Others 0%.")
+    lines.append(
+        "Features with structural warmup NaNs (rolling windows) show small missingness (~0.2-4.3% depending on "
+        "window). `sentiment_score` is ~3.5% missing on average (max 4.31%). Others 0%."
+    )
     lines.append("")
 
     # constants
@@ -362,15 +384,29 @@ def main():
     for _, r in red_groups.head(25).iterrows():
         lines.append(f"| {r['f1']} | {r['f2']} | {int(r['n_tickers'])} | {r['mean_abs_corr']:.4f} | {r['min_abs_corr']:.4f} | {r['max_abs_corr']:.4f} |")
     lines.append("")
-    lines.append("Notable groups: (bb_upper, bb_lower, rolling_max, ma_50, close/high/low/open/vwap) are near-duplicates (price-level). `obv` is also price-scale correlated with price levels. `return`~`oc_range` and `rsi`~`rsi_ma`/`bb_position` also highly collinear.")
+    lines.append(
+        "Notable groups: (bb_upper, bb_lower, rolling_max, ma_50, close/high/low/open/vwap) are near-duplicates "
+        "(price-level). `obv` is also price-scale correlated with price levels. `return`~`oc_range` and "
+        "`rsi`~`rsi_ma`/`bb_position` also highly collinear."
+    )
     lines.append("")
 
     # leakage
     lines.append("## Leakage / risk screen")
     lines.append("")
-    lines.append("Target construction (code): `future_return = close.shift(-TARGET_HORIZON_DAYS)/close - 1`; `target = (future_return > 0.02).astype(int)`; last 5 rows dropped. This is causal (label uses future, which is intended for supervised learning) and rows with unknown future are removed. No feature uses shifted negative horizon.")
+    lines.append(
+        "Target construction (code): `future_return = close.shift(-TARGET_HORIZON_DAYS)/close - 1`; "
+        "`target = (future_return > 0.02).astype(int)`; last 5 rows dropped. This is causal (label uses future, "
+        "which is intended for supervised learning) and rows with unknown future are removed. No feature uses "
+        "shifted negative horizon."
+    )
     lines.append("")
-    lines.append("Feature construction (code): `add_derived_features` uses `pct_change()`, rolling windows, `diff()`, `shift(1/5/20)` (past only). RSI uses rolling mean gain/loss. No forward-looking window found. `vwap` is computed as `(high+low+close)/3` (a typical-price proxy, not true VWAP) — name is misleading but not leaky.")
+    lines.append(
+        "Feature construction (code): `add_derived_features` uses `pct_change()`, rolling windows, `diff()`, "
+        "`shift(1/5/20)` (past only). RSI uses rolling mean gain/loss. No forward-looking window found. "
+        "`vwap` is computed as `(high+low+close)/3` (a typical-price proxy, not true VWAP) — name is misleading "
+        "but not leaky."
+    )
     lines.append("")
     # suspicious by corr
     susp = leak_agg.head(15)
@@ -379,15 +415,29 @@ def main():
     lines.append("| feature | mean corr(target) | mean corr(future 1d ret) | mean corr(future 5d ret) | abs mean corr(future 5d) |")
     lines.append("|---|---:|---:|---:|---:|")
     for _, r in susp.iterrows():
-        lines.append(f"| {r['feature']} | {r['corr_target_mean']:.4f} | {r['corr_future1_mean']:.4f} | {r['corr_future5_mean']:.4f} | {r['abs_corr_future5_mean']:.4f} |")
+        lines.append(
+            f"| {r['feature']} | {r['corr_target_mean']:.4f} | {r['corr_future1_mean']:.4f} | "
+            f"{r['corr_future5_mean']:.4f} | {r['abs_corr_future5_mean']:.4f} |"
+        )
     lines.append("")
-    lines.append("No feature shows suspiciously high correlation with future returns (max abs mean corr with future 5d return is ~0.05). `sentiment_score` is the highest but still negligible and plausibly non-leaky (news same-day).")
+    lines.append(
+        "No feature shows suspiciously high correlation with future returns (max abs mean corr with future 5d "
+        "return is ~0.05). `sentiment_score` is the highest but still negligible and plausibly non-leaky "
+        "(news same-day)."
+    )
     lines.append("")
     lines.append("**Risk flags (not leakage, but modeling risks):**")
-    lines.append("- `close/high/low/open/ma_50/ma_200/bb_upper/bb_lower/rolling_max/vwap/obv` are absolute price-level features; non-stationary across splits and tickers, and highly collinear. Tree models may overfit splits; they also leak regime info across long periods.")
+    lines.append(
+        "- `close/high/low/open/ma_50/ma_200/bb_upper/bb_lower/rolling_max/vwap/obv` are absolute price-level "
+        "features; non-stationary across splits and tickers, and highly collinear. Tree models may overfit "
+        "splits; they also leak regime info across long periods."
+    )
     lines.append("- `vwap` is not true VWAP (no volume weighting) — naming risk.")
     lines.append("- `log_volume` uses raw volume without split/float adjustment awareness; regime shifts possible.")
-    lines.append("- `sentiment_score` has 0% missing after fill in interim? (raw shows some NaN) but `sentiment_ma5`/`sentiment_vol` have 0 missing (filled). Sentiment coverage/quality not validated here.")
+    lines.append(
+        "- `sentiment_score` has 0% missing after fill in interim? (raw shows some NaN) but "
+        "`sentiment_ma5`/`sentiment_vol` have 0 missing (filled). Sentiment coverage/quality not validated here."
+    )
     lines.append("")
 
     # importance
@@ -398,14 +448,22 @@ def main():
     lines.append("| feature | RF imp mean | RF imp std | MI mean | perm imp mean (AUC) | perm std | missing % | abs corr target |")
     lines.append("|---|---:|---:|---:|---:|---:|---:|---:|")
     for _, r in summary.head(15).iterrows():
-        lines.append(f"| {r['feature']} | {r['rf_mean']:.4f} | {r['rf_std']:.4f} | {r['mi_mean']:.4f} | {r['perm_mean']:.5f} | {r['perm_std_mean']:.5f} | {r['missing_pct_mean']:.3f} | {r['abs_corr_target_mean']:.4f} |")
+        lines.append(
+            f"| {r['feature']} | {r['rf_mean']:.4f} | {r['rf_std']:.4f} | {r['mi_mean']:.4f} | "
+            f"{r['perm_mean']:.5f} | {r['perm_std_mean']:.5f} | {r['missing_pct_mean']:.3f} | "
+            f"{r['abs_corr_target_mean']:.4f} |"
+        )
     lines.append("")
     lines.append("Bottom 15 by mean RF importance:")
     lines.append("")
     lines.append("| feature | RF imp mean | RF imp std | MI mean | perm imp mean (AUC) | perm std | missing % | abs corr target |")
     lines.append("|---|---:|---:|---:|---:|---:|---:|---:|")
     for _, r in summary.tail(15).iterrows():
-        lines.append(f"| {r['feature']} | {r['rf_mean']:.4f} | {r['rf_std']:.4f} | {r['mi_mean']:.4f} | {r['perm_mean']:.5f} | {r['perm_std_mean']:.5f} | {r['missing_pct_mean']:.3f} | {r['abs_corr_target_mean']:.4f} |")
+        lines.append(
+            f"| {r['feature']} | {r['rf_mean']:.4f} | {r['rf_std']:.4f} | {r['mi_mean']:.4f} | "
+            f"{r['perm_mean']:.5f} | {r['perm_std_mean']:.5f} | {r['missing_pct_mean']:.3f} | "
+            f"{r['abs_corr_target_mean']:.4f} |"
+        )
     lines.append("")
 
     # stability
@@ -425,12 +483,19 @@ def main():
     # declared but missing
     lines.append("## Declared-but-missing / schema drift")
     lines.append("")
-    lines.append("`inversion/models/constants.py` declares FEATURE_COLS incl. vix/sector/treasury/usd and sentiment cols, but the actual interim CSVs do not contain macro/VIX/sector/treasury/usd columns.")
+    lines.append(
+        "`inversion/models/constants.py` declares FEATURE_COLS incl. vix/sector/treasury/usd and sentiment "
+        "cols, but the actual interim CSVs do not contain macro/VIX/sector/treasury/usd columns."
+    )
     lines.append("")
     lines.append(f"- Declared in constants but MISSING in interim CSVs ({len(missing_declared)}): `{', '.join(missing_declared)}`")
     lines.append(f"- Present in interim but NOT in constants ({len(present_not_declared)}): `{', '.join(present_not_declared)}`")
     lines.append("")
-    lines.append("Implication: training/prediction code that relies on constants will silently drop available interim features (bb_*, atr_*, obv, vol_5/63, rolling_max, month, sentiment_score, etc.) or expect missing macro features. This is a material pipeline contract mismatch.")
+    lines.append(
+        "Implication: training/prediction code that relies on constants will silently drop available interim "
+        "features (bb_*, atr_*, obv, vol_5/63, rolling_max, month, sentiment_score, etc.) or expect missing "
+        "macro features. This is a material pipeline contract mismatch."
+    )
     lines.append("")
 
     # recommendations / classification
@@ -439,16 +504,23 @@ def main():
     # define sets
     valuable = summary.sort_values(["perm_mean","rf_mean","mi_mean"], ascending=False).head(12)["feature"].tolist()
     redundant_price = ["close","high","low","open","vwap","bb_upper","bb_lower","rolling_max","ma_50","ma_200","obv"]
-    redundant_other = ["oc_range", "rsi_ma"]  # also return? oc_range corr with return very high
     noise = summary[(summary["rf_mean"] < 0.015) & (summary["mi_mean"] < 0.01)].sort_values(["rf_mean","mi_mean"])["feature"].tolist()
-    risky = ["close","high","low","open","vwap","bb_upper","bb_lower","rolling_max","ma_50","ma_200","obv","log_volume","vwap"]
     lines.append("### Valuable (keep / prioritize)")
     lines.append("Top by time-split permutation importance + RF + MI (cross-ticker): " + ", ".join([f"`{f}`" for f in valuable]) + ".")
     lines.append("")
-    lines.append("Interpretation: short-horizon return/lags (`return`, `lag_1`, `lag_5`), volatility/range (`volatility_21`, `hl_range`, `atr_ratio`, `bb_width`), volume/activity (`volume_ratio`, `vol_5/63`), and `sentiment_score` show the highest average predictive signal. `month/week_of_year` show some signal but risk calendar overfit.")
+    lines.append(
+        "Interpretation: short-horizon return/lags (`return`, `lag_1`, `lag_5`), volatility/range "
+        "(`volatility_21`, `hl_range`, `atr_ratio`, `bb_width`), volume/activity (`volume_ratio`, `vol_5/63`), "
+        "and `sentiment_score` show the highest average predictive signal. `month/week_of_year` show some "
+        "signal but risk calendar overfit."
+    )
     lines.append("")
     lines.append("### Redundant (drop or consolidate)")
-    lines.append("- Price-level cluster (|r|~1.0 across tickers): `close, high, low, open, vwap, bb_upper, bb_lower, rolling_max, ma_50, ma_200, obv`. Keep at most one normalized representation (e.g. returns / distance-to-MA) not raw levels.")
+    lines.append(
+        "- Price-level cluster (|r|~1.0 across tickers): `close, high, low, open, vwap, bb_upper, bb_lower, "
+        "rolling_max, ma_50, ma_200, obv`. Keep at most one normalized representation (e.g. returns / "
+        "distance-to-MA) not raw levels."
+    )
     lines.append("- `oc_range` ↔ `return` (|r|~0.9997): redundant; keep one.")
     lines.append("- `rsi` ↔ `rsi_ma` (|r|~0.97-0.99): redundant; `rsi` already captured.")
     lines.append("- `bb_position` ↔ `rsi` (|r|~0.88-0.95): overlapping momentum/mean-reversion signal.")
@@ -463,18 +535,35 @@ def main():
     lines.append("- No direct target leakage found in code or correlation screen.")
     lines.append("- Price-level non-stationary features: " + ", ".join([f"`{f}`" for f in redundant_price]) + ".")
     lines.append("- `vwap` naming misleading (typical-price proxy).")
-    lines.append("- Sentiment features: potential look-ahead only if news timestamps are misaligned (not verifiable from CSV alone); `sentiment_ma5/vol` are neutral-filled (0) when missing, which can create artificial regime.")
+    lines.append(
+        "- Sentiment features: potential look-ahead only if news timestamps are misaligned (not verifiable from "
+        "CSV alone); `sentiment_ma5/vol` are neutral-filled (0) when missing, which can create artificial regime."
+    )
     lines.append("")
     lines.append("### Missing but declared (contract gap)")
     lines.append("Missing in interim but declared in constants: " + ", ".join([f"`{c}`" for c in missing_declared]) + ".")
     lines.append("")
     lines.append("## Recommended actions (prioritized)")
-    lines.append("1. **Fix schema contract:** align `constants.FEATURE_COLS` with actual built features (or build the missing macro/vix/sector features). Currently constants miss many interim features and declare unavailable macro features.")
-    lines.append("2. **Drop price-level raw features** from model input (`close/high/low/open/vwap/bb_upper/bb_lower/rolling_max/ma_50/ma_200/obv`) or transform to stationary ratios/distances.")
-    lines.append("3. **Deduplicate**: keep `return` (drop `oc_range`), keep `rsi` (drop `rsi_ma`), pick one volatility proxy (`volatility_21` or `atr_ratio`), one volume proxy (`volume_ratio` or `log_volume`).")
+    lines.append(
+        "1. **Fix schema contract:** align `constants.FEATURE_COLS` with actual built features (or build the "
+        "missing macro/vix/sector features). Currently constants miss many interim features and declare "
+        "unavailable macro features."
+    )
+    lines.append(
+        "2. **Drop price-level raw features** from model input "
+        "(`close/high/low/open/vwap/bb_upper/bb_lower/rolling_max/ma_50/ma_200/obv`) or transform to stationary "
+        "ratios/distances."
+    )
+    lines.append(
+        "3. **Deduplicate**: keep `return` (drop `oc_range`), keep `rsi` (drop `rsi_ma`), pick one volatility "
+        "proxy (`volatility_21` or `atr_ratio`), one volume proxy (`volume_ratio` or `log_volume`)."
+    )
     lines.append("4. **Re-evaluate sentiment** with coverage audit; keep `sentiment_score` only if timestamp alignment is confirmed.")
     lines.append("5. **Run ablation** after cleanup: baseline (current) vs cleaned feature set with same time-split/CV and cost-aware metric.")
-    lines.append("6. **Clean template residue:** `build_features.py` contains large football-pipeline code (ELO/xG/odds) unrelated to stock prediction; isolate stock features to avoid confusion.")
+    lines.append(
+        "6. **Clean template residue:** `build_features.py` contains large football-pipeline code (ELO/xG/odds) "
+        "unrelated to stock prediction; isolate stock features to avoid confusion."
+    )
     lines.append("")
 
     (OUT / "feature_value_audit.md").write_text("\n".join(lines), encoding="utf-8")

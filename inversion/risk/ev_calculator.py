@@ -17,11 +17,11 @@ def kelly_pct_conservative(
     fraction: float = KELLY_EV_FRACTION,
     max_pct: float = MAX_STAKE_PCT,
     confidence: str = "MEDIA",
-    
+
 ) -> float:
     """
     Porcentaje conservador del bankroll según Kelly.
-    
+
     Usa p_conservadora = max(p_modelo, p_mercado) para ser conservador.
     """
     if odds <= 1.0:
