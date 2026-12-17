@@ -19,6 +19,7 @@ from typing import Any
 
 import pandas as pd
 
+from inversion.data.make_dataset import TARGET_HORIZON_DAYS
 from inversion.models.train_model import available_feature_cols
 from inversion.utils import paths
 
@@ -54,6 +55,8 @@ WF_FOLDS = 3
 WF_START_FRAC = 0.60
 WF_MIN_TRAIN = 100
 WF_MIN_TEST = 15
+# Purga entre train y validación: el target usa close[t+5] (TARGET_HORIZON_DAYS).
+WF_PURGE = TARGET_HORIZON_DAYS
 
 
 def _load_ticker_full(ticker: str) -> tuple[pd.DataFrame, pd.Series]:
@@ -73,15 +76,20 @@ def _walk_forward_folds(
     start_frac: float = WF_START_FRAC,
     min_train: int = WF_MIN_TRAIN,
     min_test: int = WF_MIN_TEST,
+    purge: int = WF_PURGE,
 ) -> list[tuple[int, int]]:
-    """Fronteras (train_end, test_end) de folds expanding-window."""
+    """Fronteras (train_end, test_end) de folds expanding-window.
+
+    La validación de cada fold es [train_end + purge, test_end): `purge` filas
+    de hueco para que ninguna etiqueta de train mire dentro de validación.
+    """
     start = int(n * start_frac)
     fold_size = max((n - start) // n_folds, 1)
     folds = []
     for k in range(n_folds):
         train_end = start + k * fold_size
         test_end = start + (k + 1) * fold_size if k < n_folds - 1 else n
-        if train_end >= min_train and (test_end - train_end) >= min_test:
+        if train_end >= min_train and (test_end - train_end - purge) >= min_test:
             folds.append((train_end, test_end))
     return folds
 
@@ -123,10 +131,11 @@ def tune_hgb_ticker(ticker: str, n_trials: int = OPTUNA_TRIALS, n_folds: int = W
         )
         scores = []
         for train_end, test_end in folds:
+            test_start = train_end + WF_PURGE
             model = HistGradientBoostingClassifier(**model_tpl)
             model.fit(X.iloc[:train_end], y.iloc[:train_end])
-            proba = model.predict_proba(X.iloc[train_end:test_end])[:, 1]
-            scores.append(roc_auc_score(y.iloc[train_end:test_end], proba))
+            proba = model.predict_proba(X.iloc[test_start:test_end])[:, 1]
+            scores.append(roc_auc_score(y.iloc[test_start:test_end], proba))
         return float(sum(scores) / len(scores))
 
     study = optuna.create_study(

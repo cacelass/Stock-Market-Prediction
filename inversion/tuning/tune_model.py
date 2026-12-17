@@ -21,6 +21,7 @@ from typing import Any
 
 import pandas as pd
 
+from inversion.data.make_dataset import TARGET_HORIZON_DAYS
 from inversion.models.train_model import available_feature_cols
 from inversion.utils import paths
 
@@ -58,6 +59,11 @@ WF_FOLDS = 3
 WF_START_FRAC = 0.60
 WF_MIN_TRAIN = 100
 WF_MIN_TEST = 15
+# Purga entre train y validación: el target usa close[t+5], así que las últimas
+# TARGET_HORIZON_DAYS filas de train comparten ventana de etiqueta con las
+# primeras de validación si no se deja hueco. Mismo embargo que
+# walk_forward_framework.walk_forward_validate (embargo=5 por defecto).
+WF_PURGE = TARGET_HORIZON_DAYS
 
 
 def _load_ticker_split(ticker: str) -> tuple[pd.DataFrame, pd.DataFrame, pd.Series, pd.Series]:
@@ -70,7 +76,8 @@ def _load_ticker_split(ticker: str) -> tuple[pd.DataFrame, pd.DataFrame, pd.Seri
     X = df[feature_cols]
     y = df["target"]
     cut = int(len(df) * 0.8)
-    return X.iloc[:cut], X.iloc[cut:], y.iloc[:cut], y.iloc[cut:]
+    val_start = cut + TARGET_HORIZON_DAYS  # purga: la etiqueta de train mira hasta t+5
+    return X.iloc[:cut], X.iloc[val_start:], y.iloc[:cut], y.iloc[val_start:]
 
 
 def _load_ticker_full(ticker: str) -> tuple[pd.DataFrame, pd.Series]:
@@ -90,11 +97,14 @@ def _walk_forward_folds(
     start_frac: float = WF_START_FRAC,
     min_train: int = WF_MIN_TRAIN,
     min_test: int = WF_MIN_TEST,
+    purge: int = WF_PURGE,
 ) -> list[tuple[int, int]]:
     """Fronteras (train_end, test_end) de folds expanding-window sobre n filas.
 
-    El entrenamiento de cada fold es todo el pasado ([0, train_end)) y el test
-    el bloque siguiente. Descarta folds demasiado pequeños (datasets cortos,
+    El entrenamiento de cada fold es todo el pasado ([0, train_end)) y la
+    validación es [train_end + purge, test_end): `purge` filas entre ambos
+    bloques para que ninguna etiqueta de train (ventana [i, i+horizonte]) mire
+    dentro de validación. Descarta folds demasiado pequeños (datasets cortos,
     p.ej. fixtures de test) en vez de fallar.
     """
     start = int(n * start_frac)
@@ -103,7 +113,7 @@ def _walk_forward_folds(
     for k in range(n_folds):
         train_end = start + k * fold_size
         test_end = start + (k + 1) * fold_size if k < n_folds - 1 else n
-        if train_end >= min_train and (test_end - train_end) >= min_test:
+        if train_end >= min_train and (test_end - train_end - purge) >= min_test:
             folds.append((train_end, test_end))
     return folds
 
@@ -139,10 +149,11 @@ def tune_ticker(ticker: str, n_trials: int = OPTUNA_TRIALS, n_folds: int = WF_FO
         )
         scores = []
         for train_end, test_end in folds:
+            test_start = train_end + WF_PURGE
             model = RandomForestClassifier(**model_tpl)
             model.fit(X.iloc[:train_end], y.iloc[:train_end])
-            proba = model.predict_proba(X.iloc[train_end:test_end])[:, 1]
-            scores.append(roc_auc_score(y.iloc[train_end:test_end], proba))
+            proba = model.predict_proba(X.iloc[test_start:test_end])[:, 1]
+            scores.append(roc_auc_score(y.iloc[test_start:test_end], proba))
         return float(sum(scores) / len(scores))
 
     study = optuna.create_study(
