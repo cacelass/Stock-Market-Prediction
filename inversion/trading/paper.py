@@ -5,8 +5,14 @@ señales y portfolio.allocate_capital para repartir el capital inicial entre
 los tickers (long/out independiente por ticker con su presupuesto):
 
 - BUY  → comprar con todo el presupuesto del ticker si no hay posición.
-- SELL → vender toda la posición al cierre.
+- SELL → vender toda la posición.
 - HOLD → mantener (posición o cash).
+
+Ejecución T+1 (mismo criterio que backtest.py): la señal se decide con el
+cierre t y se ejecuta en la sesión t+1 (apertura si se pasa `opens`, si no el
+cierre siguiente). `execution="same_close"` reproduce el comportamiento
+antiguo, que es lookahead y solo se conserva para reproducir resultados
+previos.
 
 Cada operación se registra con fecha, ticker, señal, precio, cantidad y
 capital implicado. El estado final (cash + tenencias valoradas al último
@@ -75,17 +81,27 @@ class PaperPortfolio:
         self,
         data: dict[str, tuple[pd.Series, pd.Series]],
         n_days: int | None = None,
+        opens: dict[str, pd.Series] | None = None,
+        execution: str = "next_open",
     ) -> PaperState:
         """Aplica las señales diarias sobre el histórico de cada ticker.
 
         Args:
             data : {ticker: (prices, probs)} alineados por índice.
             n_days : si se indica, solo se usan los últimos n_days días.
+            opens : {ticker: serie de aperturas} opcional, alineada con prices.
+                En "next_open", si falta (o hay NaN en un día), se usa el
+                cierre de esa sesión.
+            execution : "next_open" (por defecto, sin lookahead) ejecuta la
+                señal del cierre t en la sesión t+1; "same_close" (legacy)
+                opera al mismo cierre que produjo la señal.
 
         Returns:
             PaperState con cash, tenencias, valoración y el registro de
             operaciones (también accesible en self.trades).
         """
+        if execution not in ("next_open", "same_close"):
+            raise ValueError(f"execution debe ser 'next_open' o 'same_close', no {execution!r}")
         tickers = list(data)
         budgets = allocate_capital(self.initial_capital, tickers=tickers, weights=self.weights, probas=self.probas)
         self.cash = self.initial_capital
@@ -106,7 +122,8 @@ class PaperPortfolio:
                 probs = probs.iloc[-n_days:]
             if len(prices) == 0:
                 continue
-            self._run_ticker(ticker, prices, probs, budget)
+            ticker_opens = opens.get(ticker) if opens is not None else None
+            self._run_ticker(ticker, prices, probs, budget, opens=ticker_opens, execution=execution)
             last_prices[ticker] = float(prices.iloc[-1])
 
         equity = self.cash + sum(sh * last_prices[t] for t, sh in self.holdings.items())
@@ -123,23 +140,55 @@ class PaperPortfolio:
         prices: pd.Series,
         probs: pd.Series,
         budget: float,
+        opens: pd.Series | None = None,
+        execution: str = "next_open",
     ) -> None:
-        """Long/out sobre un ticker con su presupuesto, registrando operaciones."""
+        """Long/out sobre un ticker con su presupuesto, registrando operaciones.
+
+        En "next_open" (por defecto) la señal del cierre t se ejecuta en t+1:
+        a la apertura de `opens` si la hay, si no al cierre siguiente. Una
+        señal en la última sesión no se ejecuta.
+        """
+        exec_prices = prices if opens is None else opens.reindex(prices.index).fillna(prices)
         ticker_cash = budget
         shares = 0.0
-        for date, (price, prob) in zip(prices.index, zip(prices.values, probs.values)):
+        pending: Signal | None = None  # orden decidida al cierre t-1, ejecutada en t
+        for date, price, prob, exec_price in zip(prices.index, prices.values, probs.values, exec_prices.values):
             sig = signal_from_probability(float(prob), self.threshold)
-            if sig is Signal.BUY and shares == 0.0:
-                shares = ticker_cash / float(price)
-                self.trades.append(Trade(date, ticker, sig, float(price), shares, ticker_cash))
+            if execution == "same_close":
+                # Legacy (lookahead): se opera al cierre que produjo la señal.
+                if sig is Signal.BUY and shares == 0.0:
+                    shares = ticker_cash / float(price)
+                    self.trades.append(Trade(date, ticker, sig, float(price), shares, ticker_cash))
+                    self.cash -= ticker_cash
+                    ticker_cash = 0.0
+                elif sig is Signal.SELL and shares > 0.0:
+                    proceeds = shares * float(price)
+                    self.trades.append(Trade(date, ticker, sig, float(price), shares, proceeds))
+                    self.cash += proceeds
+                    ticker_cash = proceeds
+                    shares = 0.0
+                continue
+
+            # T+1: ejecuta a precio de hoy la orden decidida al cierre de ayer.
+            if pending is Signal.BUY and shares == 0.0:
+                shares = ticker_cash / float(exec_price)
+                self.trades.append(Trade(date, ticker, pending, float(exec_price), shares, ticker_cash))
                 self.cash -= ticker_cash
                 ticker_cash = 0.0
-            elif sig is Signal.SELL and shares > 0.0:
-                proceeds = shares * float(price)
-                self.trades.append(Trade(date, ticker, sig, float(price), shares, proceeds))
+            elif pending is Signal.SELL and shares > 0.0:
+                proceeds = shares * float(exec_price)
+                self.trades.append(Trade(date, ticker, pending, float(exec_price), shares, proceeds))
                 self.cash += proceeds
                 ticker_cash = proceeds
                 shares = 0.0
+            pending = None
+
+            # Decisión con la información del cierre t, para la sesión t+1.
+            if sig is Signal.BUY and shares == 0.0:
+                pending = Signal.BUY
+            elif sig is Signal.SELL and shares > 0.0:
+                pending = Signal.SELL
         if shares > 0.0:
             self.holdings[ticker] = shares
 

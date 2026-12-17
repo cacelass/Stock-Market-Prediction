@@ -9,19 +9,23 @@ from inversion.trading.signals import Signal, signal_from_probability_sentiment
 
 
 def test_always_buy_rising_price_returns_price_gain():
-    # Entra en 100 y se mantiene: 1.1 * 1.1 - 1 = 21%
+    # Entra en 100 y se mantiene: 1.1 * 1.1 - 1 = 21%.
+    # same_close: legacy semantics for metric math (compounding del capital).
     prices = pd.Series([100.0, 110.0, 121.0])
     probs = pd.Series([1.0, 1.0, 1.0])
-    result = run_backtest(prices, probs, initial_capital=10_000.0)
+    result = run_backtest(prices, probs, initial_capital=10_000.0, execution="same_close")
     assert result.total_return == pytest.approx(0.21)
     assert result.final_equity == pytest.approx(12_100.0)
     assert result.n_trades == 1
 
 
 def test_always_buy_matches_buy_and_hold():
+    # same_close: legacy semantics for metric math. Con T+1 la estrategia
+    # entra un día tarde y ya no replica buy&hold (eso lo cubre
+    # test_backtest_t1_execution.py).
     prices = pd.Series([100.0, 110.0, 121.0])
     probs = pd.Series([1.0, 1.0, 1.0])
-    result = run_backtest(prices, probs)
+    result = run_backtest(prices, probs, execution="same_close")
     assert result.total_return == pytest.approx(result.buy_hold_return)
     pd.testing.assert_series_equal(result.equity, result.buy_hold_equity)
 
@@ -36,24 +40,27 @@ def test_constant_price_zero_metrics():
 
 
 def test_sell_signal_exits_before_drop():
-    # Entra en 100, la SELL del día 2 cierra en 120; el día 3 cae a 60
-    # pero ya estamos en cash. +20% de la estrategia vs -40% de buy&hold.
-    prices = pd.Series([100.0, 120.0, 60.0])
-    probs = pd.Series([0.9, 0.1, 0.1])
-    result = run_backtest(prices, probs)
-    assert result.total_return == pytest.approx(0.20)
+    # T+1: el BUY del día 0 entra en el día 1 (110). La SELL del cierre 120
+    # (día 2) se ejecuta en el día 3 a la apertura 120, antes de que el cierre
+    # caiga a 60. Estrategia +9.09% (120/110) vs -40% de buy&hold.
+    prices = pd.Series([100.0, 110.0, 120.0, 60.0])
+    opens = pd.Series([100.0, 110.0, 120.0, 120.0])
+    probs = pd.Series([0.9, 0.9, 0.1, 0.5])
+    result = run_backtest(prices, probs, opens=opens)
+    assert result.total_return == pytest.approx(120.0 / 110.0 - 1.0)
     assert result.buy_hold_return == pytest.approx(-0.40)
     assert result.n_trades == 1
 
 
 def test_hold_keeps_position_without_reentry():
-    # HOLD en el día 2 mantiene la posición desde 100; el BUY del día 3
-    # no re-entra (ya estamos en largo) → 21% con una sola operación.
+    # T+1: el BUY del día 0 entra en el día 1 al cierre 110; el HOLD del día 1
+    # mantiene la posición y el BUY del día 2 no re-entra (ya estamos en largo)
+    # → 121/110 - 1 = 10% con una sola operación.
     prices = pd.Series([100.0, 110.0, 121.0])
     probs = pd.Series([0.9, 0.5, 0.9])
     result = run_backtest(prices, probs, threshold=0.6)
     assert result.n_trades == 1
-    assert result.total_return == pytest.approx(0.21)
+    assert result.total_return == pytest.approx(0.10)
 
 
 def test_win_rate_fraction_of_signal_days_that_rose():
@@ -65,18 +72,20 @@ def test_win_rate_fraction_of_signal_days_that_rose():
 
 
 def test_max_drawdown_propagated():
-    # Equity [10000, 9000, 8000] → 8000/10000 - 1 = -20%
+    # Equity [10000, 9000, 8000] → 8000/10000 - 1 = -20%.
+    # same_close: legacy semantics for metric math.
     prices = pd.Series([100.0, 90.0, 80.0])
     probs = pd.Series([1.0, 1.0, 1.0])
-    result = run_backtest(prices, probs)
+    result = run_backtest(prices, probs, execution="same_close")
     assert result.max_drawdown == pytest.approx(-0.20)
 
 
 def test_cagr_one_year_equals_total_return():
     # 253 precios = 252 días de trading → exponente 252/252 = 1 → CAGR = retorno total = 10%
+    # same_close: legacy semantics for metric math.
     prices = pd.Series(np.linspace(100.0, 110.0, 253))
     probs = pd.Series([1.0] * 253)
-    result = run_backtest(prices, probs)
+    result = run_backtest(prices, probs, execution="same_close")
     assert result.total_return == pytest.approx(0.10)
     assert result.cagr == pytest.approx(0.10)
 
@@ -85,9 +94,10 @@ def test_sharpe_hand_computed():
     # Equity [10000, 11000, 10500, 11500] → retornos [0.1, -0.0454545, 0.0952381]
     # mean = 0.0499279, std(ddof=1) = 0.0826379
     # sharpe = 0.0499279 / 0.0826379 * √252 ≈ 9.591
+    # same_close: legacy semantics for metric math.
     prices = pd.Series([100.0, 110.0, 105.0, 115.0])
     probs = pd.Series([1.0, 1.0, 1.0, 1.0])
-    result = run_backtest(prices, probs)
+    result = run_backtest(prices, probs, execution="same_close")
     assert result.sharpe == pytest.approx(9.591, abs=1e-2)
 
 
@@ -105,9 +115,10 @@ def test_costs_reduce_final_return():
 def test_cost_applied_on_buy_and_sell():
     # Compra en 100 (paga 0.1% comisión + 0.1% slippage) y vende en 110
     # (cobra 0.998 del equity): cash = 10000 * 110/100.2 * 0.998.
+    # same_close: legacy semantics for metric math (coste en compra y venta).
     prices = pd.Series([100.0, 110.0])
     probs = pd.Series([0.9, 0.1])
-    result = run_backtest(prices, probs, cost_per_trade=0.001, slippage=0.001)
+    result = run_backtest(prices, probs, cost_per_trade=0.001, slippage=0.001, execution="same_close")
     expected = 10_000.0 * (110.0 / 100.2) * 0.998
     assert result.final_equity == pytest.approx(expected)
     assert result.n_trades == 1
@@ -152,6 +163,7 @@ def test_run_backtest_accepts_custom_signal_fn():
     assert result.total_return == pytest.approx(0.0)
     assert result.n_trades == 0
 
+    # T+1: el BUY del día 0 se ejecuta en el día 1 al cierre 110 → 10%.
     result_buy = run_backtest(prices, probs, signal_fn=lambda i, p, t: Signal.BUY)
-    assert result_buy.total_return == pytest.approx(0.21)
+    assert result_buy.total_return == pytest.approx(0.10)
     assert result_buy.n_trades == 1
