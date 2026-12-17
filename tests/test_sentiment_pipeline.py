@@ -198,6 +198,34 @@ def test_normalize_no_weekend_news_date_over_weekend_span():
     }
 
 
+def test_normalize_post_close_before_holiday_skips_holiday():
+    # Independencia de EE. UU. 2024: jueves 4 de julio (NYSE cerrado).
+    # El post-close del miércoles 3 debe caer en el viernes 5, no en el festivo
+    # (antes, con BDay, se quedaba en el jueves 4).
+    out = _normalize_fechas(
+        [
+            "2024-07-03 22:00:00+00:00",  # mié 18:00 ET post-close -> vie 5
+            "2024-07-04 15:00:00+00:00",  # jue 11:00 ET, festivo -> vie 5
+            "2024-07-04 22:00:00+00:00",  # jue post-close en festivo -> vie 5
+            "2024-07-05 14:00:00+00:00",  # vie 10:00 ET pre-close -> vie 5
+        ]
+    )
+    assert list(out["news_date"]) == [pd.Timestamp("2024-07-05")] * 4
+
+
+def test_normalize_good_friday_and_weekend_roll_to_monday():
+    # Viernes Santo 2024 = 29-mar (NYSE cerrado): el post-close del jueves 28,
+    # la noticia del propio viernes festivo y la del sábado caen en el lunes 1.
+    out = _normalize_fechas(
+        [
+            "2024-03-28 22:00:00+00:00",  # jue 18:00 ET post-close
+            "2024-03-29 15:00:00+00:00",  # vie 11:00 ET, festivo
+            "2024-03-30 15:00:00+00:00",  # sáb 11:00 ET
+        ]
+    )
+    assert list(out["news_date"]) == [pd.Timestamp("2024-04-01")] * 3
+
+
 # --- Bug B2: el `cuerpo` RSS de Google News es HTML de anchors; VADER/LM no
 # deben puntuar el markup, solo el texto visible (título + cuerpo limpio). ---
 

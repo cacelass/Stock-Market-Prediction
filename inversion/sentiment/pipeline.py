@@ -37,7 +37,7 @@ from __future__ import annotations
 
 import argparse
 import logging
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Optional
@@ -46,6 +46,7 @@ import numpy as np
 import pandas as pd
 
 from inversion.utils import paths
+from inversion.utils.market_calendar import is_trading_day, next_trading_day
 
 logger = logging.getLogger(__name__)
 
@@ -136,6 +137,20 @@ def strip_html(text: object) -> str:
     return " ".join("".join(parser.parts).replace("\xa0", " ").split())
 
 
+def _effective_trading_date(day: Optional[date], post_close: bool) -> Optional[date]:
+    """Día de trading al que se imputa una noticia (None si la fecha es NaT).
+
+    Post-cierre -> siguiente día de trading. Sábado/domingo/festivo (a
+    cualquier hora) -> siguiente día de trading. Día de trading pre-cierre ->
+    el mismo día.
+    """
+    if day is None or pd.isna(day):
+        return None
+    if post_close or not is_trading_day(day):
+        return next_trading_day(day)
+    return day
+
+
 def normalize_news_timestamps(
     df: pd.DataFrame,
     date_col: str = "fecha",
@@ -148,20 +163,22 @@ def normalize_news_timestamps(
     - Parsea la fecha como UTC (si viene naive, se asume UTC).
     - Convierte a `market_tz`.
     - Si la hora es >= cierre del mercado, la noticia se desplaza al siguiente
-      día HÁBIL (`pd.tseries.offsets.BDay`), no +1 día natural: una noticia de
-      viernes por la tarde cuenta para el lunes, nunca para el sábado.
-    - Las noticias de sábado/domingo (antes o después del cierre) se ruedan
-      al lunes, de modo que `news_date` nunca cae en fin de semana y sí puede
-      unirse a un calendario de trading Lun–Vie.
+      día de TRADING del calendario NYSE (`inversion.utils.market_calendar`),
+      no +1 día natural: una noticia de viernes por la tarde cuenta para el
+      lunes, nunca para el sábado, y la víspera de un festivo salta el festivo.
+    - Las noticias de sábado/domingo o de un festivo (antes o después del
+      cierre) se ruedan al siguiente día de trading, de modo que `news_date`
+      nunca cae en fin de semana ni en festivo y sí puede unirse a un
+      calendario de trading NYSE.
     - Devuelve columna `news_date` (datetime64[ns] normalizada a medianoche,
       naive, representando el día de trading) y conserva la original.
 
     Esto evita leakage: una noticia publicada tras el cierre no puede influir
     en la predicción de ese mismo día.
 
-    Aproximación: `BDay` ignora festivos de la Bolsa (el repo no tiene un
-    calendario NYSE); si un festivo cae entre semana podría colarse como
-    día de trading. La dirección anti-leakage no se ve afectada.
+    Aproximación: el calendario NYSE es rule-based y no modela cierres
+    extraordinarios ni medias sesiones (ver `market_calendar`); la dirección
+    anti-leakage no se ve afectada.
     """
     out = df.copy()
     if date_col not in out.columns:
@@ -179,14 +196,13 @@ def normalize_news_timestamps(
     local_minutes = local.dt.hour * 60 + local.dt.minute
     after_close = local_minutes >= close_minutes
 
-    # Fecha de trading efectiva en la zona del mercado (naive, medianoche).
-    effective = pd.to_datetime(local.dt.date)
-    # Post-cierre -> siguiente día HÁBIL (BDay), no +1 día natural: la noticia
-    # de un viernes noche cuenta para el lunes, nunca para el sábado (bug B1:
-    # las fechas de fin de semana quedaban huérfanas al unirse a los precios).
-    shifted = effective.where(~after_close, effective + pd.tseries.offsets.BDay(1))
-    # Rueda fin de semana al lunes (BDay(0) = rollforward); día laborable no cambia.
-    out["news_date"] = shifted + pd.tseries.offsets.BDay(0)
+    # Fecha de trading efectiva (naive, medianoche) según el calendario NYSE:
+    # post-cierre -> siguiente día de trading; fin de semana/festivo -> siguiente
+    # día de trading. No +1 día natural: la noticia de un viernes noche cuenta
+    # para el lunes, nunca para el sábado (bug B1: las fechas de fin de semana
+    # quedaban huérfanas al unirse a los precios), y la víspera de un festivo
+    # salta el festivo en vez de caer en él.
+    out["news_date"] = pd.to_datetime([_effective_trading_date(day, bool(post_close)) for day, post_close in zip(local.dt.date, after_close)])
     # Mantener la fecha original parseada (UTC) para trazabilidad.
     out["news_ts_utc"] = ts
     return out
