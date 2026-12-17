@@ -44,6 +44,7 @@ from __future__ import annotations
 
 import numpy as np
 from numpy.typing import ArrayLike
+from typing import cast
 
 __all__ = ["variance_score", "apply_variance_gate"]
 
@@ -90,7 +91,7 @@ def variance_score(lp: ArrayLike, dp: ArrayLike) -> float | np.ndarray:
                 f"variance_score: columnas (home, draw, away) esperadas "
                 f"(got shape={lp.shape})"
             )
-        return np.std(lp - dp, axis=1)
+        return cast(np.ndarray, np.std(lp - dp, axis=1))
     raise ValueError(
         f"variance_score: entrada 1-D o 2-D esperada (got ndim={lp.ndim})"
     )

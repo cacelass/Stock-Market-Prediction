@@ -197,7 +197,7 @@ class ConvergenceMonitor:
             "best": self.best(),
             "marginal": round(self.marginal_improvement(window), 8),
             "std": round(self.improvement_std(window), 8),
-            "se": round(standard_error(vals[-max(2, window):]), 8),
+            "se": round(standard_error(vals[-max(2, window):].tolist()), 8),
             "mde": round(
                 float(tol) if tol > 0 else minimum_detectable_effect(
                     float(np.std(vals[-max(2, window):], ddof=1) if len(vals) > 1 else 0.0),

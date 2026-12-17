@@ -50,7 +50,7 @@ import numpy as np
 import pandas as pd
 
 from inversion.utils.paths import REPORTS_DIR
-
+from typing import Any
 logger = logging.getLogger(__name__)
 
 ODDS_HISTORY_DIR: Path = REPORTS_DIR / "odds_history"
@@ -108,7 +108,7 @@ def load_odds_history(history_dir: Path | None = None) -> pd.DataFrame:
     if not root.exists():
         return pd.DataFrame(columns=RAW_COLUMNS)
 
-    records: list[dict] = []
+    records: list[dict[str, Any]] = []
     for path in sorted(root.glob("*.jsonl")):
         league = path.stem
         try:
@@ -187,7 +187,7 @@ def _sharp_best_gap(sharp_last: float, best_last: float) -> float:
     return float(1.0 / sharp_last - 1.0 / best_last)
 
 
-def _group_features(g: pd.DataFrame) -> dict:
+def _group_features(g: pd.DataFrame) -> dict[str, Any]:
     """Agrega un partido (grupo de snapshots) a una fila de features."""
     g = g.sort_values("captured_at")
     n = len(g)
@@ -210,7 +210,7 @@ def _group_features(g: pd.DataFrame) -> dict:
     best_d_last = float(best_d[-1]) if n else np.nan
     best_a_last = float(best_a[-1]) if n else np.nan
 
-    def _to_float(v) -> float:
+    def _to_float(v: Any) -> float:
         try:
             return float(v)
         except (TypeError, ValueError):
@@ -274,7 +274,7 @@ def compute_odds_microstructure(hist: pd.DataFrame) -> pd.DataFrame:
     if df.empty:
         return pd.DataFrame(columns=out_cols)
 
-    records: list[dict] = []
+    records: list[dict[str, Any]] = []
     for match_key, g in df.groupby("match_key", sort=False):
         g = g.sort_values("captured_at")
         row = {

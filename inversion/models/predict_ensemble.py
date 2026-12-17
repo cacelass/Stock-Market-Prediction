@@ -18,7 +18,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import joblib
 import numpy as np
@@ -87,7 +87,7 @@ def predict_ensemble(
     }
 
     # Load requested models (skip if missing)
-    loaded: Dict[str, object] = {}
+    loaded: Dict[str, Any] = {}
     for name in models:
         mpath = model_paths.get(name)
         if mpath is None or not mpath.exists():

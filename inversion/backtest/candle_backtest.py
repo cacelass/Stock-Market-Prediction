@@ -22,8 +22,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import Literal
-
+from typing import Literal, Any
 import pandas as pd
 
 
@@ -45,7 +44,7 @@ class Candle:
     close: float
 
     @classmethod
-    def from_row(cls, row) -> "Candle":
+    def from_row(cls, row: pd.Series | dict[str, Any]) -> "Candle":
         return cls(
             open=float(row["open"]),
             high=float(row["high"]),
@@ -88,7 +87,7 @@ def gap_exit(c: Candle, side: int, sl: float, tp: float) -> float | None:
 
 
 def resolve_exit(
-    candle: Candle | dict,
+    candle: Candle | dict[str, Any],
     side: int,
     sl: float,
     tp: float,
@@ -130,7 +129,7 @@ def simulate_trades(
     candles: pd.DataFrame,
     entries: list[tuple[int, int, float, float]],
     policy: AmbiguityPolicy | str = AmbiguityPolicy.conservative,
-) -> list[dict]:
+) -> list[dict[str, Any]]:
     """Simula una lista de operaciones sobre un DataFrame OHLC.
 
     Args:
@@ -144,7 +143,7 @@ def simulate_trades(
     Devuelve una lista de dicts con keys: entry_idx, exit_idx, side, sl, tp,
     exit_price, pnl_sign (None si no cerró).
     """
-    results: list[dict] = []
+    results: list[dict[str, Any]] = []
     n = len(candles)
     for entry_idx, side, sl, tp in entries:
         exit_idx = None

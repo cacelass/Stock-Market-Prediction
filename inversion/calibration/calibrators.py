@@ -8,7 +8,8 @@ la calibración principal. Los meta-modelos de stacking viven en
 
 from __future__ import annotations
 from contextlib import contextmanager
-from typing import Any, Callable, Optional
+from typing import Any, Callable, Optional, cast
+from collections.abc import Iterator
 
 import logging
 from typing import Literal
@@ -178,13 +179,13 @@ def classwise_expected_calibration_error(
 
 
 def calibration_based_model_selection(
-    models: dict[str, object],
+    models: dict[str, Any],
     X_val: np.ndarray,
     y_val: np.ndarray,
     n_bins: int = 20,
     X_train: np.ndarray | None = None,
     y_train: np.ndarray | None = None,
-) -> tuple[str, dict]:
+) -> tuple[str, dict[str, Any]]:
     """
     Selección de modelo basada en calibración (Walsh & Joshi, 2024).
 
@@ -227,7 +228,7 @@ def calibration_based_model_selection(
             raise ValueError("X_train e y_train deben tener la misma longitud")
         X_eval, y_eval = X_val, y_val
 
-    results = {}
+    results: dict[str, dict[str, Any]] = {}
 
     for name, model in models.items():
         model.fit(X_train, y_train)
@@ -277,7 +278,7 @@ def calibration_based_model_selection(
 
 
 @contextmanager
-def _single_threaded_blas():
+def _single_threaded_blas() -> Iterator[None]:
     """Limita OpenMP a 1 hilo mientras se entrenan los blenders HGBC.
 
     Medido el 2026-07-14 en esta máquina (6 núcleos): un fit de
@@ -372,7 +373,7 @@ class PlattCalibrator:
             raise RuntimeError("PlattCalibrator: llamar a fit() primero.")
         p = np.clip(p_raw, 1e-6, 1 - 1e-6)
         logit = np.log(p / (1 - p)).reshape(-1, 1)
-        return self._lr.predict_proba(logit)[:, 1]
+        return cast(np.ndarray, self._lr.predict_proba(logit)[:, 1])
 
 
 class VectorScalingCalibrator:
@@ -398,7 +399,7 @@ class VectorScalingCalibrator:
         z = logp * self._a + self._b
         z = z - z.max(axis=1, keepdims=True)
         p = np.exp(z)
-        return p / p.sum(axis=1, keepdims=True)
+        return cast(np.ndarray, p / p.sum(axis=1, keepdims=True))
 
     def fit(self, probs: np.ndarray, y_true: np.ndarray) -> "VectorScalingCalibrator":
         from scipy.optimize import minimize
@@ -458,7 +459,7 @@ class IsotonicCalibrator:
     def predict(self, p_raw: np.ndarray) -> np.ndarray:
         if self._iso is None:
             raise RuntimeError("IsotonicCalibrator: llamar a fit() primero.")
-        return self._iso.predict(p_raw)
+        return cast(np.ndarray, self._iso.predict(p_raw))
 
 
 class SegmentedIsotonicCalibrator:
@@ -548,7 +549,7 @@ class SegmentedIsotonicCalibrator:
             if mask.any():
                 result[mask] = self._seg_isos[idx].predict(p_raw[mask])
 
-        return result
+        return cast(np.ndarray, result)
 
 
 class TailOnlyCalibrator:
@@ -697,8 +698,8 @@ def cross_fit_tail_calibrate(
 
 
 def resolve_tail_calibrator(
-    edge_config: dict,
-    model_meta: dict,
+    edge_config: dict[str, Any],
+    model_meta: dict[str, Any],
     sector: str,
 ) -> Optional["TailOnlyCalibrator"]:
     """Devuelve el TailOnlyCalibrator que debe usar el scan para una liga.
@@ -740,7 +741,7 @@ def calibrate(
     val_p_raw: Optional[np.ndarray] = None,
     val_y_true: Optional[np.ndarray] = None,
     segmented: bool = False,
-) -> tuple[object, dict]:
+) -> tuple[PlattCalibrator | IsotonicCalibrator | SegmentedIsotonicCalibrator, dict[str, Any]]:
     """
     Calibra probabilidades crudas del modelo.
 
@@ -754,6 +755,8 @@ def calibrate(
                    conjunto de validación tiene >= 300 muestras y se
                    observan sesgos distintos por rango de cuota.
     """
+    calibrator: PlattCalibrator | IsotonicCalibrator | SegmentedIsotonicCalibrator
+    iso: IsotonicCalibrator | SegmentedIsotonicCalibrator
     if method == "auto":
         if val_p_raw is None or val_y_true is None:
             logger.warning("'auto' sin val set — usando Platt.")
@@ -814,11 +817,11 @@ def get_calibration_curve(y_true: np.ndarray, y_prob: np.ndarray, n_bins: int = 
 
 
 def monitor_calibration_drift(
-    calibrator: object,
+    calibrator: PlattCalibrator | IsotonicCalibrator | SegmentedIsotonicCalibrator,
     y_true_new: np.ndarray,
     p_raw_new: np.ndarray,
     baseline_brier: float,
-) -> dict:
+) -> dict[str, Any]:
     """
     Detecta si la calibración se ha degradado en datos recientes.
 

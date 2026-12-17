@@ -36,7 +36,7 @@ import argparse
 import json
 import logging
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import numpy as np
 import pandas as pd
@@ -123,7 +123,7 @@ def devigged_market_probs(
 # ── 3. Modelo logístico de forma (IRLS, walk-forward por temporada) ──────────
 
 def _logit_invlink(z: np.ndarray) -> np.ndarray:
-    return 1.0 / (1.0 + np.exp(-np.clip(z, -30.0, 30.0)))
+    return cast(np.ndarray, 1.0 / (1.0 + np.exp(-np.clip(z, -30.0, 30.0))))
 
 
 def fit_logit_irls(x: np.ndarray, y: np.ndarray, max_iter: int = 30) -> np.ndarray:
@@ -297,7 +297,7 @@ def run_overreaction_report(
         return 0.0
 
     grouped = valid.groupby(bins, observed=True)
-    deciles = []
+    deciles: list[dict[str, Any]] = []
     order = sorted(grouped.groups.keys(), key=_bin_key)
     for b in order:
         g = grouped.get_group(b)

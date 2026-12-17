@@ -112,7 +112,7 @@ def _smote(
     for i, idx in enumerate(neighbors):
         n_gen = n_samples_per + (1 if i < remainder else 0)
         for _ in range(n_gen):
-            neighbor_idx = idx[rng.integers(1, len(idx))]  # skip self
+            neighbor_idx = idx[rng.integers(1, len(idx))]  # type: ignore[attr-defined]  # skip self; RandomState no tiene integers
             diff = X_minority[neighbor_idx] - X_minority[i]
             lambda_val = rng.uniform()
             synthetic.append(X_minority[i] + lambda_val * diff)
@@ -167,7 +167,7 @@ def _adasyn(
 
     synthetic = []
     for i, n in enumerate(n_per):
-        neighbor_idx = neighbors[i][rng.integers(1, len(neighbors[i]))]  # skip self
+        neighbor_idx = neighbors[i][rng.integers(1, len(neighbors[i]))]  # type: ignore[attr-defined]  # skip self; RandomState no tiene integers
         for _ in range(n):
             diff = X_minority[neighbor_idx] - X_minority[i]
             lambda_val = rng.uniform()

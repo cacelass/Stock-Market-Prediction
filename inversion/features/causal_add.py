@@ -12,7 +12,7 @@ Dependency-free (numpy/pandas/scipy).
 
 from __future__ import annotations
 
-from typing import Dict, List, Tuple
+from typing import Dict, List, Tuple, cast
 
 import numpy as np
 import pandas as pd
@@ -66,7 +66,7 @@ def _is_acyclic(adj: np.ndarray) -> bool:
                 indeg[v] -= 1
                 if indeg[v] == 0:
                     queue.append(v)
-    return cnt == n
+    return cast(bool, cnt == n)
 
 
 def enforce_acyclic(adj: np.ndarray) -> np.ndarray:
@@ -74,7 +74,7 @@ def enforce_acyclic(adj: np.ndarray) -> np.ndarray:
     A = adj.copy().astype(float)
     # order nodes by total outgoing dependence desc
     # greedily remove weakest edge involved in a cycle
-    def has_cycle(A):
+    def has_cycle(A: np.ndarray) -> bool:
         return not _is_acyclic((A != 0).astype(int))
     # collect edges
     edges = []
@@ -88,7 +88,7 @@ def enforce_acyclic(adj: np.ndarray) -> np.ndarray:
         if not has_cycle(A):
             break
         A[i, j] = 0.0
-    return (A != 0).astype(int)
+    return cast(np.ndarray, (A != 0).astype(int))
 
 
 def infer_dag(

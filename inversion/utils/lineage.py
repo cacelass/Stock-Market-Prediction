@@ -141,7 +141,7 @@ class LineageStore:
             metadata=metadata or {},
         )
 
-        def _updater(data: Any) -> dict:
+        def _updater(data: Any) -> dict[str, Any]:
             data = data if isinstance(data, dict) else {}
             artifacts = data.get("artifacts", {})
             if not isinstance(artifacts, dict):
@@ -181,7 +181,7 @@ class LineageStore:
             data_cutoff=data_cutoff,
         )
 
-        def _updater(data: Any) -> dict:
+        def _updater(data: Any) -> dict[str, Any]:
             data = data if isinstance(data, dict) else {}
             executions = data.get("executions", [])
             if not isinstance(executions, list):

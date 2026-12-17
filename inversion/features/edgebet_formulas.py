@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
-from typing import Dict, Any
+from typing import Dict, Any, cast
 
 try:
     from scipy.special import gammaln
@@ -41,10 +41,10 @@ def poisson_pmf(k: float, mu: float) -> float:
     if mu <= 0:
         return 1.0 if k == 0 else 0.0
     if HAS_SCIPY:
-        return np.exp(-mu + k * np.log(mu) - gammaln(k + 1))
+        return cast(float, np.exp(-mu + k * np.log(mu) - gammaln(k + 1)))
     else:
         # Fallback sin scipy
-        return np.exp(-mu) * (mu ** k) / np.math.factorial(int(k))
+        return cast(float, np.exp(-mu) * (mu ** k) / np.math.factorial(int(k)))
 
 
 def poisson_cdf(k: int, mu: float) -> float:
@@ -100,7 +100,7 @@ def raw_probability(
     base: float,
     features: Dict[str, float],
     weights: Dict[str, float],
-    bounds: tuple = (0.05, 0.95)
+    bounds: tuple[Any, ...] = (0.05, 0.95)
 ) -> float:
     """Cálculo de probabilidad raw (línea base + contribuciones).
 

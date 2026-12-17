@@ -17,7 +17,7 @@ import logging
 import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
-
+from typing import Any, cast
 logger = logging.getLogger(__name__)
 
 # Restricciones del portafolio
@@ -26,7 +26,7 @@ MIN_EDGE_PORTFOLIO: float = 0.02  # edge minimo para entrar (2%)
 RISK_FREE_RATE: float = 0.0  # tasa libre de riesgo
 
 
-def _portfolio_stats(weights: np.ndarray, mu: np.ndarray, cov: np.ndarray) -> tuple:
+def _portfolio_stats(weights: np.ndarray, mu: np.ndarray, cov: np.ndarray) -> tuple[Any, ...]:
     """Calcula rendimiento, volatilidad y Sharpe del portafolio."""
     ret = weights @ mu
     vol = float(np.sqrt(weights @ cov @ weights))
@@ -35,7 +35,7 @@ def _portfolio_stats(weights: np.ndarray, mu: np.ndarray, cov: np.ndarray) -> tu
 
 
 def _neg_sharpe(weights: np.ndarray, mu: np.ndarray, cov: np.ndarray) -> float:
-    return -_portfolio_stats(weights, mu, cov)[2]
+    return cast(float, -_portfolio_stats(weights, mu, cov)[2])
 
 
 def optimal_portfolio(
@@ -43,7 +43,7 @@ def optimal_portfolio(
     cov_matrix: np.ndarray,
     max_concentration: float = MAX_CONCENTRATION,
     allow_short: bool = False,
-) -> dict:
+) -> dict[str, Any]:
     """
     Calcula el portafolio óptimo que maximiza Sharpe ratio.
 
@@ -118,7 +118,7 @@ def efficient_frontier(
     cov_matrix: np.ndarray,
     n_points: int = 20,
     max_concentration: float = MAX_CONCENTRATION,
-) -> list[dict]:
+) -> list[dict[str, Any]]:
     """
     Calcula la frontera eficiente del portafolio.
 
@@ -177,13 +177,13 @@ def efficient_frontier(
 
 
 def portfolio_from_signals(
-    signals: list[dict],
+    signals: list[dict[str, Any]],
     bankroll: float = 10000.0,
     max_concentration: float = MAX_CONCENTRATION,
     std_scale: float = 1.5,
     same_sector_corr: float = 0.10,
     max_exposure_pct: float = 0.15,
-) -> dict:
+) -> dict[str, Any]:
     """
     Calcula asignación de capital basada en señales de trading.
 

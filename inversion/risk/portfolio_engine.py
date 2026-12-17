@@ -16,8 +16,7 @@ API: RiskPortfolioEngine.evaluate_position(bet) → PortfolioReport con stake y 
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
-from typing import Optional
-
+from typing import Optional, Any
 import numpy as np
 
 
@@ -184,7 +183,7 @@ class RiskPortfolioEngine:
         signals: list[PositionSignal],
         correlation_matrix: np.ndarray,
         max_joint_exposure: float = 0.15,
-    ) -> dict:
+    ) -> dict[str, Any]:
         """Calcula exposición conjunta ajustada por correlación.
 
         exposure = s^T C s  (suma ponderada de pares de stakes)

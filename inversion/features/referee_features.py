@@ -45,7 +45,7 @@ import logging
 
 import pandas as pd
 from inversion.features.league_stats import get_cached_priors
-
+from typing import Any, cast
 logger = logging.getLogger(__name__)
 
 # Parámetros
@@ -163,7 +163,7 @@ def compute_referee_stats(df: pd.DataFrame) -> pd.DataFrame:
     ref_n_list          = []
 
     # Historial acumulado por árbitro
-    ref_history: dict[str, dict] = {}
+    ref_history: dict[str, dict[str, Any]] = {}
 
     for idx, row in df.iterrows():
         ref = row.get("referee", "")
@@ -189,7 +189,7 @@ def compute_referee_stats(df: pd.DataFrame) -> pd.DataFrame:
         def shrink(personal_mean: float, prior: float) -> float:
             if n == 0:
                 return prior
-            return alpha * personal_mean + (1 - alpha) * prior
+            return cast(float, alpha * personal_mean + (1 - alpha) * prior)
 
         y_mean = shrink(hist["yellows"] / max(n, 1), _prior_y)
         r_mean = shrink(hist["reds"]    / max(n, 1), _prior_r)

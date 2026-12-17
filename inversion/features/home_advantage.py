@@ -41,8 +41,7 @@ ANTI-LEAKAGE:
 from __future__ import annotations
 
 import logging
-from typing import Optional
-
+from typing import Optional, Any
 import numpy as np
 import pandas as pd
 from inversion.features.league_stats import get_cached_priors
@@ -246,7 +245,7 @@ CAPACITY_MEAN_BY_LEAGUE: dict[str, float] = {
 
 # ── Tabla estática: distancias aproximadas entre ciudades (km) ────────────────
 # Incluye ciudades LaLiga1 + LaLiga2
-CITY_DISTANCES_KM: dict[frozenset, float] = {
+CITY_DISTANCES_KM: dict[frozenset[Any], float] = {
     # LaLiga1
     frozenset({"Barcelona", "Madrid"}):       620.0,
     frozenset({"Barcelona", "Bilbao"}):       620.0,
@@ -666,7 +665,7 @@ def add_home_advantage_features(df: pd.DataFrame) -> pd.DataFrame:
     _n = len(df)
 
     # {team: {"hg": [], "ag": [], "hx": [], "ax": [], "hp": [], "ap": []}}
-    _th: dict[str, dict[str, list]] = {}
+    _th: dict[str, dict[str, list[Any]]] = {}
 
     home_adv_goals_arr   = np.full(_n, np.nan)
     home_adv_xg_arr      = np.full(_n, np.nan)

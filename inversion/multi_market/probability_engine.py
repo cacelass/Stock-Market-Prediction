@@ -51,7 +51,7 @@ class ProbabilityEngine:
         market_type: str,
         selection: str,
         features: Dict[str, Any],
-        model=None,
+        model: Any = None,
     ) -> SelectionProbability:
         """Estima la probabilidad de una selección individual.
 

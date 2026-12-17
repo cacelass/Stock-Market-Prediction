@@ -9,13 +9,12 @@ Provides a `TSFMBaseline` forecaster with fit/predict for univariate series.
 
 from __future__ import annotations
 
-from typing import Optional
-
+from typing import Optional, Any
 import numpy as np
 import pandas as pd
 
 
-def tsfm_features(series: pd.Series, lags: tuple = (1, 7, 14, 30)) -> pd.DataFrame:
+def tsfm_features(series: pd.Series, lags: tuple[Any, ...] = (1, 7, 14, 30)) -> pd.DataFrame:
     s = series.astype(float)
     out = pd.DataFrame(index=s.index)
     for lag in lags:
@@ -52,7 +51,7 @@ class TSFMBaseline:
     def predict_series(self, series: pd.Series) -> pd.Series:
         """One-step-ahead rolling forecast for a series."""
         out = pd.Series(index=series.index, dtype=float)
-        hist = []
+        hist: list[float] = []
         for i, v in enumerate(series):
             if i == 0 or len(hist) < self.season:
                 out.iloc[i] = series.iloc[: i + 1].mean() if i >= 0 else 0.0

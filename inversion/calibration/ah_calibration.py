@@ -62,8 +62,7 @@ import json
 import logging
 import pickle
 from pathlib import Path
-from typing import Optional
-
+from typing import Optional, Any
 import numpy as np
 from numpy.typing import ArrayLike
 
@@ -146,8 +145,8 @@ class AhCalibrationModel:
         reg = 1.0 / self.reg_c  # 1/C pequeño -> poca regularización
 
         # Error cuadrático con ridge leve sobre b.
-        def loss(theta):
-            a, b = theta
+        def loss(theta: np.ndarray) -> float:
+            a, b = float(theta[0]), float(theta[1])
             pred = 1.0 / (1.0 + np.exp(-(a + b * logit)))
             return float(np.mean((pred - y) ** 2)) + reg * 0.5 * (a ** 2 + b ** 2)
 
@@ -228,14 +227,14 @@ def _model_path(sector: str, models_dir: Path | None = None) -> Path:
 
 def load_models_from_disk(
     models_dir: Path | None = None,
-) -> dict:
+) -> dict[str, Any]:
     """Carga todos los modelos AH guardados; ligas sin modelo -> None.
 
     Devuelve un dict `{sector: AhCalibrationModel | None}`. Un modelo
     inexistente o no ajustado se representa como None (fallback).
     """
     models_dir = models_dir or MODELS_DIR
-    models: dict = {}
+    models: dict[str, Any] = {}
     for sector in AH_LEAGUES:
         path = _model_path(sector, models_dir)
         try:
@@ -243,7 +242,7 @@ def load_models_from_disk(
         except (FileNotFoundError, EOFError, pickle.UnpicklingError, AttributeError):
             model = None
         else:
-            if not model.is_fitted:
+            if model is None or not model.is_fitted:
                 model = None
         models[sector] = model
     return models
@@ -289,7 +288,7 @@ def calibrate_ah_probability(
     return float(out[0]) if scalar else out
 
 
-def _get_flag(edge_config: dict, sector: str = "") -> bool:
+def _get_flag(edge_config: dict[str, Any], sector: str = "") -> bool:
     """Lee `ah_calibration_enabled` de _betting_params.
 
     Soporta flag global y por liga:
@@ -315,7 +314,7 @@ def fit_ah_calibration_models(
     reports_dir: Path | None = None,
     models_dir: Path | None = None,
     ev_threshold: float = 0.15,
-) -> dict:
+) -> dict[str, Any]:
     """Entrena y guarda un AhCalibrationModel por liga usando las señales OOF.
 
     Las señales se regeneran con `eval_ah_calibration.build_ah_signals` (el
@@ -327,7 +326,7 @@ def fit_ah_calibration_models(
     models_dir = models_dir or MODELS_DIR
     from inversion.backtest.eval_ah_calibration import build_ah_signals
     sectors = list(sectors or [])
-    summary: dict = {}
+    summary: dict[str, Any] = {}
     for lg in sectors:
         oof_path = reports_dir / f"oof_preds_{lg}.parquet"
         m_path = reports_dir.parent / "data" / "processed" / f"matches_{lg}.parquet"

@@ -108,6 +108,7 @@ def roi_favorite(
     if probs_home is None:
         probs_home, probs_draw, probs_away = normalized_probs(odds_home, odds_draw, odds_away)
 
+    assert probs_draw is not None and probs_away is not None
     probs = np.column_stack([probs_home, probs_draw, probs_away])
     odds = np.column_stack([odds_home, odds_draw, odds_away])
 
@@ -147,6 +148,7 @@ def roi_longshot(
     if probs_home is None:
         probs_home, probs_draw, probs_away = normalized_probs(odds_home, odds_draw, odds_away)
 
+    assert probs_draw is not None and probs_away is not None
     probs = np.column_stack([probs_home, probs_draw, probs_away])
     odds = np.column_stack([odds_home, odds_draw, odds_away])
 
@@ -311,7 +313,8 @@ def _simulate_roi_fav(
 
     # ROI por simulación: media de (won * (odds-1) + (1-won)*(-1))
     sim_profits = np.where(sim_won, odds_fav[np.newaxis, :] - 1.0, -1.0)
-    return sim_profits.mean(axis=1)
+    out: np.ndarray = sim_profits.mean(axis=1)
+    return out
 
 
 def _simulate_gamma(
@@ -534,7 +537,7 @@ def _group_flb_stats(
 
 def _get_odds_columns(
     df: pd.DataFrame, odds_source: str
-) -> tuple[str, str, str, str]:
+) -> tuple[str, str, str]:
     """
     Resuelve columnas de cuotas y prepara DataFrame.
 

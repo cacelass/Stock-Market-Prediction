@@ -6,7 +6,7 @@ Adaptado de edgebet para trading/inversión.
 from __future__ import annotations
 import numpy as np
 import pandas as pd
-
+from typing import Any
 
 def add_momentum_features(df: pd.DataFrame) -> pd.DataFrame:
     """
@@ -40,7 +40,7 @@ def add_momentum_features(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def compute_momentum_score(df: pd.DataFrame, weights: dict = None) -> pd.Series:
+def compute_momentum_score(df: pd.DataFrame, weights: dict[str, Any] | None = None) -> pd.Series:
     """
     Calcula un score de momentum combinado.
 

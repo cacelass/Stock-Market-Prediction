@@ -16,7 +16,7 @@ import math
 from itertools import combinations
 
 import numpy as np
-
+from typing import Any
 __all__ = ["deflated_sharpe_ratio", "probability_backtest_overfitting"]
 
 
@@ -31,7 +31,7 @@ def deflated_sharpe_ratio(
     n_trials: int,
     *,
     benchmark_sr: float = 0.0,
-) -> dict:
+) -> dict[str, Any]:
     """Sharpe deflactado por múltiples pruebas.
 
     ``returns`` es la serie de retornos por periodo de la estrategia elegida.
@@ -80,7 +80,7 @@ def probability_backtest_overfitting(
     returns: np.ndarray,
     *,
     n_splits: int = 8,
-) -> dict:
+) -> dict[str, Any]:
     """PBO por CSCV.
 
     ``returns`` es (T, N): retornos por periodo de N configuraciones. Se parte

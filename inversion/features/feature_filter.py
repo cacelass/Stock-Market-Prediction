@@ -21,8 +21,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Optional
-
+from typing import Optional, Any, cast
 ROOT = Path(__file__).resolve().parents[2]
 REPORTS_DIR = ROOT / "reports"
 
@@ -45,7 +44,7 @@ def get_useful_features(league: str = "laliga2") -> list[str]:
             sel = json.loads(sel_path.read_text())
             useful = sel.get("useful_features", [])
             _USEFUL_CACHE[league] = useful
-            return useful
+            return cast(list[str], useful)
         except Exception:
             pass
 
@@ -59,7 +58,7 @@ def get_noise_features(league: str = "laliga2") -> list[str]:
     if sel_path.exists():
         try:
             sel = json.loads(sel_path.read_text())
-            return sel.get("noise_features", [])
+            return cast(list[str], sel.get("noise_features", []))
         except Exception:
             pass
     return []
@@ -83,7 +82,7 @@ def filter_features(df, useful_features: Optional[list[str]] = None, league: str
     return df[cols_to_keep]
 
 
-def get_feature_reduction_stats(league: str = "laliga2") -> dict:
+def get_feature_reduction_stats(league: str = "laliga2") -> dict[str, Any]:
     """Devuelve estadísticas de reducción de features."""
     sel_path = REPORTS_DIR / f"feature_selection_{league}.json"
     if sel_path.exists():

@@ -78,7 +78,7 @@ class ObservabilityHub:
         self._metrics: list[Metric] = []
         self._traces: list[Trace] = []
 
-    def log(self, message: str, level: str = "info", correlation_id: str = "", component: str = "", **metadata) -> StructuredLog:
+    def log(self, message: str, level: str = "info", correlation_id: str = "", component: str = "", **metadata: Any) -> StructuredLog:
         entry = StructuredLog(
             level=level,
             message=message,
@@ -89,12 +89,12 @@ class ObservabilityHub:
         self._logs.append(entry)
         return entry
 
-    def metric(self, name: str, value: float, labels: dict | None = None, correlation_id: str = "") -> Metric:
+    def metric(self, name: str, value: float, labels: dict[str, Any] | None = None, correlation_id: str = "") -> Metric:
         m = Metric(name=name, value=value, labels=labels or {}, correlation_id=correlation_id)
         self._metrics.append(m)
         return m
 
-    def trace(self, operation: str, correlation_id: str = "", parent_span_id: str = "", **metadata) -> Trace:
+    def trace(self, operation: str, correlation_id: str = "", parent_span_id: str = "", **metadata: Any) -> Trace:
         t = Trace(operation=operation, correlation_id=correlation_id, parent_span_id=parent_span_id, metadata=metadata)
         self._traces.append(t)
         return t

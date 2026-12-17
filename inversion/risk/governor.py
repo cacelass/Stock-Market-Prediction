@@ -23,7 +23,7 @@ import json
 import os
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import numpy as np
 
@@ -86,7 +86,7 @@ class RiskGovernor:
 
     def _load(self) -> dict[str, Any]:
         try:
-            return json.loads(self.state_path.read_text(encoding="utf-8"))
+            return cast(dict[str, Any], json.loads(self.state_path.read_text(encoding="utf-8")))
         except Exception:
             return {"sectors": {}}
 
@@ -97,11 +97,12 @@ class RiskGovernor:
         tmp.replace(self.state_path)
 
     def _sector_state(self, sector: str) -> dict[str, Any]:
-        sectors = self._state.setdefault("sectors", {})
-        return sectors.setdefault(
+        sectors: dict[str, Any] = self._state.setdefault("sectors", {})
+        state: dict[str, Any] = sectors.setdefault(
             sector,
             {"pause": 0, "half": 0, "last_event": None, "manual_reset_at": None},
         )
+        return state
 
     def state(self, sector: str) -> dict[str, Any]:
         return dict(self._sector_state(sector))
@@ -174,7 +175,7 @@ class RiskGovernor:
                     st["last_event"] = "risk_of_ruin"
         if len(brier_series) >= CP_BASELINE:
             alarms = cusum_change_points(
-                brier_series, baseline_size=CP_BASELINE,
+                np.asarray(brier_series), baseline_size=CP_BASELINE,
                 drift=CP_DRIFT, threshold=CP_THRESHOLD, cooldown=10,
             )
             recent = [a for a in alarms if a.index >= len(brier_series) - CP_RECENT]
@@ -195,7 +196,7 @@ class RiskGovernor:
         )
 
 
-def _load_sector_history(sector: str) -> dict[str, list]:
+def _load_sector_history(sector: str) -> dict[str, list[Any]]:
     """Últimas apuestas liquidadas de una liga para alimentar al gobernador."""
     import pandas as pd
 
@@ -216,10 +217,10 @@ def _load_sector_history(sector: str) -> dict[str, list]:
 
 
 def apply_governor_to_signals(
-    signals: list[dict],
+    signals: list[dict[str, Any]],
     *,
     state_path: str | Path | None = None,
-) -> list[dict]:
+) -> list[dict[str, Any]]:
     """Aplica el gobernador a las señales del scan si el flag está activo.
 
     No-op salvo `EDGEBET_RISK_GOVERNOR=1`. Agrupa por liga, evalúa una vez por
@@ -228,7 +229,7 @@ def apply_governor_to_signals(
     if os.environ.get("EDGEBET_RISK_GOVERNOR") != "1":
         return signals
     governor = RiskGovernor(state_path)
-    by_sector: dict[str, list[dict]] = {}
+    by_sector: dict[str, list[dict[str, Any]]] = {}
     for s in signals:
         by_sector.setdefault(str(s.get("sector", "laliga")), []).append(s)
     for sector, group in by_sector.items():

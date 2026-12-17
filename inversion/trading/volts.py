@@ -69,7 +69,7 @@ def granger_causality(
     Y = df["y"].values
     # restricted: lags of y only
     # unrestricted: lags of y + lags of x
-    def make_lags(series, L):
+    def make_lags(series: np.ndarray, L: int) -> np.ndarray:
         out = np.zeros((n - L, L))
         for lag in range(1, L + 1):
             out[:, lag - 1] = series[L - lag : n - lag]

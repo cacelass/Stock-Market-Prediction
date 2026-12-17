@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import numpy as np
 import pandas as pd
@@ -32,7 +32,7 @@ class CalibratedEnsemble:
 
     def __init__(
         self,
-        base_models: dict | None = None,
+        base_models: dict[str, Any] | None = None,
         meta_model: str = "logistic",
         calibration_method: str = "isotonic",
         alpha: float = 0.1,
@@ -56,7 +56,7 @@ class CalibratedEnsemble:
             probs = config["model"].predict_proba(X)
             weight = config["weight"]
             preds.append(probs * weight)
-        return np.sum(preds, axis=0) / np.sum([c["weight"] for c in self.base_models.values()])
+        return cast(np.ndarray, np.sum(preds, axis=0) / np.sum([c["weight"] for c in self.base_models.values()]))
 
     def fit(self, X: np.ndarray, y: np.ndarray) -> "CalibratedEnsemble":
         """Train ensemble with calibration."""
@@ -101,7 +101,7 @@ class CalibratedEnsemble:
             for name, config in self.base_models.items()
         }
 
-    def predict_with_uncertainty(self, X: np.ndarray) -> tuple:
+    def predict_with_uncertainty(self, X: np.ndarray) -> tuple[Any, ...]:
         """Predict with uncertainty measurement."""
         base_preds = self._get_base_predictions_per_model(X)
         weights = np.array([c["weight"] for c in self.base_models.values()])
@@ -133,16 +133,16 @@ class CalibratedEnsemble:
 
         return predictions, probs, confidence, base_preds
 
-    def conformal_prediction(self, X: np.ndarray) -> tuple:
+    def conformal_prediction(self, X: np.ndarray) -> tuple[Any, ...]:
         """Conformal prediction with valid confidence sets."""
         predictions, probs, confidence, base_preds = self.predict_with_uncertainty(X)
         scores = 1 - np.max(probs, axis=1)
         p_values = np.exp(-scores * 5)
         return predictions, probs, confidence, p_values
 
-    def get_model_size(self) -> dict:
+    def get_model_size(self) -> dict[str, Any]:
         """Get model sizes for Raspberry Pi deployment."""
-        sizes = {}
+        sizes: dict[str, float | str] = {}
         for name, config in self.base_models.items():
             if hasattr(config["model"], "get_booster"):
                 import io
@@ -162,7 +162,7 @@ class UncertaintyAnalyzer:
     def __init__(self, ensemble: CalibratedEnsemble) -> None:
         self.ensemble = ensemble
 
-    def analyze(self, X: np.ndarray, y: np.ndarray) -> dict:
+    def analyze(self, X: np.ndarray, y: np.ndarray) -> dict[str, Any]:
         """Comprehensive uncertainty analysis."""
         predictions, probs, confidence, base_preds = self.ensemble.predict_with_uncertainty(X)
         predictions = predictions.flatten()  # Ensure 1D
@@ -200,7 +200,7 @@ class UncertaintyAnalyzer:
             "disagreement": disagreement.tolist(),
         }
 
-    def _calibration_curve(self, y: np.ndarray, probs: np.ndarray) -> tuple:
+    def _calibration_curve(self, y: np.ndarray, probs: np.ndarray) -> tuple[Any, ...]:
         """Simple calibration curve computation."""
         bin_size = 0.1
         bins = np.arange(0, 1.01, bin_size)
@@ -243,7 +243,7 @@ class KellyCriterion:
         self,
         probabilities: np.ndarray,
         odds: np.ndarray,
-    ) -> list:
+    ) -> list[Any]:
         """Find profitable opportunities using Kelly criterion."""
         opportunities = []
         # Ensure probabilities is 2D: (n_samples, n_classes)

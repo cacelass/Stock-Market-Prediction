@@ -5,7 +5,7 @@ Feature implementation functions — extraído de build_features.py.
 """
 from __future__ import annotations
 import logging
-from typing import Optional
+from typing import Optional, Any
 import numpy as np
 import pandas as pd
 
@@ -39,7 +39,7 @@ H2H_LOOKBACK     = 6
 
 # Rivalidades conocidas LaLiga + LaLiga2 — para f_is_derby
 # Formato: frozenset de los dos nombres normalizados según el parquet
-_KNOWN_DERBIS: set[frozenset] = {
+_KNOWN_DERBIS: set[frozenset[Any]] = {
     # LaLiga
     frozenset({"Real Madrid",  "Barcelona"}),     # El Clásico
     frozenset({"Real Madrid",  "Ath Madrid"}),    # Derby Madrileño
@@ -366,7 +366,7 @@ def add_elo_ratings(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy().sort_values("date").reset_index(drop=True)
     # ratings[liga][equipo] = elo
     ratings: dict[str, dict[str, float]] = {}
-    season_prev: dict[str, str] = {}
+    season_prev: dict[str, str | None] = {}
     elo_h, elo_a = [], []
 
     # Reescrito v0.5.8: arrays numpy directos en lugar de iterrows (~3x más rápido)
@@ -441,7 +441,7 @@ def add_fatigue_features(df: pd.DataFrame) -> pd.DataFrame:
     window_ns = FATIGUE_DAYS * 86_400 * 10**9
 
     # {team: list de timestamps en ns}
-    hist_ns: dict[str, list] = {}
+    hist_ns: dict[str, list[Any]] = {}
 
     gh  = np.zeros(n, dtype=np.int16)
     ga  = np.zeros(n, dtype=np.int16)
@@ -474,7 +474,7 @@ def add_fatigue_features(df: pd.DataFrame) -> pd.DataFrame:
     window_7d_ns = 7 * 86_400 * 10**9
     gh7 = np.zeros(n, dtype=np.int16)
     ga7 = np.zeros(n, dtype=np.int16)
-    hist7_ns: dict[str, list] = {}
+    hist7_ns: dict[str, list[Any]] = {}
 
     for i in range(n):
         d = dates_ns[i]
@@ -503,8 +503,8 @@ def add_fatigue_features(df: pd.DataFrame) -> pd.DataFrame:
     window_30d_ns = 30 * 86_400 * 10**9
     gl30 = np.zeros(n, dtype=np.int16)
     ga30 = np.zeros(n, dtype=np.int16)
-    hist30_ns: dict[str, list] = {}
-    hist30a_ns: dict[str, list] = {}
+    hist30_ns: dict[str, list[Any]] = {}
+    hist30a_ns: dict[str, list[Any]] = {}
 
     for i in range(n):
         d = dates_ns[i]
@@ -578,7 +578,7 @@ def add_h2h_features(df: pd.DataFrame) -> pd.DataFrame:
     ga_arr   = df["goals_away"].to_numpy(dtype=float, na_value=np.nan)
 
     # Índice por par canónico: (min(h,a), max(h,a)) → lista de índices anteriores
-    pair_idx: dict[tuple, list[int]] = defaultdict(list)
+    pair_idx: dict[tuple[Any, ...], list[int]] = defaultdict(list)
 
     for i in range(n):
         h, a = home_arr[i], away_arr[i]
@@ -810,7 +810,7 @@ def add_context_features(df: pd.DataFrame) -> pd.DataFrame:
 
 def _group_rolling_flat(
     df_sorted: "pd.DataFrame",
-    group_cols: list,
+    group_cols: list[Any],
     val_col: str,
     window: int,
     min_periods: int,
@@ -862,7 +862,8 @@ def _group_rolling_flat(
     else:
         rolled = s.rolling(window, min_periods=min_periods).sum().values
 
-    return rolled[exp_idx]
+    rolled_arr: np.ndarray = np.asarray(rolled)
+    return rolled_arr[exp_idx]
 
 
 def add_regression_features(df: pd.DataFrame) -> pd.DataFrame:

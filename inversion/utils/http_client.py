@@ -39,7 +39,7 @@ import time
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any, Mapping, cast
 from urllib.parse import urlparse
 
 import requests
@@ -188,7 +188,7 @@ def _cache_path(url: str, params: Mapping[str, Any] | None) -> Path:
 
 def _read_cache(path: Path) -> dict[str, Any] | None:
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        return cast(dict[str, Any] | None, json.loads(path.read_text(encoding="utf-8")))
     except (OSError, ValueError):
         return None
 
@@ -341,6 +341,7 @@ def get_json(
     if fresh and not force_refresh and mode not in ("refresh", "record"):
         _STATS["cache_hits"] += 1
         # Also store in persistent cache for future use
+        assert entry is not None
         _pc = _get_persistent_cache()
         _pc.put(host, urlparse(url).path or "/", dict(params or {}), entry, ttl_seconds=max_age)
         return _response_from_entry(entry, cache=True, stale=False)

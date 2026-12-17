@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
-
+from typing import Any, cast
 
 class KellyStaking:
     """Kelly criterion staking with risk constraints."""
@@ -53,7 +53,7 @@ class KellyStaking:
         self,
         probabilities: np.ndarray,
         odds: np.ndarray,
-    ) -> dict:
+    ) -> dict[str, Any]:
         """Analyze portfolio with Kelly staking."""
         stakes = np.zeros_like(probabilities)
         expected_values = np.zeros_like(probabilities)
@@ -122,7 +122,7 @@ class RiskConstrainedKelly(KellyStaking):
             constraints=constraints,
         )
 
-        return np.maximum(result.x, self.min_stake)
+        return cast(np.ndarray, np.maximum(result.x, self.min_stake))
 
 
 class KellyBacktester:
@@ -130,14 +130,14 @@ class KellyBacktester:
 
     def __init__(self, kelly: KellyStaking) -> None:
         self.kelly = kelly
-        self.results: list[dict] = []
+        self.results: list[dict[str, Any]] = []
 
     def backtest(
         self,
         probabilities: np.ndarray,
         odds: np.ndarray,
         results: np.ndarray,
-    ) -> dict:
+    ) -> dict[str, Any]:
         """Run backtest with historical data."""
         bankroll = 1000.0
         stakes_history = []

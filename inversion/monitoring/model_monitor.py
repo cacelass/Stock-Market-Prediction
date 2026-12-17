@@ -15,8 +15,7 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-from typing import Optional
-
+from typing import Optional, Any
 import numpy as np
 import pandas as pd
 from scipy import stats
@@ -67,7 +66,7 @@ class ModelMonitorResult:
     def is_degraded(self) -> bool:
         return self.overall_health != ALERT_LEVEL_OK
 
-    def add_alert(self, alert: Alert):
+    def add_alert(self, alert: Alert) -> None:
         self.alerts.append(alert)
         if alert.level == ALERT_LEVEL_CRITICAL:
             self.overall_health = ALERT_LEVEL_CRITICAL
@@ -89,17 +88,17 @@ class ModelMonitor:
             2020, 1, 1, tzinfo=timezone.utc,
         )
         self.adaptive = adaptive
-        self._baseline_metrics: Optional[dict] = None
+        self._baseline_metrics: Optional[dict[str, Any]] = None
         self._baseline_probs: Optional[np.ndarray] = None
         self._baseline_brier_std: Optional[float] = None
         self._baseline_logloss_std: Optional[float] = None
 
     def set_baseline(
         self,
-        metrics: dict,
+        metrics: dict[str, Any],
         probs: Optional[np.ndarray] = None,
         outcomes: Optional[np.ndarray] = None,
-    ):
+    ) -> None:
         """Establece línea base para comparar degradación.
 
         Si se pasan ``outcomes`` (índice de clase), calcula la dispersión del
@@ -122,10 +121,10 @@ class ModelMonitor:
         self,
         predictions: np.ndarray,
         outcomes: np.ndarray,
-        timestamps: Optional[list] = None,
+        timestamps: Optional[list[Any]] = None,
         quotas: Optional[np.ndarray] = None,
-        sectors: Optional[list] = None,
-        markets: Optional[list] = None,
+        sectors: Optional[list[Any]] = None,
+        markets: Optional[list[Any]] = None,
         odds_open: Optional[np.ndarray] = None,
         odds_close: Optional[np.ndarray] = None,
     ) -> ModelMonitorResult:
@@ -181,7 +180,7 @@ class ModelMonitor:
         self,
         probs: np.ndarray,
         y: np.ndarray,
-        timestamps: Optional[list],
+        timestamps: Optional[list[Any]],
     ) -> tuple[float, Optional[Alert]]:
         """Brier Score por ventanas temporales deslizantes."""
         n = len(probs)
@@ -243,7 +242,7 @@ class ModelMonitor:
         self,
         probs: np.ndarray,
         y: np.ndarray,
-        timestamps: Optional[list],
+        timestamps: Optional[list[Any]],
     ) -> tuple[float, Optional[Alert]]:
         """Log Loss sobre la ventana más reciente."""
         n = len(probs)
@@ -469,7 +468,7 @@ class ModelMonitor:
 def create_monitor_from_history(
     bets_history: pd.DataFrame,
     window_size: int = 100,
-) -> tuple[ModelMonitor, dict]:
+) -> tuple[ModelMonitor, dict[str, Any]]:
     """Crea un monitor desde historial de apuestas.
 
     Necesita columnas: prob_model, result, odds, season, market
@@ -516,7 +515,7 @@ def create_monitor_from_history(
     return monitor, baseline
 
 
-def _parse_bets_history(bets_history: pd.DataFrame):
+def _parse_bets_history(bets_history: pd.DataFrame) -> tuple[np.ndarray, np.ndarray, np.ndarray | None, np.ndarray | None] | None:
     """Devuelve (probs, y_idx, odds_open, odds_close) o None."""
     cols = set(bets_history.columns)
     prob_cols = [c for c in ("pred_ph", "pred_pd", "pred_pa") if c in cols]
@@ -545,7 +544,7 @@ def _parse_bets_history(bets_history: pd.DataFrame):
 def create_monitor_from_bets_history(
     bets_history: pd.DataFrame,
     window_size: int = 100,
-) -> tuple[ModelMonitor, dict]:
+) -> tuple[ModelMonitor, dict[str, Any]]:
     """Adapter para ``betting/bets_history.json`` (formato real).
 
     Columnas esperadas: ``pred_ph``, ``pred_pd``, ``pred_pa``, ``result``
@@ -579,7 +578,7 @@ def create_monitor_from_bets_history(
     return monitor, baseline
 
 
-def monitor_bets_history(path, window_size: int = 100) -> Optional[ModelMonitorResult]:
+def monitor_bets_history(path: str, window_size: int = 100) -> Optional[ModelMonitorResult]:
     """Carga bets_history.json, construye baseline y monitoriza la 2ª mitad."""
     try:
         df = pd.read_json(path)

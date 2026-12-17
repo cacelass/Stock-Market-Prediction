@@ -22,8 +22,8 @@ import pandas as pd
 
 from inversion.features.feature_selection import compute_shap_importance
 from inversion.features.build_features import fit_and_save_scaler
+from inversion.models.constants import FEATURE_COLS
 from inversion.models.train_model import (
-    FEATURE_COLS,
     available_feature_cols,
     train_rf_model,
     evaluate_model,

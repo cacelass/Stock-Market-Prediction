@@ -9,8 +9,7 @@ cargando.
 
 from __future__ import annotations
 from contextlib import suppress
-from typing import Optional
-
+from typing import Optional, Any, cast
 import logging
 
 import numpy as np
@@ -74,7 +73,7 @@ class StackingMetaModel:
         self._clf_mid = HistGradientBoostingClassifier(max_iter=250, **_params)
         self._clf_high = HistGradientBoostingClassifier(max_iter=250, **_params)
         self._zone_fitted = False
-        self._zone_bounds_: list = list(self.ZONE_THRESHOLDS)  # actualizado en fit()
+        self._zone_bounds_: list[Any] = list(self.ZONE_THRESHOLDS)  # actualizado en fit()
         self._alpha = alpha
         self.coef_model_: float = 0.5
         self.coef_market_: float = 0.5
@@ -214,7 +213,7 @@ class StackingMetaModel:
         bs_market = brier_score(y_true[mkt_mask], p_market[mkt_mask]) if mkt_mask.any() else float("nan")
 
         # Peso aproximado: ganancia de Brier al quitar cada fuente
-        def _bs_without(col_idx):
+        def _bs_without(col_idx: int) -> float:
             X2 = X.copy()
             _col = X2[:, col_idx]
             X2[:, col_idx] = np.nanmean(_col) if not np.all(np.isnan(_col)) else 0.0  # neutralizar
@@ -296,16 +295,16 @@ class StackingMetaModel:
                         preds[zmask] = clf_z.predict_proba(X[zmask])[:, 1]
                     except (AttributeError, RuntimeError, ValueError):
                         pass  # fallback al modelo global para esta zona
-            return preds
+            return cast(np.ndarray, preds)
 
-        return self._clf.predict_proba(X)[:, 1]
+        return cast(np.ndarray, self._clf.predict_proba(X)[:, 1])
 
     def brier_improvement(
         self,
         p_model: np.ndarray,
         p_market: np.ndarray,
         y_true: np.ndarray,
-    ) -> dict:
+    ) -> dict[str, Any]:
         """Compara Brier del blend contra modelo puro y mercado puro."""
         p_blend = self.predict(p_model, p_market)
         return {
@@ -367,7 +366,7 @@ class StackingDrawModel:
         self._clf_mid = HistGradientBoostingClassifier(max_iter=200, **_params)
         self._clf_high = HistGradientBoostingClassifier(max_iter=200, **_params)
         self._zone_fitted = False
-        self._zone_bounds_: list = list(self.ZONE_THRESHOLDS)
+        self._zone_bounds_: list[Any] = list(self.ZONE_THRESHOLDS)
         self._oh_mean_: float = float(np.log(2.0))
         self._oh_std_: float = 1.0
         self._od_mean_: float = float(np.log(3.4))
@@ -477,11 +476,12 @@ class StackingDrawModel:
         bs_blend = brier_score_loss(y_draw, p_blend)
         bs_model = brier_score_loss(y_draw, p_dc_draw)
 
-        def _bs_without(col_idx):
+        def _bs_without(col_idx: int) -> float:
             X2 = X.copy()
             _col = X2[:, col_idx]
             X2[:, col_idx] = np.nanmean(_col) if not np.all(np.isnan(_col)) else 0.0
-            return brier_score_loss(y_draw, self._clf.predict_proba(X2)[:, 1])
+            proba: np.ndarray = self._clf.predict_proba(X2)[:, 1]
+            return float(brier_score_loss(y_draw, proba))
 
         gain_model = _bs_without(0) - bs_blend
         gain_market = _bs_without(1) - bs_blend
@@ -520,9 +520,9 @@ class StackingDrawModel:
                 if zmask.sum() > 0:
                     with suppress(Exception):
                         preds[zmask] = clf_z.predict_proba(X[zmask])[:, 1]
-            return preds
+            return cast(np.ndarray, preds)
 
-        return self._clf.predict_proba(X)[:, 1]
+        return cast(np.ndarray, self._clf.predict_proba(X)[:, 1])
 
 
 # ── Conformal Prediction (gate de confianza, no generador de edge) ───────────
@@ -575,7 +575,7 @@ class ConformalCalibrator:
     def _nonconformity(probs: np.ndarray, y_true: np.ndarray) -> np.ndarray:
         idx = np.arange(len(probs))
         p_true = probs[idx, y_true.astype(int)]
-        return 1.0 - np.clip(p_true, 0.0, 1.0)
+        return cast(np.ndarray, 1.0 - np.clip(p_true, 0.0, 1.0))
 
     @staticmethod
     def _tau_from_scores(scores: np.ndarray, alpha: float) -> float:
@@ -720,7 +720,7 @@ class StackingEnsembleV2:
         self._clf_mid = HistGradientBoostingClassifier(max_iter=250, **_params)
         self._clf_high = HistGradientBoostingClassifier(max_iter=250, **_params)
         self._zone_fitted = False
-        self._zone_bounds_: list = list(self.ZONE_THRESHOLDS)
+        self._zone_bounds_: list[Any] = list(self.ZONE_THRESHOLDS)
         self.coef_model_: float = 0.5
         self.coef_market_: float = 0.5
 
@@ -862,5 +862,5 @@ class StackingEnsembleV2:
                 if zm.sum() > 0:
                     with suppress(Exception):
                         preds[zm] = clf_z.predict_proba(X[zm])[:, 1]
-            return preds
-        return self._clf.predict_proba(X)[:, 1]
+            return cast(np.ndarray, preds)
+        return cast(np.ndarray, self._clf.predict_proba(X)[:, 1])

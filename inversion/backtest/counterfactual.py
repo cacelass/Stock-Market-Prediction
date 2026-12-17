@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from typing import Any, Callable
+from typing import Any, Callable, cast
 
 __all__ = ["CounterfactualScenario", "CounterfactualReport", "CounterfactualEngine"]
 
@@ -60,13 +60,13 @@ def _won(bet: dict[str, Any]) -> bool:
     return False
 
 
-def _pnl_raw(bet):
+def _pnl_raw(bet: dict[str, Any]) -> float:
     if "pnl" in bet:
         return float(bet["pnl"])
     return float(bet["profit"])
 
 
-def _metrics(bets: list[dict]) -> tuple[int, float, float, float, float]:
+def _metrics(bets: list[dict[str, Any]]) -> tuple[int, float, float, float, float]:
     n = len(bets)
     if n == 0:
         return 0, 0.0, 0.0, 0.0, 0.0
@@ -102,12 +102,12 @@ def _metrics(bets: list[dict]) -> tuple[int, float, float, float, float]:
 
 class CounterfactualEngine:
     def __init__(self) -> None:
-        self._scenarios: list[tuple[str, str, Callable[[list[dict]], list[dict]]]] = []
+        self._scenarios: list[tuple[str, str, Callable[[list[dict[str, Any]]], list[dict[str, Any]]]]] = []
 
-    def add_scenario(self, name: str, description: str, filter_fn: Callable) -> None:
+    def add_scenario(self, name: str, description: str, filter_fn: Callable[..., Any]) -> None:
         self._scenarios.append((name, description, filter_fn))
 
-    def run(self, bets: list[dict]) -> CounterfactualReport:
+    def run(self, bets: list[dict[str, Any]]) -> CounterfactualReport:
         bets = list(bets)
         # baseline
         base_n, base_yield, base_dd, base_roi, base_sharpe = _metrics(bets)

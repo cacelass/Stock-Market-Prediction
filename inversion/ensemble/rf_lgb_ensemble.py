@@ -65,7 +65,7 @@ def _temporal_cv_weight(
             lgb = LGBMClassifier(**{**LGB_PARAMS, "random_state": random_state})
             lgb.fit(X_tr, y_tr)
 
-            probs = w_test * rf.predict_proba(X_te)[:, 1] + (1 - w_test) * lgb.predict_proba(X_te)[:, 1]
+            probs = w_test * np.asarray(rf.predict_proba(X_te))[:, 1] + (1 - w_test) * np.asarray(lgb.predict_proba(X_te))[:, 1]
             aucs.append(roc_auc_score(y_te, probs))
 
         if aucs:
@@ -78,7 +78,7 @@ def _temporal_cv_weight(
 
 
 def train_rf_lgb_ensemble(
-    X_train: np.ndarray,
+    X_train: pd.DataFrame,
     y_train: pd.Series,
     filename: str | None = None,
     rf_weight: float | None = None,
@@ -114,8 +114,8 @@ def train_rf_lgb_ensemble(
         rf_i.fit(X_train[:train_end], y_train.iloc[:train_end])
         lgb_i = LGBMClassifier(**{**LGB_PARAMS, "random_state": random_state})
         lgb_i.fit(X_train[:train_end], y_train.iloc[:train_end])
-        probs = rf_weight * rf_i.predict_proba(X_train[train_end:test_end])[:, 1] + \
-                (1 - rf_weight) * lgb_i.predict_proba(X_train[train_end:test_end])[:, 1]
+        probs = rf_weight * np.asarray(rf_i.predict_proba(X_train[train_end:test_end]))[:, 1] + \
+                (1 - rf_weight) * np.asarray(lgb_i.predict_proba(X_train[train_end:test_end]))[:, 1]
         oof_probes.append((probs, y_train.iloc[train_end:test_end]))
 
     auc_oof = -1.0

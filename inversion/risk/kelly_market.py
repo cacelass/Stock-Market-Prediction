@@ -47,6 +47,7 @@ from inversion.risk.kelly import (
     MAX_STAKE_PCT,
     MIN_STAKE_PCT,
 )
+from typing import cast
 
 logger = logging.getLogger(__name__)
 
@@ -112,7 +113,7 @@ def _correlation_matrix(cov_matrix: np.ndarray, variances: np.ndarray) -> np.nda
     w = np.clip(w, 0.0, None)
     corr_psd = (v * w) @ v.T
     d2 = np.sqrt(np.maximum(np.diag(corr_psd), 1e-12))
-    return corr_psd / np.outer(d2, d2)
+    return cast(np.ndarray, corr_psd / np.outer(d2, d2))
 
 
 def sample_correlated_returns(
@@ -382,7 +383,7 @@ def _validate_cov_matrix(cov_matrix: np.ndarray | None, variances: np.ndarray,
         logger.warning("kelly_multi_stake: cov_matrix no PSD (λ_min=%.2e) → diag",
                        w.min())
         return np.diag(variances)
-    return cov
+    return cast(np.ndarray, cov)
 
 
 def kelly_multi_stake(
@@ -455,7 +456,7 @@ def kelly_multi_stake(
         mu, var = _market_mu_var(p, o)
         mus.append(mu)
         vars_.append(var)
-    mus = np.array(mus)
+    mus_arr = np.array(mus)
     variances = np.array(vars_)
 
     cov = _validate_cov_matrix(cov_matrix, variances, len(signals))
@@ -467,7 +468,7 @@ def kelly_multi_stake(
     # edge exacto es ≤ 0 y el floor de mínimos crea apuestas falsas (artefacto
     # documentado durante LIT-007). La estructura de covarianza se preserva
     # aproximadamente (centrado + desplazamiento de localización).
-    returns = returns - returns.mean(axis=0, keepdims=True) + mus
+    returns = returns - returns.mean(axis=0, keepdims=True) + mus_arr
 
     n = len(signals)
 
@@ -478,9 +479,9 @@ def kelly_multi_stake(
 
     # Inicialización analítica tipo Markowitz-Kelly: f = Σ⁻¹μ, proyectada al cajón.
     try:
-        f_gauss = np.linalg.solve(cov + 1e-12 * np.eye(n), mus)
+        f_gauss = np.linalg.solve(cov + 1e-12 * np.eye(n), mus_arr)
     except np.linalg.LinAlgError:  # pragma: no cover - defensivo
-        f_gauss = mus / np.maximum(variances, 1e-12)
+        f_gauss = mus_arr / np.maximum(variances, 1e-12)
     x0 = np.clip(f_gauss, 0.0, max_stake_pct)
 
     bounds = [(0.0, max_stake_pct)] * n

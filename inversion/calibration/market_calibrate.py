@@ -17,8 +17,7 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass, field
-from typing import Optional
-
+from typing import Optional, Any, cast
 import numpy as np
 import pandas as pd
 from sklearn.isotonic import IsotonicRegression
@@ -51,7 +50,7 @@ class MarketCalibrator:
     min_samples: int = 100
     reg_c: float = 1.0
 
-    _models: dict[str, object] = field(default_factory=dict, repr=False)
+    _models: dict[str, Any] = field(default_factory=dict, repr=False)
     _fitted: dict[str, bool] = field(default_factory=dict)
 
     def fit(
@@ -117,13 +116,13 @@ class MarketCalibrator:
             return probs.copy()
         model = self._models[market]
         if isinstance(model, IsotonicRegression):
-            return model.predict(probs)
+            return cast(np.ndarray, model.predict(probs))
         else:
-            return model.predict(probs.reshape(-1, 1))
+            return cast(np.ndarray, model.predict(probs.reshape(-1, 1)))
 
     def brier_before_after(
         self, probs: np.ndarray, y: np.ndarray, market: str = "1x2"
-    ) -> dict:
+    ) -> dict[str, Any]:
         """Brier Score antes y después de calibración."""
         probs = np.asarray(probs, dtype=float)
         y = np.asarray(y, dtype=float)
@@ -244,7 +243,7 @@ def calibrate_ou25(
     probs: np.ndarray,
     outcomes: np.ndarray,
     method: str = "auto",
-) -> tuple[np.ndarray, dict]:
+) -> tuple[np.ndarray, dict[str, Any]]:
     """Calibra O/U 2.5.
 
     Args:
@@ -266,7 +265,7 @@ def calibrate_btts(
     probs: np.ndarray,
     outcomes: np.ndarray,
     method: str = "auto",
-) -> tuple[np.ndarray, dict]:
+) -> tuple[np.ndarray, dict[str, Any]]:
     """Calibra BTTS (ambos equipos marcan).
 
     Args:
@@ -284,7 +283,7 @@ def calibrate_asset_returns(
     probs: np.ndarray,
     outcomes: np.ndarray,
     method: str = "auto",
-) -> tuple[np.ndarray, dict]:
+) -> tuple[np.ndarray, dict[str, Any]]:
     """Calibra retornos de activo (resultado binario).
 
     Args:
@@ -308,7 +307,7 @@ def calibrate_conditional(
     outcome_col: str,
     group_by: str = "quota_segment",
     odds_col: str = "mkt_pinn_h",
-) -> tuple[np.ndarray, dict]:
+) -> tuple[np.ndarray, dict[str, Any]]:
     """Calibración condicional por cuota/competición/antigüedad.
 
     Args:
@@ -325,7 +324,7 @@ def calibrate_conditional(
     cc.fit(df, prob_col, outcome_col, group_by, odds_col)
     cal_probs = cc.predict(df, prob_col, group_by, odds_col)
 
-    metrics: dict = {}
+    metrics: dict[str, Any] = {}
     if group_by == "all":
         metrics = cc.market_cal.brier_before_after(
             df[prob_col].to_numpy(),

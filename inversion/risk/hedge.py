@@ -30,8 +30,7 @@ que no hay cobertura in-play real donde ejecutarla en vivo.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Literal
-
+from typing import Literal, Any, TypeGuard
 # Modos de replicación del cierre del paper:
 #   "dutch" → salir respaldando al lado contrario a su cuota de cierre real
 #             (back price transaccionable). lock = (α−1) − α/C_other.
@@ -144,7 +143,7 @@ def lay_exit_lock(alpha_entry: float, own_side_close: float) -> float:
     return alpha_entry / own_side_close - 1.0
 
 
-def lock_return(row: dict, ctx: HedgeContext) -> float:
+def lock_return(row: dict[str, Any], ctx: HedgeContext) -> float:
     """Retorno garantizado bloqueable para una fila y contexto.
 
     Args:
@@ -193,7 +192,7 @@ def paper_trigger(alpha_entry: float, exit_odds: float, commission: float) -> bo
     return (alpha_entry - 1.0) / (exit_odds - 1.0) > threshold
 
 
-def hedge_decision(fila_senal: dict, ctx: HedgeContext | None = None) -> HedgeDecision:
+def hedge_decision(fila_senal: dict[str, Any], ctx: HedgeContext | None = None) -> HedgeDecision:
     """Regla de salida explícita ("salir si X") para una señal AH.
 
     LIT-004 AC-2. Ejecuta la regla del paper (Axén & Cortis 2020) sobre el
@@ -298,7 +297,7 @@ def _finite(x: float) -> bool:
     return isinstance(x, (int, float)) and math.isfinite(float(x))
 
 
-def _finite_gt1(x: object) -> bool:
+def _finite_gt1(x: object) -> TypeGuard[int | float]:
     import math
     if isinstance(x, bool):
         return False

@@ -30,8 +30,7 @@ import json
 import logging
 import time
 from pathlib import Path
-from typing import Optional
-
+from typing import Optional, Any
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import ElasticNet, LogisticRegression
@@ -298,7 +297,7 @@ def evaluate_selection(
     y: pd.Series,
     selected_features: list[str],
     league: str = "laliga",
-) -> dict:
+) -> dict[str, Any]:
     """
     Compara rendimiento: todas las features vs elasticnet seleccionadas.
 

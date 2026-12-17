@@ -13,8 +13,7 @@ import json
 import logging
 from pathlib import Path
 from datetime import datetime
-from typing import Optional
-
+from typing import Optional, Any
 import numpy as np
 import pandas as pd
 from scipy.stats import pearsonr, spearmanr, kendalltau
@@ -85,7 +84,7 @@ class FeatureEngineeringAgent:
         time_col: Optional[str] = None,
         generate_features: bool = True,
         save_report: bool = True,
-    ) -> dict:
+    ) -> dict[str, Any]:
         """Ejecuta análisis completo y devuelve report."""
         if feature_cols is None:
             feature_cols = [c for c in X.columns if c.startswith("f_")]

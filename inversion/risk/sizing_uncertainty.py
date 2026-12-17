@@ -102,11 +102,11 @@ def intervals_by_group(
 
 
 def kelly_pct_ic_conservative(
-    p_model,
-    p_implied,
-    odds,
-    ic_lo,
-    ic_hi,
+    p_model: float,
+    p_implied: float,
+    odds: float,
+    ic_lo: float,
+    ic_hi: float,
     fraction: float = KELLY_EV_FRACTION,
     max_pct: float = MAX_STAKE_PCT,
     confidence: str = "MEDIA",

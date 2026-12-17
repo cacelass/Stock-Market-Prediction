@@ -3,8 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Sequence
-
+from typing import Sequence, Any
 import numpy as np
 
 
@@ -25,7 +24,7 @@ class TemporalSplit:
 
 
 def walk_forward_splits(
-    dates: Sequence,
+    dates: Sequence[Any],
     *,
     n_splits: int = 5,
     embargo: int = 0,
@@ -65,7 +64,7 @@ def walk_forward_splits(
     return splits
 
 
-def assert_no_leakage(split: TemporalSplit, dates: Sequence) -> None:
+def assert_no_leakage(split: TemporalSplit, dates: Sequence[Any]) -> None:
     """Comprueba que ninguna fecha de train es >= la primera de test."""
     d = np.asarray([str(x) for x in dates])
     if not len(split.train_idx) or not len(split.test_idx):

@@ -101,7 +101,7 @@ def train_lgb_ticker(
     )
 
     y_pred = model.predict(X_test.values)
-    y_prob = model.predict_proba(X_test.values)[:, 1]
+    y_prob = np.asarray(model.predict_proba(X_test.values))[:, 1]
 
     report = classification_report(
         y_test, y_pred, target_names=["Baja (0)", "Sube (1)"], zero_division=0, output_dict=True

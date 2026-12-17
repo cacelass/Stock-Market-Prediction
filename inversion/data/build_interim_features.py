@@ -198,7 +198,7 @@ def build_interim_features(
     if missing:
         raise ValueError(f"Faltan columnas de entrada {missing}; se esperaban al menos {REQUIRED_COLUMNS}")
 
-    out: pd.DataFrame = add_derived_features(df.copy())  # type: ignore[no-untyped-call]
+    out: pd.DataFrame = add_derived_features(df.copy())
     out = _apply_macro(out, macro)
 
     if "target" not in out.columns:

@@ -38,13 +38,12 @@ from __future__ import annotations
 import argparse
 import json
 from datetime import date
-from typing import Iterable
-
+from typing import Iterable, Any, cast
 import numpy as np
 import pandas as pd
 
 from inversion.backtest.eval_ah_calibration import align_oof_matches
-from inversion.risk.ev_calculator import implied_prob_shin
+from inversion.betting.ev_calculator import implied_prob_shin
 from inversion.calibration.calibrate import expected_calibration_error
 from inversion.utils.paths import DATA_PROCESSED, REPORTS_DIR
 
@@ -74,7 +73,7 @@ def _as_matrix(odds: np.ndarray) -> np.ndarray:
 def _devig_multiplicative(odds: np.ndarray) -> np.ndarray:
     """Método multiplicativo (proporcional): p_i = (1/o_i) / Σ(1/o)."""
     inv = 1.0 / odds
-    return inv / inv.sum(axis=1, keepdims=True)
+    return cast(np.ndarray, inv / inv.sum(axis=1, keepdims=True))
 
 
 def _devig_additive(odds: np.ndarray) -> np.ndarray:
@@ -83,7 +82,7 @@ def _devig_additive(odds: np.ndarray) -> np.ndarray:
     m = inv.sum(axis=1, keepdims=True) - 1.0
     p = inv - m / odds.shape[1]
     p = np.clip(p, 1e-9, None)
-    return p / p.sum(axis=1, keepdims=True)
+    return cast(np.ndarray, p / p.sum(axis=1, keepdims=True))
 
 
 def _devig_power(odds: np.ndarray) -> np.ndarray:
@@ -265,7 +264,7 @@ def _odds_vectors(df: pd.DataFrame) -> tuple[np.ndarray, np.ndarray, np.ndarray]
     return open_odds, close_odds, margin
 
 
-def _metrics_from_df(df: pd.DataFrame, devig_method: str = "shin") -> dict:
+def _metrics_from_df(df: pd.DataFrame, devig_method: str = "shin") -> dict[str, Any]:
     """CLV medio (favorito a apertura), beat-close, margen y ECE de una liga."""
     if len(df) == 0:
         # sin filas no hay métricas: valores neutros (evita el fallo de devig)
@@ -306,7 +305,7 @@ def _metrics_from_df(df: pd.DataFrame, devig_method: str = "shin") -> dict:
 _SELECTION_LABELS = ("home", "draw", "away")
 
 
-def selection_metrics(df: pd.DataFrame, devig_method: str = "shin") -> dict:
+def selection_metrics(df: pd.DataFrame, devig_method: str = "shin") -> dict[str, Any]:
     """Desglose por selección del favorito a apertura y gap EV -> CLV.
 
     Definiciones (misma referencia y unidades para los términos del gap):
@@ -365,7 +364,7 @@ def selection_metrics(df: pd.DataFrame, devig_method: str = "shin") -> dict:
     ev_close_mean = float(np.mean(ev_close))
     clv_mean = float(np.mean(clv))
 
-    by_selection: dict[str, dict] = {}
+    by_selection: dict[str, dict[str, Any]] = {}
     gap_by_selection: dict[str, float] = {}
     gap_vs_clv_by_selection: dict[str, float] = {}
     for k, label in enumerate(_SELECTION_LABELS):
@@ -402,7 +401,7 @@ def selection_metrics(df: pd.DataFrame, devig_method: str = "shin") -> dict:
     }
 
 
-def model_ev_clv_gap(df: pd.DataFrame) -> dict:
+def model_ev_clv_gap(df: pd.DataFrame) -> dict[str, Any]:
     """Gap EV(modelo) -> CLV usando la probabilidad OOF del modelo.
 
     A diferencia de ``selection_metrics`` (cuyo EV usa la probabilidad justa
@@ -482,11 +481,11 @@ def model_ev_clv_gap(df: pd.DataFrame) -> dict:
     }
 
 
-def devig_comparison(df: pd.DataFrame) -> dict[str, dict]:
+def devig_comparison(df: pd.DataFrame) -> dict[str, dict[str, Any]]:
     """Compara métodos de de-vig sobre las probs de cierre vs resultado."""
     y = df["y"].values
     close_odds = df[["mkt_close_h", "mkt_close_d", "mkt_close_a"]].values
-    comp: dict[str, dict] = {}
+    comp: dict[str, dict[str, Any]] = {}
     for method in DEVIG_METHODS:
         probs = devig_variants(close_odds)[method]
         comp[method] = {
@@ -496,7 +495,7 @@ def devig_comparison(df: pd.DataFrame) -> dict[str, dict]:
     return comp
 
 
-def _pick_recommended(comparison: dict[str, dict], default: str = "shin") -> str:
+def _pick_recommended(comparison: dict[str, dict[str, Any]], default: str = "shin") -> str:
     """Recomienda el método con mejor ECE; conserva shin salvo mejora robusta.
 
     shin es el default de produccion (backward-compatible con fair_prob_odds de
@@ -519,7 +518,7 @@ def anomalous_line_alerts(
     max_overround: float = ALERT_MAX_OVERROUND,
     zscore: float = ALERT_MOVE_ZSCORE,
     top_n: int = ALERT_TOP_N,
-) -> list[dict]:
+) -> list[dict[str, Any]]:
     """Líneas anómalas: margen de cierre alto o movimiento open->close grande."""
     open_prob = devig_variants(df[["mkt_open_h", "mkt_open_d", "mkt_open_a"]].values)["multiplicative"]
     close_prob = devig_variants(df[["mkt_close_h", "mkt_close_d", "mkt_close_a"]].values)["multiplicative"]
@@ -528,7 +527,7 @@ def anomalous_line_alerts(
     inv = 1.0 / df[["mkt_close_h", "mkt_close_d", "mkt_close_a"]].values
     margin = inv.sum(axis=1) - 1.0
 
-    alerts: list[dict] = []
+    alerts: list[dict[str, Any]] = []
     for i in range(len(df)):
         day = str(df["date"].iloc[i])[:10]
         # Soporte para edgebet (home_team/away_team) y stock (asset_name)
@@ -553,7 +552,7 @@ def anomalous_line_alerts(
 
 # ── Por liga y reporte ──────────────────────────────────────────────────────
 
-def sector_metrics(sector: str, devig_method: str = "shin") -> dict:
+def sector_metrics(sector: str, devig_method: str = "shin") -> dict[str, Any]:
     """Métricas completas de una liga: devig comparado, CLV, alertas."""
     df = _load_sector_df(sector)
     df, _ = _attach_model_probs(df, sector)
@@ -563,7 +562,7 @@ def sector_metrics(sector: str, devig_method: str = "shin") -> dict:
     metrics = _metrics_from_df(df, recommended)
     metrics.update(selection_metrics(df, recommended))
     metrics["model_ev_clv_gap"] = model_ev_clv_gap(df)
-    pinn_metrics: dict = {}
+    pinn_metrics: dict[str, Any] = {}
     pinn_cols = [c for c in ("mkt_pinn_h", "mkt_pinn_d", "mkt_pinn_a") if c in df.columns]
     if len(pinn_cols) == 3:
         pinn_df = df.dropna(subset=pinn_cols)
@@ -581,7 +580,7 @@ def sector_metrics(sector: str, devig_method: str = "shin") -> dict:
     }
 
 
-def _print_summary(payload: dict) -> None:
+def _print_summary(payload: dict[str, Any]) -> None:
     for sector, data in payload["sectors"].items():
         m = data["metrics"]
         print(
@@ -611,7 +610,7 @@ def _print_summary(payload: dict) -> None:
             print(f"    ! {a['type']} {a['date']} {a['teams']} value={val}")
 
 
-def build_report(sectors: Iterable[str] = DEFAULT_SECTORS) -> dict:
+def build_report(sectors: Iterable[str] = DEFAULT_SECTORS) -> dict[str, Any]:
     """Genera reports/market_monitor_YYYYMMDD.json y resumen en consola."""
     payload = {
         "report": "market_monitor",

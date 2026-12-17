@@ -65,7 +65,7 @@ class ReplaySession:
 class ReplayEngine:
     """Motor de replay histórico."""
 
-    def __init__(self, base_dir=None) -> None:
+    def __init__(self, base_dir: str | Path | None = None) -> None:
         if base_dir is None:
             from inversion.utils.paths import REPORTS_DIR
 
@@ -94,9 +94,9 @@ class ReplayEngine:
         data_cutoff: str = "",
         model_name: str = "",
         model_version: str = "",
-        config: dict | None = None,
+        config: dict[str, Any] | None = None,
         seed: int | None = None,
-        simulation_params: dict | None = None,
+        simulation_params: dict[str, Any] | None = None,
     ) -> ReplaySession:
         """Crea una sesión de replay."""
         session = ReplaySession(

@@ -63,7 +63,7 @@ import pandas as pd
 __all__ = ["rolling_market_embedding"]
 
 
-def _as_panel(panel):
+def _as_panel(panel: pd.DataFrame | np.ndarray) -> tuple[np.ndarray, pd.Index | None]:
     """(array float 2D, index) desde un DataFrame o un array-like."""
     if isinstance(panel, pd.DataFrame):
         values = panel.to_numpy(dtype=float, copy=False)
@@ -78,13 +78,15 @@ def _as_panel(panel):
     return values, index
 
 
-def _validate_int(name, value, minimum):
+def _validate_int(name: str, value: int, minimum: int) -> int:
     if int(value) != value or int(value) < minimum:
         raise ValueError(f"{name} debe ser un entero >= {minimum}; recibido {value!r}")
     return int(value)
 
 
-def _fit_trailing_loadings(fit_values, n_components, standardize):
+def _fit_trailing_loadings(
+    fit_values: np.ndarray, n_components: int, standardize: bool
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """PCA (SVD) de una ventana de ajuste ya finita.
 
     Devuelve ``(mean, scale, loadings, explained_variance_ratio)`` con
@@ -128,15 +130,15 @@ def _fit_trailing_loadings(fit_values, n_components, standardize):
 
 
 def rolling_market_embedding(
-    panel,
-    window=60,
-    n_components=2,
+    panel: pd.DataFrame | np.ndarray,
+    window: int = 60,
+    n_components: int = 2,
     *,
-    mode="rolling",
-    min_periods=None,
-    standardize=True,
-    include_explained_variance=False,
-):
+    mode: str = "rolling",
+    min_periods: int | None = None,
+    standardize: bool = True,
+    include_explained_variance: bool = False,
+) -> pd.DataFrame:
     """Embedding dinámico de mercado por PCA rodante/expansiva (past-only).
 
     Parámetros:

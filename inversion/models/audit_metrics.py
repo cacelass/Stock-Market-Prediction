@@ -8,7 +8,7 @@ from __future__ import annotations
 import numpy as np
 
 
-def _block_indices(n: int, block: int, rng) -> np.ndarray:
+def _block_indices(n: int, block: int, rng: np.random.Generator) -> np.ndarray:
     """Índices para bootstrap por bloques."""
     if n <= block:
         return np.arange(n)

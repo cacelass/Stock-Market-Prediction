@@ -18,7 +18,7 @@ from inversion.utils.lineage import LineageStore
 class AuditCLI:
     """CLI de auditoría."""
 
-    def __init__(self, base_dir=None) -> None:
+    def __init__(self, base_dir: str | Path | None = None) -> None:
         if base_dir is None:
             from inversion.utils.paths import REPORTS_DIR
 

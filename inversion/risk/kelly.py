@@ -14,7 +14,7 @@ aversion al riesgo: λ → 0 recupera Kelly puro; λ → ∞ tiende a f=0.
 from __future__ import annotations
 import logging
 from dataclasses import dataclass
-from typing import Literal
+from typing import Literal, cast
 
 import numpy as np
 import pandas as pd
@@ -178,7 +178,7 @@ def build_trading_returns(positions_df: pd.DataFrame) -> np.ndarray:
             "Los retornos deben ser > 1.0."
         )
 
-    return won * ret_factor - 1.0
+    return cast(np.ndarray, won * ret_factor - 1.0)
 
 
 def _growth_rate(f: float, ret: np.ndarray) -> float:

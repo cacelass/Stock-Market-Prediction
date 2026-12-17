@@ -8,8 +8,7 @@ oportunidades falsas.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Optional
-
+from typing import Optional, Any
 
 @dataclass(frozen=True)
 class EdgeComponent:
@@ -43,7 +42,7 @@ class AttributionReport:
     summary: str
 
 
-def _opt_float(bet: dict, key: str) -> float:
+def _opt_float(bet: dict[str, Any], key: str) -> float:
     val = bet.get(key, None)
     if val is None:
         return 0.0
@@ -54,7 +53,7 @@ class EdgeAttributor:
     def __init__(self) -> None:
         pass
 
-    def attribute(self, bet: dict) -> EdgeAttribution:
+    def attribute(self, bet: dict[str, Any]) -> EdgeAttribution:
         bet_id = str(bet.get("bet_id", bet.get("id", "")))
         p_model = float(bet["p_model"])
         p_implied = float(bet["p_implied"])
@@ -111,7 +110,7 @@ class EdgeAttributor:
             is_false_positive=is_false_positive,
         )
 
-    def batch_attribute(self, bets: list[dict]) -> list[EdgeAttribution]:
+    def batch_attribute(self, bets: list[dict[str, Any]]) -> list[EdgeAttribution]:
         return [self.attribute(bet) for bet in bets]
 
     def aggregate(self, attributions: list[EdgeAttribution]) -> AttributionReport:

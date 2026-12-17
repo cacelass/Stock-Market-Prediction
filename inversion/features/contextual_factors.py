@@ -42,8 +42,7 @@ FUENTES:
 from __future__ import annotations
 
 import logging
-from typing import Optional
-
+from typing import Optional, Any, cast
 import numpy as np
 import pandas as pd
 
@@ -81,7 +80,7 @@ TITLE_ZONE_POINTS_GAP:         int = 6   # a ≤6 puntos del líder
     #   b) Los equipos en "tierra de nadie" reducen intensidad antes
     #   c) El descenso a categorías inferiores es devastador
     # Liga estructures: loaded from edge_config.json["_league_structure"] if available.
-def _load_league_structure() -> dict:
+def _load_league_structure() -> dict[str, Any]:
     try:
         import json as _jls
         # FIX 2026-07-14: parents[3] apuntaba fuera del repo → el config
@@ -89,7 +88,7 @@ def _load_league_structure() -> dict:
         from inversion.utils.paths import REPORTS_DIR as _rd
         _ec = _rd / "edge_config.json"
         if _ec.exists():
-            return _jls.loads(_ec.read_text()).get("_league_structure", {})
+            return cast(dict[str, Any], _jls.loads(_ec.read_text()).get("_league_structure", {}))
     except Exception:
         logger.debug('silenced: edgebet/features/contextual_factors.py:91')
         pass
@@ -113,7 +112,7 @@ BL2_PROMO_PTS_GAP:    int = _LS.get("bl2_promotion_gap",    10)
 BL2_RELEG_PTS_GAP:    int = _LS.get("bl2_relegation_gap",    8)
 
 # Estructura de cada liga de 2ª división
-L2_STRUCTURES: dict[str, dict] = {
+L2_STRUCTURES: dict[str, dict[str, Any]] = {
     "laliga2": {
         "n_teams": L2_N_TEAMS, "n_jornadas": 42,
         "promo_direct": L2_PROMOTION_DIRECT_SPOTS,
@@ -327,8 +326,8 @@ def _add_rest_features(df: pd.DataFrame) -> pd.DataFrame:
         _away_t = df["away_team"].values if "away_team" in df.columns else _home_t
         _rest_h = np.full(len(df), np.nan)
         _rest_a = np.full(len(df), np.nan)
-        _prev_h: dict = {}
-        _prev_a: dict = {}
+        _prev_h: dict[str, Any] = {}
+        _prev_a: dict[str, Any] = {}
         for _i, (_d, _h, _a) in enumerate(zip(_dates, _home_t, _away_t)):
             if _h in _prev_h:
                 _rest_h[_i] = float((_d - _prev_h[_h]).days)

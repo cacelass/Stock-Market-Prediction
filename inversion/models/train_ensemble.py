@@ -187,6 +187,7 @@ def train_ensemble_ticker(ticker: str, csv_path: Path, random_state: int = 42) -
     if use_sentiment:
         from sklearn.ensemble import RandomForestClassifier
 
+        assert scaler_sent is not None
         X_train_sent = scaler_sent.transform(X_train[sent_cols])
         rf_sent = RandomForestClassifier(
             n_estimators=200, max_depth=5, min_samples_leaf=50, max_features="sqrt",

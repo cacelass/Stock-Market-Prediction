@@ -59,7 +59,7 @@ class ReconciliationResult:
 class Reconciler:
     """Motor de reconciliación."""
 
-    def __init__(self, ledger: FinancialLedger | None = None, base_dir=None) -> None:
+    def __init__(self, ledger: FinancialLedger | None = None, base_dir: str | Path | None = None) -> None:
         self.ledger = ledger or FinancialLedger(base_dir=base_dir)
         if base_dir is None:
             from inversion.utils.paths import REPORTS_DIR
@@ -157,7 +157,7 @@ class Reconciler:
         self.base_dir.mkdir(parents=True, exist_ok=True)
         self.path.write_text(json.dumps(data, indent=2, default=str))
 
-    def correction_entry(self, original_entry_id: str, reason: str, **kwargs) -> Any:
+    def correction_entry(self, original_entry_id: str, reason: str, **kwargs: Any) -> Any:
         """Crea un asiento compensatorio."""
         return self.ledger.correction_entry(original_entry_id, reason, **kwargs)
 

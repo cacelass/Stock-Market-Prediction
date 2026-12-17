@@ -47,8 +47,7 @@ import json as _json_mle
 import logging
 import warnings
 from pathlib import Path as _Path
-from typing import Optional
-
+from typing import Optional, Any, cast
 import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
@@ -166,8 +165,8 @@ def add_opponent_adjusted_xg(df: pd.DataFrame) -> pd.DataFrame:
     n_rows    = len(df)
 
     # {team: [xg_scored_p0, xg_scored_p1, ...]}
-    _hist_scored:   dict[str, list] = {}
-    _hist_conceded: dict[str, list] = {}
+    _hist_scored:   dict[str, list[Any]] = {}
+    _hist_conceded: dict[str, list[Any]] = {}
 
     _has_xg = has_xg
     oa_xgf_h      = np.full(n_rows, np.nan)
@@ -245,7 +244,7 @@ def add_opponent_adjusted_xg(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def _weighted_own_xgf(
-    hist: list,
+    hist: list[Any],
     window: int = ROLLING_WINDOW_OWN,
 ) -> tuple[float, int]:
     """
@@ -276,7 +275,7 @@ _wown = _weighted_own_xgf
 
 
 def _weighted_rival_xga(
-    hist: list,
+    hist: list[Any],
     window: int = ROLLING_WINDOW_OA,
 ) -> tuple[float, int]:
     """
@@ -382,7 +381,7 @@ def estimate_team_strengths(df: pd.DataFrame, use_xg: bool = True) -> pd.DataFra
     _league_tag = "_".join(sorted(leagues_present))
     _cache_file = _MLE_CACHE_DIR / f"strength_{_league_tag}_{_cache_key}.json"
 
-    season_ratings: dict = {}  # inicialización explícita — evita UnboundLocalError
+    season_ratings: dict[str, Any] = {}  # inicialización explícita — evita UnboundLocalError
 
     if _cache_file.exists():
         try:
@@ -481,7 +480,7 @@ def _fit_strength_mle_vectorized(
     y_h_col: str,
     y_a_col: str,
     warm_start: Optional[np.ndarray] = None,
-) -> tuple[dict, np.ndarray]:
+) -> tuple[dict[str, Any], np.ndarray]:
     """
     MLE vectorizado para parámetros de ataque/defensa.
 
@@ -517,7 +516,7 @@ def _fit_strength_mle_vectorized(
         # Regularización L2 sobre alpha y delta (no sobre mu ni gamma)
         # lambda_reg=0.10 penaliza desviaciones grandes de la media (log=0)
         ll   -= 0.10 * np.sum(params[2:] ** 2)
-        return -ll
+        return cast(float, -ll)
 
     def neg_ll_grad(params: np.ndarray) -> np.ndarray:
         """Gradiente analítico — evita gradiente numérico (5-10x más rápido)."""
@@ -578,7 +577,7 @@ def _fit_strength_mle_vectorized(
 
 def add_squad_quality_features(
     df: pd.DataFrame,
-    player_stats: Optional[dict] = None,
+    player_stats: Optional[dict[str, Any]] = None,
 ) -> pd.DataFrame:
     """
     Agrega estadísticas individuales de Understat/API-Football al nivel equipo.
@@ -610,7 +609,7 @@ def add_squad_quality_features(
         logger.info("player_stats=None → squad quality features = NaN (LightGBM lo gestiona)")
         return df
 
-    def squad_features(team: str) -> dict:
+    def squad_features(team: str) -> dict[str, Any]:
         players = player_stats.get(team, {})
         regulars = {n: s for n, s in players.items() if s.get("minutes", 0) >= 300}
         if not regulars:
@@ -686,7 +685,7 @@ def add_competition_form(df: pd.DataFrame) -> pd.DataFrame:
     """
     df = df.copy().sort_values("date").reset_index(drop=True)
 
-    team_form: dict[str, dict[str, list]] = {}
+    team_form: dict[str, dict[str, list[Any]]] = {}
     liga_h, liga_a     = [], []
     europe_h, europe_a = [], []
     any_h, any_a       = [], []
@@ -784,7 +783,7 @@ def _adjust(raw: float, rival_avg: float, league_avg: float) -> float:
     return round(float(np.clip(raw / rival_avg * league_avg, 0.0, 6.0)), 4)
 
 
-def _rolling_mean(values: list, window: int = 5) -> float:
+def _rolling_mean(values: list[Any], window: int = 5) -> float:
     """Media rolling simple — alias de compatibilidad para tests."""
     if not values:
         return float("nan")

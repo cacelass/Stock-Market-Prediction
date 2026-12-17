@@ -289,7 +289,7 @@ def train_ensemble_ticker(ticker: str, csv_path: Path, random_state: int = 42) -
     X_test_s = scaler_tech.transform(X_test)
 
     has_sentiment = any(c in df.columns for c in SENTIMENT_COLS)
-    scaler_sent = None
+    scaler_sent: Any = None
     sent_cols: list[str] = []
     if has_sentiment:
         sent_cols = [c for c in SENTIMENT_COLS if c in X_train.columns]
@@ -365,7 +365,7 @@ def train_ensemble_ticker(ticker: str, csv_path: Path, random_state: int = 42) -
     # Save ensemble config
     import json as _json
     config_path = paths.MODELS_DIR / f"ensemble_config_{ticker}.json"
-    config = {
+    config: dict[str, Any] = {
         "ticker": ticker,
         "metrics": {k: v for k, v in metrics.items() if k not in ("n_train", "n_test")},
         "model_files": {

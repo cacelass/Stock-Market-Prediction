@@ -68,8 +68,9 @@ class AHIsotonicCalibrator:
             self._fitted = False
             return self
 
-        self._calibrator = IsotonicRegression(out_of_bounds="clip")
-        self._calibrator.fit(ah_probs, ah_outcomes)
+        cal = IsotonicRegression(out_of_bounds="clip")
+        cal.fit(ah_probs, ah_outcomes)
+        self._calibrator = cal
         self._fitted = True
         return self
 
@@ -116,7 +117,7 @@ class AHIsotonicCalibrator:
         )
 
     @staticmethod
-    def _ece(probs, outcomes, n_bins=10):
+    def _ece(probs: np.ndarray, outcomes: np.ndarray, n_bins: int = 10) -> float:
         ece = 0.0
         bins = np.linspace(0, 1, n_bins + 1)
         for i in range(n_bins):

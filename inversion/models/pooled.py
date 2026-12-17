@@ -104,7 +104,7 @@ def _add_rrqr_features(pooled: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, An
     if n_train <= 2:
         return pooled, {**skipped, "rrqr_status": "skipped:too_few_train_rows"}
 
-    estimator = RRQRFactors().fit(complete.iloc[:n_train])  # type: ignore[no-untyped-call]
+    estimator = RRQRFactors().fit(complete.iloc[:n_train])
     cutoff = pd.Timestamp(complete.index[n_train - 1])
     if estimator.rank_ == 0:
         return pooled, {

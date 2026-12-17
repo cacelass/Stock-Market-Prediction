@@ -36,14 +36,14 @@ _P_KEYS = ("p", "p_model", "probability", "prob", "p_win")
 _ODDS_KEYS = ("odds", "odds_market", "odd", "decimal_odds", "cuota")
 
 
-def _get_field(d: dict, keys: tuple[str, ...], default: Any = None) -> Any:
+def _get_field(d: dict[str, Any], keys: tuple[str, ...], default: Any = None) -> Any:
     for k in keys:
         if k in d and d[k] is not None:
             return d[k]
     return default
 
 
-def _match_key(sig: dict, idx: int) -> Any:
+def _match_key(sig: dict[str, Any], idx: int) -> Any:
     key = _get_field(sig, _MATCH_KEYS)
     if key is None:
         # Fallback: par home/away si está disponible
@@ -117,7 +117,7 @@ def multi_asset_kelly(
     )
 
 
-def build_covariance_matrix(signals: list[dict], n: int = None) -> np.ndarray:
+def build_covariance_matrix(signals: list[dict[str, Any]], n: int | None = None) -> np.ndarray:
     """Construye matriz de covarianza a partir de señales de apuesta.
 
     Usa correlación 0.7 para apuestas del mismo partido, 0.0 para diferentes.

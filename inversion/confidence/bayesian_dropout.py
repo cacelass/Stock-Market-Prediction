@@ -12,7 +12,7 @@ Implementación numpy autocontenida (sin torch/tf), con una red densa simple.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Callable, Optional, Tuple
+from typing import Callable, Optional, Tuple, cast
 
 import numpy as np
 
@@ -30,7 +30,7 @@ class MCDropoutPredictor:
     W2: np.ndarray = field(init=False, repr=False)
     b2: np.ndarray = field(init=False, repr=False)
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         rng = np.random.default_rng(self.seed)
         self.W1 = rng.normal(0, 0.1, size=(self.hidden_dim, self.input_dim))
         self.b1 = np.zeros(self.hidden_dim)
@@ -48,7 +48,7 @@ class MCDropoutPredictor:
             mask = (self._rng.random(h.shape) > self.dropout).astype(float)
             h = h * mask / (1.0 - self.dropout + 1e-9)
         out = h @ self.W2.T + self.b2
-        return out
+        return cast(np.ndarray, out)
 
     def predict(self, X: np.ndarray, n_samples: int = 30) -> Tuple[np.ndarray, np.ndarray]:
         """Devuelve (media, std) sobre n_samples pasadas con dropout activo."""

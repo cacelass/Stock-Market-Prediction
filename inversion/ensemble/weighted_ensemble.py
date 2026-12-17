@@ -218,7 +218,7 @@ def optimize_weights(
     # Generate all weight combinations
     n = len(available)
     steps = int(1.0 / step) + 1
-    combinations = []
+    combinations: list[Any] = []
     _generate_combos(n, steps, step, [], combinations)
 
     for combo in combinations:
@@ -256,7 +256,7 @@ def optimize_weights(
     return best_labels, best_weights
 
 
-def _generate_combos(n: int, steps: int, step: float, current: list, out: list) -> None:
+def _generate_combos(n: int, steps: int, step: float, current: list[Any], out: list[Any]) -> None:
     """Recursively generate weight combinations that sum to <= 1.0."""
     if len(current) == n - 1:
         out.append(list(current))

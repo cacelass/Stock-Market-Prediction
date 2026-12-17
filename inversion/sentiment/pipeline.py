@@ -40,8 +40,7 @@ import logging
 from datetime import date, datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
-from typing import Optional
-
+from typing import Optional, Any
 import numpy as np
 import pandas as pd
 
@@ -91,19 +90,19 @@ class _HTMLTextExtractor(HTMLParser):
         self.parts: list[str] = []
         self._skip_depth = 0  # dentro de <script>/<style>: su texto no es noticia
 
-    def handle_starttag(self, tag, attrs):
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag in {"script", "style"}:
             self._skip_depth += 1
         elif tag == "br" or tag in self._BLOCK_TAGS:
             self.parts.append(" ")
 
-    def handle_endtag(self, tag):
+    def handle_endtag(self, tag: str) -> None:
         if tag in {"script", "style"}:
             self._skip_depth = max(0, self._skip_depth - 1)
         elif tag in self._BLOCK_TAGS:
             self.parts.append(" ")
 
-    def handle_data(self, data):
+    def handle_data(self, data: str) -> None:
         if not self._skip_depth:
             self.parts.append(data)
 
@@ -473,7 +472,7 @@ def run_sentiment_pipeline(
     score_method: str = "both",
     market_tz: str = "America/New_York",
     archive: bool = True,
-) -> dict:
+) -> dict[str, Any]:
     """Ejecuta el pipeline de sentimiento y guarda artefactos.
 
     Con `fetch=True` la descarga no pisa el histórico (bug B3): las noticias
@@ -573,7 +572,7 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     return p
 
 
-def main(argv: list[str] | None = None) -> dict:
+def main(argv: list[str] | None = None) -> dict[str, Any]:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     args = _build_arg_parser().parse_args(argv)
 

@@ -42,9 +42,12 @@ Only numpy/pandas are used.  Research/offline risk tool, like
 
 from __future__ import annotations
 
+from collections.abc import Iterable
+
 import numpy as np
 import pandas as pd
-
+from numpy.typing import ArrayLike
+from typing import Any
 __all__ = [
     "DEFAULT_CANDIDATES",
     "shrinkage_covariance",
@@ -59,8 +62,9 @@ DEFAULT_CANDIDATES: tuple[float, ...] = tuple(float(v) for v in np.linspace(0.0,
 _JITTER_SCHEDULE: tuple[float, ...] = (0.0, 1e-12, 1e-10, 1e-8, 1e-6, 1e-4)
 
 
-def _as_returns_array(returns) -> np.ndarray:
+def _as_returns_array(returns: pd.DataFrame | ArrayLike) -> np.ndarray:
     """Coerce a (T, N) array/DataFrame of returns to a finite float array."""
+    values: np.ndarray
     if isinstance(returns, pd.DataFrame):
         values = returns.to_numpy(dtype=float)
     else:
@@ -78,7 +82,7 @@ def _as_returns_array(returns) -> np.ndarray:
 
 def _ensure_psd(cov: np.ndarray) -> np.ndarray:
     """Symmetrize and clip (numerically) negative eigenvalues to zero."""
-    sym = 0.5 * (cov + cov.T)
+    sym: np.ndarray = 0.5 * (cov + cov.T)
     eigvals, eigvecs = np.linalg.eigh(sym)
     if eigvals.min() < 0.0:
         clipped = np.maximum(eigvals, 0.0)
@@ -95,7 +99,7 @@ def _sample_covariance(x: np.ndarray) -> np.ndarray:
     return _ensure_psd(cov)
 
 
-def shrinkage_covariance(returns, intensity: float) -> np.ndarray:
+def shrinkage_covariance(returns: pd.DataFrame | ArrayLike, intensity: float) -> np.ndarray:
     """
     Sample covariance of ``returns`` shrunk toward its diagonal.
 
@@ -113,7 +117,7 @@ def shrinkage_covariance(returns, intensity: float) -> np.ndarray:
     return _ensure_psd((1.0 - delta) * sample + delta * target)
 
 
-def min_variance_weights(cov, long_only: bool = True) -> np.ndarray:
+def min_variance_weights(cov: ArrayLike, long_only: bool = True) -> np.ndarray:
     """
     Global minimum-variance weights for a covariance matrix.
 
@@ -199,7 +203,7 @@ def _expanding_splits(n_obs: int, n_folds: int) -> list[tuple[slice, slice]]:
     return splits
 
 
-def _validate_candidates(candidates) -> tuple[float, ...]:
+def _validate_candidates(candidates: Iterable[float]) -> tuple[float, ...]:
     values = tuple(sorted({float(c) for c in candidates}))
     if not values:
         raise ValueError("at least one candidate intensity is required")
@@ -225,7 +229,8 @@ def _cv_scores(x: np.ndarray, candidates: tuple[float, ...], n_folds: int,
     return scores
 
 
-def select_shrinkage_intensity(returns, candidates=None, n_folds: int = 5,
+def select_shrinkage_intensity(returns: pd.DataFrame | ArrayLike, candidates: Iterable[float] | None = None,
+                               n_folds: int = 5,
                                long_only: bool = True) -> float:
     """
     CV-selected shrinkage intensity in [0, 1].
@@ -242,8 +247,9 @@ def select_shrinkage_intensity(returns, candidates=None, n_folds: int = 5,
     return float(best)
 
 
-def cross_validated_covariance(returns, candidates=None, n_folds: int = 5,
-                               long_only: bool = True) -> dict:
+def cross_validated_covariance(returns: pd.DataFrame | ArrayLike, candidates: Iterable[float] | None = None,
+                               n_folds: int = 5,
+                               long_only: bool = True) -> dict[str, Any]:
     """
     Full-sample shrinkage covariance at the CV-selected intensity, with
     its minimum-variance weights.

@@ -3,6 +3,8 @@
 Lazy imports to avoid circular-import failures during test collection.
 """
 
+from typing import Any
+
 __all__ = [
     "train_ensemble_ticker",
     "predict_ensemble",
@@ -26,7 +28,7 @@ _LAZY = {
 }
 
 
-def __getattr__(name):
+def __getattr__(name: str) -> Any:
     if name in _LAZY:
         mod_name, attr = _LAZY[name]
         from importlib import import_module

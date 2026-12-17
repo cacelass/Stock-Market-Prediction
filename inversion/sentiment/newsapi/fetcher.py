@@ -2,7 +2,7 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 from datetime import datetime, timedelta
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, cast
 import hashlib
 
 import pandas as pd
@@ -32,7 +32,7 @@ def _normalize_date(d: str | datetime) -> str:
     # try parse
     try:
         dt = pd.to_datetime(d)
-        return dt.strftime("%Y-%m-%d")
+        return cast(str, dt.strftime("%Y-%m-%d"))
     except Exception:
         return str(d)[:10]
 

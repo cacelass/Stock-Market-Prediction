@@ -41,8 +41,7 @@ from __future__ import annotations
 
 import random
 from dataclasses import dataclass
-from typing import Callable, Optional
-
+from typing import Callable, Optional, Any, Protocol
 import numpy as np
 import pandas as pd
 
@@ -84,11 +83,12 @@ try:
         def predict(self, p_raw: np.ndarray) -> np.ndarray:
             if self._iso is None:
                 raise RuntimeError("IsotonicCalibrator: llamar a fit() primero.")
-            return self._iso.predict(p_raw)
+            pred: np.ndarray = self._iso.predict(p_raw)
+            return pred
 
 except ImportError:  # pragma: no cover
 
-    class IsotonicCalibrator:
+    class IsotonicCalibrator:  # type: ignore[no-redef]  # fallback sin sklearn
         def __init__(self) -> None:
             pass
 
@@ -101,7 +101,9 @@ except ImportError:  # pragma: no cover
 
 # ── Calibradores y jerarquías ──────────────────────────────────────────────────
 
-CALIBRATORS: dict[str, Callable[[], object]] = {
+CalibratorLike = PlattCalibrator | IsotonicCalibrator | SegmentedIsotonicCalibrator
+
+CALIBRATORS: dict[str, Callable[[], CalibratorLike]] = {
     "platt": lambda: PlattCalibrator(),
     "isotonic": lambda: IsotonicCalibrator(),
     "segmented": lambda: SegmentedIsotonicCalibrator(min_samples=30),
@@ -136,7 +138,7 @@ class HierarchySelection:
     brier_ci_hi: float
     reproducibility: str
     n_folds: int
-    all_results: list[dict]
+    all_results: list[dict[str, Any]]
 
 
 @dataclass(frozen=True)
@@ -153,14 +155,14 @@ class FoldCalibration:
 
 # ── Helpers de ajuste por nivel ────────────────────────────────────────────────
 
-def _make_group_key(groups, group_col) -> str:
+def _make_group_key(groups: Any, group_col: Any) -> str:
     """Convierte un grupo de groupby en string."""
     if isinstance(groups, tuple):
         return "_".join(str(g) for g in groups)
     return str(groups)
 
 
-def _group_mask(df, group_col, key):
+def _group_mask(df: pd.DataFrame, group_col: str | list[Any], key: str) -> pd.Series:
     """Devuelve un mask booleano para las filas que coinciden con `key`."""
     if isinstance(group_col, list):
         return (df[group_col[0]].astype(str) + "_" + df[group_col[1]].astype(str)) == key
@@ -168,7 +170,7 @@ def _group_mask(df, group_col, key):
 
 
 def _fit_at_level(
-    calibrator: object,
+    calibrator: CalibratorLike,
     train_probs: np.ndarray,
     train_y: np.ndarray,
     hierarchy_level: str,
@@ -192,7 +194,7 @@ def _fit_at_level(
 
     # sector / season: ajustar por grupos
     if hierarchy_level == "sector":
-        group_col: list | str = "sector_col"
+        group_col: list[Any] | str = "sector_col"
     else:
         group_col = ["sector_col", "season"]
 
@@ -201,7 +203,7 @@ def _fit_at_level(
         return calibrator.predict(train_probs), "global"
 
     # Ajustar un calibrador por grupo y devolver predicciones por grupo
-    group_tags: dict[str, object] = {}
+    group_tags: dict[str, CalibratorLike] = {}
     first_key: Optional[str] = None
 
     for groups, grp_df in df.groupby(group_col):
@@ -237,11 +239,11 @@ def _fit_at_level(
 
 
 def _predict_at_level(
-    calibrator: object,
+    calibrator: CalibratorLike,
     test_probs: np.ndarray,
     hierarchy_level: str,
     test_df: pd.DataFrame,
-    group_tags: dict[str, object],
+    group_tags: dict[str, CalibratorLike],
     group_tag: str,
 ) -> np.ndarray:
     """Predice con el calibrador ajustado en el nivel jerárquico.
@@ -256,7 +258,7 @@ def _predict_at_level(
         return calibrator.predict(test_probs)
 
     if hierarchy_level == "sector":
-        group_col: list | str = "sector_col"
+        group_col: list[Any] | str = "sector_col"
     else:
         group_col = ["sector_col", "season"]
 
@@ -363,9 +365,9 @@ def nested_walk_forward(
                     test_calibrated = cal.predict(test_probs)
                 else:
                     # Reconstruir group_tags para predict
-                    group_tags: dict[str, object] = {}
+                    group_tags: dict[str, CalibratorLike] = {}
                     if hierarchy == "sector":
-                        group_col: list | str = "sector_col"
+                        group_col: list[Any] | str = "sector_col"
                     else:
                         group_col = ["sector_col", "season"]
 
@@ -419,7 +421,7 @@ def nested_walk_forward(
     def _win_rate(combo: str) -> tuple[float, float]:
         return (
             combo_wins.get(combo, 0) / total_folds,
-            -np.mean(combo_briers[combo]) if combo_briers[combo] else 0.0,
+            float(-np.mean(combo_briers[combo])) if combo_briers[combo] else 0.0,
         )
 
     best_combo = max(combo_wins.keys(), key=_win_rate)
@@ -453,9 +455,9 @@ def nested_walk_forward(
         reproducibility = "low"
 
     # Construir all_results
-    all_results: list[dict] = []
+    all_results: list[dict[str, Any]] = []
     for fold_best in fold_results:
-        fold_dict: dict = {}
+        fold_dict: dict[str, Any] = {}
         for cal_name, hier_dict in fold_best.items():
             for hierarchy, brier in hier_dict.items():
                 key = f"{cal_name}__{hierarchy}"
@@ -482,7 +484,7 @@ def evaluate_calibration(
     *,
     calibrator: str = "platt",
     hierarchy: str = "global",
-) -> dict:
+) -> dict[str, Any]:
     """Evalúa un calibrador específico en un nivel jerárquico dado.
 
     Usa walk-forward simple (no nested): prueba un solo calibrador en un nivel
@@ -559,11 +561,11 @@ def evaluate_calibration(
             test_calibrated = cal.predict(test_probs)
         else:
             if hierarchy == "sector":
-                group_col: list | str = "sector_col"
+                group_col: list[Any] | str = "sector_col"
             else:
                 group_col = ["sector_col", "season"]
 
-            group_tags: dict[str, object] = {}
+            group_tags: dict[str, CalibratorLike] = {}
             for groups, grp_df in train.groupby(group_col):
                 key = _make_group_key(groups, group_col)
                 cp_cal = type(cal)()

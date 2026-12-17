@@ -29,7 +29,7 @@ from __future__ import annotations
 
 import logging
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 # DEPRECATED: depende de 'inversion.data.scrape_availability_fpl', retirado
 # del árbol. El import está guardado para que el módulo siga importándose.
@@ -84,7 +84,7 @@ def add_availability_features(df: Any, injuries: dict[str, Any] | None = None) -
     df = df.copy()
 
     def _count(team_name: str) -> int:
-        return teams.get(team_name, {}).get("n_total_unavailable", 0)
+        return cast(int, teams.get(team_name, {}).get("n_total_unavailable", 0))
 
     df["f_injuries_home"] = df["home_team"].map(_count).fillna(0).astype(int)
     df["f_injuries_away"] = df["away_team"].map(_count).fillna(0).astype(int)
@@ -106,7 +106,7 @@ def get_injury_feature_columns() -> list[str]:
     ]
 
 
-def add_fpl_features(df: Any, fpl_data: dict | None = None) -> Any:
+def add_fpl_features(df: Any, fpl_data: dict[str, Any] | None = None) -> Any:
     """Añade features de FPL (fuerza de equipo, forma) a un DataFrame.
 
     Args:

@@ -15,7 +15,7 @@ from typing import Any
 from uuid import uuid4
 
 from inversion.trading.audit_integrity import SecretScanner
-from inversion.utils.lineage import _locked_update, _read_json
+from inversion.utils.provenance import _locked_update, _read_json
 from inversion.utils.provenance import get_git_commit
 
 AGENT_AUDIT_SCHEMA_VERSION = 1
@@ -76,7 +76,7 @@ class AgentAction:
 class AgentAuditLog:
     """Log append-only de actuaciones de agentes."""
 
-    def __init__(self, base_dir=None) -> None:
+    def __init__(self, base_dir: str | Path | None = None) -> None:
         if base_dir is None:
             from inversion.utils.paths import REPORTS_DIR
 
@@ -92,14 +92,14 @@ class AgentAuditLog:
         model_name: str = "",
         model_version: str = "",
         prompt_version: str = "",
-        inputs: dict | None = None,
+        inputs: dict[str, Any] | None = None,
         documents_consulted: list[str] | None = None,
         tools_used: list[str] | None = None,
-        tool_params: dict | None = None,
-        outputs: dict | None = None,
+        tool_params: dict[str, Any] | None = None,
+        outputs: dict[str, Any] | None = None,
         hypothesis: str = "",
         proposed_decisions: list[str] | None = None,
-        validation_result: dict | None = None,
+        validation_result: dict[str, Any] | None = None,
         human_approval: bool | None = None,
         approved_by: str = "",
         related_decision_id: str = "",
@@ -131,7 +131,7 @@ class AgentAuditLog:
             related_event_id=related_event_id,
         )
 
-        def _updater(data: Any) -> dict:
+        def _updater(data: Any) -> dict[str, Any]:
             data = data if isinstance(data, dict) else {}
             actions = data.get("actions", [])
             if not isinstance(actions, list):

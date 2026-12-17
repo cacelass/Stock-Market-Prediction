@@ -27,7 +27,7 @@ class DiscoveredMarket:
 class MarketDiscovery:
     """Descubre mercados disponibles para competiciones y eventos."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         self._sector_markets: Dict[str, List[MarketType]] = {}
 
     def discover_for_sector(

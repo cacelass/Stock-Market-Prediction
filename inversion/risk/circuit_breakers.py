@@ -12,8 +12,7 @@ import logging
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from enum import Enum
-from typing import Optional
-
+from typing import Optional, Any
 logger = logging.getLogger(__name__)
 
 
@@ -48,7 +47,7 @@ class CircuitBreakerEvent:
     reason: str
     severity: str  # "warning", "critical", "emergency"
     action_taken: str  # "reduce_stake", "pause", "audit", ...
-    details: dict
+    details: dict[str, Any]
 
 
 @dataclass(frozen=True)
@@ -103,7 +102,7 @@ class CircuitBreakerEngine:
     # ── helpers ──────────────────────────────────────────────────────────────
 
     def _register_event(
-        self, breaker_name: str, state: BreakerState, reason: str, action: str, details: dict
+        self, breaker_name: str, state: BreakerState, reason: str, action: str, details: dict[str, Any]
     ) -> CircuitBreakerEvent:
         event = CircuitBreakerEvent(
             breaker_name=breaker_name,
@@ -229,7 +228,7 @@ class CircuitBreakerEngine:
 
     # ── aggregate ────────────────────────────────────────────────────────────
 
-    def evaluate_all(self, context: dict) -> SystemState:
+    def evaluate_all(self, context: dict[str, Any]) -> SystemState:
         """Evalúa todos los circuit breakers y devuelve el estado del sistema."""
         # Reset current (not history) for a fresh evaluation.
         self._state = BreakerState.ACTIVE

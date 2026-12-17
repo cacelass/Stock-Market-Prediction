@@ -45,8 +45,7 @@ import sys
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Optional
-
+from typing import Optional, Any
 import pandas as pd
 
 from inversion.betting.oos_zones import OOS_ZONES, format_oos_zones, in_oos_zone
@@ -174,7 +173,7 @@ class DriftReport:
     n_bets_oos_zone: int
     n_bets_recent:   int
     edge_zones:      list[EdgeZoneStatus] = field(default_factory=list)
-    context:         dict = field(default_factory=dict)
+    context:         dict[str, Any] = field(default_factory=dict)
 
     def summary(self) -> str:
         """Reporte formateado para consola."""
@@ -278,7 +277,7 @@ class DriftMonitor:
             history_path = DRIFT_HISTORY_PATH.parent / f"drift_history_{sector.lower()}.json"
         self.history_path = history_path
         self._sector = sector
-        self._history: list[dict] = self._load_history()
+        self._history: list[dict[str, Any]] = self._load_history()
 
     # ── API pública ───────────────────────────────────────────────────────────
 
@@ -290,8 +289,8 @@ class DriftMonitor:
         bets_df:        Optional[pd.DataFrame] = None,
         bet_rate_new:   Optional[float] = None,
         bet_rate_baseline: Optional[float] = None,
-        clv_metrics:    Optional[dict] = None,
-        context:        Optional[dict] = None,
+        clv_metrics:    Optional[dict[str, Any]] = None,
+        context:        Optional[dict[str, Any]] = None,
         save_snapshot:  bool = True,
         n_new:          Optional[int] = None,
         brier_std:      Optional[float] = None,
@@ -415,7 +414,7 @@ class DriftMonitor:
 
         return report
 
-    def load_last_baseline(self, model_name: str = "edgebet_model_clean") -> dict:
+    def load_last_baseline(self, model_name: str = "edgebet_model_clean") -> dict[str, Any]:
         """
         Carga el Brier baseline del meta.json del modelo especificado.
         Devuelve dict con brier_baseline y otros metadatos.
@@ -529,7 +528,7 @@ class DriftMonitor:
 
     def _check_yield(
         self, yield_recent: float, n_bets: int,
-        clv_metrics: Optional[dict] = None,
+        clv_metrics: Optional[dict[str, Any]] = None,
     ) -> DriftSignal:
         if n_bets < 20:
             return DriftSignal(
@@ -585,7 +584,7 @@ class DriftMonitor:
         )
 
     @staticmethod
-    def _clv_supports_edge(clv_metrics: Optional[dict]) -> Optional[bool]:
+    def _clv_supports_edge(clv_metrics: Optional[dict[str, Any]]) -> Optional[bool]:
         """¿El CLV respalda un CRÍTICO por yield muy negativo?
 
         Devuelve:
@@ -611,7 +610,7 @@ class DriftMonitor:
         return bool(clv_mean > 0 and p_value < 0.05)
 
     @staticmethod
-    def _clv_context(clv_metrics: Optional[dict]) -> dict:
+    def _clv_context(clv_metrics: Optional[dict[str, Any]]) -> dict[str, Any]:
         """Resumen compacto del CLV para el snapshot (decisión documentada)."""
         if not clv_metrics:
             return {}
@@ -672,7 +671,7 @@ class DriftMonitor:
 
     def _check_oos_yield(
         self, yield_oos: float, n_bets: int,
-        clv_metrics: Optional[dict] = None,
+        clv_metrics: Optional[dict[str, Any]] = None,
     ) -> DriftSignal:
         if yield_oos < -0.10:
             severity, action = "critical", "make train — yield negativo en zonas OOS."
@@ -701,7 +700,7 @@ class DriftMonitor:
         )
 
     @staticmethod
-    def _compute_oos_zone_yield(bets_df: pd.DataFrame) -> tuple:
+    def _compute_oos_zone_yield(bets_df: pd.DataFrame) -> tuple[Any, ...]:
         odds_col = _odds_column(bets_df)
         if odds_col is None or not all(c in bets_df.columns for c in ["pnl", "stake"]):
             return None, 0
@@ -800,7 +799,7 @@ class DriftMonitor:
     def get_active_oos_zones(
         self,
         bets_df: Optional[pd.DataFrame] = None,
-        fallback_zones: Optional[list] = None,
+        fallback_zones: Optional[list[Any]] = None,
     ) -> list[tuple[float, float]]:
         """
         Devuelve las zonas OOS actualmente activas según el último check.
@@ -893,7 +892,7 @@ class DriftMonitor:
 
     # ── Historial ─────────────────────────────────────────────────────────────
 
-    def _load_history(self) -> list[dict]:
+    def _load_history(self) -> list[dict[str, Any]]:
         """Carga el historial saltando entradas corruptas.
 
         Un fichero ilegible se respalda como ``*.corrupt-<timestamp>`` y el
@@ -942,7 +941,7 @@ class DriftMonitor:
 def run_drift_check(
     brier_new:   Optional[float] = None,
     bets_df:     Optional[pd.DataFrame] = None,
-    context:     Optional[dict] = None,
+    context:     Optional[dict[str, Any]] = None,
     exit_on_critical: bool = False,
 ) -> DriftReport:
     """

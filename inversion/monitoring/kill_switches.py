@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import datetime
 import logging
-from typing import Any
+from typing import Any, cast
 
 import numpy as np
 
@@ -510,7 +510,7 @@ class KillSwitches:
                 return True
             # Fail-safe: a missing/garbled "status" key defaults to HALT
             # (do not bet by default — production safety first)
-            return checks_result.get("status", "halt") == "halt"
+            return cast(bool, checks_result.get("status", "halt") == "halt")
         except Exception:
             return True
 

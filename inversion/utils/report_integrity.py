@@ -42,13 +42,13 @@ def canonical_json(payload: Any) -> str:
     )
 
 
-def compute_checksum(payload: dict) -> str:
+def compute_checksum(payload: dict[str, Any]) -> str:
     """SHA256 del contenido canónico, excluyendo el propio checksum."""
     body = {k: v for k, v in payload.items() if k != CHECKSUM_FIELD}
     return hashlib.sha256(canonical_json(body).encode("utf-8")).hexdigest()
 
 
-def seal_entry(payload: dict, *, schema_version: int) -> dict:
+def seal_entry(payload: dict[str, Any], *, schema_version: int) -> dict[str, Any]:
     """Devuelve una copia de `payload` con esquema y checksum."""
     sealed = {**payload, SCHEMA_FIELD: schema_version}
     sealed[CHECKSUM_FIELD] = compute_checksum(sealed)
@@ -76,7 +76,7 @@ def verify_entry(entry: Any, *, allow_legacy: bool = True) -> bool:
     return stored == compute_checksum(entry)
 
 
-def append_jsonl(path: str | Path, payload: dict, *, schema_version: int) -> dict:
+def append_jsonl(path: str | Path, payload: dict[str, Any], *, schema_version: int) -> dict[str, Any]:
     """Añade una entrada sellada al final de un JSONL.
 
     Si el fichero termina a mitad de línea (corte durante una escritura
@@ -103,7 +103,7 @@ def append_jsonl(path: str | Path, payload: dict, *, schema_version: int) -> dic
     return sealed
 
 
-def read_jsonl(path: str | Path, *, allow_legacy: bool = True) -> list[dict]:
+def read_jsonl(path: str | Path, *, allow_legacy: bool = True) -> list[dict[str, Any]]:
     """Lee las entradas válidas de un JSONL; ignora líneas corruptas."""
     path = Path(path)
     if not path.exists():
@@ -114,7 +114,7 @@ def read_jsonl(path: str | Path, *, allow_legacy: bool = True) -> list[dict]:
         logger.warning("No se pudo leer %s: %s", path, e)
         return []
 
-    entries: list[dict] = []
+    entries: list[dict[str, Any]] = []
     for lineno, line in enumerate(text.splitlines(), 1):
         if not line.strip():
             continue
@@ -151,7 +151,7 @@ def backup_corrupt_file(path: str | Path, *, move: bool) -> Path:
     return backup
 
 
-def read_json_history(path: str | Path, *, allow_legacy: bool = True) -> list[dict]:
+def read_json_history(path: str | Path, *, allow_legacy: bool = True) -> list[dict[str, Any]]:
     """Lee un historial JSON (lista) saltando entradas corruptas.
 
     - Fichero ilegible o que no es una lista: se renombra a
@@ -178,7 +178,7 @@ def read_json_history(path: str | Path, *, allow_legacy: bool = True) -> list[di
     return valid
 
 
-def write_json_history(path: str | Path, entries: list[dict]) -> None:
+def write_json_history(path: str | Path, entries: list[dict[str, Any]]) -> None:
     """Publica un historial JSON de forma atómica (tmp + ``os.replace``)."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)

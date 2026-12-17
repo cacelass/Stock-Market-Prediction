@@ -16,8 +16,9 @@ from typing import List, Tuple
 import numpy as np
 
 
-def _sigmoid(x):
-    return 1.0 / (1.0 + np.exp(-np.clip(x, -30, 30)))
+def _sigmoid(x: np.ndarray) -> np.ndarray:
+    out: np.ndarray = 1.0 / (1.0 + np.exp(-np.clip(x, -30, 30)))
+    return out
 
 
 @dataclass
@@ -38,7 +39,7 @@ class LSTMPredictor:
     Wy: np.ndarray = field(init=False, repr=False)
     by: np.ndarray = field(init=False, repr=False)
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         rng = np.random.default_rng(self.seed)
         h = self.hidden_dim
         d = self.input_dim
@@ -53,7 +54,7 @@ class LSTMPredictor:
         self.Wy = rng.normal(0, 0.1, size=(1, h))
         self.by = np.zeros(1)
 
-    def _step(self, x, h_prev, c_prev):
+    def _step(self, x: np.ndarray, h_prev: np.ndarray, c_prev: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         concat = np.concatenate([h_prev, x])
         f = _sigmoid(self.Wf @ concat + self.bf)
         i = _sigmoid(self.Wi @ concat + self.bi)
@@ -63,7 +64,7 @@ class LSTMPredictor:
         h = o * np.tanh(c)
         return h, c
 
-    def forward_sequence(self, X: np.ndarray) -> np.ndarray:
+    def forward_sequence(self, X: np.ndarray) -> float:
         """X: (T, input_dim) -> pred (scalar)."""
         X = np.asarray(X, dtype=float)
         h = np.zeros(self.hidden_dim)
@@ -89,7 +90,7 @@ class LSTMPredictor:
     ) -> List[float]:
         X = np.asarray(X, dtype=float)
         y = np.asarray(y, dtype=float).ravel()
-        losses = []
+        losses: list[float] = []
         for _ in range(epochs):
             total_loss = 0.0
             for i in range(len(X)):

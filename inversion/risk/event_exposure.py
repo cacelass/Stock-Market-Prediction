@@ -9,8 +9,7 @@ Este módulo calcula y valida la exposición por evento.
 from __future__ import annotations
 
 import logging
-from typing import Optional
-
+from typing import Optional, Any
 logger = logging.getLogger(__name__)
 
 # Umbral máximo de exposición por evento (2% del bankroll)
@@ -18,10 +17,10 @@ EVENT_MAX_EXPOSURE_PCT: float = 0.02  # 2%
 
 
 def calculate_event_exposure(
-    signals: list[dict],
+    signals: list[dict[str, Any]],
     bankroll: float,
     max_exposure_pct: float = EVENT_MAX_EXPOSURE_PCT,
-) -> dict:
+) -> dict[str, Any]:
     """Calcula la exposición total por partido para una lista de señales.
 
     Args:
@@ -76,10 +75,10 @@ def calculate_event_exposure(
 
 
 def apply_event_exposure_scaling(
-    signals: list[dict],
+    signals: list[dict[str, Any]],
     bankroll: float,
     max_exposure_pct: float = EVENT_MAX_EXPOSURE_PCT,
-) -> list[dict]:
+) -> list[dict[str, Any]]:
     """Escala stakes para mantener event_exposure dentro del umbral.
 
     Args:

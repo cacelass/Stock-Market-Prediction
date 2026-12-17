@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
-from inversion.utils.lineage import _locked_update, _read_json
+from inversion.utils.provenance import _locked_update, _read_json
 from inversion.utils.provenance import get_git_commit
 
 EXPERIMENT_SCHEMA_VERSION = 1
@@ -106,7 +106,7 @@ class AuditExperiment:
 class AuditExperimentRegistry:
     """Registro inmutable de experimentos con comparación de baselines."""
 
-    def __init__(self, base_dir=None) -> None:
+    def __init__(self, base_dir: str | Path | None = None) -> None:
         if base_dir is None:
             from inversion.utils.paths import REPORTS_DIR
 
@@ -120,7 +120,7 @@ class AuditExperimentRegistry:
         if not experiment.hypothesis_id:
             raise ValueError("hypothesis_id es obligatorio")
 
-        def _updater(data: Any) -> dict:
+        def _updater(data: Any) -> dict[str, Any]:
             data = data if isinstance(data, dict) else {}
             experiments = data.get("experiments", [])
             if not isinstance(experiments, list):

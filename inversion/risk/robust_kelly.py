@@ -265,7 +265,7 @@ def _grid_best_fraction(
 
 
 def wasserstein_kelly_result(
-    returns,
+    returns: np.ndarray,
     epsilon: float = 0.5,
     fmax: float = 1.0,
     n_grid: int = 1001,
@@ -339,7 +339,7 @@ def wasserstein_kelly_result(
 
 
 def wasserstein_kelly_fraction(
-    returns,
+    returns: np.ndarray,
     epsilon: float = 0.5,
     fmax: float = 1.0,
     n_grid: int = 1001,

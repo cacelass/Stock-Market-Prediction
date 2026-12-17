@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import numpy as np
 import pandas as pd
@@ -86,19 +86,19 @@ class Calibrator:
         """Calibrate logits."""
         if self.method == "isotonic" and self.calibrator:
             probs = softmax(logits, axis=1)
-            return self.calibrator.predict_proba(probs)
+            return cast(np.ndarray, self.calibrator.predict_proba(probs))
         elif self.method == "temperature":
-            return softmax(logits / self.temperature, axis=1)
+            return cast(np.ndarray, softmax(logits / self.temperature, axis=1))
         elif self.method == "conformal":
             probs = softmax(logits, axis=1)
             # Adjust probabilities based on conformal scores
-            return probs
+            return cast(np.ndarray, probs)
         elif self.method == "dirichlet":
             # Dirichlet mean: alpha / sum(alpha)
-            return self.alpha_params / self.alpha_params.sum(axis=1, keepdims=True)
-        return softmax(logits, axis=1)
+            return cast(np.ndarray, self.alpha_params / self.alpha_params.sum(axis=1, keepdims=True))
+        return cast(np.ndarray, softmax(logits, axis=1))
 
-    def predict_with_confidence(self, logits: np.ndarray) -> tuple:
+    def predict_with_confidence(self, logits: np.ndarray) -> tuple[Any, ...]:
         """Predict with confidence intervals."""
         probs = self.predict(logits)
         if self.method == "conformal":
@@ -122,7 +122,7 @@ class CalibrationAnalyzer:
         self.calibrator = calibrator
         self.n_bins = n_bins
 
-    def analyze(self, logits: np.ndarray, y: np.ndarray) -> dict:
+    def analyze(self, logits: np.ndarray, y: np.ndarray) -> dict[str, Any]:
         """Comprehensive calibration analysis."""
         probs = self.calibrator.predict(logits)
         predictions = np.argmax(probs, axis=1)
@@ -164,7 +164,7 @@ class CalibrationAnalyzer:
 def compare_calibration_methods(
     X: np.ndarray,
     y: np.ndarray,
-) -> dict:
+) -> dict[str, Any]:
     """Compare different calibration methods."""
     results = {}
 
@@ -183,7 +183,7 @@ def compare_calibration_methods(
     sgd_probs = sgd.predict_proba(X)
 
     # Average probabilities as logits proxy
-    avg_probs = 0.5 * lgbm_probs + 0.3 * rf_probs + 0.2 * sgd_probs
+    avg_probs = 0.5 * np.asarray(lgbm_probs) + 0.3 * np.asarray(rf_probs) + 0.2 * np.asarray(sgd_probs)
 
     # Convert to pseudo-logits
     avg_logits = np.log(avg_probs + 1e-10)

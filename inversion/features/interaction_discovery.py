@@ -11,7 +11,7 @@ feature engineering to identify which feature pairs are most valuable.
 
 from __future__ import annotations
 
-from typing import Dict, List, Tuple
+from typing import Any, Dict, List, Tuple
 
 import numpy as np
 import pandas as pd
@@ -25,7 +25,7 @@ def discover_interactions(
     max_interactions: int = 20,
     n_bins: int = 10,
     random_state: int = 42,
-) -> List[Dict[str, object]]:
+) -> List[Dict[str, Any]]:
     """Auto-discover feature interactions that improve prediction.
 
     For each pair of features:
@@ -73,7 +73,7 @@ def discover_interactions(
         )
 
     # Compute pairwise interactions
-    interactions: List[Dict[str, object]] = []
+    interactions: List[Dict[str, Any]] = []
 
     for i in range(len(feature_names)):
         for j in range(i + 1, len(feature_names)):

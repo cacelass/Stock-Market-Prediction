@@ -49,6 +49,9 @@ pivoteo greedy sobre normas residuales + ``numpy.linalg.qr``.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+from typing import Any
+
 import numpy as np
 import pandas as pd
 
@@ -66,8 +69,12 @@ __all__ = ["RRQRFactors", "compare_rrqr_pca"]
 # ── Utilidades internas ────────────────────────────────────────────────────
 
 
-def _as_panel(panel, expected_tickers=None):
+def _as_panel(
+    panel: pd.DataFrame | np.ndarray,
+    expected_tickers: Sequence[Any] | None = None,
+) -> tuple[np.ndarray, list[Any], pd.Index | None]:
     """(array float 2D, tickers, index) desde un DataFrame o un array-like."""
+    tickers: list[Any] | None
     if isinstance(panel, pd.DataFrame):
         tickers = list(panel.columns)
         index = panel.index
@@ -83,7 +90,7 @@ def _as_panel(panel, expected_tickers=None):
     return values, tickers, index
 
 
-def _standardize_fit(values):
+def _standardize_fit(values: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """Media/escala del train; escala de una columna constante pasa a 1.0.
 
     El umbral es relativo a |mean| (mínimo 1e-12): sin él, la std de una
@@ -100,7 +107,7 @@ def _standardize_fit(values):
     return mean, scale
 
 
-def _augmented_autocovariance(z, lags):
+def _augmented_autocovariance(z: np.ndarray, lags: Sequence[int]) -> np.ndarray:
     """M = [Sigma(l) for l in lags], Sigma(l) = E[z_{n+l} z_n^T] (K x K)."""
     t, _ = z.shape
     blocks = []
@@ -112,7 +119,7 @@ def _augmented_autocovariance(z, lags):
     return np.hstack(blocks)
 
 
-def _rrqr(matrix):
+def _rrqr(matrix: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """QR con pivoting de columnas -> (Q (K,K), diag(R) (K,), pivotes)."""
     if _HAS_SCIPY:
         q_mat, r_mat, piv = _scipy_qr(matrix, pivoting=True, mode="full")
@@ -139,7 +146,7 @@ def _rrqr(matrix):
     return q_mat, np.abs(np.diag(r_mat)), np.asarray(order)
 
 
-def _select_rank(diag_abs, rtol, max_rank):
+def _select_rank(diag_abs: np.ndarray, rtol: float, max_rank: int | None) -> int:
     """Codo de |diag(R)| acotado por umbral rtol y por max_rank (ver docstring)."""
     k = len(diag_abs)
     if k == 0 or not np.isfinite(diag_abs[0]) or diag_abs[0] <= 0:
@@ -162,7 +169,9 @@ def _select_rank(diag_abs, rtol, max_rank):
     return int(min(max(elbow, 1), above, limit))
 
 
-def _aligned_values(panel, tickers):
+def _aligned_values(
+    panel: pd.DataFrame | np.ndarray, tickers: Sequence[Any]
+) -> tuple[np.ndarray, pd.Index | None]:
     """Array (T,K) en el orden de ``tickers`` del fit; valida el conjunto."""
     if isinstance(panel, pd.DataFrame):
         if set(panel.columns) != set(tickers) or len(panel.columns) != len(tickers):
@@ -204,11 +213,11 @@ class RRQRFactors:
 
     def __init__(
         self,
-        lags=(0, 1, 2),
-        rtol=0.05,
-        max_rank=None,
-        n_factors=None,
-    ):
+        lags: Sequence[int] = (0, 1, 2),
+        rtol: float = 0.05,
+        max_rank: int | None = None,
+        n_factors: int | None = None,
+    ) -> None:
         lags = tuple(int(lag) for lag in lags)
         if not lags or any(lag < 0 for lag in lags):
             raise ValueError("lags debe ser una secuencia no vacía de enteros >= 0")
@@ -222,7 +231,7 @@ class RRQRFactors:
 
     # -- fit ---------------------------------------------------------------
 
-    def fit(self, panel):
+    def fit(self, panel: pd.DataFrame | np.ndarray) -> RRQRFactors:
         values, tickers, _ = _as_panel(panel)
         finite = np.isfinite(values).all(axis=1)
         values = values[finite]
@@ -268,11 +277,11 @@ class RRQRFactors:
 
     # -- transform -----------------------------------------------------------
 
-    def _check_fitted(self):
+    def _check_fitted(self) -> None:
         if not self._fitted:
             raise RuntimeError("RRQRFactors no ajustado: llama a fit(panel) primero")
 
-    def factor_scores(self, panel):
+    def factor_scores(self, panel: pd.DataFrame | np.ndarray) -> pd.DataFrame:
         """Scores de factor como DataFrame (T x p), con la descomposición del fit."""
         self._check_fitted()
         values, index = _aligned_values(panel, self.tickers_)
@@ -281,7 +290,7 @@ class RRQRFactors:
         columns = [f"rrqr_factor_{j}" for j in range(self.rank_)]
         return pd.DataFrame(scores, columns=columns, index=index)
 
-    def transform(self, panel):
+    def transform(self, panel: pd.DataFrame | np.ndarray) -> pd.DataFrame:
         """Panel -> features listas para el RF (ver docstring del módulo).
 
         Columnas: ``rrqr_factor_{j}`` (j < rank), y por ticker
@@ -307,14 +316,19 @@ class RRQRFactors:
             columns[f"rrqr_residual__{ticker}"] = residual[:, i]
         return pd.DataFrame(columns, index=index)
 
-    def fit_transform(self, panel):
+    def fit_transform(self, panel: pd.DataFrame | np.ndarray) -> pd.DataFrame:
         return self.fit(panel).transform(panel)
 
 
 # ── Comparación con el baseline PCA/EVD ────────────────────────────────────
 
 
-def compare_rrqr_pca(panel, lags=(0, 1, 2), rtol=0.05, max_rank=None):
+def compare_rrqr_pca(
+    panel: pd.DataFrame | np.ndarray,
+    lags: Sequence[int] = (0, 1, 2),
+    rtol: float = 0.05,
+    max_rank: int | None = None,
+) -> dict[str, Any]:
     """RRQR frente a PCA sobre el mismo panel estandarizado (solo train).
 
     Devuelve un dict con ``rrqr_rank``, la fracción de varianza explicada por

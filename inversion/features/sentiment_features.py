@@ -1,6 +1,5 @@
 from __future__ import annotations
-from typing import Optional
-
+from typing import Optional, Any
 import numpy as np
 import pandas as pd
 
@@ -362,7 +361,7 @@ def _extract_comention_articles(
         patterns.append(re.compile(r"\b(?:" + "|".join(alts) + r")\b", re.IGNORECASE))
     ticker_index = {t: i for i, t in enumerate(tickers)}
 
-    articles: dict[object, list] = {}
+    articles: dict[object, list[Any]] = {}
     for pos, (day, raw_text, raw_ticker, raw_id) in enumerate(
         zip(days.tolist(), texts.tolist(), ticker_values, id_values)
     ):
@@ -433,8 +432,8 @@ def _information_centrality(weights: np.ndarray) -> np.ndarray:
         while stack:
             node = stack.pop()
             component.append(node)
-            for neighbour in np.flatnonzero(weights[node] > 0):
-                neighbour = int(neighbour)
+            for raw_neighbour in np.flatnonzero(weights[node] > 0):
+                neighbour = int(raw_neighbour)
                 if neighbour not in visited:
                     visited.add(neighbour)
                     stack.append(neighbour)

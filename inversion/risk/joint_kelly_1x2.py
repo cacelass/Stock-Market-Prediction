@@ -16,8 +16,7 @@ Referencia:
 from __future__ import annotations
 
 import logging
-from typing import Optional
-
+from typing import Optional, Any, cast
 import numpy as np
 
 logger = logging.getLogger(__name__)
@@ -176,7 +175,7 @@ def joint_kelly_1x2(
     if optimal_stakes.sum() > bankroll:
         optimal_stakes = optimal_stakes / optimal_stakes.sum() * bankroll
 
-    return optimal_stakes
+    return cast(np.ndarray, optimal_stakes)
 
 
 def get_1x2_stakes_from_single(
@@ -189,7 +188,7 @@ def get_1x2_stakes_from_single(
     bankroll: float = 1000.0,
     kelly_fraction: float = 0.1,
     max_stake_pct: float = 0.03,
-) -> dict:
+) -> dict[str, Any]:
     """Calcula los stakes joint-Kelly para un 1X2 a partir de probabilidades individuales.
 
     Args:

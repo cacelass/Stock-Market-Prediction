@@ -14,8 +14,7 @@ from __future__ import annotations
 import logging
 import math
 from dataclasses import dataclass, field
-from typing import Optional
-
+from typing import Optional, Any, cast
 import numpy as np
 import pandas as pd
 
@@ -72,7 +71,7 @@ class UncertaintyQuantifier:
         self,
         model_probs: np.ndarray,  # (n, 3) — probs del modelo principal
         member_probs: tuple[np.ndarray, np.ndarray] | None = None,
-        data_quality: dict | None = None,
+        data_quality: dict[str, Any] | None = None,
     ) -> UncertaintyResult:
         """Cuantifica incertidumbre completa para un batch de partidos."""
         # 1. Variance score (ensemble disagreement)
@@ -115,7 +114,7 @@ class UncertaintyQuantifier:
     ) -> np.ndarray:
         """Disparidad entre miembros: std(lp - dp) por clase."""
         diff = lp - dp
-        return np.std(diff, axis=1)
+        return cast(np.ndarray, np.std(diff, axis=1))
 
     def _bootstrap_std(self, probs: np.ndarray) -> float:
         """Variabilidad bootstrap: re-muestrea y mide std de las medias."""
@@ -124,14 +123,14 @@ class UncertaintyQuantifier:
         if n_samples < 10:
             return 0.5  # muy pocos datos → incertidumbre máxima
 
-        bootstrap_means = []
+        bootstrap_means: list[np.ndarray] = []
         for _ in range(self.n_bootstrap):
             indices = rng.integers(0, n_samples, size=n_samples)
             boot_probs = probs[indices]
             bootstrap_means.append(np.mean(boot_probs, axis=0))
 
-        bootstrap_means = np.array(bootstrap_means)
-        return float(np.mean(np.std(bootstrap_means, axis=0)))
+        bm_arr = np.array(bootstrap_means)
+        return float(np.mean(np.std(bm_arr, axis=0)))
 
     @staticmethod
     def _conformal_width(probs: np.ndarray) -> float:
@@ -148,7 +147,7 @@ class UncertaintyQuantifier:
         return float(normalized_entropy * 0.5)
 
     @staticmethod
-    def _data_confidence_score(data_quality: dict | None) -> float:
+    def _data_confidence_score(data_quality: dict[str, Any] | None) -> float:
         """Puntuación de calidad/disponibilidad de datos (0-1)."""
         if data_quality is None:
             return 0.3  # default bajo
@@ -276,7 +275,7 @@ class UncertaintyQuantifier:
 
             result = self.quantify(
                 model_probs=np.array([probs_arr]),
-                member_probs=(lp, dp) if lp is not None else None,
+                member_probs=(lp, dp) if lp is not None and dp is not None else None,
                 data_quality=data_q,
             )
             results.append(

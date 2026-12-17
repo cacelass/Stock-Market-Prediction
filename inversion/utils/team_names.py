@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from typing import cast
 
 _TEAM_SUFFIX_RE = re.compile(r"\b(?:fc|cf|ud|ac|cd|sd|sc|as|us|ss|af|bsc|vfl|tsg)\b")
 
@@ -106,11 +107,11 @@ def normalize_canonical(name: str) -> str:
 
     normalized = _TEAM_NAME_MAP.get(name)
     if normalized is not None:
-        return normalized
+        return cast(str, normalized)
     if isinstance(name, str):
         fallback = _TEAM_CANON_BY_NORM.get(normalize_accents(name))
         if fallback is not None:
-            return fallback
+            return cast(str, fallback)
     import logging
     logging.getLogger(__name__).warning(
         "⚠️  Equipo no reconocido en _TEAM_NAME_MAP: %r -- "

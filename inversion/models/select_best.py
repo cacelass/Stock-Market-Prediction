@@ -30,7 +30,8 @@ from sklearn.metrics import accuracy_score, roc_auc_score
 from sklearn.preprocessing import StandardScaler
 
 from inversion.features.build_features import fit_and_save_scaler
-from inversion.models.train_model import SENTIMENT_COLS, available_feature_cols
+from inversion.models.constants import SENTIMENT_COLS
+from inversion.models.train_model import available_feature_cols
 from inversion.tuning.tune_hgb_model import load_best_hgb_params
 from inversion.tuning.tune_model import load_best_params
 from inversion.utils import paths

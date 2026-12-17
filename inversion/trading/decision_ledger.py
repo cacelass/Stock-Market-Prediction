@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
-from inversion.utils.lineage import _locked_update, _read_json
+from inversion.utils.provenance import _locked_update, _read_json
 from inversion.utils.provenance import get_git_commit
 
 DECISION_SCHEMA_VERSION = 1
@@ -130,7 +130,7 @@ class DecisionRecord:
 class DecisionLedger:
     """Almacén append-only de decisiones de trading."""
 
-    def __init__(self, base_dir=None) -> None:
+    def __init__(self, base_dir: str | Path | None = None) -> None:
         if base_dir is None:
             from inversion.utils.paths import REPORTS_DIR
 
@@ -148,18 +148,18 @@ class DecisionLedger:
         feature_snapshot_id: str = "",
         model_version: str = "",
         model_name: str = "",
-        prediction: dict | None = None,
-        distribution: dict | None = None,
-        intervals: dict | None = None,
-        uncertainties: dict | None = None,
+        prediction: dict[str, Any] | None = None,
+        distribution: dict[str, Any] | None = None,
+        intervals: dict[str, Any] | None = None,
+        uncertainties: dict[str, Any] | None = None,
         regime: str = "",
         expected_return: float | None = None,
-        costs: dict | None = None,
-        risk_metrics: dict | None = None,
+        costs: dict[str, Any] | None = None,
+        risk_metrics: dict[str, Any] | None = None,
         capital_requested: float | None = None,
         capital_authorized: float | None = None,
         constraints: list[str] | None = None,
-        guardrail_results: dict | None = None,
+        guardrail_results: dict[str, Any] | None = None,
         feature_version: str = "",
         reason_code: str = "",
         approved: bool = False,
@@ -199,7 +199,7 @@ class DecisionLedger:
             corrects_decision_id=corrects_decision_id,
         )
 
-        def _updater(data: Any) -> dict:
+        def _updater(data: Any) -> dict[str, Any]:
             data = data if isinstance(data, dict) else {}
             decisions = data.get("decisions", [])
             if not isinstance(decisions, list):

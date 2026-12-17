@@ -11,7 +11,7 @@ Implementación numpy/pandas autocontenida (sin GP library).
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Callable, Dict, List, Tuple
+from typing import Any, Callable, Dict, List, Tuple
 
 import numpy as np
 import pandas as pd
@@ -19,12 +19,12 @@ import pandas as pd
 
 # ── Primitivas ────────────────────────────────────────────────────────────
 
-def _safe_div(a, b):
+def _safe_div(a: Any, b: Any) -> Any:
     b = pd.Series(b) if not isinstance(b, pd.Series) else b
     return a / b.replace(0, np.nan)
 
 
-PRIMITIVES = {
+PRIMITIVES: dict[str, Callable[..., Any]] = {
     "add": lambda a, b: a + b,
     "sub": lambda a, b: a - b,
     "mul": lambda a, b: a * b,
@@ -69,16 +69,16 @@ class AutoFactorConstructor:
         self.forward_horizon = forward_horizon
         self.factors: List[FactorCandidate] = []
 
-    def _random_expression(self, fields: List[str]) -> Callable[[pd.DataFrame], pd.Series]:
+    def _random_expression(self, fields: List[str]) -> tuple[Callable[[pd.DataFrame], pd.Series], str]:
         # generate a simple two-term expression
         f1 = self.rng.choice(fields)
         f2 = self.rng.choice(fields)
         op = self.rng.choice(["add", "sub", "mul", "div"])
         transform = self.rng.choice(["identity", "rank", "neg", "log"])
         prim = PRIMITIVES[op]
-        trans = (lambda x: x) if transform == "identity" else PRIMITIVES.get(transform, lambda x: x)
+        trans: Callable[..., Any] = (lambda x: x) if transform == "identity" else PRIMITIVES.get(transform, lambda x: x)
 
-        def func(df):
+        def func(df: pd.DataFrame) -> pd.Series:
             base = build_base_features(df)
             a = base[f1] if f1 in base.columns else df.get(f1, pd.Series(0, index=df.index))
             b = base[f2] if f2 in base.columns else df.get(f2, pd.Series(1, index=df.index))

@@ -7,8 +7,7 @@ feature matrix along with optional lagged sentiment.
 
 from __future__ import annotations
 
-from typing import Optional, Sequence
-
+from typing import Optional, Sequence, Any, cast
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
@@ -51,7 +50,7 @@ class SARF:
             random_state=random_state,
             n_jobs=-1,
         )
-        self.feature_names_: Optional[list] = None
+        self.feature_names_: Optional[list[Any]] = None
 
     def _build(self, X: pd.DataFrame, sentiment: Optional[pd.Series]) -> pd.DataFrame:
         X = X.copy()
@@ -77,12 +76,12 @@ class SARF:
         Xb = Xb[self._mask_cols]
         # fill remaining NaNs
         Xb = Xb.fillna(0.0)
-        return self.model.predict(Xb)
+        return cast(np.ndarray, self.model.predict(Xb))
 
     def predict_proba(self, X: pd.DataFrame, sentiment: Optional[pd.Series] = None) -> np.ndarray:
         Xb = self._build(X, sentiment)
         Xb = Xb[self._mask_cols].fillna(0.0)
-        return self.model.predict_proba(Xb)
+        return cast(np.ndarray, self.model.predict_proba(Xb))
 
     def feature_importances(self) -> pd.Series:
         return pd.Series(self.model.feature_importances_, index=self._mask_cols)

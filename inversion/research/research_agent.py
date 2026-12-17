@@ -33,7 +33,7 @@ _DRAW_TOKENS = {"d", "draw", "x", "tie", "empate", "e"}
 _AWAY_TOKENS = {"a", "away", "2", "away win", "aw", "visita", "visitante"}
 
 
-def _get(d: dict, *keys: str) -> Any:
+def _get(d: dict[str, Any], *keys: str) -> Any:
     for k in keys:
         if k in d and d.get(k) is not None:
             return d[k]
@@ -82,7 +82,7 @@ def _to_float(value: Any) -> Optional[float]:
         return None
 
 
-def _extract_month(pred: dict) -> Optional[int]:
+def _extract_month(pred: dict[str, Any]) -> Optional[int]:
     m = _get(pred, *_MONTH_KEYS)
     if m is not None:
         try:
@@ -121,7 +121,7 @@ def _extract_month(pred: dict) -> Optional[int]:
     return None
 
 
-def _extract_odds(pred: dict, predicted_canonical: Optional[str]) -> Optional[float]:
+def _extract_odds(pred: dict[str, Any], predicted_canonical: Optional[str]) -> Optional[float]:
     o = _get(pred, *_ODDS_KEYS)
     if o is not None:
         f = _to_float(o)
@@ -142,7 +142,7 @@ def _extract_odds(pred: dict, predicted_canonical: Optional[str]) -> Optional[fl
     return None
 
 
-def _extract_predicted(pred: dict) -> tuple[Any, Optional[str]]:
+def _extract_predicted(pred: dict[str, Any]) -> tuple[Any, Optional[str]]:
     p = _get(pred, *_PREDICTED_KEYS)
     if p is not None:
         return p, _canonical_outcome(p)
@@ -174,7 +174,7 @@ class ErrorPattern:
     error_rate: float
     baseline_error_rate: float
     lift: float
-    evidence: dict
+    evidence: dict[str, Any]
 
 
 @dataclass(frozen=True)
@@ -202,8 +202,8 @@ class ResearchAgent:
         self.min_samples = int(min_samples) if min_samples is not None else 0
         self.min_lift = float(min_lift)
 
-    def _enrich(self, predictions: list[dict]) -> list[dict]:
-        out: list[dict] = []
+    def _enrich(self, predictions: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        out: list[dict[str, Any]] = []
         for raw in predictions or []:
             p = dict(raw) if isinstance(raw, dict) else {}
             actual_raw = _get(p, *_ACTUAL_KEYS)
@@ -253,10 +253,10 @@ class ResearchAgent:
     def _make_pattern(
         self,
         scenario: str,
-        group: list[dict],
+        group: list[dict[str, Any]],
         baseline: float,
         description: str,
-        evidence_extra: Optional[dict] = None,
+        evidence_extra: Optional[dict[str, Any]] = None,
     ) -> Optional[ErrorPattern]:
         n = len(group)
         if n < self.min_samples:
@@ -290,7 +290,7 @@ class ResearchAgent:
             evidence=evidence,
         )
 
-    def detect_error_patterns(self, predictions: list[dict]) -> list[ErrorPattern]:
+    def detect_error_patterns(self, predictions: list[dict[str, Any]]) -> list[ErrorPattern]:
         enriched = self._enrich(predictions or [])
         n_total = len(enriched)
         if n_total == 0:
@@ -299,7 +299,7 @@ class ResearchAgent:
 
         patterns: list[ErrorPattern] = []
 
-        by_sector: dict[str, list[dict]] = {}
+        by_sector: dict[str, list[dict[str, Any]]] = {}
         for e in enriched:
             if e["sector"]:
                 by_sector.setdefault(e["sector"], []).append(e)
@@ -314,7 +314,7 @@ class ResearchAgent:
             if pat is not None:
                 patterns.append(pat)
 
-        by_odds: dict[str, list[dict]] = {}
+        by_odds: dict[str, list[dict[str, Any]]] = {}
         for e in enriched:
             bucket = self._odds_bucket(e["odds"])
             if bucket is not None:
@@ -335,7 +335,7 @@ class ResearchAgent:
             if pat is not None:
                 patterns.append(pat)
 
-        by_result: dict[str, list[dict]] = {}
+        by_result: dict[str, list[dict[str, Any]]] = {}
         for e in enriched:
             label = self._result_label(e["actual_canonical"], e["actual_raw"])
             by_result.setdefault(label, []).append(e)
@@ -350,7 +350,7 @@ class ResearchAgent:
             if pat is not None:
                 patterns.append(pat)
 
-        by_month: dict[int, list[dict]] = {}
+        by_month: dict[int, list[dict[str, Any]]] = {}
         for e in enriched:
             if e["month"] is not None:
                 by_month.setdefault(e["month"], []).append(e)
@@ -417,7 +417,7 @@ class ResearchAgent:
             )
         return hyps
 
-    def run(self, predictions: list[dict]) -> ResearchReport:
+    def run(self, predictions: list[dict[str, Any]]) -> ResearchReport:
         patterns = self.detect_error_patterns(predictions)
         hypotheses = self.generate_hypotheses(patterns)
         summary = (

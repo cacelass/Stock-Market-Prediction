@@ -77,8 +77,8 @@ class BlackLittermanPortfolio:
 
     def optimal_weights(
         self,
-        posterior_returns,
-        posterior_covariance,
+        posterior_returns: np.ndarray,
+        posterior_covariance: np.ndarray,
         max_exposure: float = 1.0,
     ) -> list[float]:
         mu = np.asarray(posterior_returns, dtype=float).ravel()

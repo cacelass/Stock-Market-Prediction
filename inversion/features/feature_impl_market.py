@@ -5,7 +5,7 @@ Feature implementation functions — extraído de build_features.py.
 """
 from __future__ import annotations
 import logging
-from typing import Optional
+from typing import Optional, Any, cast
 import numpy as np
 import pandas as pd
 
@@ -39,7 +39,7 @@ H2H_LOOKBACK     = 6
 
 # Rivalidades conocidas LaLiga + LaLiga2 — para f_is_derby
 # Formato: frozenset de los dos nombres normalizados según el parquet
-_KNOWN_DERBIS: set[frozenset] = {
+_KNOWN_DERBIS: set[frozenset[Any]] = {
     # LaLiga
     frozenset({"Real Madrid",  "Barcelona"}),     # El Clásico
     frozenset({"Real Madrid",  "Ath Madrid"}),    # Derby Madrileño
@@ -729,7 +729,7 @@ def add_xg_pressure_features(df: pd.DataFrame) -> pd.DataFrame:
 
     def _col(name: str) -> np.ndarray:
         if name in df.columns:
-            return df[name].to_numpy(dtype=float, na_value=np.nan)
+            return cast(np.ndarray, df[name].to_numpy(dtype=float, na_value=np.nan))
         return np.full(len(df), np.nan)
 
     xg_h, xg_a = _col("xg_home"), _col("xg_away")
@@ -743,15 +743,15 @@ def add_xg_pressure_features(df: pd.DataFrame) -> pd.DataFrame:
     # común exp(-ln2·D_ref/HL) se cancela en la razón, así que manteniendo la
     # suma relativa a la última fecha insertada la media decay es exacta y
     # constante por fila (idéntico al recompute naive, sin coste cuadrático).
-    hist: dict[str, dict[str, list]] = {}
+    hist: dict[str, dict[str, list[Any]]] = {}
 
-    def _decayed_mean(acc: list) -> float:
+    def _decayed_mean(acc: list[Any]) -> float:
         """Media ponderada exponencialmente por días (O(1) usando el acumulador)."""
         if acc is None or acc[2] < PRESS_MIN_PRIOR:
             return float("nan")
         return float(acc[0] / acc[1])
 
-    def _push(acc: list, date: pd.Timestamp, value: float) -> None:
+    def _push(acc: list[Any], date: pd.Timestamp, value: float) -> None:
         """Inserta value en el acumulador decay (reajusta escala a la nueva fecha)."""
         if not np.isfinite(value):
             return

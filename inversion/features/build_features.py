@@ -14,8 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 import gc
 import logging
-from typing import Optional
-
+from typing import Optional, Any
 import numpy as np
 import pandas as pd
 
@@ -82,7 +81,7 @@ try:
 
     _TEMPORAL_CLUSTERING_AVAILABLE = True
 except ImportError:
-    TemporalMarketStateClusterer = None  # type: ignore[assignment]
+    TemporalMarketStateClusterer = None  # type: ignore[misc, assignment]
     rolling_correlation_vectors = None  # type: ignore[assignment]
 
 logger = logging.getLogger(__name__)
@@ -192,7 +191,7 @@ def assert_contract_complete(df: pd.DataFrame, contract: list[str]) -> None:
 # ══════════════════════════════════════════════════════════════════════════════
 # MÓDULOS DE FEATURES
 # ══════════════════════════════════════════════════════════════════════════════
-_BUILD_FEATURES_CACHE: dict = {}  # fingerprint → df cacheado (LRU tamaño 3)
+_BUILD_FEATURES_CACHE: dict[str, Any] = {}  # fingerprint → df cacheado (LRU tamaño 3)
 
 
 def _df_fingerprint(df: pd.DataFrame) -> str:
@@ -422,7 +421,7 @@ def add_zone_specific_features(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def _fc_rolling(gw) -> list[str]:
+def _fc_rolling(gw: list[int]) -> list[str]:
     # ── 1. Rolling stats ─────────────────────────────────────────────────────
     cols: list[str] = []
     for side in ["home", "away"]:
@@ -525,7 +524,7 @@ def _fc_home_oa_strength() -> list[str]:
     ]
 
 
-def _feature_columns_1_10(gw) -> list[str]:
+def _feature_columns_1_10(gw: list[int]) -> list[str]:
     """Grupos 1-10: rolling, Elo, fatiga, H2H, lineup, contexto, árbitro,
     home advantage, opponent-adjusted y strength ratings."""
     return _fc_rolling(gw) + _fc_elo_fatigue() + _fc_h2h_lineup_context() + _fc_home_oa_strength()
@@ -825,7 +824,7 @@ def get_selected_feature_columns(league: Optional[str] = None) -> list[str]:
 
             with open(report_path) as f:
                 report = json.load(f)
-            selected = report.get("selected_features", [])
+            selected: list[str] = report.get("selected_features", [])
             if selected:
                 logger.info("Cargada seleccion elasticnet %s: %d features desde %s", lg, len(selected), report_path)
                 return selected
@@ -988,12 +987,14 @@ def _feature_engineering(df: pd.DataFrame) -> pd.DataFrame:
     return add_zone_specific_features(df)
 
 
-def _apply_pca(X_train: pd.DataFrame, X_test: pd.DataFrame, n_components: int | float):
+def _apply_pca(X_train: pd.DataFrame, X_test: pd.DataFrame, n_components: int | float) -> tuple[np.ndarray, np.ndarray]:
     """Ajusta PCA en train y transforma ambos splits."""
     from sklearn.decomposition import PCA
 
     pca = PCA(n_components=n_components)
-    return pca.fit_transform(X_train), pca.transform(X_test)
+    train_out: np.ndarray = pca.fit_transform(X_train)
+    test_out: np.ndarray = pca.transform(X_test)
+    return train_out, test_out
 
 
 def _apply_logcols(df: pd.DataFrame, cols: list[str]) -> pd.DataFrame:
@@ -1248,7 +1249,7 @@ def add_temporal_clustering_features(
     return _add_temporal_clustering_proxy_features(df, window=window)
 
 
-def add_derived_features(df, returns_panel=None):
+def add_derived_features(df: pd.DataFrame, returns_panel: pd.DataFrame | None = None) -> pd.DataFrame:
     """Calcula indicadores técnicos y lags sobre el DataFrame (pipeline de acciones).
 
     Genera el esquema común usado por los datasets interim (features_*_ml_ready).
@@ -1365,7 +1366,7 @@ def add_derived_features(df, returns_panel=None):
     return df
 
 
-def fit_and_save_scaler(X, filename=None):
+def fit_and_save_scaler(X: pd.DataFrame | np.ndarray, filename: str | None = None) -> Any:
     """Entrena y persiste un StandardScaler. Devuelve el scaler ajustado."""
     import joblib
     import numpy as np

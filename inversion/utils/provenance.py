@@ -24,7 +24,7 @@ import platform
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, cast
 
 from inversion.utils.dataset_hash import hash_dataset
 from inversion.utils.paths import REPORTS_DIR
@@ -136,10 +136,10 @@ def record_dataset(
     name: str,
     path: str | Path,
     liga: str | None = None,
-    source_flags: dict | None = None,
+    source_flags: dict[str, Any] | None = None,
     rows: int | None = None,
     cols: int | None = None,
-) -> dict:
+) -> dict[str, Any]:
     """Registra/actualiza la entrada de un dataset en reports/dataset_manifest.json.
 
     Computa el SHA256 del parquet (reutilizando `hash_dataset`) y hace upsert
@@ -175,7 +175,7 @@ def record_dataset(
         "source_flags": source_flags or {},
     }
 
-    def _updater(data: Any) -> dict:
+    def _updater(data: Any) -> dict[str, Any]:
         data = data if isinstance(data, dict) else {}
         datasets = data.get("datasets", {})
         if not isinstance(datasets, dict):
@@ -191,7 +191,7 @@ def record_dataset(
     return entry
 
 
-def load_dataset_manifest() -> dict:
+def load_dataset_manifest() -> dict[str, Any]:
     """Carga reports/dataset_manifest.json (dict vacío si no existe)."""
     data = _read_json(manifest_path())
     return data if isinstance(data, dict) else {}
@@ -199,7 +199,7 @@ def load_dataset_manifest() -> dict:
 
 def dataset_hash_from_manifest(name: str) -> str:
     """Devuelve el sha256 registrado en el manifest para un dataset, o ""."""
-    return load_dataset_manifest().get("datasets", {}).get(name, {}).get("sha256", "")
+    return cast(str, load_dataset_manifest().get("datasets", {}).get(name, {}).get("sha256", ""))
 
 
 def log_ingestion_event(
@@ -208,7 +208,7 @@ def log_ingestion_event(
     status: str = "error",
     error: str = "",
     detail: str = "",
-) -> dict:
+) -> dict[str, Any]:
     """Añade un evento de ingesta a reports/ingestion_log.json.
 
     Se usa para persistir fallos de red y fuentes degradadas (p. ej. FDCO no
@@ -231,7 +231,7 @@ def log_ingestion_event(
         "git_commit": get_git_commit(),
     }
 
-    def _updater(data: Any) -> dict:
+    def _updater(data: Any) -> dict[str, Any]:
         data = data if isinstance(data, dict) else {}
         events = data.get("events", [])
         if not isinstance(events, list):
@@ -243,7 +243,7 @@ def log_ingestion_event(
     return event
 
 
-def load_ingestion_log() -> list[dict]:
+def load_ingestion_log() -> list[dict[str, Any]]:
     """Carga la lista de eventos de ingesta (vacía si no existe)."""
     data = _read_json(ingestion_log_path())
     events = data.get("events", []) if isinstance(data, dict) else []
@@ -285,8 +285,8 @@ def config_fingerprint(config: object) -> str:
 def build_model_provenance(
     dataset_name: str | None,
     seed: int,
-    config: dict | None = None,
-) -> dict:
+    config: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     """Construye el bloque `provenance` que se guarda en el meta del modelo."""
     data_hash = dataset_hash_from_manifest(dataset_name) if dataset_name else ""
     return {
@@ -311,7 +311,7 @@ def _major(version: str) -> str:
 
 
 def check_model_compatibility(
-    meta: dict,
+    meta: dict[str, Any],
     current_data_hash: str | None = None,
 ) -> list[str]:
     """Lista de problemas de compatibilidad; vacía si el artefacto es aceptable.
@@ -349,7 +349,7 @@ def check_model_compatibility(
 
 
 def assert_model_compatible(
-    meta: dict,
+    meta: dict[str, Any],
     name: str = "",
     current_data_hash: str | None = None,
 ) -> None:

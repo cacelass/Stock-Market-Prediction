@@ -43,8 +43,7 @@ import del módulo. La vía viva es ``inversion.features.market_features``.
 from __future__ import annotations
 
 import logging
-from typing import Mapping
-
+from typing import Mapping, Any
 import numpy as np
 import pandas as pd
 
@@ -151,7 +150,7 @@ def xG_structural_from_odds(
     ah_weight: float = 1.0,
     ridge_weight: float = 0.05,
     maxiter: int = 80,
-) -> dict:
+) -> dict[str, Any]:
     """xG estructural (λ_home, λ_away, ρ) desde cuotas de APERTURA.
 
     Reutiliza el fit Dixon-Coles de LIT-003 (``devig_optimizado(method="dc")``)

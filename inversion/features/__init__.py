@@ -10,9 +10,9 @@ Rust crates installed:
   - backtest_engine: backtest_summary
 """
 from __future__ import annotations
-
+from typing import Any
 _RUST_AVAILABLE = False
-_rust_modules: dict = {}
+_rust_modules: dict[str, Any] = {}
 
 # Try to import all Rust build_features (hot-path optimization)
 for _mod_name in ("build_features", "clv", "opponent", "momentum", "backtest_engine"):

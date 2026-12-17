@@ -16,7 +16,8 @@ from inversion.api.schemas import (
     RiskResponse,
 )
 from inversion.models.predict_model import _load_model_and_scaler, _load_ticker_data, predict_future
-from inversion.models.train_model import FEATURE_COLS, SENTIMENT_COLS, available_feature_cols
+from inversion.models.constants import FEATURE_COLS, SENTIMENT_COLS
+from inversion.models.train_model import available_feature_cols
 from inversion.models.volatility import predict_volatility
 from inversion.utils import paths
 
@@ -66,7 +67,7 @@ def process_input(ticker: str) -> pd.DataFrame:
     return pd.DataFrame(scaler.transform(last), columns=feature_cols)
 
 
-@app.get("/health", response_model=HealthResponse, tags=["Servicio"])
+@app.get("/health", response_model=HealthResponse, tags=["Servicio"])  # type: ignore[untyped-decorator]  # fastapi es extra opcional
 def health() -> HealthResponse:
     models = _available_tickers()
     return HealthResponse(
@@ -76,7 +77,7 @@ def health() -> HealthResponse:
     )
 
 
-@app.get("/info", response_model=InfoResponse, tags=["Servicio"])
+@app.get("/info", response_model=InfoResponse, tags=["Servicio"])  # type: ignore[untyped-decorator]
 def info() -> InfoResponse:
     return InfoResponse(
         project=PROJECT,
@@ -87,7 +88,7 @@ def info() -> InfoResponse:
     )
 
 
-@app.post("/predict", response_model=PredictResponse, tags=["Predicción"])
+@app.post("/predict", response_model=PredictResponse, tags=["Predicción"])  # type: ignore[untyped-decorator]
 def predict(request: PredictRequest) -> PredictResponse:
     ticker = request.ticker.upper()
     try:
@@ -107,7 +108,7 @@ def predict(request: PredictRequest) -> PredictResponse:
     )
 
 
-@app.post("/risk", response_model=RiskResponse, tags=["Predicción"])
+@app.post("/risk", response_model=RiskResponse, tags=["Predicción"])  # type: ignore[untyped-decorator]
 def risk(request: PredictRequest) -> RiskResponse:
     """Volatilidad prevista (riesgo) del ticker — modelo aditivo EXP-005.
 

@@ -8,8 +8,7 @@ from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from itertools import combinations
 from pathlib import Path
-from typing import Optional
-
+from typing import Optional, Any
 import numpy as np
 from scipy import stats as _stats
 
@@ -33,7 +32,7 @@ class ExperimentRecord:
     dataset_hash: str
     period_start: str
     period_end: str
-    config: dict
+    config: dict[str, Any]
     n_trials: int
     oos_metric: float
     baseline_metric: float

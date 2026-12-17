@@ -14,8 +14,7 @@ Adaptado a datos diarios (el paper usa microestructura intradía).
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import List, Optional, Tuple
-
+from typing import List, Optional, Tuple, Any
 import numpy as np
 import pandas as pd
 from sklearn.cluster import KMeans
@@ -79,7 +78,7 @@ class TemporalMarketStateClusterer:
         out.loc[valid.index] = labels
         return out
 
-    def state_signatures(self) -> dict:
+    def state_signatures(self) -> dict[int, Any]:
         if self.signatures_ is None:
             return {}
         return {int(i): self.signatures_[i].tolist() for i in range(len(self.signatures_))}
@@ -95,6 +94,7 @@ class TemporalMarketStateClusterer:
         labels = self.predict(returns)
         vecs = rolling_correlation_vectors(returns, self.window)
         valid = vecs.dropna()
+        assert self.kmeans_ is not None and self.scaler_ is not None
         X = self.scaler_.transform(valid.values)
         # distancia al centroide asignado
         centers = self.kmeans_.cluster_centers_[self.kmeans_.predict(X)]

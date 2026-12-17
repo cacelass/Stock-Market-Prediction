@@ -9,8 +9,7 @@ Uses sklearn MLPRegressor; no torch dependency.
 
 from __future__ import annotations
 
-from typing import Optional
-
+from typing import Optional, Any
 import numpy as np
 import pandas as pd
 from sklearn.neural_network import MLPRegressor
@@ -36,7 +35,7 @@ class EXAONEFinance:
         self,
         seq_len: int = 20,
         kernel_size: int = 5,
-        hidden: tuple = (64, 32),
+        hidden: tuple[Any, ...] = (64, 32),
         mask_prob: float = 0.2,
         mask_len: int = 5,
         random_state: int = 42,

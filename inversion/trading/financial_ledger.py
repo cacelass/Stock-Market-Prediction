@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
-from inversion.utils.lineage import _locked_update, _read_json
+from inversion.utils.provenance import _locked_update, _read_json
 from inversion.utils.provenance import get_git_commit
 
 FINANCIAL_LEDGER_SCHEMA_VERSION = 1
@@ -98,7 +98,7 @@ class LedgerEntry:
 class FinancialLedger:
     """Ledger de doble entrada para cash y posiciones."""
 
-    def __init__(self, base_dir=None) -> None:
+    def __init__(self, base_dir: str | Path | None = None) -> None:
         if base_dir is None:
             from inversion.utils.paths import REPORTS_DIR
 
@@ -125,7 +125,7 @@ class FinancialLedger:
         currency: str = "USD",
         corrects_entry_id: str | None = None,
         correction_reason: str = "",
-        metadata: dict | None = None,
+        metadata: dict[str, Any] | None = None,
     ) -> LedgerEntry:
         """Registra un asiento de doble entrada."""
         entry = LedgerEntry(
@@ -148,7 +148,7 @@ class FinancialLedger:
             metadata=metadata or {},
         )
 
-        def _updater(data: Any) -> dict:
+        def _updater(data: Any) -> dict[str, Any]:
             data = data if isinstance(data, dict) else {}
             entries = data.get("entries", [])
             if not isinstance(entries, list):
@@ -234,7 +234,7 @@ class FinancialLedger:
             "n_entries": len(entries),
         }
 
-    def correction_entry(self, original_entry_id: str, reason: str, **kwargs) -> LedgerEntry:
+    def correction_entry(self, original_entry_id: str, reason: str, **kwargs: Any) -> LedgerEntry:
         """Crea un asiento compensatorio (no edita el original)."""
         return self.record_entry(
             corrects_entry_id=original_entry_id,

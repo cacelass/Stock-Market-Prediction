@@ -6,16 +6,15 @@ Adaptado de edgebet para trading/inversión.
 from __future__ import annotations
 import numpy as np
 import pandas as pd
-from typing import Optional, Callable
-
+from typing import Optional, Callable, Any
 
 def walk_forward_backtest(
     df: pd.DataFrame,
     train_size: int = 252,  # 1 año de datos diarios
     test_size: int = 21,    # 1 mes de test
     step_size: int = 21,    # Paso de 1 mes
-    model_factory: Optional[Callable] = None,
-    signal_generator: Optional[Callable] = None,
+    model_factory: Optional[Callable[..., Any]] = None,
+    signal_generator: Optional[Callable[..., Any]] = None,
 ) -> pd.DataFrame:
     """
     Ejecuta walk-forward backtesting.
@@ -71,7 +70,7 @@ def walk_forward_backtest(
     return pd.DataFrame(results)
 
 
-def evaluate_signals(signals_df: pd.DataFrame) -> dict:
+def evaluate_signals(signals_df: pd.DataFrame) -> dict[str, Any]:
     """
     Evalúa el rendimiento de las señales generadas.
 

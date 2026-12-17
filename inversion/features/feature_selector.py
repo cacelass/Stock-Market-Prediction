@@ -25,8 +25,7 @@ import json
 import logging
 import re
 from pathlib import Path
-from typing import Optional
-
+from typing import Optional, Any, cast
 import numpy as np
 import pandas as pd
 
@@ -100,7 +99,7 @@ def detect_high_nulls(
     """Features with null rate > threshold."""
     avail = [c for c in feature_cols if c in X.columns]
     null_rates = X[avail].isnull().mean()
-    return null_rates[null_rates > threshold].index.tolist()
+    return cast(list[str], null_rates[null_rates > threshold].index.tolist())
 
 
 # ---------------------------------------------------------------------------
@@ -116,7 +115,7 @@ def detect_low_variance(
     avail = [c for c in feature_cols if c in X.columns]
     numeric = X[avail].select_dtypes(include=[np.number])
     stds = numeric.std()
-    return stds[stds < threshold].index.tolist()
+    return cast(list[str], stds[stds < threshold].index.tolist())
 
 
 # ---------------------------------------------------------------------------
@@ -323,7 +322,7 @@ def run_feature_audit(
     verbose: bool = True,
     X_new: Optional[pd.DataFrame] = None,
     psi_threshold: float = PSI_MODERATE_THRESHOLD,
-) -> tuple[list[str], dict]:
+) -> tuple[list[str], dict[str, Any]]:
     """
     Run full feature audit. Returns (keep_features, report_dict).
 
@@ -345,7 +344,7 @@ def run_feature_audit(
     devaluar features válidas por pánico y mantener la compatibilidad con el
     pipeline de entrenamiento existente.
     """
-    report: dict = {
+    report: dict[str, Any] = {
         "initial_count": len(feature_cols),
         "dropped_leakage": [],
         "dropped_nulls": [],
@@ -414,7 +413,7 @@ def run_feature_audit(
     return remaining, report
 
 
-def _print_audit_report(report: dict) -> None:
+def _print_audit_report(report: dict[str, Any]) -> None:
     n_init = report["initial_count"]
     n_final = report["final_count"]
     logger.info(f"\n{'='*55}")

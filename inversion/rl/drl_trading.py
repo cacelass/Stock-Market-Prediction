@@ -13,7 +13,7 @@ Es una implementación educativa/testable, no un modelo de producción.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import List, Tuple
+from typing import List, Tuple, cast
 
 import numpy as np
 
@@ -24,7 +24,7 @@ class TradingEnv:
     window: int = 5
     cost: float = 0.001
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         self.prices = np.asarray(self.prices, dtype=float)
         self.n = len(self.prices)
         self.reset()
@@ -83,14 +83,14 @@ class DQNAgent:
         self.n_actions = n_actions
 
     def q_values(self, state: np.ndarray) -> np.ndarray:
-        return self.W @ np.asarray(state, dtype=float) + self.b
+        return cast(np.ndarray, self.W @ np.asarray(state, dtype=float) + self.b)
 
     def act(self, state: np.ndarray, greedy: bool = False) -> int:
         if (not greedy) and self.rng.random() < self.epsilon:
             return int(self.rng.integers(0, self.n_actions))
         return int(np.argmax(self.q_values(state)))
 
-    def train_step(self, s, a, r, s_next, done: bool) -> float:
+    def train_step(self, s: np.ndarray, a: int, r: float, s_next: np.ndarray, done: bool) -> float:
         s = np.asarray(s, dtype=float)
         s_next = np.asarray(s_next, dtype=float)
         q = self.q_values(s)

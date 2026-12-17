@@ -249,7 +249,7 @@ def compute_daily_sentiment(
 
 def compute_overall_sentiment(
     df: pd.DataFrame,
-    ticker: str = None,
+    ticker: str | None = None,
 ) -> Dict[str, float]:
     """
     Calcula sentimiento global para un ticker.
@@ -358,7 +358,7 @@ def analyze_ticker(ticker: str) -> pd.DataFrame:
     return daily_sentiment(score_news_df(df), ticker=ticker_upper)
 
 
-def main():
+def main() -> None:
     """Entry-point CLI para análisis de sentimiento."""
     import argparse
 

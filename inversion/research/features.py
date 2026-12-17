@@ -20,7 +20,7 @@ from inversion.cli.base import (
     _primary_sector,
     logger,
 )
-
+from typing import Any
 class EvolvingKnowledgeBase:
     """
     RD-Agent inspired evolving knowledge base.
@@ -29,7 +29,7 @@ class EvolvingKnowledgeBase:
 
     def __init__(self, path: Path):
         self.path = path
-        self.history: list[dict] = []
+        self.history: list[dict[str, Any]] = []
         self.load()
 
     def load(self) -> None:
@@ -44,7 +44,7 @@ class EvolvingKnowledgeBase:
         import json
         self.path.write_text(json.dumps(self.history, indent=2))
 
-    def add_step(self, proposal: str, result: dict, verdict: str) -> None:
+    def add_step(self, proposal: str, result: dict[str, Any], verdict: str) -> None:
         from datetime import datetime, timezone
         self.history.append({
             "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -54,7 +54,7 @@ class EvolvingKnowledgeBase:
         })
         self.save()
 
-    def get_best(self, metric: str = "brier_delta") -> dict:
+    def get_best(self, metric: str = "brier_delta") -> dict[str, Any]:
         best = None
         for step in self.history:
             r = step.get("result", {})
@@ -95,7 +95,7 @@ class FeatureEvolver:
                 return s
         return "retrain_with_best_params"
 
-    def implement(self, strategy: str) -> dict:
+    def implement(self, strategy: str) -> dict[str, Any]:
         import json
         import subprocess
         from inversion.utils.paths import REPORTS_DIR
@@ -123,7 +123,7 @@ class FeatureEvolver:
 
         return {"action": "skipped", "reason": "no data"}
 
-    def evaluate(self, strategy: str, result: dict) -> tuple[str, str]:
+    def evaluate(self, strategy: str, result: dict[str, Any]) -> tuple[str, str]:
         if result.get("returncode") == 0:
             return "kept", "entrenamiento exitoso"
         if result.get("action") == "add_to_exclusion" and result.get("n", 0) > 0:
@@ -132,7 +132,7 @@ class FeatureEvolver:
             return "kept", f"{result['n']} pares colineales identificados"
         return "discarded", "sin impacto"
 
-    def run(self) -> dict:
+    def run(self) -> dict[str, Any]:
         proposal = self.propose()
         logger.info("🧪 [%s] Evolver propone: %s", self.sector, proposal)
         result = self.implement(proposal)

@@ -19,8 +19,7 @@ from __future__ import annotations
 
 import math
 
-from typing import List
-
+from typing import List, Any, cast
 import numpy as np
 
 from inversion.rl.drl_trading import DQNAgent, TradingEnv
@@ -73,7 +72,7 @@ def downside_penalized_reward(reward: float, risk_lambda: float = 0.0, target: f
 class DDQNAgent(DQNAgent):
     """Double DQN: mantiene una red objetivo (target) actualizada periódicamente."""
 
-    def __init__(self, *args, target_update: int = 10, **kwargs):
+    def __init__(self, *args: Any, target_update: int = 10, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
         self.target_W = self.W.copy()
         self.target_b = self.b.copy()
@@ -81,9 +80,9 @@ class DDQNAgent(DQNAgent):
         self._steps = 0
 
     def target_q(self, state: np.ndarray) -> np.ndarray:
-        return self.target_W @ np.asarray(state, dtype=float) + self.target_b
+        return cast(np.ndarray, self.target_W @ np.asarray(state, dtype=float) + self.target_b)
 
-    def train_step(self, s, a, r, s_next, done: bool) -> float:
+    def train_step(self, s: np.ndarray, a: int, r: float, s_next: np.ndarray, done: bool) -> float:
         s = np.asarray(s, dtype=float)
         s_next = np.asarray(s_next, dtype=float)
         q = self.q_values(s)
@@ -138,8 +137,8 @@ class DuelingDQNAgent(DQNAgent):
         info_penalty_temperature: float = 1.0,
         risk_lambda: float = 0.0,
         risk_target: float = 0.0,
-        **kwargs,
-    ):
+        **kwargs: Any,
+    ) -> None:
         if info_penalty < 0:
             raise ValueError("info_penalty (lambda) debe ser >= 0")
         if info_penalty_temperature <= 0:
@@ -164,9 +163,9 @@ class DuelingDQNAgent(DQNAgent):
         s = np.asarray(state, dtype=float)
         v = float((self.Vw @ s + self.Vb).ravel()[0])
         adv = self.AdvW @ s + self.AdvB
-        return v + (adv - adv.mean())
+        return cast(np.ndarray, v + (adv - adv.mean()))
 
-    def information_penalty(self, q_next, *, coefficient: float | None = None) -> float:
+    def information_penalty(self, q_next: np.ndarray, *, coefficient: float | None = None) -> float:
         """``lambda * KL(softmax(q_next/T) || uniforme)``; 0 si ``lambda=0``."""
         coeff = self.info_penalty if coefficient is None else float(coefficient)
         if coeff < 0:
@@ -194,10 +193,10 @@ class DuelingDQNAgent(DQNAgent):
 
     def train_step(
         self,
-        s,
-        a,
-        r,
-        s_next,
+        s: np.ndarray,
+        a: int,
+        r: float,
+        s_next: np.ndarray,
         done: bool,
         *,
         info_penalty: float | None = None,
@@ -223,7 +222,7 @@ class DuelingDQNAgent(DQNAgent):
         return float(td * td)
 
 
-def compare_variants(prices, episodes: int = 3) -> dict:
+def compare_variants(prices: np.ndarray, episodes: int = 3) -> dict[str, Any]:
     """Entrena DQN/DDQN/Dueling sobre la misma serie y devuelve equity final."""
     from inversion.rl.drl_trading import TradingEnv
 

@@ -14,7 +14,7 @@ import pandas as pd
 from scipy.stats import norm
 
 from inversion.monitoring.kill_switches import KillSwitches
-
+from typing import Any
 logger = logging.getLogger(__name__)
 
 def _log_memory_usage(label: str = "") -> None:
@@ -36,7 +36,7 @@ def simulate_bankroll_trajectories(
     n_positions: int = 500,
     n_simulations: int = 10_000,
     seed: int = 42,
-) -> dict:
+) -> dict[str, Any]:
     """Simula trayectorias de bankroll vía Monte Carlo.
 
     Args:
@@ -146,7 +146,7 @@ def simulate_bankroll_fixed_stake(
     n_positions: int = 500,
     n_simulations: int = 10_000,
     seed: int = 42,
-) -> dict:
+) -> dict[str, Any]:
     """Igual que `simulate_bankroll_trajectories` pero con stake fijo.
 
     Se usa para evaluar el portfolio real del scan: la fracción apostada ya
@@ -195,7 +195,7 @@ def simulate_correlated_bankroll(
     max_exposure_pct: float = 0.15,
     liquidity_fraction: float = 0.10,
     kill_switch_drawdown: float = KillSwitches.MAX_DRAWDOWN_PCT,
-) -> dict:
+) -> dict[str, Any]:
     """Simula una cartera de apuestas heterogéneas con correlación y liquidez.
 
     Cada fila de ``bets`` es una apuesta en orden temporal. Las apuestas del
@@ -362,7 +362,7 @@ def simulate_correlated_bankroll(
     }
 
 
-def correlated_bankroll_report(result: dict) -> str:
+def correlated_bankroll_report(result: dict[str, Any]) -> str:
     """Genera un reporte legible de bankroll correlado, exposición y drawdown."""
     exposure = result["exposure"]
     lines = [
@@ -395,7 +395,7 @@ def correlated_bankroll_report(result: dict) -> str:
     return "\n".join(lines)
 
 
-def drawdown_risk_report(risk_results: dict) -> str:
+def drawdown_risk_report(risk_results: dict[str, Any]) -> str:
     """Genera un reporte formateado del riesgo de ruina."""
     lines = [
         "═" * 60,
@@ -419,7 +419,7 @@ def drawdown_risk_report(risk_results: dict) -> str:
 
 
 def is_acceptable_risk(
-    risk_results: dict,
+    risk_results: dict[str, Any],
     max_ruin_prob: float = 0.001,
     max_drawdown_30pct: float = 0.10,
 ) -> bool:
@@ -433,7 +433,7 @@ def is_acceptable_risk(
     Returns:
         True si ambas métricas están por debajo del umbral.
     """
-    return (
+    return bool(
         risk_results["prob_ruin"] <= max_ruin_prob
         and risk_results["prob_drawdown_30pct"] <= max_drawdown_30pct
     )

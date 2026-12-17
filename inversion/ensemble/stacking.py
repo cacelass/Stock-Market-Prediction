@@ -24,7 +24,7 @@ class EnsembleResult:
     vote_margin: float
 
 
-def _cv_mean_auc(X, y, max_splits: int = 3) -> float:
+def _cv_mean_auc(X: np.ndarray, y: np.ndarray, max_splits: int = 3) -> float:
     if X is None or len(X) == 0 or TimeSeriesSplit is None:
         return 0.0
     try:
@@ -103,7 +103,7 @@ def save_ensemble_report(result: Dict[str, Any], out_path: Path) -> Path:
     return out_path
 
 
-def ensemble_vote(X_train, y_train, X_val=None, y_val=None) -> EnsembleResult:
+def ensemble_vote(X_train: np.ndarray, y_train: np.ndarray, X_val: np.ndarray | None = None, y_val: np.ndarray | None = None) -> EnsembleResult:
     r = train_ensemble(X_train, y_train, X_val, y_val)
     return EnsembleResult(
         accuracy=r["accuracy"],

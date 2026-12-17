@@ -9,8 +9,7 @@ Implements information-set-disciplined walk-forward validation with:
 
 from __future__ import annotations
 
-from typing import Callable, Optional
-
+from typing import Callable, Optional, Any
 import numpy as np
 import pandas as pd
 from sklearn.metrics import accuracy_score
@@ -22,9 +21,9 @@ def _positions_from_preds(preds: np.ndarray) -> np.ndarray:
 
 def walk_forward_validate(
     df: pd.DataFrame,
-    feature_cols: list,
+    feature_cols: list[Any],
     target_col: str,
-    model_factory: Callable,
+    model_factory: Callable[..., Any],
     train_size: int = 200,
     test_size: int = 40,
     step_size: int = 40,
@@ -80,7 +79,7 @@ def walk_forward_validate(
     return pd.DataFrame(results)
 
 
-def summarize(results: pd.DataFrame) -> dict:
+def summarize(results: pd.DataFrame) -> dict[str, Any]:
     if results.empty:
         return {"n_periods": 0, "mean_accuracy": 0.0, "total_cost": 0.0}
     return {
@@ -96,7 +95,7 @@ def validate_no_lookahead(
     *,
     min_embargo: int = 0,
     index: pd.Index | None = None,
-) -> dict:
+) -> dict[str, Any]:
     """Valida que los splits walk-forward no tengan solapamiento/look-ahead.
 
     Inspirado en la advertencia de look-ahead/survivorship bias de
@@ -119,7 +118,7 @@ def validate_no_lookahead(
     if missing:
         raise ValueError(f"faltan columnas para validar look-ahead: {sorted(missing)}")
 
-    violations: list[dict] = []
+    violations: list[dict[str, Any]] = []
     for _, row in results.iterrows():
         tr_s = pd.Timestamp(row["train_start"])
         tr_e = pd.Timestamp(row["train_end"])
@@ -165,14 +164,14 @@ def validate_no_lookahead(
 
 
 def evaluate_feature_adoption(
-    baseline_scores,
-    candidate_scores,
+    baseline_scores: np.ndarray,
+    candidate_scores: np.ndarray,
     *,
     min_mean_delta: float = 0.0,
     max_worst_fold_drop: float = 0.0,
     min_periods: int = 3,
     rationale: str | None = None,
-) -> dict:
+) -> dict[str, Any]:
     """Gate for adopting a new feature, disciplined by paired OOS folds.
 
     Adapted from Huang & Fan (arXiv 2603.14288v2): the self-evolving LLM
@@ -235,6 +234,7 @@ def evaluate_feature_adoption(
     if n_periods < min_periods:
         reasons.append(f"insufficient paired periods: n_periods={n_periods} < min_periods={min_periods}")
     if n_periods:
+        assert mean_delta is not None and worst_fold_delta is not None
         if mean_delta <= 0:
             reasons.append(f"no positive mean out-of-sample delta: mean_delta={mean_delta}")
         elif mean_delta < min_mean_delta:

@@ -51,7 +51,7 @@ SPACES: dict[str, dict[str, dict[str, Any]]] = {
 }
 
 
-def _make_sampler(name: str, seed: int, n_trials: int):
+def _make_sampler(name: str, seed: int, n_trials: int) -> Any:
     import optuna
 
     if name == "random":
@@ -115,7 +115,7 @@ def run_one(
         "effective": type(study.sampler).__name__,
         "seed": seed,
         "n_trials": n_trials,
-        "best": round(float(min(t.value for t in completed)), 8) if completed else None,
+        "best": round(float(min(t.value for t in completed if t.value is not None)), 8) if completed else None,
         "time_s": round(elapsed, 3),
         "error": error,
     }

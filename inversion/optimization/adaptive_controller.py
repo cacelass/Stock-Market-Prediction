@@ -67,8 +67,8 @@ def _sample_candidates(
             spec = space[key]
             kind = str(spec.get("type", "float"))
             if kind == "int":
-                lo, hi = int(spec["low"]), int(spec["high"])
-                row.append((rng.integers(lo, hi + 1) - lo) / max(hi - lo, 1))
+                int_lo, int_hi = int(spec["low"]), int(spec["high"])
+                row.append((rng.integers(int_lo, int_hi + 1) - int_lo) / max(int_hi - int_lo, 1))
             elif kind == "float":
                 lo, hi = float(spec["low"]), float(spec["high"])
                 if spec.get("log") and lo > 0:

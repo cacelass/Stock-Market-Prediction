@@ -19,7 +19,7 @@ import pandas as pd
 
 _LEX_PATH = os.path.join(os.path.dirname(__file__), "loughran_mcdonald.json")
 
-def _load_lexicon():
+def _load_lexicon() -> tuple[set[str], set[str]]:
     try:
         d = json.load(open(_LEX_PATH))
         return set(w.lower() for w in d.get("positive", [])), set(w.lower() for w in d.get("negative", []))

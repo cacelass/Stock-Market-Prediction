@@ -19,7 +19,7 @@ import logging
 from dataclasses import dataclass, field
 
 import pandas as pd
-
+from typing import Any
 logger = logging.getLogger(__name__)
 
 # Mínimo de partidos para confiar en el cálculo dinámico.
@@ -194,7 +194,7 @@ def compute_league_priors(df: pd.DataFrame, cutoff_date: str | None = None) -> L
 # Para no recalcular en cada llamada interna durante build_features().
 # La clave es un hash ligero (shape + suma) — suficientemente único.
 
-_PRIORS_CACHE: dict[tuple, LeaguePriors] = {}
+_PRIORS_CACHE: dict[tuple[Any, ...], LeaguePriors] = {}
 _CACHE_MAX_SIZE = 4   # máximo 4 datasets en cache simultáneamente
 
 

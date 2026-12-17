@@ -47,12 +47,13 @@ def backtest_realistic(
     sharpe = float((mean - risk_free) / std) if std > 1e-18 else 0.0
 
     neg = net[net < 0]
+    down_std: float
     if len(neg) > 1:
-        down_std = np.std(neg, ddof=1)
+        down_std = float(np.std(neg, ddof=1))
     elif len(neg) == 1:
-        down_std = abs(neg[0])
+        down_std = float(abs(neg[0]))
     else:
-        down_std = abs(mean) if mean < 0 else 1e-18
+        down_std = float(abs(mean)) if mean < 0 else 1e-18
     down_std = down_std if down_std > 1e-18 else 1e-18
     sortino = float((mean - risk_free) / down_std)
 

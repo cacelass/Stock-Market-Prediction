@@ -118,7 +118,7 @@ class RBACManager:
 class BackupManager:
     """Gestor de backups y restauración."""
 
-    def __init__(self, base_dir=None) -> None:
+    def __init__(self, base_dir: str | Path | None = None) -> None:
         if base_dir is None:
             from inversion.utils.paths import REPORTS_DIR
 
@@ -183,10 +183,10 @@ class SecretScanner:
         return found
 
     @classmethod
-    def scan_dict(cls, data: dict) -> list[str]:
+    def scan_dict(cls, data: dict[str, Any]) -> list[str]:
         """Busca patrones sensibles en un dict (recursivo)."""
-        found = set()
-        def _scan(obj, prefix=""):
+        found: set[str] = set()
+        def _scan(obj: Any, prefix: str = "") -> None:
             if isinstance(obj, dict):
                 for k, v in obj.items():
                     key_lower = str(k).lower()
@@ -205,12 +205,12 @@ class SecretScanner:
         return sorted(found)
 
     @classmethod
-    def redact_dict(cls, data: dict) -> dict:
+    def redact_dict(cls, data: dict[str, Any]) -> dict[str, Any]:
         """Redacta valores sensibles en un dict."""
         import copy
         result = copy.deepcopy(data)
 
-        def _redact(obj):
+        def _redact(obj: Any) -> None:
             if isinstance(obj, dict):
                 for k in list(obj.keys()):
                     key_lower = str(k).lower()

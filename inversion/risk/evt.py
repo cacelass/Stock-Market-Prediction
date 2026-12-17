@@ -15,7 +15,7 @@ import numpy as np
 from scipy.optimize import minimize_scalar
 from scipy.special import logsumexp
 from scipy.stats import genpareto
-
+from typing import Any, cast
 __all__ = ["EVTFit", "fit_evt", "empirical_var_es", "scale_var_es_horizon",
            "empirical_evar", "empirical_evar_from_returns", "empirical_expectile"]
 
@@ -31,7 +31,7 @@ class EVTFit:
     var_q: float
     es_q: float
 
-    def to_dict(self) -> dict:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "xi": round(self.xi, 5), "beta": round(self.beta, 5),
             "threshold": round(self.threshold, 5), "n": self.n,
@@ -69,7 +69,7 @@ def fit_evt(losses: np.ndarray, *, q: float = 0.95, threshold_q: float = 0.90) -
                   q=q, var_q=float(var), es_q=float(es))
 
 
-def empirical_var_es(losses: np.ndarray, *, q: float = 0.95) -> dict | None:
+def empirical_var_es(losses: np.ndarray, *, q: float = 0.95) -> dict[str, Any] | None:
     """VaR/ES históricos (no paramétricos) como baseline robusto.
 
     Complementa al ajuste EVT: útil para comparar medidas de riesgo estándar
@@ -97,7 +97,7 @@ def scale_var_es_horizon(
     horizon_days: int = 5,
     *,
     method: str = "sqrt",
-) -> dict:
+) -> dict[str, Any]:
     """Escala VaR/ES de 1 periodo a ``horizon_days`` (paper 1408.2462v1).
 
     Métodos:
@@ -136,7 +136,7 @@ def scale_var_es_horizon(
 
 def _finite_sample(values: np.ndarray) -> np.ndarray:
     x = np.asarray(values, dtype=float)
-    return x[np.isfinite(x)]
+    return cast(np.ndarray, x[np.isfinite(x)])
 
 
 def empirical_evar(losses: np.ndarray, confidence: float = 0.95) -> float:
