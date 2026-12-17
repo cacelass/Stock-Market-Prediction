@@ -6,7 +6,10 @@ sobre predicciones out-of-sample generadas con walk-forward CV.
 
 Procedimiento:
   1. Para cada fold de walk-forward, entrena los modelos base en el fold de
-     train y genera predicciones en el fold de test (out-of-sample).
+     train y genera predicciones en el fold de test (out-of-sample), con un
+     hueco de WF_PURGE filas entre ambos: la etiqueta usa close[t+5], así que
+     sin hueco las últimas filas de train comparten ventana de etiqueta con
+     las primeras de validación.
   2. Acumula todas las predicciones OOS de cada base → X_meta_train, y
      las etiquetas correspondientes → y_meta_train.
   3. Entrena el meta-learner (LogisticRegression) en X_meta_train, y_meta_train.
@@ -29,20 +32,7 @@ from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassif
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, roc_auc_score
 
-
-def _walk_forward_folds(n: int, n_folds: int = 3, start_frac: float = 0.60) -> list[tuple[int, int]]:
-    """Fronteras (train_end, test_end) de folds expanding-window."""
-    min_train = 100
-    min_test = 15
-    start = int(n * start_frac)
-    fold_size = max((n - start) // n_folds, 1)
-    folds = []
-    for k in range(n_folds):
-        train_end = start + k * fold_size
-        test_end = start + (k + 1) * fold_size if k < n_folds - 1 else n
-        if train_end >= min_train and (test_end - train_end) >= min_test:
-            folds.append((train_end, test_end))
-    return folds
+from inversion.tuning.tune_model import WF_PURGE, _walk_forward_folds
 
 
 def train_stacking_ensemble(
@@ -125,21 +115,24 @@ def train_stacking_ensemble(
             "ensemble_accuracy": float(accuracy_score(y_test, (ens_proba >= 0.5).astype(int))),
         }
 
-    # Walk-forward: generate OOS predictions for meta-training
-    oos_proba = np.zeros((n_train, n_base))
-    for fold_i, (train_end, test_end) in enumerate(folds):
+    # Walk-forward: generate OOS predictions for meta-training. NaN marca las
+    # filas sin predicción honesta (antes del primer fold y el hueco de purga):
+    # el filtro meta_train_valid de abajo las excluye del meta-learner.
+    oos_proba = np.full((n_train, n_base), np.nan)
+    for train_end, test_end in folds:
+        test_start = train_end + WF_PURGE  # hueco: la etiqueta de train mira hasta t+horizonte
         X_fold_train = X_train[:train_end]
         y_fold_train = y_train[:train_end]
-        X_fold_test = X_train[train_end:test_end]
+        X_fold_test = X_train[test_start:test_end]
 
         for j, label in enumerate(base_labels):
             model = base_models[label].__class__(**base_models[label].get_params())
             model.fit(X_fold_train, y_fold_train)
             try:
-                oos_proba[train_end:test_end, j] = model.predict_proba(X_fold_test)[:, 1]
+                oos_proba[test_start:test_end, j] = model.predict_proba(X_fold_test)[:, 1]
             except (ValueError, IndexError):
                 # Single class in fold or shape mismatch: assign 0.5 (neutral)
-                oos_proba[train_end:test_end, j] = 0.5
+                oos_proba[test_start:test_end, j] = 0.5
 
     # Meta-learner on OOS predictions (train portion)
     meta_train_valid = ~np.isnan(oos_proba).any(axis=1)
