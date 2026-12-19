@@ -1,11 +1,11 @@
 {
   "ticker": "GOOGL",
-  "best_value": 0.63,
+  "best_value": 0.6063,
   "objective": "wf_mean_auc",
   "params": {
-    "n_estimators": 100,
-    "max_depth": 15,
-    "min_samples_leaf": 2,
-    "max_features": null
+    "n_estimators": 200,
+    "max_depth": 9,
+    "min_samples_leaf": 5,
+    "max_features": "log2"
   }
 }

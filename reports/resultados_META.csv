@@ -1,2 +1,2 @@
-accuracy,auc,ticker,n_train,n_test,train_accuracy,with_sentiment
-0.6353322528363047,0.559717282672309,META,2467,617,0.9995946493717065,True
+accuracy,auc,ticker,n_train,n_test,train_accuracy,with_sentiment,calibrated
+0.6337115072933549,0.571084500067528,META,2467,617,0.883664369679773,True,False

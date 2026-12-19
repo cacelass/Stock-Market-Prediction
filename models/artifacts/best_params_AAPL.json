@@ -1,11 +1,11 @@
 {
   "ticker": "AAPL",
-  "best_value": 0.5271,
+  "best_value": 0.5494,
   "objective": "wf_mean_auc",
   "params": {
-    "n_estimators": 300,
-    "max_depth": 4,
-    "min_samples_leaf": 16,
-    "max_features": "log2"
+    "n_estimators": 50,
+    "max_depth": 14,
+    "min_samples_leaf": 2,
+    "max_features": null
   }
 }

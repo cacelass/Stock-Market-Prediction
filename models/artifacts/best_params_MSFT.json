@@ -1,11 +1,11 @@
 {
   "ticker": "MSFT",
-  "best_value": 0.5713,
+  "best_value": 0.5825,
   "objective": "wf_mean_auc",
   "params": {
     "n_estimators": 150,
-    "max_depth": 20,
-    "min_samples_leaf": 15,
+    "max_depth": 16,
+    "min_samples_leaf": 20,
     "max_features": "sqrt"
   }
 }

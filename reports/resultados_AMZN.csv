@@ -1,2 +1,2 @@
-accuracy,auc,ticker,n_train,n_test,train_accuracy,with_sentiment
-0.6303879310344828,0.5627223303577421,AMZN,3710,928,0.8986522911051213,True
+accuracy,auc,ticker,n_train,n_test,train_accuracy,with_sentiment,calibrated
+0.5934684684684685,0.5485487528344671,AMZN,3550,888,0.9064788732394367,True,False
