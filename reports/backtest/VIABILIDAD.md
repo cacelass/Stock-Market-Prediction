@@ -1,6 +1,6 @@
 # Evaluación de viabilidad — ¿la estrategia supera a buy&hold? (TRADE-003)
 
-Generado: 2026-12-17 23:29
+Generado: 2026-12-19 18:49
 
 Backtest **out-of-sample**: por ticker se re-entrena el modelo con el primer 70% cronológico de la serie y se simula SOLO sobre el último 30% (segmento test, nunca visto por el modelo). Las métricas las calcula `run_backtest` (TRADE-001) sobre ese segmento; buy&hold se mide en el MISMO segmento test, no sobre todo el histórico.
 
