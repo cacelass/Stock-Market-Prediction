@@ -192,3 +192,13 @@ Web (fetched):
 RRQR follow-up (`rrqr_pooled_profit_ab_report.md`): pooled AUC +0.0096 (t=1.99) does **not** translate to net return (−0.77%/fold, t=−1.48). AUC is not a sufficient adoption criterion.
 
 Conclusion: none of the ranked ideas robustly makes the system more profitable than the current model. `TopKAllocator` (top-k) remains opt-in, not promoted; `include_rrqr` remains opt-in, not default. Promotion of either is a user decision.
+
+## Outcomes round 3 (Dec 2026) - new idea families
+
+| Idea | Experiment report | Verdict |
+|---|---|---|
+| Relative strength (xs rank/spread/z, self-excluded beta) | `relative_strength_ab_report.md` | **No-lift** - +0.0050 AUC but worst-fold -0.298, 3/7 tickers |
+| Multi-horizon ensemble (3d/5d/10d, 5d+cost) | `multihorizon_ensemble_ab_report.md` | **Not confirmed** - all deltas slightly negative; dispersion falls, mean does not rise (p10 alone +0.0235, t=1.33) |
+| Dual-target exit (P(r>0) instead of 1-P(>2%)) | `dual_target_exit_ab_report.md` | **Not validated** - primary +19bps (t=0.53); P(r>0) AUC 0.578 <= P(>2%) 0.588 (no added information) |
+
+Pattern after ~25 experiment families: the per-ticker daily OHLCV+VADER signal shows no robust net-of-cost edge under any transformation tested. Remaining credible paths are new data (fundamentals, intraday/LOB, pre-2026 news history), not new transforms of the same data.
