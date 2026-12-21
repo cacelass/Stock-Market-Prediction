@@ -1,0 +1,88 @@
+ticker,record_type,period_end,announcement_date,alignment,field,value
+TSLA,income_statement,2026-09-30,2026-10-21,earnings_date,Operating Revenue,28046000000.0
+TSLA,income_statement,2026-09-30,2026-10-21,earnings_date,Gross Profit,5494000000.0
+TSLA,income_statement,2026-09-30,2026-10-21,earnings_date,Net Income,787000000.0
+TSLA,income_statement,2026-09-30,2026-10-21,earnings_date,Net Income Common Stockholders,787000000.0
+TSLA,income_statement,2026-06-30,2026-07-22,earnings_date,Operating Revenue,28236000000.0
+TSLA,income_statement,2026-06-30,2026-07-22,earnings_date,Gross Profit,4751000000.0
+TSLA,income_statement,2026-06-30,2026-07-22,earnings_date,Net Income,1114000000.0
+TSLA,income_statement,2026-06-30,2026-07-22,earnings_date,Net Income Common Stockholders,1116000000.0
+TSLA,income_statement,2026-03-31,2026-04-22,earnings_date,Operating Revenue,22387000000.0
+TSLA,income_statement,2026-03-31,2026-04-22,earnings_date,Gross Profit,4720000000.0
+TSLA,income_statement,2026-03-31,2026-04-22,earnings_date,Net Income,477000000.0
+TSLA,income_statement,2026-03-31,2026-04-22,earnings_date,Net Income Common Stockholders,477000000.0
+TSLA,income_statement,2025-12-31,2026-01-28,earnings_date,Operating Revenue,24901000000.0
+TSLA,income_statement,2025-12-31,2026-01-28,earnings_date,Gross Profit,5009000000.0
+TSLA,income_statement,2025-12-31,2026-01-28,earnings_date,Net Income,840000000.0
+TSLA,income_statement,2025-12-31,2026-01-28,earnings_date,Net Income Common Stockholders,840000000.0
+TSLA,income_statement,2025-09-30,2025-10-22,earnings_date,Operating Revenue,28095000000.0
+TSLA,income_statement,2025-09-30,2025-10-22,earnings_date,Gross Profit,5054000000.0
+TSLA,income_statement,2025-09-30,2025-10-22,earnings_date,Net Income,1373000000.0
+TSLA,income_statement,2025-09-30,2025-10-22,earnings_date,Net Income Common Stockholders,1373000000.0
+TSLA,balance_sheet,2026-09-30,2026-10-21,earnings_date,Total Debt,16445000000.0
+TSLA,balance_sheet,2026-09-30,2026-10-21,earnings_date,Stockholders Equity,89289000000.0
+TSLA,balance_sheet,2026-09-30,2026-10-21,earnings_date,Common Stock Equity,89289000000.0
+TSLA,balance_sheet,2026-09-30,2026-10-21,earnings_date,Ordinary Shares Number,3952648559.0
+TSLA,balance_sheet,2026-09-30,2026-10-21,earnings_date,Share Issued,3952648559.0
+TSLA,balance_sheet,2026-09-30,2026-10-21,earnings_date,Total Assets,157517000000.0
+TSLA,balance_sheet,2026-06-30,2026-07-22,earnings_date,Total Debt,16080000000.0
+TSLA,balance_sheet,2026-06-30,2026-07-22,earnings_date,Stockholders Equity,86858000000.0
+TSLA,balance_sheet,2026-06-30,2026-07-22,earnings_date,Common Stock Equity,86858000000.0
+TSLA,balance_sheet,2026-06-30,2026-07-22,earnings_date,Ordinary Shares Number,3949000000.0
+TSLA,balance_sheet,2026-06-30,2026-07-22,earnings_date,Share Issued,3949000000.0
+TSLA,balance_sheet,2026-06-30,2026-07-22,earnings_date,Total Assets,148524000000.0
+TSLA,balance_sheet,2026-03-31,2026-04-22,earnings_date,Total Debt,15890000000.0
+TSLA,balance_sheet,2026-03-31,2026-04-22,earnings_date,Stockholders Equity,84116000000.0
+TSLA,balance_sheet,2026-03-31,2026-04-22,earnings_date,Common Stock Equity,84116000000.0
+TSLA,balance_sheet,2026-03-31,2026-04-22,earnings_date,Ordinary Shares Number,3755000000.0
+TSLA,balance_sheet,2026-03-31,2026-04-22,earnings_date,Share Issued,3755000000.0
+TSLA,balance_sheet,2026-03-31,2026-04-22,earnings_date,Total Assets,143724000000.0
+TSLA,balance_sheet,2025-12-31,2026-01-28,earnings_date,Total Debt,14719000000.0
+TSLA,balance_sheet,2025-12-31,2026-01-28,earnings_date,Stockholders Equity,82137000000.0
+TSLA,balance_sheet,2025-12-31,2026-01-28,earnings_date,Common Stock Equity,82137000000.0
+TSLA,balance_sheet,2025-12-31,2026-01-28,earnings_date,Ordinary Shares Number,3751000000.0
+TSLA,balance_sheet,2025-12-31,2026-01-28,earnings_date,Share Issued,3751000000.0
+TSLA,balance_sheet,2025-12-31,2026-01-28,earnings_date,Total Assets,137806000000.0
+TSLA,balance_sheet,2025-09-30,2025-10-22,earnings_date,Total Debt,13788000000.0
+TSLA,balance_sheet,2025-09-30,2025-10-22,earnings_date,Stockholders Equity,79970000000.0
+TSLA,balance_sheet,2025-09-30,2025-10-22,earnings_date,Common Stock Equity,79970000000.0
+TSLA,balance_sheet,2025-09-30,2025-10-22,earnings_date,Ordinary Shares Number,3324000000.0
+TSLA,balance_sheet,2025-09-30,2025-10-22,earnings_date,Share Issued,3324000000.0
+TSLA,balance_sheet,2025-09-30,2025-10-22,earnings_date,Total Assets,133735000000.0
+TSLA,earnings_date,,2021-01-27,earnings_date,earnings_date,
+TSLA,earnings_date,,2021-04-26,earnings_date,earnings_date,
+TSLA,earnings_date,,2021-07-26,earnings_date,earnings_date,
+TSLA,earnings_date,,2021-10-20,earnings_date,earnings_date,
+TSLA,earnings_date,,2022-01-26,earnings_date,earnings_date,
+TSLA,earnings_date,,2022-04-20,earnings_date,earnings_date,
+TSLA,earnings_date,,2022-07-20,earnings_date,earnings_date,
+TSLA,earnings_date,,2022-10-19,earnings_date,earnings_date,
+TSLA,earnings_date,,2023-01-25,earnings_date,earnings_date,
+TSLA,earnings_date,,2023-04-19,earnings_date,earnings_date,
+TSLA,earnings_date,,2023-07-19,earnings_date,earnings_date,
+TSLA,earnings_date,,2023-10-18,earnings_date,earnings_date,
+TSLA,earnings_date,,2024-01-24,earnings_date,earnings_date,
+TSLA,earnings_date,,2024-04-23,earnings_date,earnings_date,
+TSLA,earnings_date,,2024-07-23,earnings_date,earnings_date,
+TSLA,earnings_date,,2024-10-23,earnings_date,earnings_date,
+TSLA,earnings_date,,2025-01-29,earnings_date,earnings_date,
+TSLA,earnings_date,,2025-04-22,earnings_date,earnings_date,
+TSLA,earnings_date,,2025-07-23,earnings_date,earnings_date,
+TSLA,earnings_date,,2025-10-22,earnings_date,earnings_date,
+TSLA,earnings_date,,2026-01-28,earnings_date,earnings_date,
+TSLA,earnings_date,,2026-04-22,earnings_date,earnings_date,
+TSLA,earnings_date,,2026-07-22,earnings_date,earnings_date,
+TSLA,earnings_date,,2026-10-21,earnings_date,earnings_date,
+TSLA,earnings_date,,2027-01-27,earnings_date,earnings_date,
+TSLA,info_snapshot,,2026-12-21,snapshot,trailingPE,412.14737
+TSLA,info_snapshot,,2026-12-21,snapshot,priceToBook,17.333984
+TSLA,info_snapshot,,2026-12-21,snapshot,marketCap,1547662917632.0
+TSLA,info_snapshot,,2026-12-21,snapshot,sharesOutstanding,3952757946.0
+TSLA,info_snapshot,,2026-12-21,snapshot,bookValue,22.588
+TSLA,info_snapshot,,2026-12-21,snapshot,trailingEps,0.95
+TSLA,info_snapshot,,2026-12-21,snapshot,forwardPE,181.75151
+TSLA,info_snapshot,,2026-12-21,snapshot,debtToEquity,18.295
+TSLA,info_snapshot,,2026-12-21,snapshot,returnOnEquity,0.03844
+TSLA,info_snapshot,,2026-12-21,snapshot,profitMargins,0.031070001
+TSLA,info_snapshot,,2026-12-21,snapshot,revenueGrowth,-0.002
+TSLA,info_snapshot,,2026-12-21,snapshot,earningsGrowth,-0.436

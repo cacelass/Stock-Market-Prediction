@@ -1,0 +1,88 @@
+ticker,record_type,period_end,announcement_date,alignment,field,value
+AMZN,income_statement,2026-09-30,2026-10-29,earnings_date,Operating Revenue,201944000000.0
+AMZN,income_statement,2026-09-30,2026-10-29,earnings_date,Gross Profit,107371000000.0
+AMZN,income_statement,2026-09-30,2026-10-29,earnings_date,Net Income,20685000000.0
+AMZN,income_statement,2026-09-30,2026-10-29,earnings_date,Net Income Common Stockholders,20685000000.0
+AMZN,income_statement,2026-03-31,2026-04-29,earnings_date,Operating Revenue,181519000000.0
+AMZN,income_statement,2026-03-31,2026-04-29,earnings_date,Gross Profit,94056000000.0
+AMZN,income_statement,2026-03-31,2026-04-29,earnings_date,Net Income,30255000000.0
+AMZN,income_statement,2026-03-31,2026-04-29,earnings_date,Net Income Common Stockholders,30255000000.0
+AMZN,income_statement,2025-12-31,2026-02-05,earnings_date,Operating Revenue,213386000000.0
+AMZN,income_statement,2025-12-31,2026-02-05,earnings_date,Gross Profit,103427000000.0
+AMZN,income_statement,2025-12-31,2026-02-05,earnings_date,Net Income,21192000000.0
+AMZN,income_statement,2025-12-31,2026-02-05,earnings_date,Net Income Common Stockholders,21192000000.0
+AMZN,income_statement,2025-09-30,2025-10-30,earnings_date,Operating Revenue,180169000000.0
+AMZN,income_statement,2025-09-30,2025-10-30,earnings_date,Gross Profit,91499000000.0
+AMZN,income_statement,2025-09-30,2025-10-30,earnings_date,Net Income,21187000000.0
+AMZN,income_statement,2025-09-30,2025-10-30,earnings_date,Net Income Common Stockholders,21187000000.0
+AMZN,income_statement,2025-06-30,2025-07-31,earnings_date,Operating Revenue,167702000000.0
+AMZN,income_statement,2025-06-30,2025-07-31,earnings_date,Gross Profit,86893000000.0
+AMZN,income_statement,2025-06-30,2025-07-31,earnings_date,Net Income,18164000000.0
+AMZN,income_statement,2025-06-30,2025-07-31,earnings_date,Net Income Common Stockholders,18164000000.0
+AMZN,balance_sheet,2026-09-30,2026-10-29,earnings_date,Total Debt,271949000000.0
+AMZN,balance_sheet,2026-09-30,2026-10-29,earnings_date,Stockholders Equity,613601000000.0
+AMZN,balance_sheet,2026-09-30,2026-10-29,earnings_date,Common Stock Equity,613601000000.0
+AMZN,balance_sheet,2026-09-30,2026-10-29,earnings_date,Ordinary Shares Number,10811000000.0
+AMZN,balance_sheet,2026-09-30,2026-10-29,earnings_date,Share Issued,10811000000.0
+AMZN,balance_sheet,2026-09-30,2026-10-29,earnings_date,Total Assets,1243390000000.0
+AMZN,balance_sheet,2026-03-31,2026-04-29,earnings_date,Total Debt,209888000000.0
+AMZN,balance_sheet,2026-03-31,2026-04-29,earnings_date,Stockholders Equity,441914000000.0
+AMZN,balance_sheet,2026-03-31,2026-04-29,earnings_date,Common Stock Equity,441914000000.0
+AMZN,balance_sheet,2026-03-31,2026-04-29,earnings_date,Ordinary Shares Number,10754251799.0
+AMZN,balance_sheet,2026-03-31,2026-04-29,earnings_date,Share Issued,11269251799.0
+AMZN,balance_sheet,2026-03-31,2026-04-29,earnings_date,Total Assets,916630000000.0
+AMZN,balance_sheet,2025-12-31,2026-02-05,earnings_date,Total Debt,152987000000.0
+AMZN,balance_sheet,2025-12-31,2026-02-05,earnings_date,Stockholders Equity,411065000000.0
+AMZN,balance_sheet,2025-12-31,2026-02-05,earnings_date,Common Stock Equity,411065000000.0
+AMZN,balance_sheet,2025-12-31,2026-02-05,earnings_date,Ordinary Shares Number,10731000000.0
+AMZN,balance_sheet,2025-12-31,2026-02-05,earnings_date,Share Issued,11246000000.0
+AMZN,balance_sheet,2025-12-31,2026-02-05,earnings_date,Total Assets,818042000000.0
+AMZN,balance_sheet,2025-09-30,2025-10-30,earnings_date,Total Debt,135419000000.0
+AMZN,balance_sheet,2025-09-30,2025-10-30,earnings_date,Stockholders Equity,369631000000.0
+AMZN,balance_sheet,2025-09-30,2025-10-30,earnings_date,Common Stock Equity,369631000000.0
+AMZN,balance_sheet,2025-09-30,2025-10-30,earnings_date,Ordinary Shares Number,10687000000.0
+AMZN,balance_sheet,2025-09-30,2025-10-30,earnings_date,Share Issued,11202000000.0
+AMZN,balance_sheet,2025-09-30,2025-10-30,earnings_date,Total Assets,727921000000.0
+AMZN,balance_sheet,2025-06-30,2025-07-31,earnings_date,Total Debt,133939000000.0
+AMZN,balance_sheet,2025-06-30,2025-07-31,earnings_date,Stockholders Equity,333775000000.0
+AMZN,balance_sheet,2025-06-30,2025-07-31,earnings_date,Common Stock Equity,333775000000.0
+AMZN,balance_sheet,2025-06-30,2025-07-31,earnings_date,Ordinary Shares Number,10660000000.0
+AMZN,balance_sheet,2025-06-30,2025-07-31,earnings_date,Share Issued,11175000000.0
+AMZN,balance_sheet,2025-06-30,2025-07-31,earnings_date,Total Assets,682170000000.0
+AMZN,earnings_date,,2021-02-02,earnings_date,earnings_date,
+AMZN,earnings_date,,2021-04-29,earnings_date,earnings_date,
+AMZN,earnings_date,,2021-07-29,earnings_date,earnings_date,
+AMZN,earnings_date,,2021-10-28,earnings_date,earnings_date,
+AMZN,earnings_date,,2022-02-03,earnings_date,earnings_date,
+AMZN,earnings_date,,2022-04-28,earnings_date,earnings_date,
+AMZN,earnings_date,,2022-07-28,earnings_date,earnings_date,
+AMZN,earnings_date,,2022-10-27,earnings_date,earnings_date,
+AMZN,earnings_date,,2023-02-02,earnings_date,earnings_date,
+AMZN,earnings_date,,2023-04-27,earnings_date,earnings_date,
+AMZN,earnings_date,,2023-08-03,earnings_date,earnings_date,
+AMZN,earnings_date,,2023-10-26,earnings_date,earnings_date,
+AMZN,earnings_date,,2024-02-01,earnings_date,earnings_date,
+AMZN,earnings_date,,2024-04-30,earnings_date,earnings_date,
+AMZN,earnings_date,,2024-08-01,earnings_date,earnings_date,
+AMZN,earnings_date,,2024-10-31,earnings_date,earnings_date,
+AMZN,earnings_date,,2025-02-06,earnings_date,earnings_date,
+AMZN,earnings_date,,2025-05-01,earnings_date,earnings_date,
+AMZN,earnings_date,,2025-07-31,earnings_date,earnings_date,
+AMZN,earnings_date,,2025-10-30,earnings_date,earnings_date,
+AMZN,earnings_date,,2026-02-05,earnings_date,earnings_date,
+AMZN,earnings_date,,2026-04-29,earnings_date,earnings_date,
+AMZN,earnings_date,,2026-07-30,earnings_date,earnings_date,
+AMZN,earnings_date,,2026-10-29,earnings_date,earnings_date,
+AMZN,earnings_date,,2027-02-04,earnings_date,earnings_date,
+AMZN,info_snapshot,,2026-12-21,snapshot,trailingPE,21.381443
+AMZN,info_snapshot,,2026-12-21,snapshot,priceToBook,4.7504272
+AMZN,info_snapshot,,2026-12-21,snapshot,marketCap,2915438166016.0
+AMZN,info_snapshot,,2026-12-21,snapshot,sharesOutstanding,10813138306.0
+AMZN,info_snapshot,,2026-12-21,snapshot,bookValue,56.757
+AMZN,info_snapshot,,2026-12-21,snapshot,trailingEps,12.61
+AMZN,info_snapshot,,2026-12-21,snapshot,forwardPE,24.66484
+AMZN,info_snapshot,,2026-12-21,snapshot,debtToEquity,49.681
+AMZN,info_snapshot,,2026-12-21,snapshot,returnOnEquity,0.27416
+AMZN,info_snapshot,,2026-12-21,snapshot,profitMargins,0.16900998
+AMZN,info_snapshot,,2026-12-21,snapshot,revenueGrowth,0.121
+AMZN,info_snapshot,,2026-12-21,snapshot,earningsGrowth,-0.031

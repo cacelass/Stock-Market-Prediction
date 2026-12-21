@@ -1,0 +1,88 @@
+ticker,record_type,period_end,announcement_date,alignment,field,value
+META,income_statement,2026-09-30,2026-10-21,earnings_date,Operating Revenue,63504000000.0
+META,income_statement,2026-09-30,2026-10-21,earnings_date,Gross Profit,51232000000.0
+META,income_statement,2026-09-30,2026-10-21,earnings_date,Net Income,9860000000.0
+META,income_statement,2026-09-30,2026-10-21,earnings_date,Net Income Common Stockholders,9860000000.0
+META,income_statement,2026-06-30,2026-07-29,earnings_date,Operating Revenue,59794000000.0
+META,income_statement,2026-06-30,2026-07-29,earnings_date,Gross Profit,49471000000.0
+META,income_statement,2026-06-30,2026-07-29,earnings_date,Net Income,15848000000.0
+META,income_statement,2026-06-30,2026-07-29,earnings_date,Net Income Common Stockholders,15848000000.0
+META,income_statement,2026-03-31,2026-04-29,earnings_date,Operating Revenue,55426000000.0
+META,income_statement,2026-03-31,2026-04-29,earnings_date,Gross Profit,46093000000.0
+META,income_statement,2026-03-31,2026-04-29,earnings_date,Net Income,26773000000.0
+META,income_statement,2026-03-31,2026-04-29,earnings_date,Net Income Common Stockholders,26773000000.0
+META,income_statement,2025-12-31,2026-01-28,earnings_date,Operating Revenue,59093000000.0
+META,income_statement,2025-12-31,2026-01-28,earnings_date,Gross Profit,48987000000.0
+META,income_statement,2025-12-31,2026-01-28,earnings_date,Net Income,22768000000.0
+META,income_statement,2025-12-31,2026-01-28,earnings_date,Net Income Common Stockholders,22768000000.0
+META,income_statement,2025-09-30,2025-10-29,earnings_date,Operating Revenue,50552000000.0
+META,income_statement,2025-09-30,2025-10-29,earnings_date,Gross Profit,42036000000.0
+META,income_statement,2025-09-30,2025-10-29,earnings_date,Net Income,2709000000.0
+META,income_statement,2025-09-30,2025-10-29,earnings_date,Net Income Common Stockholders,2709000000.0
+META,balance_sheet,2026-09-30,2026-10-21,earnings_date,Total Debt,114842000000.0
+META,balance_sheet,2026-09-30,2026-10-21,earnings_date,Stockholders Equity,272386000000.0
+META,balance_sheet,2026-09-30,2026-10-21,earnings_date,Common Stock Equity,272386000000.0
+META,balance_sheet,2026-09-30,2026-10-21,earnings_date,Ordinary Shares Number,2556833034.0
+META,balance_sheet,2026-09-30,2026-10-21,earnings_date,Share Issued,2556833034.0
+META,balance_sheet,2026-09-30,2026-10-21,earnings_date,Total Assets,478836000000.0
+META,balance_sheet,2026-06-30,2026-07-29,earnings_date,Total Debt,112318000000.0
+META,balance_sheet,2026-06-30,2026-07-29,earnings_date,Stockholders Equity,261221000000.0
+META,balance_sheet,2026-06-30,2026-07-29,earnings_date,Common Stock Equity,261221000000.0
+META,balance_sheet,2026-06-30,2026-07-29,earnings_date,Ordinary Shares Number,2548377716.0
+META,balance_sheet,2026-06-30,2026-07-29,earnings_date,Share Issued,2548377716.0
+META,balance_sheet,2026-06-30,2026-07-29,earnings_date,Total Assets,449956000000.0
+META,balance_sheet,2026-03-31,2026-04-29,earnings_date,Total Debt,86769000000.0
+META,balance_sheet,2026-03-31,2026-04-29,earnings_date,Stockholders Equity,243681000000.0
+META,balance_sheet,2026-03-31,2026-04-29,earnings_date,Common Stock Equity,243681000000.0
+META,balance_sheet,2026-03-31,2026-04-29,earnings_date,Ordinary Shares Number,2538377716.0
+META,balance_sheet,2026-03-31,2026-04-29,earnings_date,Share Issued,2538377716.0
+META,balance_sheet,2026-03-31,2026-04-29,earnings_date,Total Assets,395250000000.0
+META,balance_sheet,2025-12-31,2026-01-28,earnings_date,Total Debt,83897000000.0
+META,balance_sheet,2025-12-31,2026-01-28,earnings_date,Stockholders Equity,217243000000.0
+META,balance_sheet,2025-12-31,2026-01-28,earnings_date,Common Stock Equity,217243000000.0
+META,balance_sheet,2025-12-31,2026-01-28,earnings_date,Ordinary Shares Number,2529638328.0
+META,balance_sheet,2025-12-31,2026-01-28,earnings_date,Share Issued,2529638328.0
+META,balance_sheet,2025-12-31,2026-01-28,earnings_date,Total Assets,366021000000.0
+META,balance_sheet,2025-09-30,2025-10-29,earnings_date,Total Debt,51060000000.0
+META,balance_sheet,2025-09-30,2025-10-29,earnings_date,Stockholders Equity,194066000000.0
+META,balance_sheet,2025-09-30,2025-10-29,earnings_date,Common Stock Equity,194066000000.0
+META,balance_sheet,2025-09-30,2025-10-29,earnings_date,Ordinary Shares Number,2521178995.0
+META,balance_sheet,2025-09-30,2025-10-29,earnings_date,Share Issued,2521178995.0
+META,balance_sheet,2025-09-30,2025-10-29,earnings_date,Total Assets,303844000000.0
+META,earnings_date,,2021-01-27,earnings_date,earnings_date,
+META,earnings_date,,2021-04-28,earnings_date,earnings_date,
+META,earnings_date,,2021-07-28,earnings_date,earnings_date,
+META,earnings_date,,2021-10-25,earnings_date,earnings_date,
+META,earnings_date,,2022-02-02,earnings_date,earnings_date,
+META,earnings_date,,2022-04-27,earnings_date,earnings_date,
+META,earnings_date,,2022-07-27,earnings_date,earnings_date,
+META,earnings_date,,2022-10-26,earnings_date,earnings_date,
+META,earnings_date,,2023-02-01,earnings_date,earnings_date,
+META,earnings_date,,2023-04-26,earnings_date,earnings_date,
+META,earnings_date,,2023-07-26,earnings_date,earnings_date,
+META,earnings_date,,2023-10-25,earnings_date,earnings_date,
+META,earnings_date,,2024-02-01,earnings_date,earnings_date,
+META,earnings_date,,2024-04-24,earnings_date,earnings_date,
+META,earnings_date,,2024-07-31,earnings_date,earnings_date,
+META,earnings_date,,2024-10-30,earnings_date,earnings_date,
+META,earnings_date,,2025-01-29,earnings_date,earnings_date,
+META,earnings_date,,2025-04-30,earnings_date,earnings_date,
+META,earnings_date,,2025-07-30,earnings_date,earnings_date,
+META,earnings_date,,2025-10-29,earnings_date,earnings_date,
+META,earnings_date,,2026-01-28,earnings_date,earnings_date,
+META,earnings_date,,2026-04-29,earnings_date,earnings_date,
+META,earnings_date,,2026-07-29,earnings_date,earnings_date,
+META,earnings_date,,2026-10-21,earnings_date,earnings_date,
+META,earnings_date,,2027-01-27,earnings_date,earnings_date,
+META,info_snapshot,,2026-12-21,snapshot,trailingPE,24.350859
+META,info_snapshot,,2026-12-21,snapshot,priceToBook,6.7796783
+META,info_snapshot,,2026-12-21,snapshot,marketCap,1846858612736.0
+META,info_snapshot,,2026-12-21,snapshot,sharesOutstanding,2214472367.0
+META,info_snapshot,,2026-12-21,snapshot,bookValue,106.567
+META,info_snapshot,,2026-12-21,snapshot,trailingEps,29.67
+META,info_snapshot,,2026-12-21,snapshot,forwardPE,20.318998
+META,info_snapshot,,2026-12-21,snapshot,debtToEquity,42.161
+META,info_snapshot,,2026-12-21,snapshot,returnOnEquity,0.32264
+META,info_snapshot,,2026-12-21,snapshot,profitMargins,0.31145
+META,info_snapshot,,2026-12-21,snapshot,revenueGrowth,0.261
+META,info_snapshot,,2026-12-21,snapshot,earningsGrowth,2.648

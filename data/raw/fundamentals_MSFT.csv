@@ -1,0 +1,88 @@
+ticker,record_type,period_end,announcement_date,alignment,field,value
+MSFT,income_statement,2026-09-30,2026-10-28,earnings_date,Operating Revenue,92279000000.0
+MSFT,income_statement,2026-09-30,2026-10-28,earnings_date,Gross Profit,62559000000.0
+MSFT,income_statement,2026-09-30,2026-10-28,earnings_date,Net Income,36629000000.0
+MSFT,income_statement,2026-09-30,2026-10-28,earnings_date,Net Income Common Stockholders,36629000000.0
+MSFT,income_statement,2026-06-30,2026-07-29,earnings_date,Operating Revenue,90007000000.0
+MSFT,income_statement,2026-06-30,2026-07-29,earnings_date,Gross Profit,60482000000.0
+MSFT,income_statement,2026-06-30,2026-07-29,earnings_date,Net Income,35766000000.0
+MSFT,income_statement,2026-06-30,2026-07-29,earnings_date,Net Income Common Stockholders,35766000000.0
+MSFT,income_statement,2026-03-31,2026-04-29,earnings_date,Operating Revenue,82886000000.0
+MSFT,income_statement,2026-03-31,2026-04-29,earnings_date,Gross Profit,56058000000.0
+MSFT,income_statement,2026-03-31,2026-04-29,earnings_date,Net Income,31778000000.0
+MSFT,income_statement,2026-03-31,2026-04-29,earnings_date,Net Income Common Stockholders,31778000000.0
+MSFT,income_statement,2025-12-31,2026-01-28,earnings_date,Operating Revenue,81273000000.0
+MSFT,income_statement,2025-12-31,2026-01-28,earnings_date,Gross Profit,55295000000.0
+MSFT,income_statement,2025-12-31,2026-01-28,earnings_date,Net Income,38458000000.0
+MSFT,income_statement,2025-12-31,2026-01-28,earnings_date,Net Income Common Stockholders,38458000000.0
+MSFT,income_statement,2025-09-30,2025-10-29,earnings_date,Operating Revenue,77673000000.0
+MSFT,income_statement,2025-09-30,2025-10-29,earnings_date,Gross Profit,53630000000.0
+MSFT,income_statement,2025-09-30,2025-10-29,earnings_date,Net Income,27747000000.0
+MSFT,income_statement,2025-09-30,2025-10-29,earnings_date,Net Income Common Stockholders,27747000000.0
+MSFT,balance_sheet,2026-09-30,2026-10-28,earnings_date,Total Debt,57200000000.0
+MSFT,balance_sheet,2026-09-30,2026-10-28,earnings_date,Stockholders Equity,470509000000.0
+MSFT,balance_sheet,2026-09-30,2026-10-28,earnings_date,Common Stock Equity,470509000000.0
+MSFT,balance_sheet,2026-09-30,2026-10-28,earnings_date,Ordinary Shares Number,7427000000.0
+MSFT,balance_sheet,2026-09-30,2026-10-28,earnings_date,Share Issued,7427000000.0
+MSFT,balance_sheet,2026-09-30,2026-10-28,earnings_date,Total Assets,779403000000.0
+MSFT,balance_sheet,2026-06-30,2026-07-29,earnings_date,Total Debt,56826000000.0
+MSFT,balance_sheet,2026-06-30,2026-07-29,earnings_date,Stockholders Equity,442387000000.0
+MSFT,balance_sheet,2026-06-30,2026-07-29,earnings_date,Common Stock Equity,442387000000.0
+MSFT,balance_sheet,2026-06-30,2026-07-29,earnings_date,Ordinary Shares Number,7428434704.0
+MSFT,balance_sheet,2026-06-30,2026-07-29,earnings_date,Share Issued,7428434704.0
+MSFT,balance_sheet,2026-06-30,2026-07-29,earnings_date,Total Assets,758376000000.0
+MSFT,balance_sheet,2026-03-31,2026-04-29,earnings_date,Total Debt,56965000000.0
+MSFT,balance_sheet,2026-03-31,2026-04-29,earnings_date,Stockholders Equity,414367000000.0
+MSFT,balance_sheet,2026-03-31,2026-04-29,earnings_date,Common Stock Equity,414367000000.0
+MSFT,balance_sheet,2026-03-31,2026-04-29,earnings_date,Ordinary Shares Number,7429000000.0
+MSFT,balance_sheet,2026-03-31,2026-04-29,earnings_date,Share Issued,7429000000.0
+MSFT,balance_sheet,2026-03-31,2026-04-29,earnings_date,Total Assets,694228000000.0
+MSFT,balance_sheet,2025-12-31,2026-01-28,earnings_date,Total Debt,57607000000.0
+MSFT,balance_sheet,2025-12-31,2026-01-28,earnings_date,Stockholders Equity,390875000000.0
+MSFT,balance_sheet,2025-12-31,2026-01-28,earnings_date,Common Stock Equity,390875000000.0
+MSFT,balance_sheet,2025-12-31,2026-01-28,earnings_date,Ordinary Shares Number,7428838066.0
+MSFT,balance_sheet,2025-12-31,2026-01-28,earnings_date,Share Issued,7428838066.0
+MSFT,balance_sheet,2025-12-31,2026-01-28,earnings_date,Total Assets,665302000000.0
+MSFT,balance_sheet,2025-09-30,2025-10-29,earnings_date,Total Debt,60556000000.0
+MSFT,balance_sheet,2025-09-30,2025-10-29,earnings_date,Stockholders Equity,363076000000.0
+MSFT,balance_sheet,2025-09-30,2025-10-29,earnings_date,Common Stock Equity,363076000000.0
+MSFT,balance_sheet,2025-09-30,2025-10-29,earnings_date,Ordinary Shares Number,7433087554.0
+MSFT,balance_sheet,2025-09-30,2025-10-29,earnings_date,Share Issued,7433087554.0
+MSFT,balance_sheet,2025-09-30,2025-10-29,earnings_date,Total Assets,636351000000.0
+MSFT,earnings_date,,2021-01-26,earnings_date,earnings_date,
+MSFT,earnings_date,,2021-04-27,earnings_date,earnings_date,
+MSFT,earnings_date,,2021-07-27,earnings_date,earnings_date,
+MSFT,earnings_date,,2021-10-26,earnings_date,earnings_date,
+MSFT,earnings_date,,2022-01-25,earnings_date,earnings_date,
+MSFT,earnings_date,,2022-04-26,earnings_date,earnings_date,
+MSFT,earnings_date,,2022-07-26,earnings_date,earnings_date,
+MSFT,earnings_date,,2022-10-25,earnings_date,earnings_date,
+MSFT,earnings_date,,2023-01-24,earnings_date,earnings_date,
+MSFT,earnings_date,,2023-04-25,earnings_date,earnings_date,
+MSFT,earnings_date,,2023-07-25,earnings_date,earnings_date,
+MSFT,earnings_date,,2023-10-24,earnings_date,earnings_date,
+MSFT,earnings_date,,2024-01-30,earnings_date,earnings_date,
+MSFT,earnings_date,,2024-04-25,earnings_date,earnings_date,
+MSFT,earnings_date,,2024-07-30,earnings_date,earnings_date,
+MSFT,earnings_date,,2024-10-30,earnings_date,earnings_date,
+MSFT,earnings_date,,2025-01-29,earnings_date,earnings_date,
+MSFT,earnings_date,,2025-04-30,earnings_date,earnings_date,
+MSFT,earnings_date,,2025-07-30,earnings_date,earnings_date,
+MSFT,earnings_date,,2025-10-29,earnings_date,earnings_date,
+MSFT,earnings_date,,2026-01-28,earnings_date,earnings_date,
+MSFT,earnings_date,,2026-04-29,earnings_date,earnings_date,
+MSFT,earnings_date,,2026-07-29,earnings_date,earnings_date,
+MSFT,earnings_date,,2026-10-28,earnings_date,earnings_date,
+MSFT,earnings_date,,2027-01-27,earnings_date,earnings_date,
+MSFT,info_snapshot,,2026-12-21,snapshot,trailingPE,23.943634
+MSFT,info_snapshot,,2026-12-21,snapshot,priceToBook,7.241559
+MSFT,info_snapshot,,2026-12-21,snapshot,marketCap,3406840987648.0
+MSFT,info_snapshot,,2026-12-21,snapshot,sharesOutstanding,7426194552.0
+MSFT,info_snapshot,,2026-12-21,snapshot,bookValue,63.351
+MSFT,info_snapshot,,2026-12-21,snapshot,trailingEps,19.16
+MSFT,info_snapshot,,2026-12-21,snapshot,forwardPE,18.907429
+MSFT,info_snapshot,,2026-12-21,snapshot,debtToEquity,28.465
+MSFT,info_snapshot,,2026-12-21,snapshot,returnOnEquity,0.34221
+MSFT,info_snapshot,,2026-12-21,snapshot,profitMargins,0.41169998
+MSFT,info_snapshot,,2026-12-21,snapshot,revenueGrowth,0.188
+MSFT,info_snapshot,,2026-12-21,snapshot,earningsGrowth,0.323

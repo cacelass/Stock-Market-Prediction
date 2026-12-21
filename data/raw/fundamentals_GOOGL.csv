@@ -1,0 +1,88 @@
+ticker,record_type,period_end,announcement_date,alignment,field,value
+GOOGL,income_statement,2026-09-30,2026-10-28,earnings_date,Operating Revenue,127577000000.0
+GOOGL,income_statement,2026-09-30,2026-10-28,earnings_date,Gross Profit,76158000000.0
+GOOGL,income_statement,2026-09-30,2026-10-28,earnings_date,Net Income,26468000000.0
+GOOGL,income_statement,2026-09-30,2026-10-28,earnings_date,Net Income Common Stockholders,26170000000.0
+GOOGL,income_statement,2026-06-30,2026-07-22,earnings_date,Operating Revenue,119796000000.0
+GOOGL,income_statement,2026-06-30,2026-07-22,earnings_date,Gross Profit,73853000000.0
+GOOGL,income_statement,2026-06-30,2026-07-22,earnings_date,Net Income,112193000000.0
+GOOGL,income_statement,2026-06-30,2026-07-22,earnings_date,Net Income Common Stockholders,112107000000.0
+GOOGL,income_statement,2026-03-31,2026-04-29,earnings_date,Operating Revenue,109896000000.0
+GOOGL,income_statement,2026-03-31,2026-04-29,earnings_date,Gross Profit,68625000000.0
+GOOGL,income_statement,2026-03-31,2026-04-29,earnings_date,Net Income,62578000000.0
+GOOGL,income_statement,2026-03-31,2026-04-29,earnings_date,Net Income Common Stockholders,62578000000.0
+GOOGL,income_statement,2025-12-31,2026-02-04,earnings_date,Operating Revenue,113829000000.0
+GOOGL,income_statement,2025-12-31,2026-02-04,earnings_date,Gross Profit,68062000000.0
+GOOGL,income_statement,2025-12-31,2026-02-04,earnings_date,Net Income,34455000000.0
+GOOGL,income_statement,2025-12-31,2026-02-04,earnings_date,Net Income Common Stockholders,34455000000.0
+GOOGL,income_statement,2025-09-30,2025-10-29,earnings_date,Operating Revenue,102346000000.0
+GOOGL,income_statement,2025-09-30,2025-10-29,earnings_date,Gross Profit,60977000000.0
+GOOGL,income_statement,2025-09-30,2025-10-29,earnings_date,Net Income,34979000000.0
+GOOGL,income_statement,2025-09-30,2025-10-29,earnings_date,Net Income Common Stockholders,34979000000.0
+GOOGL,balance_sheet,2026-09-30,2026-10-28,earnings_date,Total Debt,141917000000.0
+GOOGL,balance_sheet,2026-09-30,2026-10-28,earnings_date,Stockholders Equity,677549000000.0
+GOOGL,balance_sheet,2026-09-30,2026-10-28,earnings_date,Common Stock Equity,659526000000.0
+GOOGL,balance_sheet,2026-09-30,2026-10-28,earnings_date,Ordinary Shares Number,12294000000.0
+GOOGL,balance_sheet,2026-09-30,2026-10-28,earnings_date,Share Issued,12294000000.0
+GOOGL,balance_sheet,2026-09-30,2026-10-28,earnings_date,Total Assets,1003312000000.0
+GOOGL,balance_sheet,2026-06-30,2026-07-22,earnings_date,Total Debt,112756000000.0
+GOOGL,balance_sheet,2026-06-30,2026-07-22,earnings_date,Stockholders Equity,640480000000.0
+GOOGL,balance_sheet,2026-06-30,2026-07-22,earnings_date,Common Stock Equity,622457000000.0
+GOOGL,balance_sheet,2026-06-30,2026-07-22,earnings_date,Ordinary Shares Number,12229934831.0
+GOOGL,balance_sheet,2026-06-30,2026-07-22,earnings_date,Share Issued,12229934831.0
+GOOGL,balance_sheet,2026-06-30,2026-07-22,earnings_date,Total Assets,921983000000.0
+GOOGL,balance_sheet,2026-03-31,2026-04-29,earnings_date,Total Debt,90484000000.0
+GOOGL,balance_sheet,2026-03-31,2026-04-29,earnings_date,Stockholders Equity,478746000000.0
+GOOGL,balance_sheet,2026-03-31,2026-04-29,earnings_date,Common Stock Equity,478746000000.0
+GOOGL,balance_sheet,2026-03-31,2026-04-29,earnings_date,Ordinary Shares Number,12116000000.0
+GOOGL,balance_sheet,2026-03-31,2026-04-29,earnings_date,Share Issued,12116000000.0
+GOOGL,balance_sheet,2026-03-31,2026-04-29,earnings_date,Total Assets,703919000000.0
+GOOGL,balance_sheet,2025-12-31,2026-02-04,earnings_date,Total Debt,59291000000.0
+GOOGL,balance_sheet,2025-12-31,2026-02-04,earnings_date,Stockholders Equity,415265000000.0
+GOOGL,balance_sheet,2025-12-31,2026-02-04,earnings_date,Common Stock Equity,415265000000.0
+GOOGL,balance_sheet,2025-12-31,2026-02-04,earnings_date,Ordinary Shares Number,12088000000.0
+GOOGL,balance_sheet,2025-12-31,2026-02-04,earnings_date,Share Issued,12088000000.0
+GOOGL,balance_sheet,2025-12-31,2026-02-04,earnings_date,Total Assets,595281000000.0
+GOOGL,balance_sheet,2025-09-30,2025-10-29,earnings_date,Total Debt,33713000000.0
+GOOGL,balance_sheet,2025-09-30,2025-10-29,earnings_date,Stockholders Equity,386867000000.0
+GOOGL,balance_sheet,2025-09-30,2025-10-29,earnings_date,Common Stock Equity,386867000000.0
+GOOGL,balance_sheet,2025-09-30,2025-10-29,earnings_date,Ordinary Shares Number,12077000000.0
+GOOGL,balance_sheet,2025-09-30,2025-10-29,earnings_date,Share Issued,12077000000.0
+GOOGL,balance_sheet,2025-09-30,2025-10-29,earnings_date,Total Assets,536469000000.0
+GOOGL,earnings_date,,2021-02-02,earnings_date,earnings_date,
+GOOGL,earnings_date,,2021-04-27,earnings_date,earnings_date,
+GOOGL,earnings_date,,2021-07-27,earnings_date,earnings_date,
+GOOGL,earnings_date,,2021-10-26,earnings_date,earnings_date,
+GOOGL,earnings_date,,2022-02-01,earnings_date,earnings_date,
+GOOGL,earnings_date,,2022-04-26,earnings_date,earnings_date,
+GOOGL,earnings_date,,2022-07-26,earnings_date,earnings_date,
+GOOGL,earnings_date,,2022-10-25,earnings_date,earnings_date,
+GOOGL,earnings_date,,2023-02-02,earnings_date,earnings_date,
+GOOGL,earnings_date,,2023-04-25,earnings_date,earnings_date,
+GOOGL,earnings_date,,2023-07-25,earnings_date,earnings_date,
+GOOGL,earnings_date,,2023-10-24,earnings_date,earnings_date,
+GOOGL,earnings_date,,2024-01-30,earnings_date,earnings_date,
+GOOGL,earnings_date,,2024-04-25,earnings_date,earnings_date,
+GOOGL,earnings_date,,2024-07-23,earnings_date,earnings_date,
+GOOGL,earnings_date,,2024-10-29,earnings_date,earnings_date,
+GOOGL,earnings_date,,2025-02-04,earnings_date,earnings_date,
+GOOGL,earnings_date,,2025-04-24,earnings_date,earnings_date,
+GOOGL,earnings_date,,2025-07-23,earnings_date,earnings_date,
+GOOGL,earnings_date,,2025-10-29,earnings_date,earnings_date,
+GOOGL,earnings_date,,2026-02-04,earnings_date,earnings_date,
+GOOGL,earnings_date,,2026-04-29,earnings_date,earnings_date,
+GOOGL,earnings_date,,2026-07-22,earnings_date,earnings_date,
+GOOGL,earnings_date,,2026-10-28,earnings_date,earnings_date,
+GOOGL,earnings_date,,2027-02-03,earnings_date,earnings_date,
+GOOGL,info_snapshot,,2026-12-21,snapshot,trailingPE,15.010864
+GOOGL,info_snapshot,,2026-12-21,snapshot,priceToBook,5.408791
+GOOGL,info_snapshot,,2026-12-21,snapshot,marketCap,3567226978304.0
+GOOGL,info_snapshot,,2026-12-21,snapshot,sharesOutstanding,5888000000.0
+GOOGL,info_snapshot,,2026-12-21,snapshot,bookValue,53.646
+GOOGL,info_snapshot,,2026-12-21,snapshot,trailingEps,19.33
+GOOGL,info_snapshot,,2026-12-21,snapshot,forwardPE,18.843529
+GOOGL,info_snapshot,,2026-12-21,snapshot,debtToEquity,22.187
+GOOGL,info_snapshot,,2026-12-21,snapshot,returnOnEquity,0.44286
+GOOGL,info_snapshot,,2026-12-21,snapshot,profitMargins,0.50031
+GOOGL,info_snapshot,,2026-12-21,snapshot,revenueGrowth,0.247
+GOOGL,info_snapshot,,2026-12-21,snapshot,earningsGrowth,-0.262

@@ -1,0 +1,88 @@
+ticker,record_type,period_end,announcement_date,alignment,field,value
+NVDA,income_statement,2026-07-31,2026-08-26,earnings_date,Operating Revenue,96221000000.0
+NVDA,income_statement,2026-07-31,2026-08-26,earnings_date,Gross Profit,72142000000.0
+NVDA,income_statement,2026-07-31,2026-08-26,earnings_date,Net Income,59688000000.0
+NVDA,income_statement,2026-07-31,2026-08-26,earnings_date,Net Income Common Stockholders,59688000000.0
+NVDA,income_statement,2026-04-30,2026-05-20,earnings_date,Operating Revenue,81615000000.0
+NVDA,income_statement,2026-04-30,2026-05-20,earnings_date,Gross Profit,61157000000.0
+NVDA,income_statement,2026-04-30,2026-05-20,earnings_date,Net Income,58321000000.0
+NVDA,income_statement,2026-04-30,2026-05-20,earnings_date,Net Income Common Stockholders,58321000000.0
+NVDA,income_statement,2026-01-31,2026-02-25,earnings_date,Operating Revenue,68127000000.0
+NVDA,income_statement,2026-01-31,2026-02-25,earnings_date,Gross Profit,51093000000.0
+NVDA,income_statement,2026-01-31,2026-02-25,earnings_date,Net Income,42960000000.0
+NVDA,income_statement,2026-01-31,2026-02-25,earnings_date,Net Income Common Stockholders,42960000000.0
+NVDA,income_statement,2025-10-31,2025-11-19,earnings_date,Operating Revenue,57006000000.0
+NVDA,income_statement,2025-10-31,2025-11-19,earnings_date,Gross Profit,41849000000.0
+NVDA,income_statement,2025-10-31,2025-11-19,earnings_date,Net Income,31910000000.0
+NVDA,income_statement,2025-10-31,2025-11-19,earnings_date,Net Income Common Stockholders,31910000000.0
+NVDA,income_statement,2025-07-31,2025-08-27,earnings_date,Operating Revenue,46743000000.0
+NVDA,income_statement,2025-07-31,2025-08-27,earnings_date,Gross Profit,33853000000.0
+NVDA,income_statement,2025-07-31,2025-08-27,earnings_date,Net Income,26422000000.0
+NVDA,income_statement,2025-07-31,2025-08-27,earnings_date,Net Income Common Stockholders,26422000000.0
+NVDA,balance_sheet,2026-07-31,2026-08-26,earnings_date,Total Debt,38351000000.0
+NVDA,balance_sheet,2026-07-31,2026-08-26,earnings_date,Stockholders Equity,228984000000.0
+NVDA,balance_sheet,2026-07-31,2026-08-26,earnings_date,Common Stock Equity,228984000000.0
+NVDA,balance_sheet,2026-07-31,2026-08-26,earnings_date,Ordinary Shares Number,24147000000.0
+NVDA,balance_sheet,2026-07-31,2026-08-26,earnings_date,Share Issued,24147000000.0
+NVDA,balance_sheet,2026-07-31,2026-08-26,earnings_date,Total Assets,320272000000.0
+NVDA,balance_sheet,2026-04-30,2026-05-20,earnings_date,Total Debt,12348000000.0
+NVDA,balance_sheet,2026-04-30,2026-05-20,earnings_date,Stockholders Equity,195474000000.0
+NVDA,balance_sheet,2026-04-30,2026-05-20,earnings_date,Common Stock Equity,195474000000.0
+NVDA,balance_sheet,2026-04-30,2026-05-20,earnings_date,Ordinary Shares Number,24220525225.0
+NVDA,balance_sheet,2026-04-30,2026-05-20,earnings_date,Share Issued,24220525225.0
+NVDA,balance_sheet,2026-04-30,2026-05-20,earnings_date,Total Assets,259474000000.0
+NVDA,balance_sheet,2026-01-31,2026-02-25,earnings_date,Total Debt,11040000000.0
+NVDA,balance_sheet,2026-01-31,2026-02-25,earnings_date,Stockholders Equity,157293000000.0
+NVDA,balance_sheet,2026-01-31,2026-02-25,earnings_date,Common Stock Equity,157293000000.0
+NVDA,balance_sheet,2026-01-31,2026-02-25,earnings_date,Ordinary Shares Number,24304000000.0
+NVDA,balance_sheet,2026-01-31,2026-02-25,earnings_date,Share Issued,24304000000.0
+NVDA,balance_sheet,2026-01-31,2026-02-25,earnings_date,Total Assets,206803000000.0
+NVDA,balance_sheet,2025-10-31,2025-11-19,earnings_date,Total Debt,10481000000.0
+NVDA,balance_sheet,2025-10-31,2025-11-19,earnings_date,Stockholders Equity,118897000000.0
+NVDA,balance_sheet,2025-10-31,2025-11-19,earnings_date,Common Stock Equity,118897000000.0
+NVDA,balance_sheet,2025-10-31,2025-11-19,earnings_date,Ordinary Shares Number,24305000000.0
+NVDA,balance_sheet,2025-10-31,2025-11-19,earnings_date,Share Issued,24305000000.0
+NVDA,balance_sheet,2025-10-31,2025-11-19,earnings_date,Total Assets,161148000000.0
+NVDA,balance_sheet,2025-07-31,2025-08-27,earnings_date,Total Debt,10598000000.0
+NVDA,balance_sheet,2025-07-31,2025-08-27,earnings_date,Stockholders Equity,100131000000.0
+NVDA,balance_sheet,2025-07-31,2025-08-27,earnings_date,Common Stock Equity,100131000000.0
+NVDA,balance_sheet,2025-07-31,2025-08-27,earnings_date,Ordinary Shares Number,24347000000.0
+NVDA,balance_sheet,2025-07-31,2025-08-27,earnings_date,Share Issued,24347000000.0
+NVDA,balance_sheet,2025-07-31,2025-08-27,earnings_date,Total Assets,140740000000.0
+NVDA,earnings_date,,2021-02-24,earnings_date,earnings_date,
+NVDA,earnings_date,,2021-05-26,earnings_date,earnings_date,
+NVDA,earnings_date,,2021-08-18,earnings_date,earnings_date,
+NVDA,earnings_date,,2021-11-17,earnings_date,earnings_date,
+NVDA,earnings_date,,2022-02-16,earnings_date,earnings_date,
+NVDA,earnings_date,,2022-05-25,earnings_date,earnings_date,
+NVDA,earnings_date,,2022-08-24,earnings_date,earnings_date,
+NVDA,earnings_date,,2022-11-16,earnings_date,earnings_date,
+NVDA,earnings_date,,2023-02-22,earnings_date,earnings_date,
+NVDA,earnings_date,,2023-05-24,earnings_date,earnings_date,
+NVDA,earnings_date,,2023-08-23,earnings_date,earnings_date,
+NVDA,earnings_date,,2023-11-21,earnings_date,earnings_date,
+NVDA,earnings_date,,2024-02-21,earnings_date,earnings_date,
+NVDA,earnings_date,,2024-05-22,earnings_date,earnings_date,
+NVDA,earnings_date,,2024-08-28,earnings_date,earnings_date,
+NVDA,earnings_date,,2024-11-20,earnings_date,earnings_date,
+NVDA,earnings_date,,2025-02-26,earnings_date,earnings_date,
+NVDA,earnings_date,,2025-05-28,earnings_date,earnings_date,
+NVDA,earnings_date,,2025-08-27,earnings_date,earnings_date,
+NVDA,earnings_date,,2025-11-19,earnings_date,earnings_date,
+NVDA,earnings_date,,2026-02-25,earnings_date,earnings_date,
+NVDA,earnings_date,,2026-05-20,earnings_date,earnings_date,
+NVDA,earnings_date,,2026-08-26,earnings_date,earnings_date,
+NVDA,earnings_date,,2026-11-17,earnings_date,earnings_date,
+NVDA,earnings_date,,2027-02-24,earnings_date,earnings_date,
+NVDA,info_snapshot,,2026-12-21,snapshot,trailingPE,14.825996
+NVDA,info_snapshot,,2026-12-21,snapshot,priceToBook,12.76304
+NVDA,info_snapshot,,2026-12-21,snapshot,marketCap,3394560065536.0
+NVDA,info_snapshot,,2026-12-21,snapshot,sharesOutstanding,24000000000.0
+NVDA,info_snapshot,,2026-12-21,snapshot,bookValue,11.082
+NVDA,info_snapshot,,2026-12-21,snapshot,trailingEps,9.54
+NVDA,info_snapshot,,2026-12-21,snapshot,forwardPE,8.508985
+NVDA,info_snapshot,,2026-12-21,snapshot,debtToEquity,14.517
+NVDA,info_snapshot,,2026-12-21,snapshot,returnOnEquity,1.17364
+NVDA,info_snapshot,,2026-12-21,snapshot,profitMargins,0.62535
+NVDA,info_snapshot,,2026-12-21,snapshot,revenueGrowth,1.032
+NVDA,info_snapshot,,2026-12-21,snapshot,earningsGrowth,1.077

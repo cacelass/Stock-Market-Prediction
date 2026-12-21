@@ -1,0 +1,88 @@
+ticker,record_type,period_end,announcement_date,alignment,field,value
+AAPL,income_statement,2026-09-30,2026-11-02,earnings_date,Operating Revenue,114477000000.0
+AAPL,income_statement,2026-09-30,2026-11-02,earnings_date,Gross Profit,54820000000.0
+AAPL,income_statement,2026-09-30,2026-11-02,earnings_date,Net Income,30711000000.0
+AAPL,income_statement,2026-09-30,2026-11-02,earnings_date,Net Income Common Stockholders,30711000000.0
+AAPL,income_statement,2026-06-30,2026-07-30,earnings_date,Operating Revenue,109417000000.0
+AAPL,income_statement,2026-06-30,2026-07-30,earnings_date,Gross Profit,54770000000.0
+AAPL,income_statement,2026-06-30,2026-07-30,earnings_date,Net Income,29789000000.0
+AAPL,income_statement,2026-06-30,2026-07-30,earnings_date,Net Income Common Stockholders,29789000000.0
+AAPL,income_statement,2026-03-31,2026-04-30,earnings_date,Operating Revenue,111184000000.0
+AAPL,income_statement,2026-03-31,2026-04-30,earnings_date,Gross Profit,54781000000.0
+AAPL,income_statement,2026-03-31,2026-04-30,earnings_date,Net Income,29578000000.0
+AAPL,income_statement,2026-03-31,2026-04-30,earnings_date,Net Income Common Stockholders,29578000000.0
+AAPL,income_statement,2025-12-31,2026-01-29,earnings_date,Operating Revenue,143756000000.0
+AAPL,income_statement,2025-12-31,2026-01-29,earnings_date,Gross Profit,69231000000.0
+AAPL,income_statement,2025-12-31,2026-01-29,earnings_date,Net Income,42097000000.0
+AAPL,income_statement,2025-12-31,2026-01-29,earnings_date,Net Income Common Stockholders,42097000000.0
+AAPL,income_statement,2025-09-30,2025-10-30,earnings_date,Operating Revenue,102466000000.0
+AAPL,income_statement,2025-09-30,2025-10-30,earnings_date,Gross Profit,48341000000.0
+AAPL,income_statement,2025-09-30,2025-10-30,earnings_date,Net Income,27466000000.0
+AAPL,income_statement,2025-09-30,2025-10-30,earnings_date,Net Income Common Stockholders,27466000000.0
+AAPL,balance_sheet,2026-09-30,2026-11-02,earnings_date,Total Debt,80111000000.0
+AAPL,balance_sheet,2026-09-30,2026-11-02,earnings_date,Stockholders Equity,112093000000.0
+AAPL,balance_sheet,2026-09-30,2026-11-02,earnings_date,Common Stock Equity,112093000000.0
+AAPL,balance_sheet,2026-09-30,2026-11-02,earnings_date,Ordinary Shares Number,14532259000.0
+AAPL,balance_sheet,2026-09-30,2026-11-02,earnings_date,Share Issued,14532259000.0
+AAPL,balance_sheet,2026-09-30,2026-11-02,earnings_date,Total Assets,404548000000.0
+AAPL,balance_sheet,2026-06-30,2026-07-30,earnings_date,Total Debt,84344000000.0
+AAPL,balance_sheet,2026-06-30,2026-07-30,earnings_date,Stockholders Equity,107520000000.0
+AAPL,balance_sheet,2026-06-30,2026-07-30,earnings_date,Common Stock Equity,107520000000.0
+AAPL,balance_sheet,2026-06-30,2026-07-30,earnings_date,Ordinary Shares Number,14687356000.0
+AAPL,balance_sheet,2026-06-30,2026-07-30,earnings_date,Share Issued,14687356000.0
+AAPL,balance_sheet,2026-06-30,2026-07-30,earnings_date,Total Assets,383266000000.0
+AAPL,balance_sheet,2026-03-31,2026-04-30,earnings_date,Total Debt,84711000000.0
+AAPL,balance_sheet,2026-03-31,2026-04-30,earnings_date,Stockholders Equity,106491000000.0
+AAPL,balance_sheet,2026-03-31,2026-04-30,earnings_date,Common Stock Equity,106491000000.0
+AAPL,balance_sheet,2026-03-31,2026-04-30,earnings_date,Ordinary Shares Number,14667688000.0
+AAPL,balance_sheet,2026-03-31,2026-04-30,earnings_date,Share Issued,14667688000.0
+AAPL,balance_sheet,2026-03-31,2026-04-30,earnings_date,Total Assets,371082000000.0
+AAPL,balance_sheet,2025-12-31,2026-01-29,earnings_date,Total Debt,90509000000.0
+AAPL,balance_sheet,2025-12-31,2026-01-29,earnings_date,Stockholders Equity,88190000000.0
+AAPL,balance_sheet,2025-12-31,2026-01-29,earnings_date,Common Stock Equity,88190000000.0
+AAPL,balance_sheet,2025-12-31,2026-01-29,earnings_date,Ordinary Shares Number,14697926000.0
+AAPL,balance_sheet,2025-12-31,2026-01-29,earnings_date,Share Issued,14697926000.0
+AAPL,balance_sheet,2025-12-31,2026-01-29,earnings_date,Total Assets,379297000000.0
+AAPL,balance_sheet,2025-09-30,2025-10-30,earnings_date,Total Debt,98657000000.0
+AAPL,balance_sheet,2025-09-30,2025-10-30,earnings_date,Stockholders Equity,73733000000.0
+AAPL,balance_sheet,2025-09-30,2025-10-30,earnings_date,Common Stock Equity,73733000000.0
+AAPL,balance_sheet,2025-09-30,2025-10-30,earnings_date,Ordinary Shares Number,14773260000.0
+AAPL,balance_sheet,2025-09-30,2025-10-30,earnings_date,Share Issued,14773260000.0
+AAPL,balance_sheet,2025-09-30,2025-10-30,earnings_date,Total Assets,359241000000.0
+AAPL,earnings_date,,2021-01-27,earnings_date,earnings_date,
+AAPL,earnings_date,,2021-04-28,earnings_date,earnings_date,
+AAPL,earnings_date,,2021-07-27,earnings_date,earnings_date,
+AAPL,earnings_date,,2021-10-28,earnings_date,earnings_date,
+AAPL,earnings_date,,2022-01-27,earnings_date,earnings_date,
+AAPL,earnings_date,,2022-04-28,earnings_date,earnings_date,
+AAPL,earnings_date,,2022-07-28,earnings_date,earnings_date,
+AAPL,earnings_date,,2022-10-27,earnings_date,earnings_date,
+AAPL,earnings_date,,2023-02-02,earnings_date,earnings_date,
+AAPL,earnings_date,,2023-05-04,earnings_date,earnings_date,
+AAPL,earnings_date,,2023-08-03,earnings_date,earnings_date,
+AAPL,earnings_date,,2023-11-02,earnings_date,earnings_date,
+AAPL,earnings_date,,2024-02-01,earnings_date,earnings_date,
+AAPL,earnings_date,,2024-05-02,earnings_date,earnings_date,
+AAPL,earnings_date,,2024-08-01,earnings_date,earnings_date,
+AAPL,earnings_date,,2024-10-31,earnings_date,earnings_date,
+AAPL,earnings_date,,2025-01-30,earnings_date,earnings_date,
+AAPL,earnings_date,,2025-05-01,earnings_date,earnings_date,
+AAPL,earnings_date,,2025-07-31,earnings_date,earnings_date,
+AAPL,earnings_date,,2025-10-30,earnings_date,earnings_date,
+AAPL,earnings_date,,2026-01-29,earnings_date,earnings_date,
+AAPL,earnings_date,,2026-04-30,earnings_date,earnings_date,
+AAPL,earnings_date,,2026-07-30,earnings_date,earnings_date,
+AAPL,earnings_date,,2026-11-02,earnings_date,earnings_date,
+AAPL,earnings_date,,2027-01-28,earnings_date,earnings_date,
+AAPL,info_snapshot,,2026-12-21,snapshot,trailingPE,37.054173
+AAPL,info_snapshot,,2026-12-21,snapshot,priceToBook,44.342022
+AAPL,info_snapshot,,2026-12-21,snapshot,marketCap,4970151673856.0
+AAPL,info_snapshot,,2026-12-21,snapshot,sharesOutstanding,14532182000.0
+AAPL,info_snapshot,,2026-12-21,snapshot,bookValue,7.713
+AAPL,info_snapshot,,2026-12-21,snapshot,trailingEps,9.23
+AAPL,info_snapshot,,2026-12-21,snapshot,forwardPE,32.347675
+AAPL,info_snapshot,,2026-12-21,snapshot,debtToEquity,84.286
+AAPL,info_snapshot,,2026-12-21,snapshot,returnOnEquity,1.42257
+AAPL,info_snapshot,,2026-12-21,snapshot,profitMargins,0.27604
+AAPL,info_snapshot,,2026-12-21,snapshot,revenueGrowth,0.117
+AAPL,info_snapshot,,2026-12-21,snapshot,earningsGrowth,0.141
