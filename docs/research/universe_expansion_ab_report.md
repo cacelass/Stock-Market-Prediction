@@ -117,9 +117,9 @@ Coverage is the share of price rows with at least one point-in-time fundamental 
 | fold (block=max(h,train)/step) | strategy_return_net | +0.0002 | 0.589 | 0.471 | 0.942 | [-0.0029, +0.0032] | 0.0031 |
 | fold (block=max(h,train)/step) | timing_alpha | +0.0018 | 0.002 | <0.001 | <0.001 | [+0.0012, +0.0025] | 0.0007 |
 
-Tickers with positive pooled-OOS dAUC: 26/48 (mean per-ticker dAUC +0.0573, median +0.0563). Base rate 0.682; buy-and-hold h-day mean over the same test rows +0.0916.
+Per-ticker pooled-OOS dAUC: mean +0.0042 (positive in 26/48). Per-fold dAUC: mean±std +0.0524±0.2593 (finite-AUC folds 1271/2349); per-fold dNet mean±std +0.0009±0.0797. Base rate 0.682; buy-and-hold h-day mean over the same test rows +0.0916.
 
-Per-fold dAUC mean±std +0.0524±0.2593; per-fold dNet mean±std +0.0009±0.0797; finite-AUC folds 1271/2349.
+The two units disagree and both are shown: per-fold AUC is measured inside a 63-row span of a separately fitted model, while the row-pooled AUC concatenates folds whose probability scales differ, which can dilute the paired delta. The fold test asks whether the fundamental block improves within-fold ranking; the row test asks whether it improves the pooled ranking. The pre-stated bar is assessed on the row-pooled metric (the prior report's primary), so a positive fold-level result alone does not clear it.
 
 Verdict: **inconclusive (absence of evidence)** — dAUC +0.0042 with 90% CI [-0.0056, +0.0167], p=0.232: the CI still covers effects above the +0.005 bar. With MDE 0.0115 the design cannot resolve smaller effects.
 
@@ -137,15 +137,15 @@ Verdict: **inconclusive (absence of evidence)** — dAUC +0.0042 with 90% CI [-0
 | fold (block=max(h,train)/step) | strategy_return_net | +0.0018 | 0.434 | 0.277 | 0.553 | [-0.0032, +0.0069] | 0.0050 |
 | fold (block=max(h,train)/step) | timing_alpha | +0.0007 | 0.090 | 0.025 | 0.051 | [+0.0001, +0.0012] | 0.0006 |
 
-Tickers with positive pooled-OOS dAUC: 21/48 (mean per-ticker dAUC +0.0509, median +0.0565). Base rate 0.744; buy-and-hold h-day mean over the same test rows +0.1842.
+Per-ticker pooled-OOS dAUC: mean +0.0028 (positive in 21/48). Per-fold dAUC: mean±std +0.0482±0.2457 (finite-AUC folds 787/2157); per-fold dNet mean±std +0.0016±0.0944. Base rate 0.744; buy-and-hold h-day mean over the same test rows +0.1842.
 
-Per-fold dAUC mean±std +0.0482±0.2457; per-fold dNet mean±std +0.0016±0.0944; finite-AUC folds 787/2157.
+The two units disagree and both are shown: per-fold AUC is measured inside a 63-row span of a separately fitted model, while the row-pooled AUC concatenates folds whose probability scales differ, which can dilute the paired delta. The fold test asks whether the fundamental block improves within-fold ranking; the row test asks whether it improves the pooled ranking. The pre-stated bar is assessed on the row-pooled metric (the prior report's primary), so a positive fold-level result alone does not clear it.
 
 Verdict: **inconclusive (absence of evidence)** — dAUC +0.0028 with 90% CI [-0.0098, +0.0152], p=0.344: the CI still covers effects above the +0.005 bar. With MDE 0.0127 the design cannot resolve smaller effects.
 
-## Same-protocol diagnostic on the original 7 tickers (reduced features)
+## Same-protocol diagnostic on tickers shared with the original 7 (reduced features)
 
-Restricting this run's pairs to the 7 tickers of the prior experiment shows whether the reduced feature set alone changes the picture on the same names. It is still NOT the prior protocol (11 price features instead of 36 contract features).
+Restricting this run's pairs to the tickers that overlap with the prior experiment's 7 shows whether the reduced feature set alone changes the picture on familiar names. It is still NOT the prior protocol (11 price features instead of 36 contract features), and only the overlapping tickers are present in this universe.
 
 | arm | tickers | OOS rows | dAUC | p one-sided | 90% CI | MDE |
 |---|---|---|---|---|---|---|
@@ -175,7 +175,7 @@ Some tickers have a short EDGAR history (recent IPO/spin-off, or the current reg
 
 ## Execution notes
 
-- Total wall clock: 376.5s (fetch 0.0s, analysis 376.5s); workers=4; seed=42; n_estimators=100; bootstrap draws=2000 (row bootstrap 500).
+- Total wall clock: 324.1s (fetch 0.0s, analysis 324.1s); workers=6; seed=42; n_estimators=100; bootstrap draws=2000 (row bootstrap 500).
 - Data fetch policy: SEC <= 10 req/s with declared UA `Stock-Market-Prediction research opencode-iceman@cancelas.dev`; yfinance batch calls (prices, splits), no per-ticker hammering.
 - Low fundamental coverage (<50% of price rows): XOM 2%, BLK 12%, DIS 45%. Cause is a short companyfacts history for the CURRENT registrant (recent IPO/spin-off, or a holding-company reorganization such as XOM -> ExxonMobil Holdings, CIK 2115436); predecessor CIKs are deliberately not mixed in (same rule as GOOGL in the prior report).
 

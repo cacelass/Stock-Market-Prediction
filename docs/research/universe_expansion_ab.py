@@ -1174,7 +1174,6 @@ def render_report(
     add("## Results per arm")
     add("")
     for arm, stats in arm_stats.items():
-        sub = per_ticker[per_ticker["arm"] == arm]
         add(f"### {arm} ({stats['horizon']}d, {stats['n_tickers']} tickers, {stats['n_folds']} paired folds)")
         add("")
         add(
@@ -1191,26 +1190,30 @@ def render_report(
                 )
         add("")
         add(
-            f"Tickers with positive pooled-OOS dAUC: {stats['n_positive_tickers']}/{stats['n_auc_tickers']} "
-            f"(mean per-ticker dAUC {fmt(sub['d_auc_mean'].mean(), signed=True)}, median {fmt(sub['d_auc_mean'].median(), signed=True)}). "
+            f"Per-ticker pooled-OOS dAUC: mean {fmt(stats['mean_pooled_auc'], signed=True)} "
+            f"(positive in {stats['n_positive_tickers']}/{stats['n_auc_tickers']}). "
+            f"Per-fold dAUC: mean±std {fmt(stats['fold_delta_auc_mean'], signed=True)}±{fmt(stats['fold_delta_auc_std'])} "
+            f"(finite-AUC folds {stats['n_finite_auc']}/{stats['n_folds']}); per-fold dNet mean±std "
+            f"{fmt(stats['fold_delta_net_mean'], signed=True)}±{fmt(stats['fold_delta_net_std'])}. "
             f"Base rate {fmt(stats['base_rate'], digits=3)}; buy-and-hold h-day mean over the same test rows {fmt(stats['buy_hold'], signed=True)}."
         )
         add("")
         add(
-            f"Per-fold dAUC mean±std {fmt(stats['fold_delta_auc_mean'], signed=True)}±{fmt(stats['fold_delta_auc_std'])}; "
-            f"per-fold dNet mean±std {fmt(stats['fold_delta_net_mean'], signed=True)}±{fmt(stats['fold_delta_net_std'])}; "
-            f"finite-AUC folds {stats['n_finite_auc']}/{stats['n_folds']}."
+            "The two units disagree and both are shown: per-fold AUC is measured inside a 63-row span of a separately fitted model, "
+            "while the row-pooled AUC concatenates folds whose probability scales differ, which can dilute the paired delta. "
+            "The fold test asks whether the fundamental block improves within-fold ranking; the row test asks whether it improves "
+            "the pooled ranking. The pre-stated bar is assessed on the row-pooled metric (the prior report's primary), so a positive "
+            "fold-level result alone does not clear it."
         )
         add("")
-        add(
-            f"Verdict: **{stats['verdict']}** — {stats['verdict_reason']}"
-        )
+        add(f"Verdict: **{stats['verdict']}** — {stats['verdict_reason']}")
         add("")
-    add("## Same-protocol diagnostic on the original 7 tickers (reduced features)")
+    add("## Same-protocol diagnostic on tickers shared with the original 7 (reduced features)")
     add("")
     add(
-        "Restricting this run's pairs to the 7 tickers of the prior experiment shows whether the reduced feature set alone "
-        "changes the picture on the same names. It is still NOT the prior protocol (11 price features instead of 36 contract features)."
+        "Restricting this run's pairs to the tickers that overlap with the prior experiment's 7 shows whether the reduced feature set "
+        "alone changes the picture on familiar names. It is still NOT the prior protocol (11 price features instead of 36 contract features), "
+        "and only the overlapping tickers are present in this universe."
     )
     add("")
     add("| arm | tickers | OOS rows | dAUC | p one-sided | 90% CI | MDE |")
@@ -1486,6 +1489,7 @@ def main(argv: list[str] | None = None) -> int:
             if len(np.unique(pair["y"])) > 1:
                 per_ticker_auc[ticker] = float(roc_auc_score(pair["y"], pair["p_treat"]) - roc_auc_score(pair["y"], pair["p_base"]))
         n_positive = sum(1 for value in per_ticker_auc.values() if value > 0)
+        mean_pooled_auc = float(np.mean(list(per_ticker_auc.values()))) if per_ticker_auc else float("nan")
         auc_boot = row_boot["auc"]
         clears_bar = bool(np.isfinite(auc_boot["obs"]) and auc_boot["obs"] >= BAR_DELTA_AUC and np.isfinite(auc_boot["p_one"]) and auc_boot["p_one"] < BAR_P)
         if clears_bar:
@@ -1529,6 +1533,7 @@ def main(argv: list[str] | None = None) -> int:
             "verdict_reason": verdict_reason,
             "n_positive_tickers": n_positive,
             "n_auc_tickers": len(per_ticker_auc),
+            "mean_pooled_auc": mean_pooled_auc,
             "n_high_cov_tickers": len(high_cov_pairs),
             "base_rate": float(np.mean(base_rate_rows[arm])),
             "buy_hold": float(np.mean(buy_hold[arm])),
