@@ -8,6 +8,10 @@
   - absence of evidence: dAUC +0.0032 with 90% CI [-0.0090, +0.0170], block-bootstrap p=0.366; the CI still covers effects of practical size.
 - **252** (`absolute`): dAUC -0.0044 (block-bootstrap p=0.644 one-sided, 90% CI [-0.0259, +0.0136]); dNet/fold +0.0151 (p=<0.001); dAlpha -0.0004 (p=0.738). **INCONCLUSIVE**.
   - absence of evidence: dAUC -0.0044 with 90% CI [-0.0259, +0.0136], block-bootstrap p=0.644; the CI still covers effects of practical size. The net-return delta is positive (p=<0.001) but the exposure-adjusted timing alpha is not (dAlpha -0.0004, p=0.738): the money gain is the higher long share, not timing skill.
+- **excess126** (`excess`): dAUC -0.0076 (block-bootstrap p=0.782 one-sided, 90% CI [-0.0263, +0.0099]); dNet/fold -0.0155 (p=0.998); dAlpha -0.0001 (p=0.542). **INCONCLUSIVE**.
+  - absence of evidence: dAUC -0.0076 with 90% CI [-0.0263, +0.0099], block-bootstrap p=0.782; the CI still covers effects of practical size.
+- **excess252** (`excess`): dAUC +0.0129 (block-bootstrap p=0.264 one-sided, 90% CI [-0.0179, +0.0402]); dNet/fold -0.0049 (p=0.914); dAlpha +0.0002 (p=0.398). **INCONCLUSIVE**.
+  - absence of evidence: dAUC +0.0129 with 90% CI [-0.0179, +0.0402], block-bootstrap p=0.264; the CI still covers effects of practical size.
 
 ## Why this experiment
 
@@ -20,10 +24,10 @@
 - Tickers: AAPL, AMZN, GOOGL, META, MSFT, NVDA, TSLA; interim frames `data/interim/features_<T>_ml_ready.csv`.
 - EDGAR fundamentals: cached `data/raw/edgar_<T>.csv`, point-in-time (effective = filed + 1 day), merged with `merge_asof(direction='backward')` by importing the prior experiment's own helpers (no re-fetch, no duplicated merge logic).
 - Feature arms: **contract-only** = `available_feature_cols(df)` (36 columns); **contract+EDGAR** = the same 36 + `fund_earnings_yield`, `fund_book_to_price`, `fund_debt_ratio`, `fund_net_margin`, `fund_revenue_growth_yoy`, `fund_available`.
-- Folds: train=500 / test=63 / step=63 rows, **embargo = horizon** (126 / 252 rows), max_folds=all.
+- Folds: train=500 / test=63 / step=63 rows, **embargo = horizon** (126 / 252 / 126 / 252 rows), max_folds=all.
 - Model: `RandomForestClassifier(n_estimators=100, class_weight='balanced', random_state=42)`, refit per fold.
 - Money: hold each test-row signal for the full horizon, earning that row's h-day forward return; 15 bps round-trip charged on 0→1 entries. `net` is the per-signal mean, not a compounded curve (h-day labels overlap, so compounding would be fiction). `alpha` is the exposure-adjusted timing component: `(position - fold exposure) * h-day return - cost`.
-- Significance: circular block bootstrap over the OOS rows with block = horizon rows (primary; the exact overlap length of h-day labels), over folds with block = horizon/step (126: 2, 252: 4 folds) as a secondary check, plus a conservative fold block = max(horizon, train)/step (8 folds) that also accounts for overlapping train windows. Naive paired t is reported as a reference only.
+- Significance: circular block bootstrap over the OOS rows with block = horizon rows (primary; the exact overlap length of h-day labels), over folds with block = horizon/step (126: 2, 252: 4, excess126: 2, excess252: 4 folds) as a secondary check, plus a conservative fold block = max(horizon, train)/step (8 folds) that also accounts for overlapping train windows. Naive paired t is reported as a reference only.
 
 ## Base rates (share of positive labels)
 
@@ -43,6 +47,20 @@
 | 252 | MSFT | 4187 | 0.850 |
 | 252 | NVDA | 4187 | 0.790 |
 | 252 | TSLA | 3309 | 0.685 |
+| excess126 | AAPL | 4313 | 0.432 |
+| excess126 | AMZN | 4312 | 0.447 |
+| excess126 | GOOGL | 4313 | 0.298 |
+| excess126 | META | 2958 | 0.404 |
+| excess126 | MSFT | 4313 | 0.338 |
+| excess126 | NVDA | 4313 | 0.558 |
+| excess126 | TSLA | 3435 | 0.521 |
+| excess252 | AAPL | 4187 | 0.439 |
+| excess252 | AMZN | 4186 | 0.367 |
+| excess252 | GOOGL | 4187 | 0.227 |
+| excess252 | META | 2832 | 0.377 |
+| excess252 | MSFT | 4187 | 0.265 |
+| excess252 | NVDA | 4187 | 0.593 |
+| excess252 | TSLA | 3309 | 0.467 |
 
 ## Fold geometry
 
@@ -62,6 +80,20 @@
 | 252 | MSFT | 4187 | 2011-07-27 | 2025-02-04 | 54 | 13.5 | 6.8 | 3402/3402 |
 | 252 | NVDA | 4187 | 2011-07-27 | 2025-02-04 | 54 | 13.5 | 6.8 | 3402/3402 |
 | 252 | TSLA | 3309 | 2015-01-23 | 2025-01-29 | 40 | 10.0 | 5.0 | 2520/2520 |
+| excess126 | AAPL | 4313 | 2011-01-26 | 2025-08-06 | 58 | 29.0 | 7.3 | 3654/3654 |
+| excess126 | AMZN | 4312 | 2011-01-27 | 2025-08-07 | 58 | 29.0 | 7.3 | 3654/3654 |
+| excess126 | GOOGL | 4313 | 2011-01-26 | 2025-08-06 | 58 | 29.0 | 7.3 | 2455/3654 |
+| excess126 | META | 2958 | 2016-06-15 | 2025-09-22 | 37 | 18.5 | 4.7 | 2331/2331 |
+| excess126 | MSFT | 4313 | 2011-01-26 | 2025-08-06 | 58 | 29.0 | 7.3 | 3654/3654 |
+| excess126 | NVDA | 4313 | 2011-01-26 | 2025-08-06 | 58 | 29.0 | 7.3 | 3654/3654 |
+| excess126 | TSLA | 3435 | 2014-07-24 | 2025-07-31 | 44 | 22.0 | 5.5 | 2772/2772 |
+| excess252 | AAPL | 4187 | 2011-07-27 | 2025-02-04 | 54 | 13.5 | 6.8 | 3402/3402 |
+| excess252 | AMZN | 4186 | 2011-07-28 | 2025-02-05 | 54 | 13.5 | 6.8 | 3402/3402 |
+| excess252 | GOOGL | 4187 | 2011-07-27 | 2025-02-04 | 54 | 13.5 | 6.8 | 2329/3402 |
+| excess252 | META | 2832 | 2016-12-13 | 2025-03-21 | 33 | 8.2 | 4.2 | 2079/2079 |
+| excess252 | MSFT | 4187 | 2011-07-27 | 2025-02-04 | 54 | 13.5 | 6.8 | 3402/3402 |
+| excess252 | NVDA | 4187 | 2011-07-27 | 2025-02-04 | 54 | 13.5 | 6.8 | 3402/3402 |
+| excess252 | TSLA | 3309 | 2015-01-23 | 2025-01-29 | 40 | 10.0 | 5.0 | 2520/2520 |
 
 `effective windows (h)` = folds × step / horizon: the number of non-overlapping h-day label windows in the history. `(train)` uses train=500 instead of the horizon and is the more conservative notion, because consecutive folds also share 437/500 training rows.
 
@@ -105,6 +137,44 @@ Base rate is the share of positive h-day labels; accuracy must be read against i
 Naive paired t (reference only, treats overlapping folds as independent): dAUC t=+1.0895 p=0.279; dNet t=+3.4236 p=<0.001.
 Buy-and-hold h-day mean over the same test rows: +0.4153 (the always-long benchmark the net numbers should be judged against).
 
+### excess126 (excess target, horizon 126d)
+
+| ticker | folds | base rate | AUC base | AUC fund | dAUC mean±std | acc base | acc fund | dAcc | balAcc base | balAcc fund | dBalAcc | net base | net fund | dNet mean±std | alpha base | alpha fund | dAlpha | pos base | pos fund |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| AAPL | 58 | 0.390 | 0.4954 | 0.5330 | +0.0376±0.2216 | 0.4540 | 0.4702 | +0.0161 | 0.4415 | 0.4260 | -0.0155 | +0.0661 | +0.0678 | +0.0017±0.0399 | -0.0001 | +0.0003 | +0.0004 | 0.4485 | 0.4499 |
+| AMZN | 58 | 0.401 | 0.5187 | 0.4806 | -0.0381±0.1670 | 0.5057 | 0.5167 | +0.0109 | 0.4096 | 0.4108 | +0.0012 | +0.0631 | +0.0524 | -0.0106±0.0578 | +0.0019 | +0.0022 | +0.0004 | 0.3952 | 0.3410 |
+| GOOGL | 58 | 0.317 | 0.4247 | 0.4499 | +0.0252±0.1721 | 0.5099 | 0.5337 | +0.0238 | 0.3197 | 0.3370 | +0.0173 | +0.0285 | +0.0247 | -0.0038±0.0197 | +0.0009 | +0.0009 | +0.0001 | 0.1965 | 0.1689 |
+| META | 37 | 0.357 | 0.4160 | 0.4900 | +0.0740±0.2899 | 0.4968 | 0.5075 | +0.0107 | 0.3779 | 0.3826 | +0.0046 | +0.0116 | +0.0057 | -0.0059±0.0369 | +0.0014 | +0.0022 | +0.0009 | 0.2209 | 0.2059 |
+| MSFT | 58 | 0.388 | 0.4896 | 0.4307 | -0.0589±0.1937 | 0.5542 | 0.5610 | +0.0068 | 0.3691 | 0.3767 | +0.0076 | +0.0449 | +0.0467 | +0.0019±0.0113 | -0.0005 | -0.0007 | -0.0002 | 0.2901 | 0.2904 |
+| NVDA | 58 | 0.569 | 0.5354 | 0.5198 | -0.0157±0.1675 | 0.5553 | 0.5036 | -0.0517 | 0.5728 | 0.5851 | +0.0123 | +0.1509 | +0.1023 | -0.0486±0.1532 | +0.0050 | +0.0028 | -0.0022 | 0.4940 | 0.4247 |
+| TSLA | 44 | 0.469 | 0.6356 | 0.6432 | +0.0076±0.2047 | 0.5238 | 0.5119 | -0.0119 | 0.4434 | 0.4599 | +0.0165 | +0.1571 | +0.1137 | -0.0434±0.2884 | +0.0078 | +0.0075 | -0.0003 | 0.4167 | 0.4019 |
+| **POOLED** | 371 | 0.414 | 0.5032 | 0.5023 | -0.0010±0.1977 | 0.5149 | 0.5155 | +0.0006 | 0.4206 | 0.4266 | +0.0060 | +0.0750 | +0.0600 | -0.0150±0.1210 | +0.0022 | +0.0020 | -0.0002 | 0.3567 | 0.3300 |
+
+Base rate is the share of positive h-day labels; accuracy must be read against it (majority-class accuracy = max(rate, 1-rate)), balanced accuracy = (TPR+TNR)/2 is threshold-bound but base-rate free. Folds with a finite AUC: 172/371 (single-class test spans have no AUC, never an invented one).
+`alpha` = timing alpha: mean of `(position - fold exposure) * h-day return - cost`, i.e. the return of the position relative to a constant exposure of the same size. In a sample with positive drift, dNet alone rewards being long more often; dAlpha is the part that needs timing skill.
+
+Naive paired t (reference only, treats overlapping folds as independent): dAUC t=-0.0640 p=0.949; dNet t=-2.3922 p=0.017.
+Buy-and-hold h-day mean over the same test rows: +0.1756 (the always-long benchmark the net numbers should be judged against).
+
+### excess252 (excess target, horizon 252d)
+
+| ticker | folds | base rate | AUC base | AUC fund | dAUC mean±std | acc base | acc fund | dAcc | balAcc base | balAcc fund | dBalAcc | net base | net fund | dNet mean±std | alpha base | alpha fund | dAlpha | pos base | pos fund |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| AAPL | 54 | 0.333 | 0.5720 | 0.6126 | +0.0406±0.1769 | 0.3810 | 0.3933 | +0.0123 | 0.3430 | 0.3467 | +0.0036 | +0.1324 | +0.1188 | -0.0136±0.0607 | -0.0020 | -0.0011 | +0.0009 | 0.4292 | 0.4009 |
+| AMZN | 54 | 0.284 | 0.5407 | 0.4509 | -0.0898±0.2312 | 0.4985 | 0.5356 | +0.0370 | 0.3148 | 0.3161 | +0.0013 | +0.0755 | +0.0630 | -0.0126±0.0584 | -0.0001 | -0.0001 | +0.0000 | 0.3448 | 0.3042 |
+| GOOGL | 54 | 0.260 | 0.5789 | 0.5091 | -0.0698±0.1826 | 0.6049 | 0.6196 | +0.0147 | 0.2651 | 0.2491 | -0.0160 | +0.0675 | +0.0588 | -0.0087±0.0793 | +0.0023 | +0.0009 | -0.0013 | 0.2966 | 0.2307 |
+| META | 33 | 0.375 | 0.5604 | 0.6407 | +0.0804±0.1797 | 0.7196 | 0.7177 | -0.0019 | 0.3788 | 0.3788 | +0.0000 | +0.1441 | +0.1514 | +0.0073±0.0519 | +0.0004 | +0.0038 | +0.0034 | 0.1477 | 0.1496 |
+| MSFT | 54 | 0.287 | 0.4549 | 0.4554 | +0.0006±0.1671 | 0.5317 | 0.5432 | +0.0115 | 0.3098 | 0.3056 | -0.0042 | +0.1132 | +0.1106 | -0.0026±0.0383 | +0.0001 | -0.0005 | -0.0006 | 0.3530 | 0.3304 |
+| NVDA | 54 | 0.642 | 0.5242 | 0.5027 | -0.0214±0.1629 | 0.5805 | 0.5902 | +0.0097 | 0.6174 | 0.6087 | -0.0087 | +0.4511 | +0.4485 | -0.0027±0.0398 | +0.0021 | -0.0003 | -0.0024 | 0.5885 | 0.5947 |
+| TSLA | 40 | 0.406 | 0.5739 | 0.5992 | +0.0253±0.1920 | 0.3754 | 0.3881 | +0.0127 | 0.4088 | 0.4115 | +0.0027 | +0.0075 | +0.0064 | -0.0011±0.0567 | +0.0016 | +0.0033 | +0.0017 | 0.3306 | 0.3496 |
+| **POOLED** | 343 | 0.368 | 0.5437 | 0.5303 | -0.0135±0.1856 | 0.5218 | 0.5365 | +0.0147 | 0.3754 | 0.3719 | -0.0035 | +0.1470 | +0.1412 | -0.0058±0.0566 | +0.0006 | +0.0006 | -0.0000 | 0.3695 | 0.3481 |
+
+Base rate is the share of positive h-day labels; accuracy must be read against it (majority-class accuracy = max(rate, 1-rate)), balanced accuracy = (TPR+TNR)/2 is threshold-bound but base-rate free. Folds with a finite AUC: 101/343 (single-class test spans have no AUC, never an invented one).
+`alpha` = timing alpha: mean of `(position - fold exposure) * h-day return - cost`, i.e. the return of the position relative to a constant exposure of the same size. In a sample with positive drift, dNet alone rewards being long more often; dAlpha is the part that needs timing skill.
+
+Naive paired t (reference only, treats overlapping folds as independent): dAUC t=-0.7289 p=0.468; dNet t=-1.8849 p=0.060.
+Buy-and-hold h-day mean over the same test rows: +0.4153 (the always-long benchmark the net numbers should be judged against).
+
 ## Pooled out-of-sample AUC (all concatenated test rows)
 
 Per-fold AUC is undefined in most folds (a 63-row test span of an h-day label is usually single-class), so AUC is also computed on the whole concatenated OOS series per ticker -- the honest way to use every test row without inventing bars. The row-block bootstrap below resamples this series in blocks of h rows.
@@ -125,6 +195,20 @@ Per-fold AUC is undefined in most folds (a 63-row test span of an h-day label is
 | 252 | MSFT | 3402 | 0.897 | 0.4736 | 0.4689 | -0.0047 | +0.2214 | +0.2292 | +0.0078 | +0.0018 | +0.0019 | +0.0002 |
 | 252 | NVDA | 3402 | 0.825 | 0.2867 | 0.2581 | -0.0286 | +0.4430 | +0.4428 | -0.0002 | +0.0041 | +0.0036 | -0.0005 |
 | 252 | TSLA | 2520 | 0.628 | 0.3740 | 0.3596 | -0.0144 | +0.4085 | +0.4405 | +0.0319 | +0.0068 | +0.0074 | +0.0006 |
+| excess126 | AAPL | 3654 | 0.390 | 0.4180 | 0.4395 | +0.0215 | +0.0661 | +0.0678 | +0.0017 | -0.0001 | +0.0003 | +0.0004 |
+| excess126 | AMZN | 3654 | 0.401 | 0.4427 | 0.4307 | -0.0120 | +0.0631 | +0.0524 | -0.0106 | +0.0019 | +0.0022 | +0.0004 |
+| excess126 | GOOGL | 3654 | 0.317 | 0.3513 | 0.3633 | +0.0120 | +0.0285 | +0.0247 | -0.0038 | +0.0009 | +0.0009 | +0.0001 |
+| excess126 | META | 2331 | 0.357 | 0.3608 | 0.3380 | -0.0227 | +0.0116 | +0.0057 | -0.0059 | +0.0014 | +0.0022 | +0.0009 |
+| excess126 | MSFT | 3654 | 0.388 | 0.4305 | 0.4033 | -0.0273 | +0.0449 | +0.0467 | +0.0019 | -0.0005 | -0.0007 | -0.0002 |
+| excess126 | NVDA | 3654 | 0.569 | 0.5613 | 0.5503 | -0.0110 | +0.1509 | +0.1023 | -0.0486 | +0.0050 | +0.0028 | -0.0022 |
+| excess126 | TSLA | 2772 | 0.469 | 0.5072 | 0.4933 | -0.0139 | +0.1571 | +0.1137 | -0.0434 | +0.0078 | +0.0075 | -0.0003 |
+| excess252 | AAPL | 3402 | 0.333 | 0.2909 | 0.2973 | +0.0064 | +0.1324 | +0.1188 | -0.0136 | -0.0020 | -0.0011 | +0.0009 |
+| excess252 | AMZN | 3402 | 0.284 | 0.4467 | 0.4171 | -0.0296 | +0.0755 | +0.0630 | -0.0126 | -0.0001 | -0.0001 | +0.0000 |
+| excess252 | GOOGL | 3402 | 0.260 | 0.5173 | 0.4582 | -0.0590 | +0.0675 | +0.0588 | -0.0087 | +0.0023 | +0.0009 | -0.0013 |
+| excess252 | META | 2079 | 0.375 | 0.5565 | 0.6704 | +0.1139 | +0.1441 | +0.1514 | +0.0073 | +0.0004 | +0.0038 | +0.0034 |
+| excess252 | MSFT | 3402 | 0.287 | 0.3256 | 0.4122 | +0.0867 | +0.1132 | +0.1106 | -0.0026 | +0.0001 | -0.0005 | -0.0006 |
+| excess252 | NVDA | 3402 | 0.642 | 0.5210 | 0.5157 | -0.0053 | +0.4511 | +0.4485 | -0.0027 | +0.0021 | -0.0003 | -0.0024 |
+| excess252 | TSLA | 2520 | 0.406 | 0.4369 | 0.4139 | -0.0230 | +0.0075 | +0.0064 | -0.0011 | +0.0016 | +0.0033 | +0.0017 |
 
 Read the **delta**, not the AUC level: each fold is a separately fitted model with its own score scale, so pooling probabilities across folds mixes calibrations and the pooled level can sit far below 0.5 even when the within-fold AUC is ~0.55. The paired delta between feature arms is unaffected by that shared distortion, which is why the row bootstrap tests it. The correlation below is a partial diagnostic (fold mean probability vs fold base rate): a negative value means the model tends to be more bullish in folds with lower h-day returns, one contributor to the low pooled level.
 
@@ -132,6 +216,8 @@ Read the **delta**, not the AUC level: each fold is a separately fitted model wi
 |---|---|---|
 | 126 | -0.1711 | -0.1601 |
 | 252 | -0.1755 | -0.1988 |
+| excess126 | -0.0457 | -0.0548 |
+| excess252 | -0.0187 | -0.0018 |
 
 ## Paired-delta significance (block bootstrap)
 
@@ -151,6 +237,18 @@ Primary = **row** blocks of exactly h OOS rows (the label-overlap length, as req
 | 252 | fold (block=h/step) | auc | +0.0219 | 0.279 | 0.067 | 0.133 | [-0.0017, +0.0466] | 0.0169 |
 | 252 | fold (block=h/step) | strategy_return_net | +0.0151 | <0.001 | <0.001 | <0.001 | [+0.0076, +0.0237] | 0.0079 |
 | 252 | fold (block=h/step) | timing_alpha | -0.0004 | 0.224 | 0.875 | 0.250 | [-0.0011, +0.0002] | 0.0006 |
+| excess126 | row (block=h) | auc | -0.0076 | — | 0.782 | 0.436 | [-0.0263, +0.0099] | 0.0181 |
+| excess126 | row (block=h) | strategy_return_net | -0.0155 | — | 0.998 | 0.004 | [-0.0278, -0.0059] | 0.0110 |
+| excess126 | row (block=h) | timing_alpha | -0.0001 | — | 0.542 | 0.916 | [-0.0014, +0.0011] | 0.0012 |
+| excess126 | fold (block=h/step) | auc | +0.0045 | 0.949 | 0.380 | 0.760 | [-0.0229, +0.0309] | 0.0192 |
+| excess126 | fold (block=h/step) | strategy_return_net | -0.0155 | 0.017 | 0.999 | 0.002 | [-0.0279, -0.0051] | 0.0118 |
+| excess126 | fold (block=h/step) | timing_alpha | -0.0001 | 0.641 | 0.632 | 0.735 | [-0.0007, +0.0005] | 0.0005 |
+| excess252 | row (block=h) | auc | +0.0129 | — | 0.264 | 0.528 | [-0.0179, +0.0402] | 0.0287 |
+| excess252 | row (block=h) | strategy_return_net | -0.0049 | — | 0.914 | 0.172 | [-0.0110, +0.0011] | 0.0060 |
+| excess252 | row (block=h) | timing_alpha | +0.0002 | — | 0.398 | 0.796 | [-0.0012, +0.0017] | 0.0015 |
+| excess252 | fold (block=h/step) | auc | -0.0049 | 0.468 | 0.614 | 0.773 | [-0.0341, +0.0231] | 0.0229 |
+| excess252 | fold (block=h/step) | strategy_return_net | -0.0049 | 0.060 | 0.920 | 0.160 | [-0.0107, +0.0008] | 0.0060 |
+| excess252 | fold (block=h/step) | timing_alpha | +0.0002 | 0.973 | 0.369 | 0.738 | [-0.0007, +0.0013] | 0.0009 |
 
 ## Coverage sensitivity
 
@@ -160,6 +258,8 @@ Deltas restricted to folds whose test span actually contains fundamental data (t
 |---|---|---|---|---|---|---|---|---|
 | 126 | 352/371 | +0.0186 | +0.0049 | +0.0171 | +0.0046 | 157 | +0.0171 | +0.0018 |
 | 252 | 326/343 | +0.0176 | +0.0140 | +0.0205 | +0.0137 | 90 | +0.0205 | +0.0030 |
+| excess126 | 352/371 | -0.0027 | -0.0158 | -0.0010 | -0.0150 | 172 | -0.0010 | -0.0050 |
+| excess252 | 326/343 | -0.0093 | -0.0061 | -0.0135 | -0.0058 | 101 | -0.0135 | -0.0047 |
 
 ## Verdict, stated fairly
 
@@ -175,6 +275,18 @@ This is *absence of evidence*, not evidence of absence: with ~26 non-overlapping
 
 This is *absence of evidence*, not evidence of absence: with ~12 non-overlapping h-day label windows per ticker (~6 once the overlapping train windows are counted), the design simply cannot resolve a small fundamental effect. Equally, the data do not show a value premium either; both readings remain open.
 
+### excess126 (126d)
+
+**Indistinguishable from noise.** absence of evidence: dAUC -0.0076 with 90% CI [-0.0263, +0.0099], block-bootstrap p=0.782; the CI still covers effects of practical size.
+
+This is *absence of evidence*, not evidence of absence: with ~26 non-overlapping h-day label windows per ticker (~7 once the overlapping train windows are counted), the design simply cannot resolve a small fundamental effect. Equally, the data do not show a value premium either; both readings remain open.
+
+### excess252 (252d)
+
+**Indistinguishable from noise.** absence of evidence: dAUC +0.0129 with 90% CI [-0.0179, +0.0402], block-bootstrap p=0.264; the CI still covers effects of practical size.
+
+This is *absence of evidence*, not evidence of absence: with ~12 non-overlapping h-day label windows per ticker (~6 once the overlapping train windows are counted), the design simply cannot resolve a small fundamental effect. Equally, the data do not show a value premium either; both readings remain open.
+
 ## Limitations (honest)
 
 - Only 7 mega-cap US tech names, 2010s-2020s bull market: a value strategy on this panel is not the value universe and the sample is small.
@@ -187,14 +299,14 @@ This is *absence of evidence*, not evidence of absence: with ~12 non-overlapping
 
 ## Execution notes
 
-- Runtime: 284.8s wall clock; folds per ticker/arm are the full geometry (no cap) unless `max_folds` is set (max_folds=all).
-- Arms run: 126, 252; seed=42; n_estimators=100; bootstrap draws=2000.
+- Runtime: 572.5s wall clock; folds per ticker/arm are the full geometry (no cap) unless `max_folds` is set (max_folds=all).
+- Arms run: 126, 252, excess126, excess252; seed=42; n_estimators=100; bootstrap draws=2000.
 
 ## How to reproduce
 
 ```bash
 uv run python docs/research/long_horizon_fundamentals_ab.py
-uv run python docs/research/long_horizon_fundamentals_ab.py --arms 126,252
+uv run python docs/research/long_horizon_fundamentals_ab.py --arms 126,252,excess126,excess252
 ```
 
 ## Appendix: per-fold paired deltas
@@ -915,3 +1027,717 @@ uv run python docs/research/long_horizon_fundamentals_ab.py --arms 126,252
 | 252 | TSLA | 37 | 2024-04-29 | 2024-07-29 | 1.000 | — | — | — | +0.0698 | +0.2924 | +0.2226 | 63 |
 | 252 | TSLA | 38 | 2024-07-30 | 2024-10-25 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
 | 252 | TSLA | 39 | 2024-10-28 | 2025-01-29 | 0.984 | 0.9274 | 0.7661 | -0.1613 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AAPL | 0 | 2011-01-26 | 2011-04-26 | 1.000 | — | — | — | +0.1216 | +0.1216 | +0.0000 | 63 |
+| excess126 | AAPL | 1 | 2011-04-27 | 2011-07-26 | 1.000 | — | — | — | +0.0565 | +0.0629 | +0.0065 | 63 |
+| excess126 | AAPL | 2 | 2011-07-27 | 2011-10-24 | 1.000 | — | — | — | +0.4246 | +0.4246 | +0.0000 | 63 |
+| excess126 | AAPL | 3 | 2011-10-25 | 2012-01-25 | 1.000 | — | — | — | +0.4563 | +0.4563 | +0.0000 | 63 |
+| excess126 | AAPL | 4 | 2012-01-26 | 2012-04-25 | 0.937 | 0.3729 | 0.7585 | +0.3856 | +0.1928 | +0.1928 | +0.0000 | 63 |
+| excess126 | AAPL | 5 | 2012-04-26 | 2012-07-25 | 0.143 | 0.7634 | 0.9311 | +0.1677 | -0.0601 | -0.0601 | +0.0000 | 63 |
+| excess126 | AAPL | 6 | 2012-07-26 | 2012-10-23 | 0.000 | — | — | — | -0.3163 | -0.3163 | +0.0000 | 63 |
+| excess126 | AAPL | 7 | 2012-10-24 | 2013-01-28 | 0.000 | — | — | — | -0.1838 | -0.1838 | +0.0000 | 63 |
+| excess126 | AAPL | 8 | 2013-01-29 | 2013-04-29 | 0.000 | — | — | — | +0.1270 | +0.1270 | +0.0000 | 63 |
+| excess126 | AAPL | 9 | 2013-04-30 | 2013-07-29 | 0.016 | 0.9355 | 0.8065 | -0.1290 | +0.2677 | +0.2677 | +0.0000 | 63 |
+| excess126 | AAPL | 10 | 2013-07-30 | 2013-10-25 | 0.032 | 0.0000 | 0.4672 | +0.4672 | +0.1047 | +0.1047 | +0.0000 | 63 |
+| excess126 | AAPL | 11 | 2013-10-28 | 2014-01-28 | 0.667 | 0.4036 | 0.3010 | -0.1026 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AAPL | 12 | 2014-01-29 | 2014-04-29 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AAPL | 13 | 2014-04-30 | 2014-07-29 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AAPL | 14 | 2014-07-30 | 2014-10-27 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AAPL | 15 | 2014-10-28 | 2015-01-28 | 0.714 | 0.2043 | 0.0802 | -0.1241 | +0.0000 | +0.0153 | +0.0153 | 63 |
+| excess126 | AAPL | 16 | 2015-01-29 | 2015-04-29 | 0.000 | — | — | — | -0.0486 | -0.0017 | +0.0469 | 63 |
+| excess126 | AAPL | 17 | 2015-04-30 | 2015-07-29 | 0.000 | — | — | — | -0.1264 | -0.1264 | +0.0000 | 63 |
+| excess126 | AAPL | 18 | 2015-07-30 | 2015-10-27 | 0.000 | — | — | — | +0.0000 | -0.0086 | -0.0086 | 63 |
+| excess126 | AAPL | 19 | 2015-10-28 | 2016-01-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AAPL | 20 | 2016-01-29 | 2016-04-28 | 0.000 | — | — | — | +0.0381 | +0.0180 | -0.0201 | 63 |
+| excess126 | AAPL | 21 | 2016-04-29 | 2016-07-28 | 0.063 | 0.5932 | 0.9449 | +0.3517 | +0.1978 | +0.0105 | -0.1873 | 63 |
+| excess126 | AAPL | 22 | 2016-07-29 | 2016-10-26 | 0.714 | 0.4475 | 0.4389 | -0.0086 | +0.1255 | +0.1365 | +0.0110 | 63 |
+| excess126 | AAPL | 23 | 2016-10-27 | 2017-01-27 | 0.365 | 0.5049 | 0.5163 | +0.0114 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AAPL | 24 | 2017-01-30 | 2017-04-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AAPL | 25 | 2017-05-01 | 2017-07-28 | 0.397 | 0.5532 | 0.6974 | +0.1442 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AAPL | 26 | 2017-07-31 | 2017-10-26 | 0.063 | 0.4852 | 0.3220 | -0.1631 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AAPL | 27 | 2017-10-27 | 2018-01-29 | 0.063 | 0.3220 | 0.8305 | +0.5085 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AAPL | 28 | 2018-01-30 | 2018-04-30 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AAPL | 29 | 2018-05-01 | 2018-07-30 | 0.603 | 0.4695 | 0.3495 | -0.1200 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AAPL | 30 | 2018-07-31 | 2018-10-26 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AAPL | 31 | 2018-10-29 | 2019-01-30 | 0.683 | 0.9227 | 0.6035 | -0.3192 | +0.1677 | +0.1677 | +0.0000 | 63 |
+| excess126 | AAPL | 32 | 2019-01-31 | 2019-05-01 | 1.000 | — | — | — | +0.1754 | +0.1584 | -0.0170 | 63 |
+| excess126 | AAPL | 33 | 2019-05-02 | 2019-07-31 | 1.000 | — | — | — | +0.2430 | +0.1710 | -0.0721 | 63 |
+| excess126 | AAPL | 34 | 2019-08-01 | 2019-10-29 | 0.095 | 0.6871 | 0.6798 | -0.0073 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AAPL | 35 | 2019-10-30 | 2020-01-30 | 0.000 | — | — | — | +0.0723 | +0.0723 | +0.0000 | 63 |
+| excess126 | AAPL | 36 | 2020-01-31 | 2020-04-30 | 0.238 | 0.6028 | 0.2569 | -0.3458 | +0.6759 | +0.6759 | +0.0000 | 63 |
+| excess126 | AAPL | 37 | 2020-05-01 | 2020-07-30 | 0.159 | 0.2491 | 0.2991 | +0.0500 | +0.3368 | +0.3219 | -0.0149 | 63 |
+| excess126 | AAPL | 38 | 2020-07-31 | 2020-10-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AAPL | 39 | 2020-10-29 | 2021-01-29 | 0.000 | — | — | — | +0.0171 | +0.0291 | +0.0119 | 63 |
+| excess126 | AAPL | 40 | 2021-02-01 | 2021-04-30 | 0.000 | — | — | — | +0.0983 | +0.1492 | +0.0508 | 63 |
+| excess126 | AAPL | 41 | 2021-05-03 | 2021-07-30 | 0.524 | 0.2465 | 0.2995 | +0.0530 | +0.0214 | +0.0214 | +0.0000 | 63 |
+| excess126 | AAPL | 42 | 2021-08-02 | 2021-10-28 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AAPL | 43 | 2021-10-29 | 2022-01-28 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AAPL | 44 | 2022-01-31 | 2022-04-29 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AAPL | 45 | 2022-05-02 | 2022-08-01 | 1.000 | — | — | — | -0.0391 | -0.0378 | +0.0013 | 63 |
+| excess126 | AAPL | 46 | 2022-08-02 | 2022-10-28 | 0.190 | 0.1912 | 0.1577 | -0.0335 | +0.0229 | +0.0229 | +0.0000 | 63 |
+| excess126 | AAPL | 47 | 2022-10-31 | 2023-01-31 | 0.000 | — | — | — | +0.3201 | +0.3201 | +0.0000 | 63 |
+| excess126 | AAPL | 48 | 2023-02-01 | 2023-05-02 | 0.000 | — | — | — | +0.1328 | +0.1328 | +0.0000 | 63 |
+| excess126 | AAPL | 49 | 2023-05-03 | 2023-08-02 | 0.000 | — | — | — | +0.0351 | +0.0351 | +0.0000 | 63 |
+| excess126 | AAPL | 50 | 2023-08-03 | 2023-10-31 | 0.000 | — | — | — | -0.0081 | -0.0081 | +0.0000 | 63 |
+| excess126 | AAPL | 51 | 2023-11-01 | 2024-02-01 | 0.000 | — | — | — | +0.0986 | +0.0986 | +0.0000 | 63 |
+| excess126 | AAPL | 52 | 2024-02-02 | 2024-05-02 | 0.968 | 0.7623 | 0.7582 | -0.0041 | +0.0748 | +0.2746 | +0.1998 | 63 |
+| excess126 | AAPL | 53 | 2024-05-03 | 2024-08-02 | 0.063 | 0.7818 | 0.7987 | +0.0169 | +0.0104 | +0.0778 | +0.0674 | 63 |
+| excess126 | AAPL | 54 | 2024-08-05 | 2024-10-31 | 0.048 | 0.4361 | 0.4611 | +0.0250 | +0.0000 | +0.0076 | +0.0076 | 63 |
+| excess126 | AAPL | 55 | 2024-11-01 | 2025-02-04 | 0.000 | — | — | — | -0.0017 | +0.0000 | +0.0017 | 63 |
+| excess126 | AAPL | 56 | 2025-02-05 | 2025-05-06 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AAPL | 57 | 2025-05-07 | 2025-08-06 | 0.889 | 0.4592 | 0.5000 | +0.0408 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AMZN | 0 | 2011-01-27 | 2011-04-27 | 1.000 | — | — | — | +0.2279 | +0.2279 | +0.0000 | 63 |
+| excess126 | AMZN | 1 | 2011-04-28 | 2011-07-27 | 0.190 | 0.5874 | 0.5212 | -0.0662 | +0.0059 | +0.0145 | +0.0087 | 63 |
+| excess126 | AMZN | 2 | 2011-07-28 | 2011-10-25 | 0.000 | — | — | — | -0.1269 | -0.1269 | +0.0000 | 63 |
+| excess126 | AMZN | 3 | 2011-10-26 | 2012-01-26 | 0.698 | 0.7177 | 0.6525 | -0.0652 | +0.1533 | +0.1533 | +0.0000 | 63 |
+| excess126 | AMZN | 4 | 2012-01-27 | 2012-04-26 | 1.000 | — | — | — | +0.3030 | +0.3077 | +0.0047 | 63 |
+| excess126 | AMZN | 5 | 2012-04-27 | 2012-07-26 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AMZN | 6 | 2012-07-27 | 2012-10-24 | 0.825 | 0.3497 | 0.7395 | +0.3899 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AMZN | 7 | 2012-10-25 | 2013-01-29 | 0.000 | — | — | — | +0.0596 | +0.0591 | -0.0006 | 63 |
+| excess126 | AMZN | 8 | 2013-01-30 | 2013-04-30 | 0.000 | — | — | — | +0.1550 | +0.1550 | +0.0000 | 63 |
+| excess126 | AMZN | 9 | 2013-05-01 | 2013-07-30 | 0.587 | 0.4641 | 0.4288 | -0.0353 | +0.3785 | +0.3785 | +0.0000 | 63 |
+| excess126 | AMZN | 10 | 2013-07-31 | 2013-10-28 | 0.016 | 0.9194 | 0.8065 | -0.1129 | +0.1402 | +0.0000 | -0.1402 | 63 |
+| excess126 | AMZN | 11 | 2013-10-29 | 2014-01-29 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AMZN | 12 | 2014-01-30 | 2014-04-30 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AMZN | 13 | 2014-05-01 | 2014-07-30 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AMZN | 14 | 2014-07-31 | 2014-10-28 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AMZN | 15 | 2014-10-29 | 2015-01-29 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AMZN | 16 | 2015-01-30 | 2015-04-30 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AMZN | 17 | 2015-05-01 | 2015-07-30 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AMZN | 18 | 2015-07-31 | 2015-10-28 | 0.127 | 0.7159 | 0.4341 | -0.2818 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AMZN | 19 | 2015-10-29 | 2016-01-29 | 0.889 | 0.5370 | 0.5446 | +0.0077 | +0.0334 | +0.0000 | -0.0334 | 63 |
+| excess126 | AMZN | 20 | 2016-02-01 | 2016-04-29 | 0.984 | 0.1532 | 0.1613 | +0.0081 | +0.3868 | +0.0000 | -0.3868 | 63 |
+| excess126 | AMZN | 21 | 2016-05-02 | 2016-07-29 | 0.000 | — | — | — | +0.0527 | +0.0000 | -0.0527 | 63 |
+| excess126 | AMZN | 22 | 2016-08-01 | 2016-10-27 | 0.000 | — | — | — | +0.0915 | +0.0000 | -0.0915 | 63 |
+| excess126 | AMZN | 23 | 2016-10-28 | 2017-01-30 | 0.032 | 0.6434 | 0.8730 | +0.2295 | +0.2707 | +0.2707 | +0.0000 | 63 |
+| excess126 | AMZN | 24 | 2017-01-31 | 2017-05-01 | 0.000 | — | — | — | +0.0348 | +0.0274 | -0.0074 | 63 |
+| excess126 | AMZN | 25 | 2017-05-02 | 2017-07-31 | 0.714 | 0.7512 | 0.6346 | -0.1167 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AMZN | 26 | 2017-08-01 | 2017-10-27 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AMZN | 27 | 2017-10-30 | 2018-01-30 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AMZN | 28 | 2018-01-31 | 2018-05-01 | 0.968 | 0.5902 | 0.0000 | -0.5902 | +0.2723 | +0.2723 | +0.0000 | 63 |
+| excess126 | AMZN | 29 | 2018-05-02 | 2018-07-31 | 0.968 | 0.9754 | 0.8689 | -0.1066 | -0.0480 | -0.0480 | +0.0000 | 63 |
+| excess126 | AMZN | 30 | 2018-08-01 | 2018-10-29 | 0.476 | 0.2419 | 0.1732 | -0.0687 | -0.0696 | -0.0696 | +0.0000 | 63 |
+| excess126 | AMZN | 31 | 2018-10-30 | 2019-01-31 | 0.921 | 0.8655 | 0.8500 | -0.0155 | +0.1255 | +0.0745 | -0.0509 | 63 |
+| excess126 | AMZN | 32 | 2019-02-01 | 2019-05-02 | 0.413 | 0.0696 | 0.1221 | +0.0525 | +0.0230 | +0.0230 | +0.0000 | 63 |
+| excess126 | AMZN | 33 | 2019-05-03 | 2019-08-01 | 0.000 | — | — | — | -0.0222 | -0.0192 | +0.0030 | 63 |
+| excess126 | AMZN | 34 | 2019-08-02 | 2019-10-30 | 0.000 | — | — | — | +0.1564 | +0.1586 | +0.0022 | 63 |
+| excess126 | AMZN | 35 | 2019-10-31 | 2020-01-31 | 0.444 | 0.1015 | 0.0990 | -0.0026 | +0.3378 | +0.3290 | -0.0089 | 63 |
+| excess126 | AMZN | 36 | 2020-02-03 | 2020-05-01 | 0.286 | 0.0414 | 0.0210 | -0.0204 | +0.4639 | +0.4428 | -0.0211 | 63 |
+| excess126 | AMZN | 37 | 2020-05-04 | 2020-07-31 | 0.000 | — | — | — | +0.0473 | +0.0083 | -0.0390 | 63 |
+| excess126 | AMZN | 38 | 2020-08-03 | 2020-10-29 | 0.000 | — | — | — | +0.0174 | +0.0136 | -0.0039 | 63 |
+| excess126 | AMZN | 39 | 2020-10-30 | 2021-02-01 | 0.000 | — | — | — | +0.0408 | +0.0372 | -0.0036 | 63 |
+| excess126 | AMZN | 40 | 2021-02-02 | 2021-05-03 | 0.000 | — | — | — | +0.0005 | +0.0000 | -0.0005 | 63 |
+| excess126 | AMZN | 41 | 2021-05-04 | 2021-08-02 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AMZN | 42 | 2021-08-03 | 2021-10-29 | 0.016 | 0.4677 | 0.2500 | -0.2177 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AMZN | 43 | 2021-11-01 | 2022-01-31 | 0.222 | 0.8251 | 0.7063 | -0.1188 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AMZN | 44 | 2022-02-01 | 2022-05-02 | 0.762 | 0.5563 | 0.4278 | -0.1285 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AMZN | 45 | 2022-05-03 | 2022-08-02 | 0.302 | 0.5550 | 0.5730 | +0.0179 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AMZN | 46 | 2022-08-03 | 2022-10-31 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AMZN | 47 | 2022-11-01 | 2023-02-01 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AMZN | 48 | 2023-02-02 | 2023-05-03 | 0.222 | 0.4074 | 0.4774 | +0.0700 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AMZN | 49 | 2023-05-04 | 2023-08-03 | 0.873 | 0.1830 | 0.1250 | -0.0580 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AMZN | 50 | 2023-08-04 | 2023-11-01 | 0.762 | 0.4875 | 0.5264 | +0.0389 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AMZN | 51 | 2023-11-02 | 2024-02-02 | 0.190 | 0.0784 | 0.0408 | -0.0376 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AMZN | 52 | 2024-02-05 | 2024-05-03 | 0.000 | — | — | — | +0.0118 | +0.0214 | +0.0096 | 63 |
+| excess126 | AMZN | 53 | 2024-05-06 | 2024-08-05 | 0.238 | 0.6875 | 0.8090 | +0.1215 | +0.0144 | +0.0499 | +0.0355 | 63 |
+| excess126 | AMZN | 54 | 2024-08-06 | 2024-11-01 | 0.984 | 0.8226 | 0.8468 | +0.0242 | +0.0490 | +0.0931 | +0.0442 | 63 |
+| excess126 | AMZN | 55 | 2024-11-04 | 2025-02-05 | 0.159 | 0.7283 | 0.7443 | +0.0160 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | AMZN | 56 | 2025-02-06 | 2025-05-07 | 0.000 | — | — | — | +0.0314 | +0.1111 | +0.0797 | 63 |
+| excess126 | AMZN | 57 | 2025-05-08 | 2025-08-07 | 0.000 | — | — | — | +0.0401 | +0.0759 | +0.0359 | 63 |
+| excess126 | GOOGL | 0 | 2011-01-26 | 2011-04-26 | 0.222 | 0.5707 | 0.4286 | -0.1421 | +0.0129 | +0.0129 | +0.0000 | 0 |
+| excess126 | GOOGL | 1 | 2011-04-27 | 2011-07-26 | 0.937 | 0.4174 | 0.7542 | +0.3369 | +0.0017 | +0.0045 | +0.0027 | 0 |
+| excess126 | GOOGL | 2 | 2011-07-27 | 2011-10-24 | 0.175 | 0.3794 | 0.4878 | +0.1084 | +0.0000 | +0.0000 | +0.0000 | 0 |
+| excess126 | GOOGL | 3 | 2011-10-25 | 2012-01-25 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 0 |
+| excess126 | GOOGL | 4 | 2012-01-26 | 2012-04-25 | 0.921 | 0.3207 | 0.1052 | -0.2155 | +0.0000 | +0.0000 | +0.0000 | 0 |
+| excess126 | GOOGL | 5 | 2012-04-26 | 2012-07-25 | 1.000 | — | — | — | +0.0316 | +0.0042 | -0.0274 | 0 |
+| excess126 | GOOGL | 6 | 2012-07-26 | 2012-10-23 | 0.841 | 0.4868 | 0.4264 | -0.0604 | +0.0000 | +0.0000 | +0.0000 | 0 |
+| excess126 | GOOGL | 7 | 2012-10-24 | 2013-01-28 | 0.095 | 0.0365 | 0.0541 | +0.0175 | +0.0720 | +0.0706 | -0.0014 | 0 |
+| excess126 | GOOGL | 8 | 2013-01-29 | 2013-04-29 | 0.000 | — | — | — | +0.1053 | +0.0998 | -0.0055 | 0 |
+| excess126 | GOOGL | 9 | 2013-04-30 | 2013-07-29 | 0.016 | 0.0242 | 0.1532 | +0.1290 | +0.2158 | +0.2197 | +0.0039 | 0 |
+| excess126 | GOOGL | 10 | 2013-07-30 | 2013-10-25 | 0.889 | 0.1224 | 0.1403 | +0.0179 | +0.0002 | +0.0012 | +0.0010 | 0 |
+| excess126 | GOOGL | 11 | 2013-10-28 | 2014-01-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 0 |
+| excess126 | GOOGL | 12 | 2014-01-29 | 2014-04-29 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 0 |
+| excess126 | GOOGL | 13 | 2014-04-30 | 2014-07-29 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 0 |
+| excess126 | GOOGL | 14 | 2014-07-30 | 2014-10-27 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 0 |
+| excess126 | GOOGL | 15 | 2014-10-28 | 2015-01-28 | 0.127 | 0.0455 | 0.0977 | +0.0523 | +0.0000 | +0.0000 | +0.0000 | 0 |
+| excess126 | GOOGL | 16 | 2015-01-29 | 2015-04-29 | 0.889 | 0.5000 | 0.5536 | +0.0536 | +0.0000 | +0.0000 | +0.0000 | 0 |
+| excess126 | GOOGL | 17 | 2015-04-30 | 2015-07-29 | 0.984 | 0.6371 | 0.7177 | +0.0806 | +0.0000 | +0.0000 | +0.0000 | 0 |
+| excess126 | GOOGL | 18 | 2015-07-30 | 2015-10-27 | 0.571 | 0.5041 | 0.3966 | -0.1075 | +0.0000 | +0.0000 | +0.0000 | 0 |
+| excess126 | GOOGL | 19 | 2015-10-28 | 2016-01-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 61 |
+| excess126 | GOOGL | 20 | 2016-01-29 | 2016-04-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | GOOGL | 21 | 2016-04-29 | 2016-07-28 | 0.000 | — | — | — | +0.0013 | +0.0000 | -0.0013 | 63 |
+| excess126 | GOOGL | 22 | 2016-07-29 | 2016-10-26 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | GOOGL | 23 | 2016-10-27 | 2017-01-27 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | GOOGL | 24 | 2017-01-30 | 2017-04-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | GOOGL | 25 | 2017-05-01 | 2017-07-28 | 0.032 | 0.4836 | 0.5000 | +0.0164 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | GOOGL | 26 | 2017-07-31 | 2017-10-26 | 0.016 | 0.5000 | 0.5000 | +0.0000 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | GOOGL | 27 | 2017-10-27 | 2018-01-29 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | GOOGL | 28 | 2018-01-30 | 2018-04-30 | 0.190 | 0.5850 | 0.4902 | -0.0948 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | GOOGL | 29 | 2018-05-01 | 2018-07-30 | 0.810 | 0.6315 | 0.7059 | +0.0743 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | GOOGL | 30 | 2018-07-31 | 2018-10-26 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | GOOGL | 31 | 2018-10-29 | 2019-01-30 | 0.349 | 0.3492 | 0.3448 | -0.0044 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | GOOGL | 32 | 2019-01-31 | 2019-05-01 | 0.048 | 0.8806 | 0.8750 | -0.0056 | +0.0040 | +0.0000 | -0.0040 | 63 |
+| excess126 | GOOGL | 33 | 2019-05-02 | 2019-07-31 | 0.000 | — | — | — | +0.2005 | +0.2005 | +0.0000 | 63 |
+| excess126 | GOOGL | 34 | 2019-08-01 | 2019-10-29 | 0.000 | — | — | — | +0.0661 | +0.0661 | +0.0000 | 63 |
+| excess126 | GOOGL | 35 | 2019-10-30 | 2020-01-30 | 0.000 | — | — | — | +0.0189 | +0.0000 | -0.0189 | 63 |
+| excess126 | GOOGL | 36 | 2020-01-31 | 2020-04-30 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | GOOGL | 37 | 2020-05-01 | 2020-07-30 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | GOOGL | 38 | 2020-07-31 | 2020-10-28 | 0.857 | 0.3724 | 0.2562 | -0.1163 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | GOOGL | 39 | 2020-10-29 | 2021-01-29 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | GOOGL | 40 | 2021-02-01 | 2021-04-30 | 0.937 | 0.6017 | 0.1674 | -0.4343 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | GOOGL | 41 | 2021-05-03 | 2021-07-30 | 0.000 | — | — | — | +0.1464 | +0.0000 | -0.1464 | 63 |
+| excess126 | GOOGL | 42 | 2021-08-02 | 2021-10-28 | 0.111 | 0.4247 | 0.5740 | +0.1492 | -0.0448 | -0.0448 | +0.0000 | 63 |
+| excess126 | GOOGL | 43 | 2021-10-29 | 2022-01-28 | 0.968 | 0.5287 | 0.4549 | -0.0738 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | GOOGL | 44 | 2022-01-31 | 2022-04-29 | 0.413 | 0.4465 | 0.6622 | +0.2157 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | GOOGL | 45 | 2022-05-02 | 2022-08-01 | 0.460 | 0.2591 | 0.4559 | +0.1968 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | GOOGL | 46 | 2022-08-02 | 2022-10-28 | 0.000 | — | — | — | +0.0120 | +0.0141 | +0.0021 | 63 |
+| excess126 | GOOGL | 47 | 2022-10-31 | 2023-01-31 | 0.000 | — | — | — | +0.3031 | +0.3031 | +0.0000 | 63 |
+| excess126 | GOOGL | 48 | 2023-02-01 | 2023-05-02 | 0.127 | 0.5580 | 0.6114 | +0.0534 | +0.3334 | +0.3334 | +0.0000 | 63 |
+| excess126 | GOOGL | 49 | 2023-05-03 | 2023-08-02 | 0.429 | 0.1960 | 0.2022 | +0.0062 | +0.0198 | +0.0028 | -0.0170 | 63 |
+| excess126 | GOOGL | 50 | 2023-08-03 | 2023-10-31 | 0.032 | 0.9262 | 0.9877 | +0.0615 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | GOOGL | 51 | 2023-11-01 | 2024-02-01 | 0.206 | 0.0100 | 0.0808 | +0.0708 | +0.0118 | +0.0020 | -0.0098 | 63 |
+| excess126 | GOOGL | 52 | 2024-02-02 | 2024-05-02 | 0.175 | 0.5568 | 0.4747 | -0.0822 | +0.0955 | +0.0968 | +0.0013 | 63 |
+| excess126 | GOOGL | 53 | 2024-05-03 | 2024-08-02 | 0.000 | — | — | — | +0.0480 | +0.0480 | +0.0000 | 63 |
+| excess126 | GOOGL | 54 | 2024-08-05 | 2024-10-31 | 0.492 | 0.3402 | 0.3916 | +0.0514 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | GOOGL | 55 | 2024-11-01 | 2025-02-04 | 0.143 | 0.6595 | 0.5319 | -0.1276 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | GOOGL | 56 | 2025-02-05 | 2025-05-06 | 0.905 | 0.2368 | 0.8158 | +0.5789 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | GOOGL | 57 | 2025-05-07 | 2025-08-06 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | META | 0 | 2016-06-15 | 2016-09-13 | 0.000 | — | — | — | +0.0655 | +0.0655 | +0.0000 | 63 |
+| excess126 | META | 1 | 2016-09-14 | 2016-12-12 | 0.000 | — | — | — | +0.1310 | +0.0151 | -0.1159 | 63 |
+| excess126 | META | 2 | 2016-12-13 | 2017-03-15 | 0.333 | 0.2948 | 0.4478 | +0.1531 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | META | 3 | 2017-03-16 | 2017-06-14 | 0.317 | 0.3849 | 0.9116 | +0.5267 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | META | 4 | 2017-06-15 | 2017-09-13 | 0.222 | 0.6152 | 0.1086 | -0.5066 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | META | 5 | 2017-09-14 | 2017-12-12 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | META | 6 | 2017-12-13 | 2018-03-15 | 0.127 | 0.6852 | 0.4148 | -0.2705 | +0.0296 | +0.0296 | +0.0000 | 63 |
+| excess126 | META | 7 | 2018-03-16 | 2018-06-14 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | META | 8 | 2018-06-15 | 2018-09-13 | 0.508 | 0.3750 | 0.4995 | +0.1245 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | META | 9 | 2018-09-14 | 2018-12-13 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | META | 10 | 2018-12-14 | 2019-03-18 | 0.984 | 0.3629 | 0.8871 | +0.5242 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | META | 11 | 2019-03-19 | 2019-06-17 | 0.302 | 0.4910 | 0.8798 | +0.3888 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | META | 12 | 2019-06-18 | 2019-09-16 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | META | 13 | 2019-09-17 | 2019-12-13 | 0.000 | — | — | — | +0.0000 | -0.0037 | -0.0037 | 63 |
+| excess126 | META | 14 | 2019-12-16 | 2020-03-17 | 0.000 | — | — | — | +0.0220 | +0.0220 | +0.0000 | 63 |
+| excess126 | META | 15 | 2020-03-18 | 2020-06-16 | 0.000 | — | — | — | +0.3401 | +0.2575 | -0.0826 | 63 |
+| excess126 | META | 16 | 2020-06-17 | 2020-09-15 | 0.000 | — | — | — | -0.0004 | +0.0000 | +0.0004 | 63 |
+| excess126 | META | 17 | 2020-09-16 | 2020-12-14 | 0.286 | 0.4753 | 0.4074 | -0.0679 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | META | 18 | 2020-12-15 | 2021-03-17 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | META | 19 | 2021-03-18 | 2021-06-16 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | META | 20 | 2021-06-17 | 2021-09-15 | 0.000 | — | — | — | +0.0000 | -0.1220 | -0.1220 | 63 |
+| excess126 | META | 21 | 2021-09-16 | 2021-12-14 | 0.000 | — | — | — | -0.3872 | -0.3942 | -0.0070 | 63 |
+| excess126 | META | 22 | 2021-12-15 | 2022-03-16 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | META | 23 | 2022-03-17 | 2022-06-15 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | META | 24 | 2022-06-16 | 2022-09-15 | 0.571 | 0.4727 | 0.4444 | -0.0283 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | META | 25 | 2022-09-16 | 2022-12-14 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | META | 26 | 2022-12-15 | 2023-03-17 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | META | 27 | 2023-03-20 | 2023-06-16 | 1.000 | — | — | — | +0.0370 | +0.1535 | +0.1165 | 63 |
+| excess126 | META | 28 | 2023-06-20 | 2023-09-18 | 1.000 | — | — | — | +0.0504 | +0.0709 | +0.0205 | 63 |
+| excess126 | META | 29 | 2023-09-19 | 2023-12-15 | 1.000 | — | — | — | +0.0000 | +0.0096 | +0.0096 | 63 |
+| excess126 | META | 30 | 2023-12-18 | 2024-03-19 | 0.254 | 0.0977 | 0.2201 | +0.1223 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | META | 31 | 2024-03-20 | 2024-06-18 | 0.143 | 0.3930 | 0.2706 | -0.1224 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | META | 32 | 2024-06-20 | 2024-09-18 | 0.841 | 0.5906 | 0.5811 | -0.0094 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | META | 33 | 2024-09-19 | 2024-12-17 | 0.810 | 0.3448 | 0.5891 | +0.2443 | +0.0445 | +0.0410 | -0.0036 | 63 |
+| excess126 | META | 34 | 2024-12-18 | 2025-03-21 | 0.508 | 0.2409 | 0.1981 | -0.0428 | +0.0851 | +0.0541 | -0.0310 | 63 |
+| excess126 | META | 35 | 2025-03-24 | 2025-06-23 | 0.000 | — | — | — | +0.1320 | +0.1320 | +0.0000 | 63 |
+| excess126 | META | 36 | 2025-06-24 | 2025-09-22 | 0.000 | — | — | — | -0.1207 | -0.1216 | -0.0009 | 63 |
+| excess126 | MSFT | 0 | 2011-01-26 | 2011-04-26 | 0.571 | 0.3807 | 0.5000 | +0.1193 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 1 | 2011-04-27 | 2011-07-26 | 0.619 | 0.5000 | 0.5000 | +0.0000 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 2 | 2011-07-27 | 2011-10-24 | 0.905 | 0.5000 | 0.5088 | +0.0088 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 3 | 2011-10-25 | 2012-01-25 | 0.762 | 0.0187 | 0.0208 | +0.0021 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 4 | 2012-01-26 | 2012-04-25 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 5 | 2012-04-26 | 2012-07-25 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 6 | 2012-07-26 | 2012-10-23 | 0.016 | 0.3952 | 0.2581 | -0.1371 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 7 | 2012-10-24 | 2013-01-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 8 | 2013-01-29 | 2013-04-29 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 9 | 2013-04-30 | 2013-07-29 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 10 | 2013-07-30 | 2013-10-25 | 0.413 | 0.1237 | 0.1715 | +0.0478 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 11 | 2013-10-28 | 2014-01-28 | 0.317 | 0.2442 | 0.1814 | -0.0628 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 12 | 2014-01-29 | 2014-04-29 | 0.921 | 0.6793 | 0.4224 | -0.2569 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 13 | 2014-04-30 | 2014-07-29 | 0.968 | 0.6803 | 0.1803 | -0.5000 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 14 | 2014-07-30 | 2014-10-27 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 15 | 2014-10-28 | 2015-01-28 | 0.000 | — | — | — | -0.0012 | +0.0000 | +0.0012 | 63 |
+| excess126 | MSFT | 16 | 2015-01-29 | 2015-04-29 | 0.016 | 0.7097 | 0.9677 | +0.2581 | +0.0400 | +0.0193 | -0.0207 | 63 |
+| excess126 | MSFT | 17 | 2015-04-30 | 2015-07-29 | 0.397 | 0.1605 | 0.2216 | +0.0611 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 18 | 2015-07-30 | 2015-10-27 | 0.921 | 0.4776 | 0.6586 | +0.1810 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 19 | 2015-10-28 | 2016-01-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 20 | 2016-01-29 | 2016-04-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 21 | 2016-04-29 | 2016-07-28 | 0.190 | 0.4175 | 0.3807 | -0.0368 | +0.0928 | +0.1453 | +0.0525 | 63 |
+| excess126 | MSFT | 22 | 2016-07-29 | 2016-10-26 | 0.000 | — | — | — | +0.0025 | +0.0000 | -0.0025 | 63 |
+| excess126 | MSFT | 23 | 2016-10-27 | 2017-01-27 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 24 | 2017-01-30 | 2017-04-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 25 | 2017-05-01 | 2017-07-28 | 0.889 | 0.4120 | 0.1212 | -0.2908 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 26 | 2017-07-31 | 2017-10-26 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 27 | 2017-10-27 | 2018-01-29 | 0.873 | 0.5614 | 0.5545 | -0.0068 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 28 | 2018-01-30 | 2018-04-30 | 1.000 | — | — | — | +0.2002 | +0.2002 | +0.0000 | 63 |
+| excess126 | MSFT | 29 | 2018-05-01 | 2018-07-30 | 1.000 | — | — | — | +0.0567 | +0.0567 | +0.0000 | 63 |
+| excess126 | MSFT | 30 | 2018-07-31 | 2018-10-26 | 1.000 | — | — | — | +0.0588 | +0.0588 | +0.0000 | 63 |
+| excess126 | MSFT | 31 | 2018-10-29 | 2019-01-30 | 1.000 | — | — | — | +0.2684 | +0.2684 | +0.0000 | 63 |
+| excess126 | MSFT | 32 | 2019-01-31 | 2019-05-01 | 0.968 | 0.7664 | 0.1434 | -0.6230 | +0.2047 | +0.2047 | +0.0000 | 63 |
+| excess126 | MSFT | 33 | 2019-05-02 | 2019-07-31 | 0.095 | 0.7018 | 0.7208 | +0.0190 | +0.1796 | +0.1796 | +0.0000 | 63 |
+| excess126 | MSFT | 34 | 2019-08-01 | 2019-10-29 | 0.000 | — | — | — | +0.2146 | +0.2146 | +0.0000 | 63 |
+| excess126 | MSFT | 35 | 2019-10-30 | 2020-01-30 | 0.000 | — | — | — | +0.2606 | +0.2606 | +0.0000 | 63 |
+| excess126 | MSFT | 36 | 2020-01-31 | 2020-04-30 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 37 | 2020-05-01 | 2020-07-30 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 38 | 2020-07-31 | 2020-10-28 | 0.016 | 0.9758 | 0.8065 | -0.1694 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 39 | 2020-10-29 | 2021-01-29 | 0.683 | 0.3581 | 0.4756 | +0.1174 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 40 | 2021-02-01 | 2021-04-30 | 0.460 | 0.6232 | 0.5137 | -0.1095 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 41 | 2021-05-03 | 2021-07-30 | 0.222 | 0.7464 | 0.6232 | -0.1232 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 42 | 2021-08-02 | 2021-10-28 | 0.492 | 0.3972 | 0.3493 | -0.0479 | +0.0046 | +0.0001 | -0.0045 | 63 |
+| excess126 | MSFT | 43 | 2021-10-29 | 2022-01-28 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 44 | 2022-01-31 | 2022-04-29 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 45 | 2022-05-02 | 2022-08-01 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 46 | 2022-08-02 | 2022-10-28 | 0.349 | 0.8420 | 0.8742 | +0.0322 | -0.0117 | -0.0207 | -0.0090 | 63 |
+| excess126 | MSFT | 47 | 2022-10-31 | 2023-01-31 | 0.000 | — | — | — | +0.3362 | +0.3796 | +0.0435 | 63 |
+| excess126 | MSFT | 48 | 2023-02-01 | 2023-05-02 | 0.000 | — | — | — | +0.1102 | +0.1581 | +0.0479 | 63 |
+| excess126 | MSFT | 49 | 2023-05-03 | 2023-08-02 | 0.460 | 0.6410 | 0.4772 | -0.1638 | +0.1464 | +0.1464 | +0.0000 | 63 |
+| excess126 | MSFT | 50 | 2023-08-03 | 2023-10-31 | 0.571 | 0.2438 | 0.1939 | -0.0499 | +0.2704 | +0.2704 | +0.0000 | 63 |
+| excess126 | MSFT | 51 | 2023-11-01 | 2024-02-01 | 0.000 | — | — | — | +0.1562 | +0.1562 | +0.0000 | 63 |
+| excess126 | MSFT | 52 | 2024-02-02 | 2024-05-02 | 0.000 | — | — | — | +0.0191 | +0.0191 | +0.0000 | 63 |
+| excess126 | MSFT | 53 | 2024-05-03 | 2024-08-02 | 0.000 | — | — | — | -0.0080 | -0.0080 | +0.0000 | 63 |
+| excess126 | MSFT | 54 | 2024-08-05 | 2024-10-31 | 0.095 | 0.1096 | 0.2909 | +0.1813 | +0.0010 | +0.0000 | -0.0010 | 63 |
+| excess126 | MSFT | 55 | 2024-11-01 | 2025-02-04 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 56 | 2025-02-05 | 2025-05-06 | 0.333 | 0.5527 | 0.5119 | -0.0408 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | MSFT | 57 | 2025-05-07 | 2025-08-06 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | NVDA | 0 | 2011-01-26 | 2011-04-26 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | NVDA | 1 | 2011-04-27 | 2011-07-26 | 0.048 | 0.9250 | 0.8778 | -0.0472 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | NVDA | 2 | 2011-07-27 | 2011-10-24 | 0.254 | 0.7786 | 0.6177 | -0.1609 | +0.0038 | +0.0248 | +0.0210 | 63 |
+| excess126 | NVDA | 3 | 2011-10-25 | 2012-01-25 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | NVDA | 4 | 2012-01-26 | 2012-04-25 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | NVDA | 5 | 2012-04-26 | 2012-07-25 | 0.048 | 0.1778 | 0.2111 | +0.0333 | -0.0152 | -0.0152 | +0.0000 | 63 |
+| excess126 | NVDA | 6 | 2012-07-26 | 2012-10-23 | 0.000 | — | — | — | -0.0609 | -0.0490 | +0.0119 | 63 |
+| excess126 | NVDA | 7 | 2012-10-24 | 2013-01-28 | 0.000 | — | — | — | +0.1346 | +0.1346 | +0.0000 | 63 |
+| excess126 | NVDA | 8 | 2013-01-29 | 2013-04-29 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | NVDA | 9 | 2013-04-30 | 2013-07-29 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | NVDA | 10 | 2013-07-30 | 2013-10-25 | 0.317 | 0.7430 | 0.6622 | -0.0808 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | NVDA | 11 | 2013-10-28 | 2014-01-28 | 0.889 | 0.6071 | 0.7704 | +0.1633 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | NVDA | 12 | 2014-01-29 | 2014-04-29 | 0.063 | 0.2881 | 0.2373 | -0.0508 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | NVDA | 13 | 2014-04-30 | 2014-07-29 | 0.476 | 0.7727 | 0.8429 | +0.0702 | +0.0000 | +0.0185 | +0.0185 | 63 |
+| excess126 | NVDA | 14 | 2014-07-30 | 2014-10-27 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | NVDA | 15 | 2014-10-28 | 2015-01-28 | 0.159 | 0.5179 | 0.4943 | -0.0236 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | NVDA | 16 | 2015-01-29 | 2015-04-29 | 0.286 | 0.4642 | 0.5512 | +0.0870 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | NVDA | 17 | 2015-04-30 | 2015-07-29 | 1.000 | — | — | — | +0.2525 | +0.2700 | +0.0175 | 63 |
+| excess126 | NVDA | 18 | 2015-07-30 | 2015-10-27 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | NVDA | 19 | 2015-10-28 | 2016-01-28 | 1.000 | — | — | — | +0.1474 | +0.0703 | -0.0771 | 63 |
+| excess126 | NVDA | 20 | 2016-01-29 | 2016-04-28 | 1.000 | — | — | — | +0.9658 | +0.8661 | -0.0998 | 63 |
+| excess126 | NVDA | 21 | 2016-04-29 | 2016-07-28 | 1.000 | — | — | — | +1.0466 | +1.0466 | +0.0000 | 63 |
+| excess126 | NVDA | 22 | 2016-07-29 | 2016-10-26 | 1.000 | — | — | — | +0.6702 | +0.6702 | +0.0000 | 63 |
+| excess126 | NVDA | 23 | 2016-10-27 | 2017-01-27 | 0.984 | 0.3871 | 0.4032 | +0.0161 | +0.5455 | +0.5455 | +0.0000 | 63 |
+| excess126 | NVDA | 24 | 2017-01-30 | 2017-04-28 | 1.000 | — | — | — | +0.6813 | +0.6813 | +0.0000 | 63 |
+| excess126 | NVDA | 25 | 2017-05-01 | 2017-07-28 | 1.000 | — | — | — | +0.4738 | +0.4738 | +0.0000 | 63 |
+| excess126 | NVDA | 26 | 2017-07-31 | 2017-10-26 | 1.000 | — | — | — | +0.3452 | +0.3452 | +0.0000 | 63 |
+| excess126 | NVDA | 27 | 2017-10-27 | 2018-01-29 | 0.794 | 0.0862 | 0.2600 | +0.1738 | +0.2056 | +0.2056 | +0.0000 | 63 |
+| excess126 | NVDA | 28 | 2018-01-30 | 2018-04-30 | 0.381 | 0.4834 | 0.5016 | +0.0182 | +0.1068 | +0.1068 | +0.0000 | 63 |
+| excess126 | NVDA | 29 | 2018-05-01 | 2018-07-30 | 0.000 | — | — | — | -0.3621 | -0.3621 | +0.0000 | 63 |
+| excess126 | NVDA | 30 | 2018-07-31 | 2018-10-26 | 0.000 | — | — | — | -0.0878 | -0.3276 | -0.2398 | 63 |
+| excess126 | NVDA | 31 | 2018-10-29 | 2019-01-30 | 0.111 | 0.7781 | 0.7526 | -0.0255 | +0.0236 | +0.0236 | +0.0000 | 63 |
+| excess126 | NVDA | 32 | 2019-01-31 | 2019-05-01 | 0.254 | 0.2680 | 0.2693 | +0.0013 | +0.0404 | +0.0404 | +0.0000 | 63 |
+| excess126 | NVDA | 33 | 2019-05-02 | 2019-07-31 | 0.968 | 0.5820 | 0.0369 | -0.5451 | +0.4281 | +0.4281 | +0.0000 | 63 |
+| excess126 | NVDA | 34 | 2019-08-01 | 2019-10-29 | 0.889 | 0.5867 | 0.6199 | +0.0332 | +0.5086 | +0.5086 | +0.0000 | 63 |
+| excess126 | NVDA | 35 | 2019-10-30 | 2020-01-30 | 1.000 | — | — | — | +0.2875 | +0.2379 | -0.0496 | 63 |
+| excess126 | NVDA | 36 | 2020-01-31 | 2020-04-30 | 0.984 | 0.5161 | 0.6855 | +0.1694 | +0.0000 | +0.0513 | +0.0513 | 63 |
+| excess126 | NVDA | 37 | 2020-05-01 | 2020-07-30 | 0.206 | 0.4492 | 0.0315 | -0.4177 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | NVDA | 38 | 2020-07-31 | 2020-10-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | NVDA | 39 | 2020-10-29 | 2021-01-29 | 0.746 | 0.3783 | 0.3590 | -0.0193 | +0.3257 | +0.2254 | -0.1002 | 63 |
+| excess126 | NVDA | 40 | 2021-02-01 | 2021-04-30 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | NVDA | 41 | 2021-05-03 | 2021-07-30 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | NVDA | 42 | 2021-08-02 | 2021-10-28 | 0.889 | 0.6161 | 0.8227 | +0.2066 | +0.1175 | +0.0838 | -0.0338 | 63 |
+| excess126 | NVDA | 43 | 2021-10-29 | 2022-01-28 | 0.000 | — | — | — | -0.3996 | -0.3996 | +0.0000 | 63 |
+| excess126 | NVDA | 44 | 2022-01-31 | 2022-04-29 | 0.000 | — | — | — | -0.3868 | -0.3868 | +0.0000 | 63 |
+| excess126 | NVDA | 45 | 2022-05-02 | 2022-08-01 | 0.937 | 0.9195 | 0.9131 | -0.0064 | -0.0432 | -0.0452 | -0.0020 | 63 |
+| excess126 | NVDA | 46 | 2022-08-02 | 2022-10-28 | 1.000 | — | — | — | +0.7883 | +0.0000 | -0.7883 | 63 |
+| excess126 | NVDA | 47 | 2022-10-31 | 2023-01-31 | 1.000 | — | — | — | +0.6499 | +0.0000 | -0.6499 | 63 |
+| excess126 | NVDA | 48 | 2023-02-01 | 2023-05-02 | 1.000 | — | — | — | +0.3490 | +0.3822 | +0.0332 | 63 |
+| excess126 | NVDA | 49 | 2023-05-03 | 2023-08-02 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | NVDA | 50 | 2023-08-03 | 2023-10-31 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | NVDA | 51 | 2023-11-01 | 2024-02-01 | 1.000 | — | — | — | +0.2263 | +0.0000 | -0.2263 | 63 |
+| excess126 | NVDA | 52 | 2024-02-02 | 2024-05-02 | 1.000 | — | — | — | +0.4928 | +0.0000 | -0.4928 | 63 |
+| excess126 | NVDA | 53 | 2024-05-03 | 2024-08-02 | 0.270 | 0.6445 | 0.5659 | -0.0786 | +0.2261 | +0.0143 | -0.2117 | 63 |
+| excess126 | NVDA | 54 | 2024-08-05 | 2024-10-31 | 0.048 | 0.1583 | 0.1167 | -0.0417 | -0.0429 | -0.0429 | +0.0000 | 63 |
+| excess126 | NVDA | 55 | 2024-11-01 | 2025-02-04 | 0.683 | 0.5000 | 0.5000 | +0.0000 | +0.1068 | +0.1068 | +0.0000 | 63 |
+| excess126 | NVDA | 56 | 2025-02-05 | 2025-05-06 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | NVDA | 57 | 2025-05-07 | 2025-08-06 | 0.333 | 0.7574 | 0.8912 | +0.1338 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | TSLA | 0 | 2014-07-24 | 2014-10-21 | 0.000 | — | — | — | -0.1849 | -0.1895 | -0.0045 | 63 |
+| excess126 | TSLA | 1 | 2014-10-22 | 2015-01-22 | 0.524 | 0.8076 | 0.8035 | -0.0040 | +0.1305 | +0.1305 | +0.0000 | 63 |
+| excess126 | TSLA | 2 | 2015-01-23 | 2015-04-23 | 0.730 | 0.8696 | 0.8389 | -0.0307 | +0.1944 | +0.1181 | -0.0763 | 63 |
+| excess126 | TSLA | 3 | 2015-04-24 | 2015-07-23 | 0.000 | — | — | — | -0.0005 | +0.0000 | +0.0005 | 63 |
+| excess126 | TSLA | 4 | 2015-07-24 | 2015-10-21 | 0.048 | 1.0000 | 0.9833 | -0.0167 | +0.0227 | -0.0082 | -0.0309 | 63 |
+| excess126 | TSLA | 5 | 2015-10-22 | 2016-01-22 | 0.127 | 0.7580 | 0.1659 | -0.5920 | +0.0083 | -0.0002 | -0.0086 | 63 |
+| excess126 | TSLA | 6 | 2016-01-25 | 2016-04-22 | 0.127 | 0.8648 | 0.8830 | +0.0182 | +0.1136 | +0.1168 | +0.0032 | 63 |
+| excess126 | TSLA | 7 | 2016-04-25 | 2016-07-22 | 0.000 | — | — | — | -0.0078 | -0.0104 | -0.0026 | 63 |
+| excess126 | TSLA | 8 | 2016-07-25 | 2016-10-20 | 0.603 | 0.9474 | 0.9363 | -0.0111 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | TSLA | 9 | 2016-10-21 | 2017-01-23 | 1.000 | — | — | — | +0.1954 | +0.0319 | -0.1636 | 63 |
+| excess126 | TSLA | 10 | 2017-01-24 | 2017-04-24 | 0.762 | 1.0000 | 0.9736 | -0.0264 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | TSLA | 11 | 2017-04-25 | 2017-07-24 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | TSLA | 12 | 2017-07-25 | 2017-10-20 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | TSLA | 13 | 2017-10-23 | 2018-01-23 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | TSLA | 14 | 2018-01-24 | 2018-04-24 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | TSLA | 15 | 2018-04-25 | 2018-07-24 | 0.952 | 0.3556 | 0.4722 | +0.1167 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | TSLA | 16 | 2018-07-25 | 2018-10-22 | 0.794 | 0.3162 | 0.3623 | +0.0462 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | TSLA | 17 | 2018-10-23 | 2019-01-24 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | TSLA | 18 | 2019-01-25 | 2019-04-25 | 0.000 | — | — | — | -0.0740 | -0.0424 | +0.0316 | 63 |
+| excess126 | TSLA | 19 | 2019-04-26 | 2019-07-25 | 1.000 | — | — | — | +0.7381 | +0.7338 | -0.0044 | 63 |
+| excess126 | TSLA | 20 | 2019-07-26 | 2019-10-23 | 1.000 | — | — | — | +1.5598 | +1.5074 | -0.0524 | 63 |
+| excess126 | TSLA | 21 | 2019-10-24 | 2020-01-24 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | TSLA | 22 | 2020-01-27 | 2020-04-24 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | TSLA | 23 | 2020-04-27 | 2020-07-24 | 1.000 | — | — | — | +1.8985 | +0.0262 | -1.8723 | 63 |
+| excess126 | TSLA | 24 | 2020-07-27 | 2020-10-22 | 1.000 | — | — | — | +0.8729 | +0.9277 | +0.0548 | 63 |
+| excess126 | TSLA | 25 | 2020-10-23 | 2021-01-25 | 0.333 | 0.2823 | 0.1712 | -0.1111 | +0.1185 | +0.1185 | +0.0000 | 63 |
+| excess126 | TSLA | 26 | 2021-01-26 | 2021-04-26 | 0.095 | 0.5965 | 0.5307 | -0.0658 | +0.0470 | +0.0470 | +0.0000 | 63 |
+| excess126 | TSLA | 27 | 2021-04-27 | 2021-07-26 | 1.000 | — | — | — | +0.6748 | +0.6748 | +0.0000 | 63 |
+| excess126 | TSLA | 28 | 2021-07-27 | 2021-10-22 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | TSLA | 29 | 2021-10-25 | 2022-01-24 | 0.333 | 0.5232 | 0.7041 | +0.1808 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | TSLA | 30 | 2022-01-25 | 2022-04-25 | 0.746 | 0.2753 | 0.2739 | -0.0013 | -0.0225 | -0.1013 | -0.0788 | 63 |
+| excess126 | TSLA | 31 | 2022-04-26 | 2022-07-26 | 0.048 | 0.1083 | 0.1944 | +0.0861 | -0.3379 | -0.3379 | +0.0000 | 63 |
+| excess126 | TSLA | 32 | 2022-07-27 | 2022-10-24 | 0.000 | — | — | — | -0.2013 | -0.3065 | -0.1052 | 63 |
+| excess126 | TSLA | 33 | 2022-10-25 | 2023-01-25 | 0.381 | 0.0839 | 0.6752 | +0.5913 | +0.5067 | +0.5067 | +0.0000 | 63 |
+| excess126 | TSLA | 34 | 2023-01-26 | 2023-04-26 | 0.381 | 0.9503 | 0.9001 | -0.0502 | +0.2032 | +0.2698 | +0.0665 | 63 |
+| excess126 | TSLA | 35 | 2023-04-27 | 2023-07-27 | 0.333 | 0.9297 | 0.9410 | +0.0113 | +0.1046 | +0.0596 | -0.0451 | 63 |
+| excess126 | TSLA | 36 | 2023-07-28 | 2023-10-25 | 0.000 | — | — | — | -0.0284 | -0.0063 | +0.0221 | 63 |
+| excess126 | TSLA | 37 | 2023-10-26 | 2024-01-26 | 0.016 | 0.8790 | 0.8710 | -0.0081 | -0.0521 | +0.0135 | +0.0656 | 63 |
+| excess126 | TSLA | 38 | 2024-01-29 | 2024-04-26 | 0.603 | 0.8074 | 0.9205 | +0.1132 | +0.2772 | +0.2702 | -0.0070 | 63 |
+| excess126 | TSLA | 39 | 2024-04-29 | 2024-07-29 | 1.000 | — | — | — | +0.1551 | +0.4454 | +0.2903 | 63 |
+| excess126 | TSLA | 40 | 2024-07-30 | 2024-10-25 | 0.968 | 0.8197 | 0.5041 | -0.3156 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | TSLA | 41 | 2024-10-28 | 2025-01-29 | 0.286 | 0.0519 | 0.1420 | +0.0901 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess126 | TSLA | 42 | 2025-01-30 | 2025-04-30 | 0.651 | 0.9928 | 0.9889 | -0.0039 | +0.0000 | +0.0080 | +0.0080 | 63 |
+| excess126 | TSLA | 43 | 2025-05-01 | 2025-07-31 | 0.778 | 0.3987 | 0.5569 | +0.1582 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AAPL | 0 | 2011-07-27 | 2011-10-24 | 1.000 | — | — | — | +0.6879 | +0.6879 | +0.0000 | 63 |
+| excess252 | AAPL | 1 | 2011-10-25 | 2012-01-25 | 0.952 | 0.7111 | 0.4083 | -0.3028 | +0.3700 | +0.3700 | +0.0000 | 63 |
+| excess252 | AAPL | 2 | 2012-01-26 | 2012-04-25 | 0.000 | — | — | — | -0.1815 | -0.1815 | +0.0000 | 63 |
+| excess252 | AAPL | 3 | 2012-04-26 | 2012-07-25 | 0.000 | — | — | — | -0.2360 | -0.2360 | +0.0000 | 63 |
+| excess252 | AAPL | 4 | 2012-07-26 | 2012-10-23 | 0.000 | — | — | — | -0.2321 | -0.2321 | +0.0000 | 63 |
+| excess252 | AAPL | 5 | 2012-10-24 | 2013-01-28 | 0.000 | — | — | — | +0.0345 | +0.0345 | +0.0000 | 63 |
+| excess252 | AAPL | 6 | 2013-01-29 | 2013-04-29 | 0.000 | — | — | — | +0.2432 | +0.2432 | +0.0000 | 63 |
+| excess252 | AAPL | 7 | 2013-04-30 | 2013-07-29 | 0.206 | 0.6023 | 0.6631 | +0.0608 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AAPL | 8 | 2013-07-30 | 2013-10-25 | 0.778 | 0.3593 | 0.4169 | +0.0576 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AAPL | 9 | 2013-10-28 | 2014-01-28 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AAPL | 10 | 2014-01-29 | 2014-04-29 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AAPL | 11 | 2014-04-30 | 2014-07-29 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AAPL | 12 | 2014-07-30 | 2014-10-27 | 0.127 | 0.5114 | 0.6875 | +0.1761 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AAPL | 13 | 2014-10-28 | 2015-01-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AAPL | 14 | 2015-01-29 | 2015-04-29 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AAPL | 15 | 2015-04-30 | 2015-07-29 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AAPL | 16 | 2015-07-30 | 2015-10-27 | 0.000 | — | — | — | +0.0000 | -0.0051 | -0.0051 | 63 |
+| excess252 | AAPL | 17 | 2015-10-28 | 2016-01-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AAPL | 18 | 2016-01-29 | 2016-04-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AAPL | 19 | 2016-04-29 | 2016-07-28 | 0.111 | 0.6811 | 0.7092 | +0.0281 | +0.0000 | +0.0755 | +0.0755 | 63 |
+| excess252 | AAPL | 20 | 2016-07-29 | 2016-10-26 | 0.016 | 1.0000 | 0.9839 | -0.0161 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AAPL | 21 | 2016-10-27 | 2017-01-27 | 0.048 | 0.4361 | 0.6389 | +0.2028 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AAPL | 22 | 2017-01-30 | 2017-04-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AAPL | 23 | 2017-05-01 | 2017-07-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AAPL | 24 | 2017-07-31 | 2017-10-26 | 0.683 | 0.5000 | 0.4105 | -0.0895 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AAPL | 25 | 2017-10-27 | 2018-01-29 | 0.349 | 0.5100 | 0.5227 | +0.0127 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AAPL | 26 | 2018-01-30 | 2018-04-30 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AAPL | 27 | 2018-05-01 | 2018-07-30 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AAPL | 28 | 2018-07-31 | 2018-10-26 | 0.921 | 0.3379 | 0.4103 | +0.0724 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AAPL | 29 | 2018-10-29 | 2019-01-30 | 0.984 | 0.0403 | 0.1290 | +0.0887 | +0.3205 | +0.1460 | -0.1745 | 63 |
+| excess252 | AAPL | 30 | 2019-01-31 | 2019-05-01 | 0.778 | 0.6844 | 0.7150 | +0.0306 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AAPL | 31 | 2019-05-02 | 2019-07-31 | 0.000 | — | — | — | +0.7831 | +0.7831 | +0.0000 | 63 |
+| excess252 | AAPL | 32 | 2019-08-01 | 2019-10-29 | 0.000 | — | — | — | +1.1546 | +1.1546 | +0.0000 | 63 |
+| excess252 | AAPL | 33 | 2019-10-30 | 2020-01-30 | 0.000 | — | — | — | +0.4238 | +0.0852 | -0.3386 | 63 |
+| excess252 | AAPL | 34 | 2020-01-31 | 2020-04-30 | 0.000 | — | — | — | +0.8145 | +0.8322 | +0.0177 | 63 |
+| excess252 | AAPL | 35 | 2020-05-01 | 2020-07-30 | 0.000 | — | — | — | +0.5051 | +0.5566 | +0.0514 | 63 |
+| excess252 | AAPL | 36 | 2020-07-31 | 2020-10-28 | 0.000 | — | — | — | +0.2781 | +0.2781 | +0.0000 | 63 |
+| excess252 | AAPL | 37 | 2020-10-29 | 2021-01-29 | 0.016 | 0.4758 | 0.9677 | +0.4919 | +0.2255 | +0.0657 | -0.1598 | 63 |
+| excess252 | AAPL | 38 | 2021-02-01 | 2021-04-30 | 1.000 | — | — | — | +0.1001 | +0.0828 | -0.0173 | 63 |
+| excess252 | AAPL | 39 | 2021-05-03 | 2021-07-30 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AAPL | 40 | 2021-08-02 | 2021-10-28 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AAPL | 41 | 2021-10-29 | 2022-01-28 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AAPL | 42 | 2022-01-31 | 2022-04-29 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AAPL | 43 | 2022-05-02 | 2022-08-01 | 0.238 | 0.7958 | 0.5597 | -0.2361 | +0.2675 | +0.2675 | +0.0000 | 63 |
+| excess252 | AAPL | 44 | 2022-08-02 | 2022-10-28 | 0.000 | — | — | — | +0.1522 | +0.1522 | +0.0000 | 63 |
+| excess252 | AAPL | 45 | 2022-10-31 | 2023-01-31 | 0.000 | — | — | — | +0.3617 | +0.3617 | +0.0000 | 63 |
+| excess252 | AAPL | 46 | 2023-02-01 | 2023-05-02 | 0.000 | — | — | — | +0.1236 | +0.1236 | +0.0000 | 63 |
+| excess252 | AAPL | 47 | 2023-05-03 | 2023-08-02 | 0.000 | — | — | — | +0.1333 | +0.1333 | +0.0000 | 63 |
+| excess252 | AAPL | 48 | 2023-08-03 | 2023-10-31 | 0.000 | — | — | — | +0.2808 | +0.2808 | +0.0000 | 63 |
+| excess252 | AAPL | 49 | 2023-11-01 | 2024-02-01 | 0.000 | — | — | — | +0.2602 | +0.1020 | -0.1582 | 63 |
+| excess252 | AAPL | 50 | 2024-02-02 | 2024-05-02 | 0.730 | 0.5192 | 0.5793 | +0.0601 | +0.2543 | +0.2502 | -0.0041 | 63 |
+| excess252 | AAPL | 51 | 2024-05-03 | 2024-08-02 | 0.000 | — | — | — | +0.0019 | +0.0019 | +0.0000 | 63 |
+| excess252 | AAPL | 52 | 2024-08-05 | 2024-10-31 | 0.000 | — | — | — | +0.0000 | +0.0022 | +0.0022 | 63 |
+| excess252 | AAPL | 53 | 2024-11-01 | 2025-02-04 | 0.032 | 0.9877 | 1.0000 | +0.0123 | +0.0253 | +0.0000 | -0.0253 | 63 |
+| excess252 | AMZN | 0 | 2011-07-28 | 2011-10-25 | 0.000 | — | — | — | +0.1410 | +0.1410 | +0.0000 | 63 |
+| excess252 | AMZN | 1 | 2011-10-26 | 2012-01-26 | 0.810 | 0.5735 | 0.5000 | -0.0735 | +0.3114 | +0.3114 | +0.0000 | 63 |
+| excess252 | AMZN | 2 | 2012-01-27 | 2012-04-26 | 1.000 | — | — | — | +0.4057 | +0.4057 | +0.0000 | 63 |
+| excess252 | AMZN | 3 | 2012-04-27 | 2012-07-26 | 0.000 | — | — | — | +0.1119 | +0.0390 | -0.0729 | 63 |
+| excess252 | AMZN | 4 | 2012-07-27 | 2012-10-24 | 0.000 | — | — | — | +0.0452 | +0.0371 | -0.0080 | 63 |
+| excess252 | AMZN | 5 | 2012-10-25 | 2013-01-29 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 6 | 2013-01-30 | 2013-04-30 | 0.000 | — | — | — | +0.0320 | +0.0875 | +0.0554 | 63 |
+| excess252 | AMZN | 7 | 2013-05-01 | 2013-07-30 | 0.000 | — | — | — | +0.1608 | +0.1608 | +0.0000 | 63 |
+| excess252 | AMZN | 8 | 2013-07-31 | 2013-10-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 9 | 2013-10-29 | 2014-01-29 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 10 | 2014-01-30 | 2014-04-30 | 0.079 | 0.8759 | 0.9155 | +0.0397 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 11 | 2014-05-01 | 2014-07-30 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 12 | 2014-07-31 | 2014-10-28 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 13 | 2014-10-29 | 2015-01-29 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 14 | 2015-01-30 | 2015-04-30 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 15 | 2015-05-01 | 2015-07-30 | 0.984 | 0.0484 | 0.0242 | -0.0242 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 16 | 2015-07-31 | 2015-10-28 | 0.984 | 0.6290 | 0.0242 | -0.6048 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 17 | 2015-10-29 | 2016-01-29 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 18 | 2016-02-01 | 2016-04-29 | 0.127 | 0.7398 | 0.2545 | -0.4852 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 19 | 2016-05-02 | 2016-07-29 | 0.000 | — | — | — | +0.3747 | +0.0254 | -0.3493 | 63 |
+| excess252 | AMZN | 20 | 2016-08-01 | 2016-10-27 | 0.000 | — | — | — | +0.2343 | +0.0000 | -0.2343 | 63 |
+| excess252 | AMZN | 21 | 2016-10-28 | 2017-01-30 | 0.397 | 0.0937 | 0.1479 | +0.0542 | +0.5425 | +0.4816 | -0.0609 | 63 |
+| excess252 | AMZN | 22 | 2017-01-31 | 2017-05-01 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 23 | 2017-05-02 | 2017-07-31 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 24 | 2017-08-01 | 2017-10-27 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 25 | 2017-10-30 | 2018-01-30 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 26 | 2018-01-31 | 2018-05-01 | 1.000 | — | — | — | +0.0136 | +0.0100 | -0.0036 | 63 |
+| excess252 | AMZN | 27 | 2018-05-02 | 2018-07-31 | 1.000 | — | — | — | +0.0988 | +0.1035 | +0.0047 | 63 |
+| excess252 | AMZN | 28 | 2018-08-01 | 2018-10-29 | 0.302 | 0.9982 | 0.9785 | -0.0197 | -0.0543 | -0.0543 | +0.0000 | 63 |
+| excess252 | AMZN | 29 | 2018-10-30 | 2019-01-31 | 0.000 | — | — | — | +0.1317 | +0.1317 | +0.0000 | 63 |
+| excess252 | AMZN | 30 | 2019-02-01 | 2019-05-02 | 0.000 | — | — | — | +0.1779 | +0.1779 | +0.0000 | 63 |
+| excess252 | AMZN | 31 | 2019-05-03 | 2019-08-01 | 0.000 | — | — | — | +0.4236 | +0.4236 | +0.0000 | 63 |
+| excess252 | AMZN | 32 | 2019-08-02 | 2019-10-30 | 0.000 | — | — | — | +0.8083 | +0.8083 | +0.0000 | 63 |
+| excess252 | AMZN | 33 | 2019-10-31 | 2020-01-31 | 0.000 | — | — | — | +0.7537 | +0.7431 | -0.0105 | 63 |
+| excess252 | AMZN | 34 | 2020-02-03 | 2020-05-01 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 35 | 2020-05-04 | 2020-07-31 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 36 | 2020-08-03 | 2020-10-29 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 37 | 2020-10-30 | 2021-02-01 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 38 | 2021-02-02 | 2021-05-03 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 39 | 2021-05-04 | 2021-08-02 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 40 | 2021-08-03 | 2021-10-29 | 0.079 | 0.4569 | 0.5000 | +0.0431 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 41 | 2021-11-01 | 2022-01-31 | 0.016 | 0.5000 | 0.5000 | +0.0000 | -0.4465 | -0.4465 | +0.0000 | 63 |
+| excess252 | AMZN | 42 | 2022-02-01 | 2022-05-02 | 0.000 | — | — | — | -0.3452 | -0.3452 | +0.0000 | 63 |
+| excess252 | AMZN | 43 | 2022-05-03 | 2022-08-02 | 0.000 | — | — | — | +0.0866 | +0.0866 | +0.0000 | 63 |
+| excess252 | AMZN | 44 | 2022-08-03 | 2022-10-31 | 0.000 | — | — | — | +0.0712 | +0.0712 | +0.0000 | 63 |
+| excess252 | AMZN | 45 | 2022-11-01 | 2023-02-01 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 46 | 2023-02-02 | 2023-05-03 | 0.381 | 0.5417 | 0.7233 | +0.1816 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 47 | 2023-05-04 | 2023-08-03 | 0.095 | 0.4298 | 0.4357 | +0.0058 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 48 | 2023-08-04 | 2023-11-01 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 49 | 2023-11-02 | 2024-02-02 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 50 | 2024-02-05 | 2024-05-03 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 51 | 2024-05-06 | 2024-08-05 | 0.063 | 0.6017 | 0.4068 | -0.1949 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 52 | 2024-08-06 | 2024-11-01 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | AMZN | 53 | 2024-11-04 | 2025-02-05 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | GOOGL | 0 | 2011-07-27 | 2011-10-24 | 0.619 | 0.5000 | 0.4375 | -0.0625 | +0.0000 | +0.0000 | +0.0000 | 0 |
+| excess252 | GOOGL | 1 | 2011-10-25 | 2012-01-25 | 0.444 | 0.5179 | 0.5179 | +0.0000 | +0.0000 | +0.0000 | +0.0000 | 0 |
+| excess252 | GOOGL | 2 | 2012-01-26 | 2012-04-25 | 1.000 | — | — | — | +0.1148 | +0.1184 | +0.0036 | 0 |
+| excess252 | GOOGL | 3 | 2012-04-26 | 2012-07-25 | 0.381 | 0.5491 | 0.4770 | -0.0721 | +0.0000 | +0.0000 | +0.0000 | 0 |
+| excess252 | GOOGL | 4 | 2012-07-26 | 2012-10-23 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 0 |
+| excess252 | GOOGL | 5 | 2012-10-24 | 2013-01-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 0 |
+| excess252 | GOOGL | 6 | 2013-01-29 | 2013-04-29 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 0 |
+| excess252 | GOOGL | 7 | 2013-04-30 | 2013-07-29 | 0.000 | — | — | — | +0.2809 | +0.2785 | -0.0025 | 0 |
+| excess252 | GOOGL | 8 | 2013-07-30 | 2013-10-25 | 0.063 | 0.5911 | 0.4492 | -0.1419 | +0.1195 | +0.1347 | +0.0152 | 0 |
+| excess252 | GOOGL | 9 | 2013-10-28 | 2014-01-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 0 |
+| excess252 | GOOGL | 10 | 2014-01-29 | 2014-04-29 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 0 |
+| excess252 | GOOGL | 11 | 2014-04-30 | 2014-07-29 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 0 |
+| excess252 | GOOGL | 12 | 2014-07-30 | 2014-10-27 | 0.016 | 0.7903 | 0.2823 | -0.5081 | +0.0000 | +0.0000 | +0.0000 | 0 |
+| excess252 | GOOGL | 13 | 2014-10-28 | 2015-01-28 | 0.810 | 0.3031 | 0.4044 | +0.1013 | +0.0000 | +0.0000 | +0.0000 | 0 |
+| excess252 | GOOGL | 14 | 2015-01-29 | 2015-04-29 | 0.968 | 0.6639 | 0.7377 | +0.0738 | +0.0000 | +0.0000 | +0.0000 | 0 |
+| excess252 | GOOGL | 15 | 2015-04-30 | 2015-07-29 | 0.270 | 0.3574 | 0.4719 | +0.1145 | +0.0000 | +0.0000 | +0.0000 | 0 |
+| excess252 | GOOGL | 16 | 2015-07-30 | 2015-10-27 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 0 |
+| excess252 | GOOGL | 17 | 2015-10-28 | 2016-01-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 61 |
+| excess252 | GOOGL | 18 | 2016-01-29 | 2016-04-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | GOOGL | 19 | 2016-04-29 | 2016-07-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | GOOGL | 20 | 2016-07-29 | 2016-10-26 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | GOOGL | 21 | 2016-10-27 | 2017-01-27 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | GOOGL | 22 | 2017-01-30 | 2017-04-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | GOOGL | 23 | 2017-05-01 | 2017-07-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | GOOGL | 24 | 2017-07-31 | 2017-10-26 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | GOOGL | 25 | 2017-10-27 | 2018-01-29 | 0.206 | 0.6954 | 0.5000 | -0.1954 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | GOOGL | 26 | 2018-01-30 | 2018-04-30 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | GOOGL | 27 | 2018-05-01 | 2018-07-30 | 0.556 | 0.5000 | 0.5000 | +0.0000 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | GOOGL | 28 | 2018-07-31 | 2018-10-26 | 0.968 | 0.5000 | 0.5000 | +0.0000 | +0.0213 | +0.0213 | +0.0000 | 63 |
+| excess252 | GOOGL | 29 | 2018-10-29 | 2019-01-30 | 0.222 | 0.5000 | 0.5000 | +0.0000 | +0.2750 | +0.2750 | +0.0000 | 63 |
+| excess252 | GOOGL | 30 | 2019-01-31 | 2019-05-01 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | GOOGL | 31 | 2019-05-02 | 2019-07-31 | 0.000 | — | — | — | +0.2782 | +0.2782 | +0.0000 | 63 |
+| excess252 | GOOGL | 32 | 2019-08-01 | 2019-10-29 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | GOOGL | 33 | 2019-10-30 | 2020-01-30 | 0.000 | — | — | — | +0.2735 | +0.2063 | -0.0672 | 63 |
+| excess252 | GOOGL | 34 | 2020-01-31 | 2020-04-30 | 0.000 | — | — | — | +0.6723 | +0.6723 | +0.0000 | 63 |
+| excess252 | GOOGL | 35 | 2020-05-01 | 2020-07-30 | 0.302 | 0.2847 | 0.3391 | +0.0544 | +0.0227 | +0.0000 | -0.0227 | 63 |
+| excess252 | GOOGL | 36 | 2020-07-31 | 2020-10-28 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | GOOGL | 37 | 2020-10-29 | 2021-01-29 | 0.921 | 0.6828 | 0.3466 | -0.3362 | +0.0209 | +0.0000 | -0.0209 | 63 |
+| excess252 | GOOGL | 38 | 2021-02-01 | 2021-04-30 | 0.683 | 0.5797 | 0.5203 | -0.0593 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | GOOGL | 39 | 2021-05-03 | 2021-07-30 | 0.524 | 0.3520 | 0.4076 | +0.0556 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | GOOGL | 40 | 2021-08-02 | 2021-10-28 | 0.190 | 0.7868 | 0.6912 | -0.0956 | -0.2369 | -0.1540 | +0.0828 | 63 |
+| excess252 | GOOGL | 41 | 2021-10-29 | 2022-01-28 | 1.000 | — | — | — | -0.3473 | -0.2531 | +0.0942 | 63 |
+| excess252 | GOOGL | 42 | 2022-01-31 | 2022-04-29 | 0.032 | 0.9713 | 0.9262 | -0.0451 | -0.2452 | -0.1552 | +0.0900 | 63 |
+| excess252 | GOOGL | 43 | 2022-05-02 | 2022-08-01 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | GOOGL | 44 | 2022-08-02 | 2022-10-28 | 0.000 | — | — | — | +0.2178 | +0.2247 | +0.0068 | 63 |
+| excess252 | GOOGL | 45 | 2022-10-31 | 2023-01-31 | 0.000 | — | — | — | +0.3287 | +0.4756 | +0.1469 | 63 |
+| excess252 | GOOGL | 46 | 2023-02-01 | 2023-05-02 | 0.000 | — | — | — | +0.4040 | +0.3917 | -0.0123 | 63 |
+| excess252 | GOOGL | 47 | 2023-05-03 | 2023-08-02 | 0.032 | 0.5492 | 0.7910 | +0.2418 | +0.1437 | +0.2468 | +0.1032 | 63 |
+| excess252 | GOOGL | 48 | 2023-08-03 | 2023-10-31 | 0.000 | — | — | — | +0.0259 | +0.0213 | -0.0046 | 63 |
+| excess252 | GOOGL | 49 | 2023-11-01 | 2024-02-01 | 0.000 | — | — | — | +0.1782 | +0.0046 | -0.1736 | 63 |
+| excess252 | GOOGL | 50 | 2024-02-02 | 2024-05-02 | 0.095 | 0.8114 | 0.3611 | -0.4503 | +0.1245 | +0.0397 | -0.0848 | 63 |
+| excess252 | GOOGL | 51 | 2024-05-03 | 2024-08-02 | 0.000 | — | — | — | +0.0054 | +0.0000 | -0.0054 | 63 |
+| excess252 | GOOGL | 52 | 2024-08-05 | 2024-10-31 | 0.714 | 0.6716 | 0.5302 | -0.1414 | +0.4708 | +0.0100 | -0.4608 | 63 |
+| excess252 | GOOGL | 53 | 2024-11-01 | 2025-02-04 | 1.000 | — | — | — | +0.4984 | +0.3387 | -0.1597 | 63 |
+| excess252 | META | 0 | 2016-12-13 | 2017-03-15 | 0.079 | 0.4431 | 0.7931 | +0.3500 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | META | 1 | 2017-03-16 | 2017-06-14 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | META | 2 | 2017-06-15 | 2017-09-13 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | META | 3 | 2017-09-14 | 2017-12-12 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | META | 4 | 2017-12-13 | 2018-03-15 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | META | 5 | 2018-03-16 | 2018-06-14 | 0.381 | 0.3178 | 0.4092 | +0.0913 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | META | 6 | 2018-06-15 | 2018-09-13 | 0.635 | 0.9250 | 0.9130 | -0.0120 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | META | 7 | 2018-09-14 | 2018-12-13 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | META | 8 | 2018-12-14 | 2019-03-18 | 0.206 | 0.9808 | 0.9892 | +0.0085 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | META | 9 | 2019-03-19 | 2019-06-17 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | META | 10 | 2019-06-18 | 2019-09-16 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | META | 11 | 2019-09-17 | 2019-12-13 | 0.000 | — | — | — | +0.0083 | +0.0822 | +0.0738 | 63 |
+| excess252 | META | 12 | 2019-12-16 | 2020-03-17 | 0.000 | — | — | — | +0.0000 | +0.1280 | +0.1280 | 63 |
+| excess252 | META | 13 | 2020-03-18 | 2020-06-16 | 0.000 | — | — | — | +0.1294 | +0.3492 | +0.2198 | 63 |
+| excess252 | META | 14 | 2020-06-17 | 2020-09-15 | 0.000 | — | — | — | +0.0718 | +0.0062 | -0.0655 | 63 |
+| excess252 | META | 15 | 2020-09-16 | 2020-12-14 | 0.000 | — | — | — | +0.1294 | +0.0135 | -0.1158 | 63 |
+| excess252 | META | 16 | 2020-12-15 | 2021-03-17 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | META | 17 | 2021-03-18 | 2021-06-16 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | META | 18 | 2021-06-17 | 2021-09-15 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | META | 19 | 2021-09-16 | 2021-12-14 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | META | 20 | 2021-12-15 | 2022-03-16 | 0.429 | 0.6667 | 0.9624 | +0.2958 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | META | 21 | 2022-03-17 | 2022-06-15 | 1.000 | — | — | — | +0.1751 | +0.1751 | +0.0000 | 63 |
+| excess252 | META | 22 | 2022-06-16 | 2022-09-15 | 1.000 | — | — | — | +0.8077 | +0.8077 | +0.0000 | 63 |
+| excess252 | META | 23 | 2022-09-16 | 2022-12-14 | 1.000 | — | — | — | +1.6731 | +1.6731 | +0.0000 | 63 |
+| excess252 | META | 24 | 2022-12-15 | 2023-03-17 | 1.000 | — | — | — | +1.7609 | +1.7609 | +0.0000 | 63 |
+| excess252 | META | 25 | 2023-03-20 | 2023-06-16 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | META | 26 | 2023-06-20 | 2023-09-18 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | META | 27 | 2023-09-19 | 2023-12-15 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | META | 28 | 2023-12-18 | 2024-03-19 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | META | 29 | 2024-03-20 | 2024-06-18 | 0.667 | 0.1859 | 0.0471 | -0.1389 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | META | 30 | 2024-06-20 | 2024-09-18 | 0.984 | 0.4032 | 0.3710 | -0.0323 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | META | 31 | 2024-09-19 | 2024-12-17 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | META | 32 | 2024-12-18 | 2025-03-21 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 0 | 2011-07-27 | 2011-10-24 | 0.079 | 0.5724 | 0.5000 | -0.0724 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 1 | 2011-10-25 | 2012-01-25 | 0.143 | 0.4815 | 0.4722 | -0.0093 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 2 | 2012-01-26 | 2012-04-25 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 3 | 2012-04-26 | 2012-07-25 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 4 | 2012-07-26 | 2012-10-23 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 5 | 2012-10-24 | 2013-01-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 6 | 2013-01-29 | 2013-04-29 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 7 | 2013-04-30 | 2013-07-29 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 8 | 2013-07-30 | 2013-10-25 | 0.603 | 0.7763 | 0.6479 | -0.1284 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 9 | 2013-10-28 | 2014-01-28 | 0.635 | 0.4783 | 0.5043 | +0.0261 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 10 | 2014-01-29 | 2014-04-29 | 0.254 | 0.3351 | 0.4774 | +0.1423 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 11 | 2014-04-30 | 2014-07-29 | 0.016 | 0.4516 | 0.4194 | -0.0323 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 12 | 2014-07-30 | 2014-10-27 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 13 | 2014-10-28 | 2015-01-28 | 0.000 | — | — | — | +0.0182 | +0.0074 | -0.0109 | 63 |
+| excess252 | MSFT | 14 | 2015-01-29 | 2015-04-29 | 0.730 | 0.6432 | 0.6458 | +0.0026 | +0.1575 | +0.0000 | -0.1575 | 63 |
+| excess252 | MSFT | 15 | 2015-04-30 | 2015-07-29 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 16 | 2015-07-30 | 2015-10-27 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 17 | 2015-10-28 | 2016-01-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 18 | 2016-01-29 | 2016-04-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 19 | 2016-04-29 | 2016-07-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 20 | 2016-07-29 | 2016-10-26 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 21 | 2016-10-27 | 2017-01-27 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 22 | 2017-01-30 | 2017-04-28 | 0.381 | 0.2131 | 0.4407 | +0.2276 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 23 | 2017-05-01 | 2017-07-28 | 0.937 | 0.2669 | 0.5085 | +0.2415 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 24 | 2017-07-31 | 2017-10-26 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 25 | 2017-10-27 | 2018-01-29 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 26 | 2018-01-30 | 2018-04-30 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 27 | 2018-05-01 | 2018-07-30 | 1.000 | — | — | — | +0.3365 | +0.3365 | +0.0000 | 63 |
+| excess252 | MSFT | 28 | 2018-07-31 | 2018-10-26 | 1.000 | — | — | — | +0.2718 | +0.2718 | +0.0000 | 63 |
+| excess252 | MSFT | 29 | 2018-10-29 | 2019-01-30 | 0.921 | 0.8448 | 0.8776 | +0.0328 | +0.4958 | +0.4958 | +0.0000 | 63 |
+| excess252 | MSFT | 30 | 2019-01-31 | 2019-05-01 | 0.460 | 0.3251 | 0.3251 | +0.0000 | +0.4659 | +0.4659 | +0.0000 | 63 |
+| excess252 | MSFT | 31 | 2019-05-02 | 2019-07-31 | 0.000 | — | — | — | +0.4865 | +0.4865 | +0.0000 | 63 |
+| excess252 | MSFT | 32 | 2019-08-01 | 2019-10-29 | 0.000 | — | — | — | +0.5585 | +0.5585 | +0.0000 | 63 |
+| excess252 | MSFT | 33 | 2019-10-30 | 2020-01-30 | 0.000 | — | — | — | +0.4207 | +0.4207 | +0.0000 | 63 |
+| excess252 | MSFT | 34 | 2020-01-31 | 2020-04-30 | 0.000 | — | — | — | +0.4854 | +0.4854 | +0.0000 | 63 |
+| excess252 | MSFT | 35 | 2020-05-01 | 2020-07-30 | 0.000 | — | — | — | +0.3668 | +0.3668 | +0.0000 | 63 |
+| excess252 | MSFT | 36 | 2020-07-31 | 2020-10-28 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 37 | 2020-10-29 | 2021-01-29 | 0.524 | 0.1545 | 0.3985 | +0.2439 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 38 | 2021-02-01 | 2021-04-30 | 0.571 | 0.4167 | 0.3230 | -0.0936 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 39 | 2021-05-03 | 2021-07-30 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 40 | 2021-08-02 | 2021-10-28 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 41 | 2021-10-29 | 2022-01-28 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 42 | 2022-01-31 | 2022-04-29 | 1.000 | — | — | — | -0.0600 | -0.0611 | -0.0012 | 63 |
+| excess252 | MSFT | 43 | 2022-05-02 | 2022-08-01 | 0.254 | 0.6057 | 0.2753 | -0.3305 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | MSFT | 44 | 2022-08-02 | 2022-10-28 | 0.000 | — | — | — | +0.0655 | +0.1061 | +0.0407 | 63 |
+| excess252 | MSFT | 45 | 2022-10-31 | 2023-01-31 | 0.000 | — | — | — | +0.3549 | +0.5347 | +0.1798 | 63 |
+| excess252 | MSFT | 46 | 2023-02-01 | 2023-05-02 | 0.000 | — | — | — | +0.5326 | +0.5326 | +0.0000 | 63 |
+| excess252 | MSFT | 47 | 2023-05-03 | 2023-08-02 | 0.000 | — | — | — | +0.3238 | +0.3238 | +0.0000 | 63 |
+| excess252 | MSFT | 48 | 2023-08-03 | 2023-10-31 | 0.000 | — | — | — | +0.2940 | +0.2940 | +0.0000 | 63 |
+| excess252 | MSFT | 49 | 2023-11-01 | 2024-02-01 | 0.000 | — | — | — | +0.1455 | +0.1455 | +0.0000 | 63 |
+| excess252 | MSFT | 50 | 2024-02-02 | 2024-05-02 | 0.000 | — | — | — | -0.0401 | -0.0401 | +0.0000 | 63 |
+| excess252 | MSFT | 51 | 2024-05-03 | 2024-08-02 | 0.016 | 0.2581 | 0.0161 | -0.2419 | +0.1246 | +0.1246 | +0.0000 | 63 |
+| excess252 | MSFT | 52 | 2024-08-05 | 2024-10-31 | 0.000 | — | — | — | +0.2382 | +0.1188 | -0.1195 | 63 |
+| excess252 | MSFT | 53 | 2024-11-01 | 2025-02-04 | 0.000 | — | — | — | +0.0714 | +0.0000 | -0.0714 | 63 |
+| excess252 | NVDA | 0 | 2011-07-27 | 2011-10-24 | 0.000 | — | — | — | +0.0376 | +0.0373 | -0.0003 | 63 |
+| excess252 | NVDA | 1 | 2011-10-25 | 2012-01-25 | 0.000 | — | — | — | -0.0045 | -0.0134 | -0.0089 | 63 |
+| excess252 | NVDA | 2 | 2012-01-26 | 2012-04-25 | 0.000 | — | — | — | -0.0145 | -0.0465 | -0.0320 | 63 |
+| excess252 | NVDA | 3 | 2012-04-26 | 2012-07-25 | 0.000 | — | — | — | +0.0952 | +0.0474 | -0.0478 | 63 |
+| excess252 | NVDA | 4 | 2012-07-26 | 2012-10-23 | 0.000 | — | — | — | +0.0119 | +0.0548 | +0.0429 | 63 |
+| excess252 | NVDA | 5 | 2012-10-24 | 2013-01-28 | 0.000 | — | — | — | +0.0619 | +0.0000 | -0.0619 | 63 |
+| excess252 | NVDA | 6 | 2013-01-29 | 2013-04-29 | 0.000 | — | — | — | +0.1326 | +0.0000 | -0.1326 | 63 |
+| excess252 | NVDA | 7 | 2013-04-30 | 2013-07-29 | 0.000 | — | — | — | +0.0406 | +0.0000 | -0.0406 | 63 |
+| excess252 | NVDA | 8 | 2013-07-30 | 2013-10-25 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | NVDA | 9 | 2013-10-28 | 2014-01-28 | 0.714 | 0.5068 | 0.3204 | -0.1864 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | NVDA | 10 | 2014-01-29 | 2014-04-29 | 0.810 | 0.5000 | 0.5000 | +0.0000 | +0.2456 | +0.2456 | +0.0000 | 63 |
+| excess252 | NVDA | 11 | 2014-04-30 | 2014-07-29 | 0.000 | — | — | — | +0.1411 | +0.1411 | +0.0000 | 63 |
+| excess252 | NVDA | 12 | 2014-07-30 | 2014-10-27 | 0.905 | 0.5000 | 0.5000 | +0.0000 | +0.3054 | +0.3054 | +0.0000 | 63 |
+| excess252 | NVDA | 13 | 2014-10-28 | 2015-01-28 | 1.000 | — | — | — | +0.5613 | +0.5613 | +0.0000 | 63 |
+| excess252 | NVDA | 14 | 2015-01-29 | 2015-04-29 | 1.000 | — | — | — | +0.1536 | +0.1184 | -0.0352 | 63 |
+| excess252 | NVDA | 15 | 2015-04-30 | 2015-07-29 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | NVDA | 16 | 2015-07-30 | 2015-10-27 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | NVDA | 17 | 2015-10-28 | 2016-01-28 | 1.000 | — | — | — | +2.0927 | +2.0927 | +0.0000 | 63 |
+| excess252 | NVDA | 18 | 2016-01-29 | 2016-04-28 | 1.000 | — | — | — | +2.2989 | +2.2989 | +0.0000 | 63 |
+| excess252 | NVDA | 19 | 2016-04-29 | 2016-07-28 | 1.000 | — | — | — | +2.1498 | +2.1498 | +0.0000 | 63 |
+| excess252 | NVDA | 20 | 2016-07-29 | 2016-10-26 | 1.000 | — | — | — | +1.7832 | +1.7832 | +0.0000 | 63 |
+| excess252 | NVDA | 21 | 2016-10-27 | 2017-01-27 | 1.000 | — | — | — | +1.2762 | +1.2762 | +0.0000 | 63 |
+| excess252 | NVDA | 22 | 2017-01-30 | 2017-04-28 | 1.000 | — | — | — | +1.2460 | +1.2460 | +0.0000 | 63 |
+| excess252 | NVDA | 23 | 2017-05-01 | 2017-07-28 | 1.000 | — | — | — | +0.7668 | +0.7668 | +0.0000 | 63 |
+| excess252 | NVDA | 24 | 2017-07-31 | 2017-10-26 | 0.857 | 0.4630 | 0.4907 | +0.0278 | +0.4890 | +0.4890 | +0.0000 | 63 |
+| excess252 | NVDA | 25 | 2017-10-27 | 2018-01-29 | 0.000 | — | — | — | -0.2334 | -0.2334 | +0.0000 | 63 |
+| excess252 | NVDA | 26 | 2018-01-30 | 2018-04-30 | 0.000 | — | — | — | -0.2732 | -0.2732 | +0.0000 | 63 |
+| excess252 | NVDA | 27 | 2018-05-01 | 2018-07-30 | 0.000 | — | — | — | -0.3606 | -0.3606 | +0.0000 | 63 |
+| excess252 | NVDA | 28 | 2018-07-31 | 2018-10-26 | 0.000 | — | — | — | -0.3137 | -0.3137 | +0.0000 | 63 |
+| excess252 | NVDA | 29 | 2018-10-29 | 2019-01-30 | 0.746 | 0.8850 | 0.8703 | -0.0146 | +0.4024 | +0.4695 | +0.0671 | 63 |
+| excess252 | NVDA | 30 | 2019-01-31 | 2019-05-01 | 0.984 | 0.5968 | 0.6048 | +0.0081 | +0.4469 | +0.4535 | +0.0066 | 63 |
+| excess252 | NVDA | 31 | 2019-05-02 | 2019-07-31 | 1.000 | — | — | — | +0.9844 | +1.0746 | +0.0902 | 63 |
+| excess252 | NVDA | 32 | 2019-08-01 | 2019-10-29 | 0.857 | 0.4053 | 0.1749 | -0.2305 | +1.6153 | +1.6153 | +0.0000 | 63 |
+| excess252 | NVDA | 33 | 2019-10-30 | 2020-01-30 | 0.270 | 0.6554 | 0.5914 | -0.0639 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | NVDA | 34 | 2020-01-31 | 2020-04-30 | 0.254 | 0.1562 | 0.3311 | +0.1749 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | NVDA | 35 | 2020-05-01 | 2020-07-30 | 0.683 | 0.3047 | 0.0483 | -0.2564 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | NVDA | 36 | 2020-07-31 | 2020-10-28 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | NVDA | 37 | 2020-10-29 | 2021-01-29 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | NVDA | 38 | 2021-02-01 | 2021-04-30 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | NVDA | 39 | 2021-05-03 | 2021-07-30 | 0.778 | 0.6421 | 0.3389 | -0.3032 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | NVDA | 40 | 2021-08-02 | 2021-10-28 | 0.079 | 0.6103 | 0.8276 | +0.2172 | -0.3185 | -0.3185 | +0.0000 | 63 |
+| excess252 | NVDA | 41 | 2021-10-29 | 2022-01-28 | 0.270 | 0.1023 | 0.1164 | +0.0141 | -0.4271 | -0.4271 | +0.0000 | 63 |
+| excess252 | NVDA | 42 | 2022-01-31 | 2022-04-29 | 1.000 | — | — | — | +0.0594 | +0.0594 | +0.0000 | 63 |
+| excess252 | NVDA | 43 | 2022-05-02 | 2022-08-01 | 1.000 | — | — | — | +1.3261 | +1.3261 | +0.0000 | 63 |
+| excess252 | NVDA | 44 | 2022-08-02 | 2022-10-28 | 1.000 | — | — | — | +2.1392 | +2.1392 | +0.0000 | 63 |
+| excess252 | NVDA | 45 | 2022-10-31 | 2023-01-31 | 1.000 | — | — | — | +2.1496 | +2.0457 | -0.1039 | 63 |
+| excess252 | NVDA | 46 | 2023-02-01 | 2023-05-02 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | NVDA | 47 | 2023-05-03 | 2023-08-02 | 1.000 | — | — | — | +0.8417 | +0.8117 | -0.0300 | 63 |
+| excess252 | NVDA | 48 | 2023-08-03 | 2023-10-31 | 1.000 | — | — | — | +0.4935 | +0.5614 | +0.0679 | 63 |
+| excess252 | NVDA | 49 | 2023-11-01 | 2024-02-01 | 1.000 | — | — | — | +0.7221 | +0.6401 | -0.0821 | 63 |
+| excess252 | NVDA | 50 | 2024-02-02 | 2024-05-02 | 0.968 | 0.6107 | 0.4713 | -0.1393 | +0.1860 | +0.3234 | +0.1374 | 63 |
+| excess252 | NVDA | 51 | 2024-05-03 | 2024-08-02 | 0.746 | 0.4634 | 0.5652 | +0.1017 | +0.2268 | +0.2340 | +0.0072 | 63 |
+| excess252 | NVDA | 52 | 2024-08-05 | 2024-10-31 | 0.857 | 0.6358 | 0.9074 | +0.2716 | +0.4926 | +0.4926 | +0.0000 | 63 |
+| excess252 | NVDA | 53 | 2024-11-01 | 2025-02-04 | 0.905 | 0.8728 | 0.8874 | +0.0146 | +0.3318 | +0.3431 | +0.0113 | 63 |
+| excess252 | TSLA | 0 | 2015-01-23 | 2015-04-23 | 0.000 | — | — | — | +0.0290 | +0.0290 | +0.0000 | 63 |
+| excess252 | TSLA | 1 | 2015-04-24 | 2015-07-23 | 0.000 | — | — | — | -0.0703 | -0.0236 | +0.0467 | 63 |
+| excess252 | TSLA | 2 | 2015-07-24 | 2015-10-21 | 0.000 | — | — | — | -0.1043 | -0.1309 | -0.0266 | 63 |
+| excess252 | TSLA | 3 | 2015-10-22 | 2016-01-22 | 0.000 | — | — | — | -0.0522 | -0.0399 | +0.0122 | 63 |
+| excess252 | TSLA | 4 | 2016-01-25 | 2016-04-22 | 0.000 | — | — | — | +0.1813 | +0.2141 | +0.0328 | 63 |
+| excess252 | TSLA | 5 | 2016-04-25 | 2016-07-22 | 0.175 | 0.7281 | 0.6906 | -0.0376 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | TSLA | 6 | 2016-07-25 | 2016-10-20 | 0.794 | 0.8215 | 0.4808 | -0.3408 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | TSLA | 7 | 2016-10-21 | 2017-01-23 | 0.524 | 0.7682 | 0.7753 | +0.0071 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | TSLA | 8 | 2017-01-24 | 2017-04-24 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | TSLA | 9 | 2017-04-25 | 2017-07-24 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | TSLA | 10 | 2017-07-25 | 2017-10-20 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | TSLA | 11 | 2017-10-23 | 2018-01-23 | 0.667 | 0.4569 | 0.6474 | +0.1905 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | TSLA | 12 | 2018-01-24 | 2018-04-24 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | TSLA | 13 | 2018-04-25 | 2018-07-24 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | TSLA | 14 | 2018-07-25 | 2018-10-22 | 0.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | TSLA | 15 | 2018-10-23 | 2019-01-24 | 0.079 | 0.8862 | 0.7379 | -0.1483 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | TSLA | 16 | 2019-01-25 | 2019-04-25 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | TSLA | 17 | 2019-04-26 | 2019-07-25 | 1.000 | — | — | — | +0.0565 | +0.0000 | -0.0565 | 63 |
+| excess252 | TSLA | 18 | 2019-07-26 | 2019-10-23 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | TSLA | 19 | 2019-10-24 | 2020-01-24 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | TSLA | 20 | 2020-01-27 | 2020-04-24 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | TSLA | 21 | 2020-04-27 | 2020-07-24 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | TSLA | 22 | 2020-07-27 | 2020-10-22 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | TSLA | 23 | 2020-10-23 | 2021-01-25 | 0.698 | 0.2350 | 0.6770 | +0.4420 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | TSLA | 24 | 2021-01-26 | 2021-04-26 | 0.571 | 0.0273 | 0.2191 | +0.1919 | +0.0308 | +0.2995 | +0.2687 | 63 |
+| excess252 | TSLA | 25 | 2021-04-27 | 2021-07-26 | 1.000 | — | — | — | +0.1215 | +0.1697 | +0.0482 | 63 |
+| excess252 | TSLA | 26 | 2021-07-27 | 2021-10-22 | 0.984 | 0.0806 | 0.2661 | +0.1855 | +0.1115 | +0.1115 | +0.0000 | 63 |
+| excess252 | TSLA | 27 | 2021-10-25 | 2022-01-24 | 0.016 | 0.9839 | 0.9597 | -0.0242 | -0.5354 | -0.5354 | +0.0000 | 63 |
+| excess252 | TSLA | 28 | 2022-01-25 | 2022-04-25 | 0.000 | — | — | — | -0.2994 | -0.3422 | -0.0428 | 63 |
+| excess252 | TSLA | 29 | 2022-04-26 | 2022-07-26 | 0.000 | — | — | — | -0.0683 | -0.0683 | +0.0000 | 63 |
+| excess252 | TSLA | 30 | 2022-07-27 | 2022-10-24 | 0.000 | — | — | — | -0.0486 | -0.0815 | -0.0329 | 63 |
+| excess252 | TSLA | 31 | 2022-10-25 | 2023-01-25 | 0.079 | 0.8534 | 0.8310 | -0.0224 | +0.4818 | +0.4818 | +0.0000 | 63 |
+| excess252 | TSLA | 32 | 2023-01-26 | 2023-04-26 | 0.000 | — | — | — | -0.0509 | -0.0509 | +0.0000 | 63 |
+| excess252 | TSLA | 33 | 2023-04-27 | 2023-07-27 | 0.000 | — | — | — | -0.0549 | -0.0846 | -0.0297 | 63 |
+| excess252 | TSLA | 34 | 2023-07-28 | 2023-10-25 | 0.000 | — | — | — | -0.0071 | +0.0002 | +0.0073 | 63 |
+| excess252 | TSLA | 35 | 2023-10-26 | 2024-01-26 | 0.460 | 0.5390 | 0.4970 | -0.0421 | +0.4804 | +0.3077 | -0.1727 | 63 |
+| excess252 | TSLA | 36 | 2024-01-29 | 2024-04-26 | 1.000 | — | — | — | +0.0996 | +0.0000 | -0.0996 | 63 |
+| excess252 | TSLA | 37 | 2024-04-29 | 2024-07-29 | 0.984 | 0.5806 | 0.5081 | -0.0726 | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | TSLA | 38 | 2024-07-30 | 2024-10-25 | 1.000 | — | — | — | +0.0000 | +0.0000 | +0.0000 | 63 |
+| excess252 | TSLA | 39 | 2024-10-28 | 2025-01-29 | 0.206 | 0.5000 | 0.5000 | +0.0000 | +0.0000 | +0.0000 | +0.0000 | 63 |
